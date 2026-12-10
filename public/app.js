@@ -1,0 +1,2244 @@
+(() => {
+  "use strict";
+
+  const CATEGORIES = ["AD", "AP", "坦克", "輔助"];
+
+  const CATEGORY_META = {
+    AD: { label: "物理／特效", fillClass: "fill-ad", desc: "暴擊穿甲・電刀攻速特效" },
+    AP: { label: "法術／邪道", fillClass: "fill-ap", desc: "全AP核彈・魔武轉換秒殺" },
+    坦克: { label: "巨獸／反傷", fillClass: "fill-tank", desc: "心鋼萬血・裝甲衝擊法坦" },
+    輔助: { label: "護盾／黑科技", fillClass: "fill-sup", desc: "無限白盾・全隊狂暴增益" }
+  };
+
+  const SUMMONER_NAMES = {
+    SummonerSnowball: "標記（雪球）",
+    SummonerFlash: "閃現",
+    SummonerHaste: "鬼步",
+    SummonerExhaust: "虛弱",
+    SummonerHeal: "治癒",
+    SummonerBarrier: "光盾"
+  };
+
+  const TIER_LABELS = {
+    prismatic: "稜鏡",
+    gold: "黃金",
+    silver: "白銀"
+  };
+
+  const FALLBACK_CATEGORY_TEMPLATES = {
+    AP: {
+      category: "AP",
+      tier: "T2",
+      titleSuffix: "海克斯命定魔穿核彈 AP 流",
+      archetype: "海克斯大亂鬥推薦 AP 配置",
+      summoners: ["SummonerFlash", "SummonerSnowball"],
+      skillPriority: ["Q", "W", "E"],
+      starter: ["3112", "1001"],
+      boots: "3020",
+      core: ["6655", "3020", "4645", "3100", "3089", "3135"],
+      situational: [
+        { id: "3157", note: "敵方突進刺客多時補出中婭沙漏保命" },
+        { id: "4633", note: "持續作戰英雄可改出峽谷製造者轉真傷與全能吸血" }
+      ],
+      augments: [
+        { id: "WeaponOfDestiny", priority: "S+ 首選", rate: 95, synergy: "首件黯影之炎或盧登綁定命定武器，滾雪球極快。" },
+        { id: "ARAM_EtherealWeapon", priority: "S 質變", rate: 92, synergy: "技能自動附帶巫妖等命中特效，爆發瞬間傾瀉。" },
+        { id: "ARAM_PhenomenalEvil", priority: "S 成長", rate: 90, synergy: "單線高頻率技能消耗免費疊出數百點 AP。" }
+      ]
+    },
+    AD: {
+      category: "AD",
+      tier: "T2",
+      titleSuffix: "海克斯命定穿甲／特效爆發 AD 流",
+      archetype: "海克斯大亂鬥推薦 AD 配置",
+      summoners: ["SummonerFlash", "SummonerHaste"],
+      skillPriority: ["Q", "E", "W"],
+      starter: ["3184", "1001"],
+      boots: "3006",
+      core: ["3087", "3006", "6676", "3031", "2523", "3036"],
+      situational: [
+        { id: "6695", note: "對面護盾角多時必出巨蛇鋒牙（破盾刀）" },
+        { id: "3153", note: "敵方兩名以上心鋼萬血坦克時換殞落王者之劍" }
+      ],
+      augments: [
+        { id: "ARAM_DualWield", priority: "S+ 稜鏡", rate: 96, synergy: "雙刀流大幅拉高攻速與雙重特效觸發。" },
+        { id: "WeaponOfDestiny", priority: "S 核心", rate: 93, synergy: "首件傳說武器的穿甲與攻擊力隨團戰無限成長。" },
+        { id: "ARAM_BacktoBasics", priority: "A 技能流", rate: 88, synergy: "依賴小技能爆發時可拿基本功夫換取超高增傷與急速。" }
+      ]
+    },
+    坦克: {
+      category: "坦克",
+      tier: "T2",
+      titleSuffix: "心鋼巨獸・裝甲衝擊不死坦克流",
+      archetype: "海克斯大亂鬥推薦坦克配置",
+      summoners: ["SummonerSnowball", "SummonerFlash"],
+      skillPriority: ["Q", "W", "E"],
+      starter: ["2051", "1001"],
+      boots: "3111",
+      core: ["3084", "3111", "3748", "2502", "3065", "6665"],
+      situational: [
+        { id: "3075", note: "搭配「裝甲衝擊」或克制敵方高回血射手時補荊棘之甲" },
+        { id: "2504", note: "敵方全 AP 陣容時補凱尼克欺瞞者拿巨額魔盾" }
+      ],
+      augments: [
+        { id: "ARAM_Quest_SteelYourHeart", priority: "S+ 核心", rate: 97, synergy: "心鋼層數翻倍成長，輕鬆突破萬血並放大巨九傷害。" },
+        { id: "ARAM_TankEngine", priority: "S+ 巨獸", rate: 95, synergy: "參與擊殺無限放大體型與最大生命值。" },
+        { id: "ARAM_CourageoftheColossus", priority: "S 護盾", rate: 93, synergy: "硬控命中獲得數千點巨像白盾，雪球開戰無傷吸收第一波集火。" }
+      ]
+    },
+    輔助: {
+      category: "輔助",
+      tier: "T2",
+      titleSuffix: "月石花劍・無限急速護盾增益輔助流",
+      archetype: "海克斯大亂鬥推薦輔助配置",
+      summoners: ["SummonerFlash", "SummonerHaste"],
+      skillPriority: ["W", "E", "Q"],
+      starter: ["3112", "1001"],
+      boots: "3158",
+      core: ["6617", "3158", "124011", "3504", "6616", "3107"],
+      situational: [
+        { id: "3222", note: "敵方關鍵開戰控制多時出米凱的祝福秒解控" },
+        { id: "3190", note: "日輪的加冕防敵方範圍核彈大招秒殺全隊" }
+      ],
+      augments: [
+        { id: "BreadSandwich", priority: "S+ 零冷卻", rate: 96, synergy: "超高技能急速實現每 1~2 秒無縫套盾與群體回血。" },
+        { id: "ARAM_BacktoBasics", priority: "S 護盾增幅", rate: 92, synergy: "大幅提升治療與護盾量並給予高額基礎技能急速。" },
+        { id: "BEES", priority: "A 騷擾", rate: 88, synergy: "走位拉扯期間自動施放毒蜂減速敵方突進前排。" }
+      ]
+    }
+  };
+
+  const LOCAL_BUILDS_KEY = "HEXTECH_ARAM_LOCAL_BUILDS_V1";
+
+  const state = {
+    isStaticMode: false, // true when hosted on GitHub Pages / Google Sites without Express API
+    autoSyncIntervalMinutes: 720,
+    version: "16.24.1",
+    seasonPatch: "26.24",
+    champions: [],
+    champMap: new Map(),
+    items: {},
+    augments: [],
+    augMap: new Map(),
+    builds: [],
+    channels: [],
+    channelFeed: [],
+    lastGlobalSyncAt: null,
+
+    activeView: "builds", // 'builds' | 'tierlist' | 'feed'
+    roleFilter: "ALL", // 'ALL' | 'AD' | 'AP' | '坦克' | '輔助'
+    alphaFilter: "ALL", // 'ALL' | 'A-D' | 'E-I' | 'J-M' | 'N-R' | 'S-U' | 'V-Z'
+    videoOnly: false,
+    searchQuery: "",
+    tierListRoleFilter: "ALL",
+    feedChannelFilter: "ALL", // 'ALL' | 'BUILDS_ONLY' | channelId
+
+    selectedChampionId: "TahmKench",
+    selectedBuildId: null,
+    inspectedItemId: null,
+    playingVideoBuildId: null,
+
+    draft: {
+      sourceMeta: null,
+      starter: ["3112", "1001"],
+      core: ["3084", "4633", "3020", "3089", "3100", "4645"],
+      augments: []
+    }
+  };
+
+  const els = {
+    brandHomeBtn: document.getElementById("brand-home-btn"),
+    patchBadge: document.getElementById("patch-badge"),
+    globalSearchInput: document.getElementById("global-search-input"),
+    globalSearchDropdown: document.getElementById("global-search-dropdown"),
+
+    tabBuilds: document.getElementById("tab-mode-builds"),
+    tabTierlist: document.getElementById("tab-mode-tierlist"),
+    tabFeed: document.getElementById("tab-mode-feed"),
+    badgeBuildsCount: document.getElementById("badge-builds-count"),
+    badgeFeedCount: document.getElementById("badge-feed-count"),
+
+    syncStatusLabel: document.getElementById("sync-status-label"),
+    btnSyncNow: document.getElementById("btn-sync-now"),
+    iconSync: document.getElementById("icon-sync"),
+    btnOpenChannels: document.getElementById("btn-open-channels"),
+    channelsCount: document.getElementById("channels-count"),
+    btnOpenImport: document.getElementById("btn-open-import"),
+
+    featuredStrip: document.getElementById("featured-strip"),
+    allocationOverview: document.getElementById("allocation-overview"),
+    allocationCards: document.getElementById("allocation-cards"),
+
+    viewDashboard: document.getElementById("view-dashboard"),
+    viewFeed: document.getElementById("view-feed"),
+    buildStage: document.getElementById("build-stage"),
+    tierlistStage: document.getElementById("tierlist-stage"),
+
+    champCountText: document.getElementById("champ-count-text"),
+    champSearch: document.getElementById("champ-search"),
+    btnClearSearch: document.getElementById("btn-clear-search"),
+    roleTabs: document.getElementById("role-tabs"),
+    alphaBar: document.getElementById("alpha-bar"),
+    chkVideoOnly: document.getElementById("chk-video-only"),
+    championGrid: document.getElementById("champion-grid"),
+
+    feedChannelsStrip: document.getElementById("feed-channels-strip"),
+    feedGrid: document.getElementById("feed-grid"),
+    btnFeedAddChannel: document.getElementById("btn-feed-add-channel"),
+    btnFeedRefresh: document.getElementById("btn-feed-refresh"),
+
+    modalImport: document.getElementById("modal-import"),
+    btnCloseImport: document.getElementById("btn-close-import"),
+    btnCancelImport: document.getElementById("btn-cancel-import"),
+    importUrlInput: document.getElementById("import-url-input"),
+    importNotesInput: document.getElementById("import-notes-input"),
+    btnParseUrl: document.getElementById("btn-parse-url"),
+    importChampSelect: document.getElementById("import-champ-select"),
+    importCategorySelect: document.getElementById("import-category-select"),
+    importCreatorInput: document.getElementById("import-creator-input"),
+    importTitleInput: document.getElementById("import-title-input"),
+    importArchetypeInput: document.getElementById("import-archetype-input"),
+    importSelectedItems: document.getElementById("import-selected-items"),
+    importItemSearch: document.getElementById("import-item-search"),
+    importItemPicker: document.getElementById("import-item-picker"),
+    importSelectedAugments: document.getElementById("import-selected-augments"),
+    importAugmentSearch: document.getElementById("import-augment-search"),
+    importAugmentPicker: document.getElementById("import-augment-picker"),
+    importMechanicsInput: document.getElementById("import-mechanics-input"),
+    btnSaveBuild: document.getElementById("btn-save-build"),
+
+    modalChannels: document.getElementById("modal-channels"),
+    btnCloseChannels: document.getElementById("btn-close-channels"),
+    btnDoneChannels: document.getElementById("btn-done-channels"),
+    newChannelInput: document.getElementById("new-channel-input"),
+    btnAddChannel: document.getElementById("btn-add-channel"),
+    channelsList: document.getElementById("channels-list"),
+
+    toast: document.getElementById("toast")
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 3400);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeExternalUrl(raw) {
+    const trimmed = String(raw || "").trim();
+    if (!trimmed) return "#";
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return parsed.toString();
+      }
+    } catch (_) {}
+    return "#";
+  }
+
+  function normalizeRawImgUrl(raw) {
+    return String(raw || "")
+      .trim()
+      .replace(/^http:\/\//i, "https://")
+      .replace(/^https:\/\/i[0-9]\.ytimg\.com\//i, "https://i.ytimg.com/");
+  }
+
+  function makeSvgPlaceholder(label) {
+    const clean = String(label || "HEX")
+      .replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "")
+      .slice(0, 2)
+      .toUpperCase() || "HX";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="12" fill="#131822"/><rect x="4" y="4" width="88" height="88" rx="9" fill="none" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/><text x="48" y="55" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-weight="700" font-size="24">${clean}</text></svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  function resolveImgSrc(raw) {
+    const norm = normalizeRawImgUrl(raw);
+    if (!norm) return makeSvgPlaceholder("HEX");
+    if (norm.startsWith("data:") || norm.startsWith("./") || norm.startsWith("blob:")) return norm;
+    if (!state.isStaticMode && /^https?:\/\//i.test(norm)) {
+      return `./api/img?u=${encodeURIComponent(norm)}`;
+    }
+    return norm;
+  }
+
+  function renderImg(rawUrl, altText, extraAttrs = "") {
+    const norm = normalizeRawImgUrl(rawUrl);
+    const resolved = resolveImgSrc(norm);
+    return `<img src="${escapeHtml(resolved)}" data-raw-src="${escapeHtml(norm)}" alt="${escapeHtml(altText || "")}" referrerpolicy="no-referrer" decoding="async" ${extraAttrs} />`;
+  }
+
+  // Global 3-stage image fallback: same-origin proxy -> direct CDN -> wsrv.nl CDN mirror -> SVG badge
+  window.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== "IMG") return;
+      const raw = img.getAttribute("data-raw-src") || "";
+      const step = Number(img.getAttribute("data-fb-step") || "0");
+
+      if (step === 0 && raw && (img.currentSrc || img.src || "").includes("/api/img")) {
+        img.setAttribute("data-fb-step", "1");
+        img.src = raw;
+        return;
+      }
+      if (step <= 1 && /^https?:\/\//i.test(raw)) {
+        img.setAttribute("data-fb-step", "2");
+        img.src = `https://wsrv.nl/?url=${encodeURIComponent(raw)}`;
+        return;
+      }
+      if (step < 3) {
+        img.setAttribute("data-fb-step", "3");
+        img.src = makeSvgPlaceholder(img.getAttribute("alt") || "HEX");
+      }
+    },
+    true
+  );
+
+  function loadLocalCustomBuilds() {
+    try {
+      const raw = localStorage.getItem(LOCAL_BUILDS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalCustomBuilds(list) {
+    try {
+      localStorage.setItem(LOCAL_BUILDS_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function normSearchToken(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/['’.\s&-]/g, "");
+  }
+
+  function formatRelativeSync(iso) {
+    if (!iso) return "每12小時自動更新";
+    const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+    if (diffSec < 60) return "已同步最新 (每12小時自動更新)";
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分鐘前同步 · 每12小時更新`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} 小時前同步 · 每12小時更新`;
+    return `${new Date(iso).toLocaleDateString("zh-HK")} 同步 · 每12小時更新`;
+  }
+
+  function getSavedBuildsForChampion(champId) {
+    return state.builds.filter((b) => b.championId === champId);
+  }
+
+  // Generate fallback OP.GG builds for any of the 173 champions without video builds yet
+  function getEffectiveBuildsForChampion(champ) {
+    const saved = getSavedBuildsForChampion(champ.id);
+    if (saved.length > 0) return saved;
+
+    const cats = champ.baseCategories && champ.baseCategories.length > 0 ? champ.baseCategories : [champ.primaryCategory || "AP"];
+    return cats.map((cat) => {
+      const tpl = FALLBACK_CATEGORY_TEMPLATES[cat] || FALLBACK_CATEGORY_TEMPLATES.AP;
+      return {
+        id: `tpl-${champ.id.toLowerCase()}-${cat}`,
+        championId: champ.id,
+        category: cat,
+        tier: tpl.tier,
+        isTemplate: true,
+        title: `${champ.name} (${champ.nameEn})・${tpl.titleSuffix}`,
+        archetype: tpl.archetype,
+        patch: state.seasonPatch,
+        summoners: tpl.summoners,
+        skillPriority: tpl.skillPriority,
+        tags: [`${cat}定位`, "海克斯通用套路", "歡迎匯入影片"],
+        source: {
+          platform: "YouTube 搜尋",
+          creator: "海克斯圖鑑預設配置",
+          creatorUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${cat} 出裝`)}`,
+          videoUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} 套路`)}`,
+          videoId: "",
+          videoTitle: `在 YouTube 搜尋更多「${champ.name} / ${champ.nameEn}」海克斯大亂鬥邪道影片`,
+          thumbnail: champ.splash,
+          publishedAt: state.seasonPatch
+        },
+        items: {
+          starter: tpl.starter,
+          boots: tpl.boots,
+          core: tpl.core,
+          situational: tpl.situational
+        },
+        augments: tpl.augments,
+        mechanics: `系統根據 ${champ.name}（${champ.nameEn}）的【${cat}】技能組分配的海克斯大亂鬥基礎推薦配置。若你在 YouTube / Shorts / IG Reels 看到更邪道的實戰套路，點擊右上角「+ 貼連結匯入出裝」即可一鍵覆蓋收錄！`,
+        skillOrder: `主 ${tpl.skillPriority[0]} 副 ${tpl.skillPriority[1]}，有 R 點 R`
+      };
+    });
+  }
+
+  function getChampionCategories(champ) {
+    const set = new Set(champ.baseCategories || []);
+    if (champ.primaryCategory) set.add(champ.primaryCategory);
+    for (const b of getSavedBuildsForChampion(champ.id)) {
+      if (b.category) set.add(b.category);
+    }
+    return CATEGORIES.filter((c) => set.has(c));
+  }
+
+  function getChampionBestTier(champId) {
+    const saved = getSavedBuildsForChampion(champId);
+    if (saved.some((b) => b.tier === "OP")) return "OP";
+    if (saved.length > 0) return "T1";
+    return null;
+  }
+
+  function matchesBilingualSearch(champ, rawQuery) {
+    if (!rawQuery) return true;
+    const q = rawQuery.trim().toLowerCase();
+    const qNorm = normSearchToken(rawQuery);
+    if (!q) return true;
+
+    if (champ.name.toLowerCase().includes(q)) return true;
+    if ((champ.nameEn || "").toLowerCase().includes(q)) return true;
+    if (normSearchToken(champ.nameEn).includes(qNorm)) return true;
+    if (champ.id.toLowerCase().includes(qNorm)) return true;
+    if ((champ.title || "").toLowerCase().includes(q)) return true;
+    if ((champ.titleEn || "").toLowerCase().includes(q)) return true;
+    if ((champ.aliases || []).some((a) => a.toLowerCase().includes(q))) return true;
+
+    // Also match builds, categories, items, or augments on this champion
+    if (getChampionCategories(champ).some((cat) => cat.toLowerCase() === q)) return true;
+    for (const b of getSavedBuildsForChampion(champ.id)) {
+      if (b.title.toLowerCase().includes(q)) return true;
+      if ((b.source?.creator || "").toLowerCase().includes(q)) return true;
+      if ((b.tags || []).some((t) => t.toLowerCase().includes(q))) return true;
+      for (const iid of b.items?.core || []) {
+        const it = state.items[iid];
+        if (it && (it.name.toLowerCase().includes(q) || (it.aliases || []).some((al) => al.toLowerCase().includes(q)))) {
+          return true;
+        }
+      }
+      for (const augRef of b.augments || []) {
+        const aug = state.augMap.get(augRef.id);
+        if (aug && aug.name.toLowerCase().includes(q)) return true;
+      }
+    }
+    return false;
+  }
+
+  function matchesAlphaRange(champ, range) {
+    if (!range || range === "ALL") return true;
+    const first = ((champ.nameEn || champ.id || "A").replace(/[^a-zA-Z]/g, "")[0] || "A").toUpperCase();
+    const [start, end] = range.split("-");
+    return first >= start && first <= end;
+  }
+
+  function applyBootstrapData(data, preserveSelection = false) {
+    if (data.version) state.version = data.version;
+    if (data.seasonPatch) state.seasonPatch = data.seasonPatch;
+    if (data.autoSyncIntervalMinutes) state.autoSyncIntervalMinutes = data.autoSyncIntervalMinutes;
+    if (data.champions) {
+      state.champions = data.champions;
+      state.champMap = new Map(data.champions.map((c) => [c.id, c]));
+    }
+    if (data.items) state.items = data.items;
+    if (data.augments) {
+      state.augments = data.augments;
+      state.augMap = new Map(data.augments.map((a) => [a.id, a]));
+    }
+    if (data.builds) {
+      if (state.isStaticMode) {
+        const localBuilds = loadLocalCustomBuilds();
+        const remoteFiltered = data.builds.filter((rb) => !localBuilds.some((lb) => lb.id === rb.id));
+        state.builds = [...localBuilds, ...remoteFiltered];
+      } else {
+        state.builds = data.builds;
+      }
+    }
+    if (data.channels) state.channels = data.channels;
+    if (data.channelFeed) state.channelFeed = data.channelFeed;
+    if (data.lastGlobalSyncAt !== undefined) state.lastGlobalSyncAt = data.lastGlobalSyncAt;
+
+    const champ = state.champMap.get(state.selectedChampionId) || state.champions[0];
+    if (champ) {
+      const effBuilds = getEffectiveBuildsForChampion(champ);
+      if (!preserveSelection || !effBuilds.some((b) => b.id === state.selectedBuildId)) {
+        state.selectedBuildId = effBuilds[0]?.id || null;
+      }
+    }
+
+    renderAll();
+    populateImportChampSelect();
+  }
+
+  function renderAll() {
+    renderHeaderCounters();
+    renderFeaturedStrip();
+    renderAllocationOverview();
+    renderChampionGrid();
+    renderBuildStage();
+    renderTierListStage();
+    renderFeedView();
+  }
+
+  function renderHeaderCounters() {
+    els.patchBadge.textContent = `v${state.seasonPatch}`;
+    els.badgeBuildsCount.textContent = `${state.builds.length}`;
+    els.badgeFeedCount.textContent = `${state.channelFeed.length}`;
+    els.channelsCount.textContent = `${state.channels.length}`;
+    els.syncStatusLabel.textContent = formatRelativeSync(state.lastGlobalSyncAt);
+  }
+
+  function renderFeaturedStrip() {
+    const featured = [
+      ...state.builds.filter((b) => b.featured),
+      ...state.builds.filter((b) => !b.featured && b.autoSynced)
+    ].slice(0, 6);
+
+    els.featuredStrip.innerHTML = featured
+      .map((b) => {
+        const champ = state.champMap.get(b.championId);
+        if (!champ) return "";
+        const isActive = state.activeView === "builds" && state.selectedBuildId === b.id;
+        return `
+          <button
+            type="button"
+            class="featured-chip ${isActive ? "active" : ""}"
+            data-jump-champ="${escapeHtml(champ.id)}"
+            data-jump-build="${escapeHtml(b.id)}"
+          >
+            ${renderImg(champ.avatar, champ.name, 'loading="lazy"')}
+            <span class="cat-pill cat-${escapeHtml(b.category || "AP")}" style="padding: 0 4px; font-size: 0.64rem;">${escapeHtml(b.category || "AP")}</span>
+            <span>${escapeHtml(champ.name)} ${escapeHtml(champ.nameEn)}</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderAllocationOverview() {
+    const totalBuilds = Math.max(1, state.builds.length);
+    els.allocationCards.innerHTML = CATEGORIES.map((cat) => {
+      const meta = CATEGORY_META[cat];
+      const catBuilds = state.builds.filter((b) => (b.category || "AP") === cat);
+      const catChamps = state.champions.filter((c) => getChampionCategories(c).includes(cat));
+      const pct = Math.max(10, Math.round((catBuilds.length / totalBuilds) * 100));
+      const isActive = state.roleFilter === cat;
+
+      const sampleNames = catBuilds
+        .slice(0, 3)
+        .map((b) => {
+          const ch = state.champMap.get(b.championId);
+          return ch ? `${ch.name} (${ch.nameEn})` : "";
+        })
+        .filter((v, i, arr) => v && arr.indexOf(v) === i)
+        .join(" · ");
+
+      return `
+        <button
+          type="button"
+          class="alloc-card ${isActive ? "active" : ""}"
+          data-alloc-role="${escapeHtml(cat)}"
+          title="點擊篩選 ${escapeHtml(cat)} 流派英雄與套路"
+        >
+          <div class="alloc-top">
+            <span class="alloc-title">
+              <span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+              <span>${escapeHtml(meta.label.replace(/^[A-Z]+\s*/, ""))}</span>
+            </span>
+            <span class="alloc-counts">${catBuilds.length} 影片套路 · ${catChamps.length} 英雄</span>
+          </div>
+          <div class="alloc-bar-track">
+            <div class="alloc-bar-fill ${meta.fillClass}" style="width: ${pct}%;"></div>
+          </div>
+          <div class="alloc-samples">${escapeHtml(sampleNames || meta.desc)}</div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderChampionGrid() {
+    const buildsCountByChamp = new Map();
+    for (const b of state.builds) {
+      buildsCountByChamp.set(b.championId, (buildsCountByChamp.get(b.championId) || 0) + 1);
+    }
+
+    const filtered = state.champions.filter((c) => {
+      const count = buildsCountByChamp.get(c.id) || 0;
+      if (state.videoOnly && count === 0) return false;
+      if (state.roleFilter !== "ALL") {
+        const cats = getChampionCategories(c);
+        if (!cats.includes(state.roleFilter)) return false;
+      }
+      if (!matchesAlphaRange(c, state.alphaFilter)) return false;
+      return matchesBilingualSearch(c, state.searchQuery);
+    });
+
+    // OP.GG style sort: OP / Video builds pinned on top when not filtering by A-Z, otherwise alphabetical by English name
+    filtered.sort((a, b) => {
+      if (state.alphaFilter !== "ALL") {
+        return (a.nameEn || a.id).localeCompare(b.nameEn || b.id);
+      }
+      const ca = buildsCountByChamp.get(a.id) || 0;
+      const cb = buildsCountByChamp.get(b.id) || 0;
+      if ((ca > 0) !== (cb > 0)) return cb - ca;
+      const ta = getChampionBestTier(a.id) === "OP" ? 1 : 0;
+      const tb = getChampionBestTier(b.id) === "OP" ? 1 : 0;
+      if (ta !== tb) return tb - ta;
+      if (ca !== cb) return cb - ca;
+      return (a.nameEn || a.id).localeCompare(b.nameEn || b.id);
+    });
+
+    els.champCountText.textContent = `${filtered.length} / ${state.champions.length} 英雄`;
+
+    if (filtered.length === 0) {
+      els.championGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2rem 0.5rem; color: var(--text-muted); font-size: 0.8rem;">
+          找不到符合條件的中英文英雄
+        </div>
+      `;
+      return;
+    }
+
+    els.championGrid.innerHTML = filtered
+      .map((c) => {
+        const vCount = buildsCountByChamp.get(c.id) || 0;
+        const bestTier = getChampionBestTier(c.id);
+        const isSelected = c.id === state.selectedChampionId;
+        return `
+          <button
+            type="button"
+            class="champ-tile ${vCount > 0 ? "has-video" : ""} ${isSelected ? "selected" : ""}"
+            data-champ-id="${escapeHtml(c.id)}"
+            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${escapeHtml(getChampionCategories(c).join(" · "))}）"
+          >
+            <div class="champ-avatar-wrap">
+              ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
+              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : ""}
+              ${bestTier ? `<span class="champ-corner-tier corner-${bestTier}">${bestTier}</span>` : ""}
+            </div>
+            <span class="champ-cn">${escapeHtml(c.name)}</span>
+            <span class="champ-en">${escapeHtml(c.nameEn || c.id)}</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  /* ==========================================================================
+     OP.GG 1~15 Level Skill Priority Matrix Generator
+     ========================================================================== */
+
+  function buildSkillMatrixHtml(prio) {
+    const order = Array.isArray(prio) && prio.length === 3 ? prio : ["Q", "W", "E"];
+    const [first, second, third] = order;
+    // Standard ARAM level 1-15 allocation (start lvl 3 with Q/W/E, R at 6, 11)
+    const lvlPick = {
+      1: first,
+      2: second,
+      3: third,
+      4: first,
+      5: first,
+      6: "R",
+      7: first,
+      8: second,
+      9: first,
+      10: second,
+      11: "R",
+      12: second,
+      13: second,
+      14: third,
+      15: third
+    };
+
+    const levels = Array.from({ length: 15 }, (_, i) => i + 1);
+    const headerRow = `<tr><th>技能</th>${levels.map((l) => `<th>${l}</th>`).join("")}</tr>`;
+    const rows = ["Q", "W", "E", "R"]
+      .map((sk) => {
+        const cells = levels
+          .map((l) => {
+            const hit = lvlPick[l] === sk;
+            if (!hit) return `<td></td>`;
+            const cls = sk === "R" ? "sm-ult" : "sm-active";
+            return `<td class="${cls}">${sk}</td>`;
+          })
+          .join("");
+        return `<tr><td class="sm-label skill-${sk}">${sk}</td>${cells}</tr>`;
+      })
+      .join("");
+
+    return `
+      <table class="skill-matrix" aria-label="1至15級技能點法表">
+        <thead>${headerRow}</thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  function renderItemSlot(itemId, stepNum = null) {
+    const it = state.items[itemId];
+    if (!it) return "";
+    const isInspected = state.inspectedItemId === itemId;
+    return `
+      <button
+        type="button"
+        class="item-slot ${isInspected ? "inspected" : ""}"
+        data-inspect-item="${escapeHtml(itemId)}"
+      >
+        ${stepNum !== null ? `<span class="item-step-num">#${stepNum}</span>` : ""}
+        ${renderImg(it.icon, it.name, 'class="item-icon" loading="lazy" width="42" height="42"')}
+        <span class="item-name">${escapeHtml(it.name)}</span>
+        <span class="item-gold">${it.gold}g</span>
+      </button>
+    `;
+  }
+
+  function renderItemInspector(build) {
+    const defaultId =
+      state.inspectedItemId && state.items[state.inspectedItemId]
+        ? state.inspectedItemId
+        : (build.items?.core && build.items.core[0]) || "3084";
+
+    const it = state.items[defaultId];
+    if (!it) return "";
+    const aliasStr = it.aliases && it.aliases.length > 0 ? `（俗稱：${it.aliases.slice(0, 3).join(" / ")}）` : "";
+
+    return `
+      <div class="item-inspector">
+        ${renderImg(it.icon, it.name, 'width="38" height="38"')}
+        <div style="min-width: 0; flex: 1;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-weight: 700; font-size: 0.85rem;">
+            <span>${escapeHtml(it.name)}</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">${escapeHtml(aliasStr)}</span>
+            <span class="patch-pill">${it.gold}g</span>
+          </div>
+          <div style="font-size: 0.77rem; color: var(--text-secondary); margin-top: 2px;">
+            ${escapeHtml(it.description || it.plaintext || "點擊任意裝備圖示查看海克斯大亂鬥詳細屬性與被動效果。")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     OP.GG Single Champion Build Analysis Stage
+     ========================================================================== */
+
+  function renderBuildStage() {
+    const champ = state.champMap.get(state.selectedChampionId) || state.champions[0];
+    if (!champ) return;
+
+    const effBuilds = getEffectiveBuildsForChampion(champ);
+    let activeBuild = effBuilds.find((b) => b.id === state.selectedBuildId) || effBuilds[0];
+    if (activeBuild && state.selectedBuildId !== activeBuild.id) {
+      state.selectedBuildId = activeBuild.id;
+    }
+
+    const champCats = getChampionCategories(champ);
+    const tier = activeBuild.tier || "T1";
+    const cat = activeBuild.category || champ.primaryCategory || "AP";
+
+    const buildTabsHtml = effBuilds
+      .map((b) => {
+        const isAct = b.id === activeBuild.id;
+        const bCat = b.category || "AP";
+        return `
+          <button
+            type="button"
+            class="opgg-build-tab ${isAct ? "active" : ""}"
+            data-select-build="${escapeHtml(b.id)}"
+          >
+            <div class="b-tab-meta">
+              <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
+              <span>${b.isTemplate ? "通用推薦" : `@${escapeHtml(b.source?.creator || "YouTuber")}`}</span>
+              <span class="opgg-tier opgg-tier-${escapeHtml(b.tier || "T1")}">${escapeHtml(b.tier || "T1")}</span>
+            </div>
+            <div class="b-tab-title">${escapeHtml(b.title)}</div>
+          </button>
+        `;
+      })
+      .join("");
+
+    // Summoners & Skill Priority
+    const sumSpells = activeBuild.summoners && activeBuild.summoners.length === 2
+      ? activeBuild.summoners
+      : ["SummonerSnowball", "SummonerFlash"];
+    const sumIconsHtml = sumSpells
+      .map((sp) => {
+        const spUrl = `https://ddragon.leagueoflegends.com/cdn/${state.version}/img/spell/${sp}.png`;
+        const spName = SUMMONER_NAMES[sp] || sp;
+        return renderImg(spUrl, spName, `title="${escapeHtml(spName)}" width="34" height="34"`);
+      })
+      .join("");
+
+    const prio = activeBuild.skillPriority && activeBuild.skillPriority.length === 3
+      ? activeBuild.skillPriority
+      : ["Q", "W", "E"];
+    const prioHtml = prio
+      .map((sk, i) => {
+        const box = `<span class="skill-key-box skill-${sk}">${sk}</span>`;
+        return i < 2 ? `${box}<span class="opgg-chevron">▶</span>` : box;
+      })
+      .join("");
+
+    // Augments Rows
+    const augmentsRowsHtml = (activeBuild.augments || [])
+      .map((augRef, idx) => {
+        const aug = state.augMap.get(augRef.id) || {
+          id: augRef.id,
+          name: augRef.id,
+          rarity: "gold",
+          icon: "",
+          description: ""
+        };
+        const rate = augRef.rate || (98 - idx * 4);
+        return `
+          <div class="aug-row">
+            <div class="aug-row-icon">
+              ${aug.icon ? renderImg(aug.icon, aug.name, 'loading="lazy" width="38" height="38"') : "✦"}
+            </div>
+            <div class="aug-row-main">
+              <div class="aug-row-title">
+                <strong>${escapeHtml(aug.name)}</strong>
+                <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
+                <span class="patch-pill">${escapeHtml(augRef.priority || "S 核心")}</span>
+              </div>
+              <div class="aug-row-desc">${escapeHtml(augRef.synergy || aug.description)}</div>
+            </div>
+            <div class="aug-row-rate">
+              <span class="rate-num">${rate}%</span>
+              <span class="rate-label">套路契合度</span>
+              <div class="rate-bar"><div class="rate-bar-fill" style="width: ${rate}%;"></div></div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // Items Rows (OP.GG Structured Table)
+    const starterHtml = (activeBuild.items?.starter || [])
+      .map((iid) => renderItemSlot(iid))
+      .join("");
+
+    const coreIds = activeBuild.items?.core || [];
+    const detectedBootsId =
+      activeBuild.items?.boots ||
+      coreIds.find((id) => ["3020", "3006", "3158", "3111", "3009", "3047"].includes(id)) ||
+      "3020";
+    const nonBootsCore = coreIds.filter((id) => id !== detectedBootsId);
+    const core3Ids = nonBootsCore.slice(0, 3);
+
+    const core3Html = core3Ids
+      .map((iid, idx) => {
+        const slot = renderItemSlot(iid, idx + 1);
+        return idx < core3Ids.length - 1 ? `${slot}<span class="opgg-chevron">▶</span>` : slot;
+      })
+      .join("");
+
+    const full6Html = coreIds
+      .map((iid, idx) => {
+        const slot = renderItemSlot(iid, idx + 1);
+        return idx < coreIds.length - 1 ? `${slot}<span class="opgg-chevron">→</span>` : slot;
+      })
+      .join("");
+
+    const sitItems = activeBuild.items?.situational || [];
+    const sitHtml = sitItems
+      .map((s) => {
+        const it = state.items[s.id];
+        if (!it) return "";
+        return `
+          <div class="sit-chip" data-inspect-item="${escapeHtml(it.id)}">
+            ${renderImg(it.icon, it.name, 'loading="lazy" width="32" height="32"')}
+            <div>
+              <strong>${escapeHtml(it.name)} <span style="color: var(--gold-accent); font-family: var(--font-mono);">(${it.gold}g)</span></strong>
+              <span>${escapeHtml(s.note || "")}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // Video & Mechanics
+    const src = activeBuild.source || {};
+    const videoId = /^[a-zA-Z0-9_-]{11}$/.test(src.videoId || "") ? src.videoId : "";
+    const isPlaying = state.playingVideoBuildId === activeBuild.id && videoId;
+    const canDelete = Boolean(activeBuild.customCreated || (!state.isStaticMode && activeBuild.autoSynced));
+
+    const mediaBoxHtml = isPlaying
+      ? `
+        <div class="video-media-box">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}?autoplay=1&rel=0"
+            title="${escapeHtml(src.videoTitle || activeBuild.title)}"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      `
+      : `
+        <div class="video-media-box">
+          ${renderImg(src.thumbnail || champ.splash, src.videoTitle || activeBuild.title, 'loading="lazy"')}
+          ${
+            videoId
+              ? `
+                <button type="button" class="video-play-overlay" data-play-video="${escapeHtml(activeBuild.id)}" aria-label="播放原片">
+                  <div class="play-circle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                  </div>
+                </button>
+              `
+              : ""
+          }
+        </div>
+      `;
+
+    const resolvedSplash = resolveImgSrc(champ.splash);
+    const rawSplash = normalizeRawImgUrl(champ.splash);
+
+    els.buildStage.innerHTML = `
+      <!-- OP.GG Champion Header -->
+      <div class="opgg-header-card">
+        <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
+        <div class="opgg-header-overlay"></div>
+        <div class="opgg-header-body">
+          <div class="opgg-header-top">
+            <div class="opgg-champ-profile">
+              <div class="opgg-portrait-box">
+                ${renderImg(champ.avatar, `${champ.name} ${champ.nameEn}`, 'width="64" height="64"')}
+                <span class="opgg-portrait-tier opgg-tier-${escapeHtml(tier)}">${escapeHtml(tier)}</span>
+              </div>
+              <div class="opgg-title-block">
+                <h2>
+                  <span>${escapeHtml(champ.name)}</span>
+                  <span class="opgg-en-name">${escapeHtml(champ.nameEn || champ.id)}</span>
+                </h2>
+                <div class="opgg-subtitle-row">
+                  <span class="opgg-epithet">${escapeHtml(champ.title)} · ${escapeHtml(champ.titleEn || "")}</span>
+                  ${champCats.map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部排行表</button>
+              <button type="button" class="btn btn-sm" data-copy-build="${escapeHtml(activeBuild.id)}">複製出裝</button>
+              <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
+                + 匯入 ${escapeHtml(champ.name)} 新影片套路
+              </button>
+              ${canDelete ? `<button type="button" class="btn btn-sm btn-subtle" data-delete-build="${escapeHtml(activeBuild.id)}" style="color: var(--danger);">刪除</button>` : ""}
+            </div>
+          </div>
+
+          <div class="opgg-build-tabs" role="tablist">
+            ${buildTabsHtml}
+          </div>
+        </div>
+      </div>
+
+      <!-- OP.GG Row 1: Hextech Augments Table + Summoner Spells & 1-15 Skill Matrix -->
+      <div class="opgg-grid-2col">
+        <div class="opgg-card">
+          <div class="opgg-card-header">
+            <h3>
+              <span>海克斯強化推薦</span>
+              <span class="en-sub">Recommended Augments</span>
+            </h3>
+            <span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)} 流派核心</span>
+          </div>
+          <div class="opgg-card-body">
+            <div class="aug-table-list">
+              ${augmentsRowsHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="opgg-card">
+          <div class="opgg-card-header">
+            <h3>
+              <span>召喚師技能 &amp; 技能點法</span>
+              <span class="en-sub">Spells &amp; Skill Order</span>
+            </h3>
+          </div>
+          <div class="opgg-card-body">
+            <div class="summoner-skill-box">
+              <div class="summoners-row">
+                <div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">推薦召喚師技能</div>
+                  <div class="sum-icons">${sumIconsHtml}</div>
+                </div>
+                <div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; text-align: right;">主副點優先級</div>
+                  <div class="skill-prio-badges">${prioHtml}</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">
+                  ${escapeHtml(activeBuild.skillOrder || `主 ${prio[0]} 副 ${prio[1]}，有 R 點 R`)}
+                </div>
+                ${buildSkillMatrixHtml(prio)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OP.GG Row 2: Structured Item Build Progression Table -->
+      <div class="opgg-card">
+        <div class="opgg-card-header">
+          <h3>
+            <span>出裝順序與配置表</span>
+            <span class="en-sub">Item Builds (${escapeHtml(activeBuild.archetype || "")})</span>
+          </h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">點擊任意裝備圖示可於下方檢視完整數值</span>
+        </div>
+
+        <table class="opgg-item-table">
+          <tbody>
+            <tr>
+              <th>起手與鞋類<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Starter &amp; Boots</span></th>
+              <td>
+                <div style="display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;">
+                  <div class="opgg-inline-items">${starterHtml}</div>
+                  <span style="color: var(--border-strong);">|</span>
+                  <div class="opgg-inline-items">${renderItemSlot(detectedBootsId)}</div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>核心三件套<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Core Build</span></th>
+              <td>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                  <div class="opgg-inline-items">${core3Html}</div>
+                  <div style="text-align: right; min-width: 110px;">
+                    <span class="rate-num">核心成型組合</span>
+                    <span class="rate-label">${escapeHtml((activeBuild.tags || []).slice(0, 2).join(" · "))}</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>完整六神裝順序<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Full Build 1-6</span></th>
+              <td>
+                <div class="opgg-inline-items">${full6Html}</div>
+              </td>
+            </tr>
+            ${
+              sitHtml
+                ? `
+                  <tr>
+                    <th>局勢替換可選裝<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Optional Items</span></th>
+                    <td><div class="situational-chips">${sitHtml}</div></td>
+                  </tr>
+                `
+                : ""
+            }
+          </tbody>
+        </table>
+
+        ${renderItemInspector(activeBuild)}
+      </div>
+
+      <!-- OP.GG Row 3: Mechanics & Creator Source Video -->
+      <div class="opgg-card">
+        <div class="opgg-card-header">
+          <h3>
+            <span>邪道套路機制解析 &amp; 實戰影片來源</span>
+            <span class="en-sub">Mechanics &amp; Creator Reel</span>
+          </h3>
+        </div>
+        <div class="opgg-card-body">
+          <div class="mechanics-video-grid">
+            <div>
+              <p class="mechanics-copy">${escapeHtml(activeBuild.mechanics)}</p>
+              <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                ${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="source-video-card">
+              ${mediaBoxHtml}
+              <div class="source-video-meta">
+                <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+                  <span>創作者：<a href="${escapeHtml(safeExternalUrl(src.creatorUrl || src.videoUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(src.creator || "YouTuber")}</a></span>
+                  <span>${escapeHtml(src.publishedAt || "")}</span>
+                </div>
+                <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 0.55rem; line-height: 1.38;">
+                  ${escapeHtml(src.videoTitle || activeBuild.title)}
+                </div>
+                <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                  ${
+                    videoId && !isPlaying
+                      ? `<button type="button" class="btn btn-sm btn-primary" data-play-video="${escapeHtml(activeBuild.id)}">▶ 站內播放原片</button>`
+                      : ""
+                  }
+                  ${
+                    src.videoUrl && safeExternalUrl(src.videoUrl) !== "#"
+                      ? `<a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(src.videoUrl))}" target="_blank" rel="noopener noreferrer">${activeBuild.isTemplate ? "於 YouTube 搜尋此英雄套路 ↗" : `前往 ${escapeHtml(src.platform || "YouTube")} 觀看 ↗`}</a>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     OP.GG Tier List & AD/AP/坦克/輔助 Allocation Table Stage
+     ========================================================================== */
+
+  function renderTierListStage() {
+    const filteredBuilds = state.builds.filter((b) => {
+      if (state.tierListRoleFilter !== "ALL" && (b.category || "AP") !== state.tierListRoleFilter) {
+        return false;
+      }
+      const champ = state.champMap.get(b.championId);
+      if (!champ) return false;
+      return matchesBilingualSearch(champ, state.searchQuery);
+    });
+
+    // Sort OP first, then T1, then T2
+    const tierRank = { OP: 0, T1: 1, T2: 2 };
+    filteredBuilds.sort((a, b) => (tierRank[a.tier || "T1"] ?? 1) - (tierRank[b.tier || "T1"] ?? 1));
+
+    const rowsHtml = filteredBuilds
+      .map((b, idx) => {
+        const champ = state.champMap.get(b.championId);
+        if (!champ) return "";
+        const cat = b.category || "AP";
+        const tier = b.tier || "T1";
+        const miniItems = (b.items?.core || [])
+          .slice(0, 4)
+          .map((iid) => {
+            const it = state.items[iid];
+            return it ? renderImg(it.icon, it.name, `title="${escapeHtml(it.name)}" loading="lazy" width="28" height="28"`) : "";
+          })
+          .join("");
+
+        const miniAugs = (b.augments || [])
+          .slice(0, 3)
+          .map((ar) => {
+            const aug = state.augMap.get(ar.id);
+            return aug && aug.icon
+              ? renderImg(aug.icon, aug.name, `title="${escapeHtml(aug.name)}" loading="lazy" width="28" height="28"`)
+              : "";
+          })
+          .join("");
+
+        return `
+          <tr data-jump-champ="${escapeHtml(champ.id)}" data-jump-build="${escapeHtml(b.id)}">
+            <td style="font-family: var(--font-mono); color: var(--text-muted); width: 38px;">${idx + 1}</td>
+            <td>
+              <div class="tl-champ-cell">
+                ${renderImg(champ.avatar, champ.name, 'loading="lazy" width="36" height="36"')}
+                <div>
+                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)}</div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(champ.nameEn || champ.id)}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span></td>
+            <td><span class="opgg-tier opgg-tier-${escapeHtml(tier)}">${escapeHtml(tier)}</span></td>
+            <td>
+              <div style="font-weight: 700; color: var(--text-primary);">${escapeHtml(b.title)}</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">@${escapeHtml(b.source?.creator || "YouTuber")} · ${escapeHtml(b.source?.platform || "YouTube")}</div>
+            </td>
+            <td><div class="tl-mini-icons">${miniItems}</div></td>
+            <td><div class="tl-mini-icons">${miniAugs}</div></td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    els.tierlistStage.innerHTML = `
+      <div class="opgg-card">
+        <div class="opgg-card-header">
+          <div class="tierlist-toolbar" style="width: 100%;">
+            <h3>
+              <span>海克斯大亂鬥邪道套路排行總覽</span>
+              <span class="en-sub">OP.GG Style Build Tier List</span>
+            </h3>
+            <div class="tier-filter-pills">
+              ${["ALL", ...CATEGORIES]
+                .map(
+                  (r) => `
+                    <button
+                      type="button"
+                      class="tier-pill-btn ${state.tierListRoleFilter === r ? "active" : ""}"
+                      data-tl-role="${escapeHtml(r)}"
+                    >
+                      ${r === "ALL" ? "全部流派" : escapeHtml(r)}
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+        <div class="opgg-tier-table-wrap">
+          <table class="opgg-tier-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>英雄 (中文 / English)</th>
+                <th>分配定位</th>
+                <th>Tier</th>
+                <th>YouTuber / Reels 邪道流派</th>
+                <th>核心出裝</th>
+                <th>核心海克斯</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || `<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">無符合篩選條件的套路</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     Creator Feed View (網上追蹤頻道最新動態 — 每 12 小時自動更新)
+     ========================================================================== */
+
+  function renderFeedView() {
+    const allFeed = state.channelFeed || [];
+    const buildCandidatesCount = allFeed.filter((v) => v.detectedChampionId).length;
+
+    if (els.feedChannelsStrip) {
+      const channelPills = (state.channels || [])
+        .map((ch) => {
+          const cnt = allFeed.filter((v) => v.channelId === ch.id).length;
+          const isAct = state.feedChannelFilter === ch.id;
+          return `
+            <button
+              type="button"
+              class="feed-ch-pill ${isAct ? "active" : ""}"
+              data-feed-filter="${escapeHtml(ch.id)}"
+            >
+              ${ch.avatar ? renderImg(ch.avatar, ch.name, 'loading="lazy" width="18" height="18"') : ""}
+              <span>@${escapeHtml(ch.name)} (${cnt})</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const syncTimeText = state.lastGlobalSyncAt
+        ? new Date(state.lastGlobalSyncAt).toLocaleString("zh-HK", {
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        : "準備中";
+
+      els.feedChannelsStrip.innerHTML = `
+        <button
+          type="button"
+          class="feed-ch-pill ${state.feedChannelFilter === "ALL" ? "active" : ""}"
+          data-feed-filter="ALL"
+        >
+          <span>全部最新動態 (${allFeed.length})</span>
+        </button>
+        <button
+          type="button"
+          class="feed-ch-pill ${state.feedChannelFilter === "BUILDS_ONLY" ? "active" : ""}"
+          data-feed-filter="BUILDS_ONLY"
+        >
+          <span>已識別英雄套路 (${buildCandidatesCount})</span>
+        </button>
+        ${channelPills}
+        <span class="feed-sync-meta">自動追蹤週期：每 12 小時 · 上次更新：${escapeHtml(syncTimeText)}</span>
+      `;
+    }
+
+    if (allFeed.length === 0) {
+      els.feedGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
+          正在同步 YouTube 頻道最新海克斯大亂鬥影片...
+        </div>
+      `;
+      return;
+    }
+
+    const filteredFeed = allFeed.filter((v) => {
+      if (state.feedChannelFilter === "ALL") return true;
+      if (state.feedChannelFilter === "BUILDS_ONLY") return Boolean(v.detectedChampionId);
+      return v.channelId === state.feedChannelFilter;
+    });
+
+    if (filteredFeed.length === 0) {
+      els.feedGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+          此篩選條件下暫無最新影片動態
+        </div>
+      `;
+      return;
+    }
+
+    els.feedGrid.innerHTML = filteredFeed
+      .map((v) => {
+        const existingBuild = state.builds.find((b) => b.source?.videoId && b.source.videoId === v.videoId);
+        const champ = v.detectedChampionId ? state.champMap.get(v.detectedChampionId) : null;
+        return `
+          <article class="feed-card">
+            <div class="feed-thumb">
+              ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
+              ${
+                champ
+                  ? `<span class="feed-champ-badge">
+                      <span class="cat-pill cat-${escapeHtml(v.detectedCategory || champ.primaryCategory || "AP")}">${escapeHtml(v.detectedCategory || champ.primaryCategory || "AP")}</span>
+                      <span>${escapeHtml(champ.name)} ${escapeHtml(champ.nameEn)}</span>
+                    </span>`
+                  : `<span class="feed-champ-badge">海克斯大亂鬥情報</span>`
+              }
+            </div>
+            <div class="feed-body">
+              <div class="feed-meta">
+                <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
+                <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
+              </div>
+              <h3 class="feed-title">${escapeHtml(v.title)}</h3>
+              <p class="feed-snippet">${escapeHtml(v.descriptionSnippet || "點擊下方一鍵解析為英雄出裝套路，或前往觀看原片。")}</p>
+              <div class="feed-actions">
+                ${
+                  existingBuild
+                    ? `<button type="button" class="btn btn-sm btn-primary" data-jump-champ="${escapeHtml(existingBuild.championId)}" data-jump-build="${escapeHtml(existingBuild.id)}">查看已收錄出裝</button>`
+                    : `<button type="button" class="btn btn-sm btn-primary" data-import-feed-url="${escapeHtml(v.videoUrl)}">一鍵轉為英雄出裝</button>`
+                }
+                <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">觀看原片 ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  /* ==========================================================================
+     Global Bilingual Instant Search Autocomplete Dropdown
+     ========================================================================== */
+
+  function renderGlobalSearchDropdown(query) {
+    const q = (query || "").trim();
+    if (!q) {
+      els.globalSearchDropdown.classList.add("hidden");
+      return;
+    }
+
+    const matches = state.champions
+      .filter((c) => matchesBilingualSearch(c, q))
+      .slice(0, 10);
+
+    if (matches.length === 0) {
+      els.globalSearchDropdown.innerHTML = `
+        <div style="padding: 0.75rem 0.9rem; font-size: 0.8rem; color: var(--text-muted);">
+          找不到「${escapeHtml(q)}」對應的中英文英雄
+        </div>
+      `;
+      els.globalSearchDropdown.classList.remove("hidden");
+      return;
+    }
+
+    els.globalSearchDropdown.innerHTML = matches
+      .map((c) => {
+        const cats = getChampionCategories(c);
+        const vCount = getSavedBuildsForChampion(c.id).length;
+        return `
+          <button type="button" class="gs-item" data-gs-champ="${escapeHtml(c.id)}">
+            <div class="gs-item-left">
+              ${renderImg(c.avatar, c.name, 'width="32" height="32"')}
+              <div class="gs-names">
+                <strong>${escapeHtml(c.name)}</strong>
+                <span>${escapeHtml(c.nameEn || c.id)}</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              ${vCount > 0 ? `<span class="patch-pill">${vCount} 影片套路</span>` : ""}
+              ${cats.map((cat) => `<span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span>`).join("")}
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+    els.globalSearchDropdown.classList.remove("hidden");
+  }
+
+  /* ==========================================================================
+     Import Modal & Channels Manager (Supports Express API + Static GitHub Pages)
+     ========================================================================== */
+
+  function populateImportChampSelect() {
+    const sorted = [...state.champions].sort((a, b) => (a.nameEn || a.id).localeCompare(b.nameEn || b.id));
+    els.importChampSelect.innerHTML = sorted
+      .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)} (${escapeHtml(c.primaryCategory)})</option>`)
+      .join("");
+  }
+
+  function openImportModal(prefillChampId = null, prefillUrl = null) {
+    els.importUrlInput.value = prefillUrl || "";
+    els.importNotesInput.value = "";
+    const cid = prefillChampId || state.selectedChampionId || "TahmKench";
+    els.importChampSelect.value = cid;
+    const champ = state.champMap.get(cid);
+    els.importCategorySelect.value = champ?.primaryCategory || "AP";
+    els.importCreatorInput.value = "";
+    els.importTitleInput.value = champ ? `${champ.name} 邪道娛樂套路` : "";
+    els.importArchetypeInput.value = "YouTuber / Reels 邪道流派";
+    els.importMechanicsInput.value = "";
+
+    state.draft.sourceMeta = null;
+    state.draft.starter = ["3112", "1001"];
+    state.draft.core = ["3084", "4633", "3020", "3089", "3100", "4645"];
+    state.draft.augments = [
+      { id: "WeaponOfDestiny", priority: "S+ 核心", rate: 96, synergy: state.augMap.get("WeaponOfDestiny")?.description || "" },
+      { id: "BEES", priority: "S 搭配", rate: 92, synergy: state.augMap.get("BEES")?.description || "" }
+    ];
+
+    renderDraftSelectedItems();
+    renderDraftItemPicker();
+    renderDraftSelectedAugments();
+    renderDraftAugmentPicker();
+
+    els.modalImport.classList.remove("hidden");
+    if (prefillUrl) {
+      handleParseUrl();
+    } else {
+      els.importUrlInput.focus();
+    }
+  }
+
+  function renderDraftSelectedItems() {
+    if (state.draft.core.length === 0) {
+      els.importSelectedItems.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入核心裝備（最多 6 件）</span>`;
+      return;
+    }
+    els.importSelectedItems.innerHTML = state.draft.core
+      .map((iid, idx) => {
+        const it = state.items[iid];
+        if (!it) return "";
+        return `
+          <span class="token-chip">
+            ${renderImg(it.icon, it.name, 'width="22" height="22"')}
+            <span>#${idx + 1} ${escapeHtml(it.name)}</span>
+            <button type="button" class="token-remove" data-remove-draft-item="${escapeHtml(iid)}">✕</button>
+          </span>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDraftItemPicker() {
+    const q = (els.importItemSearch.value || "").trim().toLowerCase();
+    const candidates = Object.values(state.items)
+      .filter((it) => it.gold >= 900)
+      .filter((it) => {
+        if (!q) return it.gold >= 2200 || ["3020", "3006", "3158", "3111", "3009", "3047"].includes(it.id);
+        return it.name.toLowerCase().includes(q) || (it.aliases || []).some((a) => a.toLowerCase().includes(q));
+      })
+      .sort((a, b) => b.gold - a.gold)
+      .slice(0, 36);
+
+    els.importItemPicker.innerHTML = candidates
+      .map(
+        (it) => `
+          <button type="button" class="picker-option" data-add-draft-item="${escapeHtml(it.id)}">
+            ${renderImg(it.icon, it.name, 'loading="lazy" width="22" height="22"')}
+            <span>${escapeHtml(it.name)}</span>
+          </button>
+        `
+      )
+      .join("");
+  }
+
+  function renderDraftSelectedAugments() {
+    if (state.draft.augments.length === 0) {
+      els.importSelectedAugments.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入海克斯強化（最多 4 個）</span>`;
+      return;
+    }
+    els.importSelectedAugments.innerHTML = state.draft.augments
+      .map((augRef) => {
+        const aug = state.augMap.get(augRef.id);
+        if (!aug) return "";
+        return `
+          <span class="token-chip">
+            ${aug.icon ? renderImg(aug.icon, aug.name, 'width="22" height="22"') : ""}
+            <span>${escapeHtml(aug.name)}</span>
+            <button type="button" class="token-remove" data-remove-draft-aug="${escapeHtml(aug.id)}">✕</button>
+          </span>
+        `;
+      })
+      .join("");
+  }
+
+  function renderDraftAugmentPicker() {
+    const q = (els.importAugmentSearch.value || "").trim().toLowerCase();
+    const popularIds = new Set([
+      "WeaponOfDestiny", "BEES", "ARAM_TankEngine", "ARAM_Quest_SteelYourHeart",
+      "ARAM_DualWield", "ARAM_Marksmage", "ARAM_EtherealWeapon", "ThirdTimesTheHarm",
+      "ARAM_BacktoBasics", "ARAM_UltimateRevolution", "ArmoredImpact", "ARAM_StackosaurusRex",
+      "BreadSandwich", "ARAM_SpinToWin", "ARAM_ADAPt", "ARAM_MindtoMatter",
+      "ARAM_CourageoftheColossus", "ARAM_MysticPunch", "ChainLightning", "ARAM_DoubleTap",
+      "ARAM_HighRoller", "ARAM_PhenomenalEvil", "ARAM_InfernalConduit", "GoldenSnowball"
+    ]);
+
+    const candidates = state.augments
+      .filter((a) => (!q ? popularIds.has(a.id) : a.name.toLowerCase().includes(q) || a.description.toLowerCase().includes(q)))
+      .slice(0, 36);
+
+    els.importAugmentPicker.innerHTML = candidates
+      .map(
+        (a) => `
+          <button type="button" class="picker-option" data-add-draft-aug="${escapeHtml(a.id)}">
+            ${a.icon ? renderImg(a.icon, a.name, 'loading="lazy" width="22" height="22"') : ""}
+            <span>${escapeHtml(a.name)}</span>
+          </button>
+        `
+      )
+      .join("");
+  }
+
+  // Client-side URL parser fallback for GitHub Pages / Google Sites static hosting
+  async function parseUrlClientSide(url, extraNotes) {
+    const m =
+      url.match(/[?&]v=([a-zA-Z0-9_-]{11})/) ||
+      url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) ||
+      url.match(/\/shorts\/([a-zA-Z0-9_-]{11})/) ||
+      url.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+    const videoId = m ? m[1] : "";
+    let platform = /instagram\.com/i.test(url)
+      ? "IG Reels"
+      : /tiktok\.com/i.test(url)
+        ? "TikTok"
+        : url.includes("/shorts/")
+          ? "YouTube Shorts"
+          : "YouTube";
+    let videoTitle = "";
+    let creator = "社群創作者";
+    let creatorUrl = url;
+    let thumbnail = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "";
+
+    try {
+      const oeRes = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(url)}`);
+      if (oeRes.ok) {
+        const oe = await oeRes.json();
+        if (oe.title) videoTitle = oe.title;
+        if (oe.author_name) creator = oe.author_name;
+        if (oe.author_url) creatorUrl = oe.author_url;
+        if (oe.thumbnail_url) thumbnail = oe.thumbnail_url;
+      }
+    } catch (_) {}
+
+    const combined = `${videoTitle}\n${extraNotes || ""}`.toLowerCase();
+    let matchedChamp =
+      state.champions.find((c) => {
+        const tokens = [c.name, c.nameEn, ...(c.aliases || [])].filter((x) => x && x.length >= 2);
+        return tokens.some((t) => combined.includes(t.toLowerCase()));
+      }) ||
+      state.champMap.get(els.importChampSelect.value) ||
+      state.champions[0];
+
+    let category = matchedChamp?.primaryCategory || "AP";
+    if (/輔助|護盾|月石|奶冠|花劍/.test(combined)) category = "輔助";
+    else if (/坦克|心鋼|萬血|裝甲衝擊/.test(combined) && !combined.includes("ap")) category = "坦克";
+    else if (/\bap\b|法穿|死帽|巫妖|峽谷/.test(combined)) category = "AP";
+    else if (/\bad\b|穿甲|暴擊|電刀|破盾/.test(combined)) category = "AD";
+
+    const tpl = FALLBACK_CATEGORY_TEMPLATES[category] || FALLBACK_CATEGORY_TEMPLATES.AP;
+    const detectedItems = Object.values(state.items)
+      .filter((it) => it.gold >= 900 && [it.name, ...(it.aliases || [])].some((nm) => nm && nm.length >= 2 && combined.includes(nm.toLowerCase())))
+      .map((it) => it.id);
+    const core = [...detectedItems, ...tpl.core.filter((id) => !detectedItems.includes(id))].slice(0, 6);
+
+    const cleanTitle = (videoTitle || extraNotes || `${matchedChamp.name} 邪道套路`)
+      .replace(/【[^】]*】/g, "")
+      .replace(/#[^\s#]+/g, "")
+      .trim()
+      .slice(0, 36);
+
+    return {
+      championId: matchedChamp.id,
+      category,
+      title: cleanTitle || `${matchedChamp.name} ${category} 套路`,
+      archetype: tpl.archetype,
+      mechanics: (extraNotes || videoTitle || `來自 ${creator} 的海克斯大亂鬥套路`).trim(),
+      items: {
+        starter: tpl.starter,
+        core
+      },
+      augments: tpl.augments,
+      source: {
+        platform,
+        creator,
+        creatorUrl,
+        videoUrl: url,
+        videoId,
+        videoTitle: videoTitle || cleanTitle,
+        thumbnail: thumbnail || matchedChamp.splash,
+        publishedAt: new Date().toISOString().slice(0, 10)
+      }
+    };
+  }
+
+  async function handleParseUrl() {
+    const url = els.importUrlInput.value.trim();
+    const extraNotes = els.importNotesInput.value.trim();
+    if (!url) {
+      showToast("請先貼上 YouTube / Shorts / IG Reels 影片連結");
+      els.importUrlInput.focus();
+      return;
+    }
+
+    els.btnParseUrl.disabled = true;
+    els.btnParseUrl.textContent = "解析中...";
+    try {
+      let d;
+      if (state.isStaticMode) {
+        d = await parseUrlClientSide(url, extraNotes);
+      } else {
+        const res = await fetch("./api/parse-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, extraNotes })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "解析失敗");
+        d = data.draft;
+      }
+
+      state.draft.sourceMeta = d.source;
+      state.draft.starter = d.items.starter;
+      state.draft.core = d.items.core;
+      state.draft.augments = d.augments;
+
+      els.importChampSelect.value = d.championId;
+      els.importCategorySelect.value = d.category || "AP";
+      els.importCreatorInput.value = d.source.creator || "";
+      els.importTitleInput.value = d.title || "";
+      els.importArchetypeInput.value = d.archetype || "";
+      els.importMechanicsInput.value = d.mechanics || "";
+
+      renderDraftSelectedItems();
+      renderDraftSelectedAugments();
+      const ch = state.champMap.get(d.championId);
+      showToast(`已成功解析！英雄：${ch ? `${ch.name} (${ch.nameEn})` : d.championId} · 定位：${d.category}`);
+    } catch (err) {
+      showToast(`解析失敗：${err.message}`);
+    } finally {
+      els.btnParseUrl.disabled = false;
+      els.btnParseUrl.textContent = "智慧解析連結";
+    }
+  }
+
+  async function handleSaveBuild() {
+    const championId = els.importChampSelect.value;
+    const category = els.importCategorySelect.value;
+    const title = els.importTitleInput.value.trim();
+    if (!title) {
+      showToast("請輸入套路流派名稱");
+      els.importTitleInput.focus();
+      return;
+    }
+    if (state.draft.core.length === 0) {
+      showToast("請至少選擇 1 件核心裝備");
+      return;
+    }
+
+    const url = els.importUrlInput.value.trim();
+    const creator = els.importCreatorInput.value.trim() || state.draft.sourceMeta?.creator || "社群創作者";
+    const champ = state.champMap.get(championId);
+
+    const payload = {
+      championId,
+      category,
+      tier: "T1",
+      title,
+      archetype: els.importArchetypeInput.value.trim() || `${category} 社群邪道套路`,
+      patch: state.seasonPatch,
+      tags: [creator, `${category}${champ ? champ.name : ""}`, state.draft.sourceMeta?.platform || "YouTube/Reels"].filter(Boolean),
+      source: {
+        ...(state.draft.sourceMeta || {}),
+        creator,
+        videoUrl: url || state.draft.sourceMeta?.videoUrl || ""
+      },
+      items: {
+        starter: state.draft.starter,
+        core: state.draft.core,
+        situational: [
+          { id: "3157", note: "需要保命規避集火時替換" },
+          { id: "6695", note: "對面多護盾陣容時針對出裝" }
+        ]
+      },
+      augments: state.draft.augments,
+      mechanics: els.importMechanicsInput.value.trim()
+    };
+
+    els.btnSaveBuild.disabled = true;
+    els.btnSaveBuild.textContent = "儲存中...";
+    try {
+      if (state.isStaticMode) {
+        const localBuild = {
+          ...payload,
+          id: `custom-${championId.toLowerCase()}-${Date.now().toString(36)}`,
+          customCreated: true,
+          summoners: ["SummonerFlash", "SummonerSnowball"],
+          skillPriority: ["Q", "W", "E"],
+          mechanics: payload.mechanics || "搭配核心海克斯強化與關鍵裝備打出超模化學反應。"
+        };
+        const savedLocal = [localBuild, ...loadLocalCustomBuilds()];
+        saveLocalCustomBuilds(savedLocal);
+        state.builds = [localBuild, ...state.builds];
+        state.selectedChampionId = localBuild.championId;
+        state.selectedBuildId = localBuild.id;
+        switchView("builds");
+        renderAll();
+        els.modalImport.classList.add("hidden");
+        showToast(`已儲存至本機瀏覽器出裝庫【${champ?.name} (${champ?.nameEn})・${localBuild.title}】！`);
+        return;
+      }
+
+      const res = await fetch("./api/builds", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "儲存失敗");
+
+      state.builds = data.builds;
+      state.selectedChampionId = data.build.championId;
+      state.selectedBuildId = data.build.id;
+      switchView("builds");
+      renderAll();
+
+      els.modalImport.classList.add("hidden");
+      showToast(`已新增【${champ?.name} (${champ?.nameEn})・${data.build.title}】！`);
+    } catch (err) {
+      showToast(`儲存失敗：${err.message}`);
+    } finally {
+      els.btnSaveBuild.disabled = false;
+      els.btnSaveBuild.textContent = "儲存並發佈至出裝庫";
+    }
+  }
+
+  function renderChannelsModalList() {
+    if (state.channels.length === 0) {
+      els.channelsList.innerHTML = `<div style="color: var(--text-muted); font-size: 0.82rem;">尚未追蹤任何頻道。</div>`;
+      return;
+    }
+
+    els.channelsList.innerHTML = state.channels
+      .map((ch) => {
+        const initial = (ch.name || "YT").slice(0, 1);
+        const statusOk = !ch.lastStatus || ch.lastStatus === "ok";
+        return `
+          <div class="channel-item">
+            <div class="channel-info">
+              <div class="channel-avatar">
+                ${ch.avatar ? renderImg(ch.avatar, ch.name, 'width="36" height="36"') : escapeHtml(initial)}
+              </div>
+              <div class="channel-meta">
+                <strong><a href="${escapeHtml(safeExternalUrl(ch.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(ch.name)}</a></strong>
+                <span>${escapeHtml(ch.focus || ch.handle || "")} · ${statusOk ? "每12小時 RSS 追蹤中" : escapeHtml(ch.lastStatus)}</span>
+              </div>
+            </div>
+            ${
+              state.isStaticMode
+                ? `<span class="patch-pill">GitHub Actions 每12小時同步</span>`
+                : `
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <label style="font-size: 0.76rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                      <input type="checkbox" data-toggle-channel="${escapeHtml(ch.id)}" ${ch.autoImportBuilds ? "checked" : ""} />
+                      自動匯入新套路
+                    </label>
+                    <button type="button" class="btn btn-sm btn-subtle" data-remove-channel="${escapeHtml(ch.id)}" style="color: var(--danger);">移除</button>
+                  </div>
+                `
+            }
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  async function handleManualSync() {
+    els.btnSyncNow.disabled = true;
+    els.iconSync.classList.add("spin");
+    els.syncStatusLabel.textContent = "正在同步 YouTube 最新套路...";
+    try {
+      if (state.isStaticMode) {
+        if (window.__HEX_INLINE_BOOTSTRAP__) {
+          showToast("目前為單一 HTML 內嵌模式；如需每 12 小時自動網上更新，建議使用 GitHub Pages 部署！");
+          return;
+        }
+        const res = await fetch(`./data/bootstrap.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        applyBootstrapData(data, true);
+        showToast(`已載入最新雲端資料（共 ${state.channelFeed.length} 部頻道影片，GitHub Actions 每 12 小時自動更新）`);
+        return;
+      }
+
+      const res = await fetch("./api/sync", { method: "POST" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "同步失敗");
+      applyBootstrapData(data, true);
+      const s = data.summary || {};
+      const extra = s.autoBuildsCreated > 0 ? `，新增 ${s.autoBuildsCreated} 套英雄出裝` : "";
+      showToast(`網上同步完成！共追蹤 ${state.channelFeed.length} 部最新影片${extra}`);
+    } catch (err) {
+      showToast(`同步失敗：${err.message}`);
+    } finally {
+      els.btnSyncNow.disabled = false;
+      els.iconSync.classList.remove("spin");
+      renderHeaderCounters();
+    }
+  }
+
+  async function handleAddChannel() {
+    const val = els.newChannelInput.value.trim();
+    if (!val) {
+      showToast("請輸入 YouTube 頻道網址或 @Handle");
+      return;
+    }
+    if (state.isStaticMode) {
+      showToast("靜態網頁模式下，請於專案 server/seedData.js 加入頻道，GitHub Actions 會每 12 小時自動追蹤！");
+      return;
+    }
+    els.btnAddChannel.disabled = true;
+    els.btnAddChannel.textContent = "驗證中...";
+    try {
+      const res = await fetch("./api/channels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ urlOrHandle: val })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "新增頻道失敗");
+      els.newChannelInput.value = "";
+      applyBootstrapData(data, true);
+      renderChannelsModalList();
+      showToast(`已追蹤頻道【${data.channel.name}】並完成同步！`);
+    } catch (err) {
+      showToast(`無法新增頻道：${err.message}`);
+    } finally {
+      els.btnAddChannel.disabled = false;
+      els.btnAddChannel.textContent = "新增並同步";
+    }
+  }
+
+  function setRoleFilter(role) {
+    state.roleFilter = role;
+    state.tierListRoleFilter = role;
+    els.roleTabs.querySelectorAll(".opgg-role-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-role") === role);
+    });
+    renderAllocationOverview();
+    renderChampionGrid();
+    renderTierListStage();
+  }
+
+  function selectChampion(champId, buildId = null) {
+    const champ = state.champMap.get(champId);
+    if (!champ) return;
+    state.selectedChampionId = champId;
+    const eff = getEffectiveBuildsForChampion(champ);
+    state.selectedBuildId = buildId && eff.some((b) => b.id === buildId) ? buildId : (eff[0]?.id || null);
+    state.inspectedItemId = null;
+    state.playingVideoBuildId = null;
+    switchView("builds");
+    renderFeaturedStrip();
+    renderChampionGrid();
+    renderBuildStage();
+  }
+
+  function switchView(mode) {
+    state.activeView = mode;
+    els.tabBuilds.classList.toggle("active", mode === "builds");
+    els.tabTierlist.classList.toggle("active", mode === "tierlist");
+    els.tabFeed.classList.toggle("active", mode === "feed");
+
+    const isDash = mode === "builds" || mode === "tierlist";
+    els.viewDashboard.classList.toggle("hidden", !isDash);
+    els.allocationOverview.classList.toggle("hidden", !isDash);
+    els.buildStage.classList.toggle("hidden", mode !== "builds");
+    els.tierlistStage.classList.toggle("hidden", mode !== "tierlist");
+    els.viewFeed.classList.toggle("hidden", mode !== "feed");
+  }
+
+  /* ==========================================================================
+     Event Bindings
+     ========================================================================== */
+
+  function bindEvents() {
+    els.brandHomeBtn.addEventListener("click", () => switchView("tierlist"));
+    els.tabBuilds.addEventListener("click", () => switchView("builds"));
+    els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
+    els.tabFeed.addEventListener("click", () => switchView("feed"));
+
+    if (els.feedChannelsStrip) {
+      els.feedChannelsStrip.addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-feed-filter]");
+        if (!pill) return;
+        state.feedChannelFilter = pill.getAttribute("data-feed-filter") || "ALL";
+        renderFeedView();
+      });
+    }
+
+    // Top Global Search
+    els.globalSearchInput.addEventListener("input", () => {
+      renderGlobalSearchDropdown(els.globalSearchInput.value);
+    });
+    els.globalSearchInput.addEventListener("focus", () => {
+      if (els.globalSearchInput.value.trim()) {
+        renderGlobalSearchDropdown(els.globalSearchInput.value);
+      }
+    });
+    els.globalSearchDropdown.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-gs-champ]");
+      if (!btn) return;
+      const cid = btn.getAttribute("data-gs-champ");
+      els.globalSearchDropdown.classList.add("hidden");
+      els.globalSearchInput.value = "";
+      selectChampion(cid);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".global-search-wrap")) {
+        els.globalSearchDropdown.classList.add("hidden");
+      }
+    });
+
+    // Allocation Overview 4-Role Cards
+    els.allocationCards.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-alloc-role]");
+      if (!card) return;
+      const role = card.getAttribute("data-alloc-role");
+      setRoleFilter(state.roleFilter === role ? "ALL" : role);
+    });
+
+    // Left Sidebar Search, Role Tabs, Alpha Bar, Video Toggle
+    els.champSearch.addEventListener("input", () => {
+      state.searchQuery = els.champSearch.value;
+      els.btnClearSearch.classList.toggle("visible", state.searchQuery.length > 0);
+      renderChampionGrid();
+      renderTierListStage();
+    });
+
+    els.btnClearSearch.addEventListener("click", () => {
+      els.champSearch.value = "";
+      state.searchQuery = "";
+      els.btnClearSearch.classList.remove("visible");
+      renderChampionGrid();
+      renderTierListStage();
+    });
+
+    els.roleTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-role]");
+      if (!btn) return;
+      setRoleFilter(btn.getAttribute("data-role"));
+    });
+
+    els.alphaBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-alpha]");
+      if (!btn) return;
+      state.alphaFilter = btn.getAttribute("data-alpha");
+      els.alphaBar.querySelectorAll(".alpha-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderChampionGrid();
+    });
+
+    els.chkVideoOnly.addEventListener("change", () => {
+      state.videoOnly = els.chkVideoOnly.checked;
+      renderChampionGrid();
+    });
+
+    els.championGrid.addEventListener("click", (e) => {
+      const tile = e.target.closest("[data-champ-id]");
+      if (!tile) return;
+      selectChampion(tile.getAttribute("data-champ-id"));
+    });
+
+    // Tier List Filter & Row Clicks
+    els.tierlistStage.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-tl-role]");
+      if (pill) {
+        setRoleFilter(pill.getAttribute("data-tl-role"));
+        return;
+      }
+    });
+
+    // Global jump & feed import
+    document.body.addEventListener("click", (e) => {
+      const jumpEl = e.target.closest("[data-jump-champ]");
+      if (jumpEl) {
+        selectChampion(jumpEl.getAttribute("data-jump-champ"), jumpEl.getAttribute("data-jump-build"));
+        return;
+      }
+
+      const goTl = e.target.closest("[data-go-tierlist]");
+      if (goTl) {
+        switchView("tierlist");
+        return;
+      }
+
+      const feedImp = e.target.closest("[data-import-feed-url]");
+      if (feedImp) {
+        openImportModal(null, feedImp.getAttribute("data-import-feed-url"));
+        return;
+      }
+    });
+
+    // Build Stage Interactions
+    els.buildStage.addEventListener("click", async (e) => {
+      const bTab = e.target.closest("[data-select-build]");
+      if (bTab) {
+        state.selectedBuildId = bTab.getAttribute("data-select-build");
+        state.inspectedItemId = null;
+        state.playingVideoBuildId = null;
+        renderFeaturedStrip();
+        renderBuildStage();
+        return;
+      }
+
+      const insp = e.target.closest("[data-inspect-item]");
+      if (insp) {
+        state.inspectedItemId = insp.getAttribute("data-inspect-item");
+        renderBuildStage();
+        return;
+      }
+
+      const playBtn = e.target.closest("[data-play-video]");
+      if (playBtn) {
+        state.playingVideoBuildId = playBtn.getAttribute("data-play-video");
+        renderBuildStage();
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add-for-champ]");
+      if (addBtn) {
+        openImportModal(addBtn.getAttribute("data-add-for-champ"));
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-build]");
+      if (copyBtn) {
+        const champ = state.champMap.get(state.selectedChampionId);
+        const eff = champ ? getEffectiveBuildsForChampion(champ) : [];
+        const b = eff.find((x) => x.id === copyBtn.getAttribute("data-copy-build"));
+        if (b && champ) {
+          const coreNames = (b.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ");
+          const augNames = (b.augments || []).map((a) => state.augMap.get(a.id)?.name || a.id).join(" / ");
+          const text = `【HEX.GG 海克斯大亂鬥】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast("已複製中英文英雄出裝與海克斯懶人包！");
+          } catch (_) {
+            showToast("已準備出裝摘要");
+          }
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-build]");
+      if (delBtn) {
+        const bid = delBtn.getAttribute("data-delete-build");
+        if (state.isStaticMode) {
+          const updatedLocal = loadLocalCustomBuilds().filter((x) => x.id !== bid);
+          saveLocalCustomBuilds(updatedLocal);
+          state.builds = state.builds.filter((x) => x.id !== bid);
+          selectChampion(state.selectedChampionId);
+          renderAll();
+          showToast("已從本機出裝庫刪除該套路");
+          return;
+        }
+        const res = await fetch(`./api/builds/${encodeURIComponent(bid)}`, { method: "DELETE" });
+        const data = await res.json();
+        if (data.ok) {
+          state.builds = data.builds;
+          selectChampion(state.selectedChampionId);
+          renderAll();
+          showToast("已刪除該套路");
+        }
+      }
+    });
+
+    // Sync & Modals
+    els.btnSyncNow.addEventListener("click", handleManualSync);
+    els.btnFeedRefresh.addEventListener("click", handleManualSync);
+
+    els.btnOpenChannels.addEventListener("click", () => {
+      renderChannelsModalList();
+      els.modalChannels.classList.remove("hidden");
+    });
+    els.btnFeedAddChannel.addEventListener("click", () => {
+      renderChannelsModalList();
+      els.modalChannels.classList.remove("hidden");
+      els.newChannelInput.focus();
+    });
+    els.btnCloseChannels.addEventListener("click", () => els.modalChannels.classList.add("hidden"));
+    els.btnDoneChannels.addEventListener("click", () => els.modalChannels.classList.add("hidden"));
+    els.btnAddChannel.addEventListener("click", handleAddChannel);
+    els.newChannelInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleAddChannel();
+    });
+
+    els.channelsList.addEventListener("click", async (e) => {
+      if (state.isStaticMode) return;
+      const rmBtn = e.target.closest("[data-remove-channel]");
+      if (rmBtn) {
+        const id = rmBtn.getAttribute("data-remove-channel");
+        const res = await fetch(`./api/channels/${encodeURIComponent(id)}`, { method: "DELETE" });
+        const data = await res.json();
+        if (data.ok) {
+          state.channels = data.channels;
+          renderHeaderCounters();
+          renderChannelsModalList();
+          showToast("已移除追蹤頻道");
+        }
+      }
+    });
+
+    els.channelsList.addEventListener("change", async (e) => {
+      if (state.isStaticMode) return;
+      const chk = e.target.closest("[data-toggle-channel]");
+      if (chk) {
+        const id = chk.getAttribute("data-toggle-channel");
+        const res = await fetch(`./api/channels/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ autoImportBuilds: chk.checked })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.channels = data.channels;
+          showToast(chk.checked ? "已開啟新片自動匯入" : "已關閉自動匯入");
+        }
+      }
+    });
+
+    els.btnOpenImport.addEventListener("click", () => openImportModal(state.selectedChampionId));
+    els.btnCloseImport.addEventListener("click", () => els.modalImport.classList.add("hidden"));
+    els.btnCancelImport.addEventListener("click", () => els.modalImport.classList.add("hidden"));
+    els.btnParseUrl.addEventListener("click", handleParseUrl);
+    els.btnSaveBuild.addEventListener("click", handleSaveBuild);
+    els.importItemSearch.addEventListener("input", renderDraftItemPicker);
+    els.importAugmentSearch.addEventListener("input", renderDraftAugmentPicker);
+
+    els.importItemPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-draft-item]");
+      if (!btn) return;
+      const iid = btn.getAttribute("data-add-draft-item");
+      if (state.draft.core.includes(iid)) return showToast("已在核心出裝清單中");
+      if (state.draft.core.length >= 6) return showToast("核心神裝最多 6 件");
+      state.draft.core.push(iid);
+      renderDraftSelectedItems();
+    });
+
+    els.importSelectedItems.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-draft-item]");
+      if (!btn) return;
+      state.draft.core = state.draft.core.filter((x) => x !== btn.getAttribute("data-remove-draft-item"));
+      renderDraftSelectedItems();
+    });
+
+    els.importAugmentPicker.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-draft-aug]");
+      if (!btn) return;
+      const aid = btn.getAttribute("data-add-draft-aug");
+      if (state.draft.augments.some((x) => x.id === aid)) return showToast("已在海克斯清單中");
+      if (state.draft.augments.length >= 4) return showToast("最多選擇 4 個核心海克斯");
+      const aug = state.augMap.get(aid);
+      state.draft.augments.push({
+        id: aid,
+        priority: state.draft.augments.length === 0 ? "S+ 核心" : "S 搭配",
+        rate: 94,
+        synergy: aug ? aug.description : ""
+      });
+      renderDraftSelectedAugments();
+    });
+
+    els.importSelectedAugments.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-draft-aug]");
+      if (!btn) return;
+      state.draft.augments = state.draft.augments.filter((x) => x.id !== btn.getAttribute("data-remove-draft-aug"));
+      renderDraftSelectedAugments();
+    });
+
+    // Keyboard shortcuts: '/' focuses global bilingual search, Escape closes modals/dropdown
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        els.globalSearchInput.focus();
+      } else if (e.key === "Escape") {
+        els.globalSearchDropdown.classList.add("hidden");
+        els.modalImport.classList.add("hidden");
+        els.modalChannels.classList.add("hidden");
+      }
+    });
+  }
+
+  async function init() {
+    bindEvents();
+
+    // Mode 1: Single-file inline bundle (for Google Sites "Embed Code")
+    if (window.__HEX_INLINE_BOOTSTRAP__) {
+      state.isStaticMode = true;
+      applyBootstrapData(window.__HEX_INLINE_BOOTSTRAP__, false);
+      return;
+    }
+
+    // Mode 2: Live Node/Express backend (./api/bootstrap) with automatic fallback to Mode 3: GitHub Pages (./data/bootstrap.json)
+    try {
+      const res = await fetch("./api/bootstrap");
+      if (!res.ok) throw new Error(`API status ${res.status}`);
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) throw new Error("Not JSON API");
+      const data = await res.json();
+      state.isStaticMode = false;
+      applyBootstrapData(data, false);
+    } catch (_) {
+      try {
+        state.isStaticMode = true;
+        const staticRes = await fetch("./data/bootstrap.json");
+        if (!staticRes.ok) throw new Error(`HTTP ${staticRes.status}`);
+        const staticData = await staticRes.json();
+        applyBootstrapData(staticData, false);
+      } catch (err) {
+        showToast(`資料載入失敗：${err.message}`);
+      }
+    }
+
+    // Update relative sync label locally every minute without unnecessary network polling
+    setInterval(() => {
+      if (state.lastGlobalSyncAt) {
+        els.syncStatusLabel.textContent = formatRelativeSync(state.lastGlobalSyncAt);
+      }
+    }, 60000);
+
+    // Light background refresh every 30 minutes (server auto-syncs channels every 12 hours)
+    setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const endpoint = state.isStaticMode ? `./data/bootstrap.json?t=${Date.now()}` : "./api/bootstrap";
+        const res = await fetch(endpoint);
+        if (!res.ok) return;
+        const data = await res.json();
+        applyBootstrapData(data, true);
+      } catch (_) {}
+    }, 30 * 60 * 1000);
+  }
+
+  init();
+})();

@@ -1,0 +1,16 @@
+{
+  "name": "hextech-aram-builds",
+  "version": "1.0.0",
+  "description": "海克斯大亂鬥邪道／YouTuber／Reels 出裝與海克斯強化圖鑑（支援自動頻道同步與一鍵匯入）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "sync-gamedata": "python3 scripts/fetch_gamedata.py",
+    "sync-channels": "node scripts/sync_static.js",
+    "build-google-sites": "node scripts/sync_static.js && node scripts/build_google_sites_html.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

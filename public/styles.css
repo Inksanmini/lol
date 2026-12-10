@@ -1,0 +1,2118 @@
+/* ==========================================================================
+   HEX.GG 海克斯邪道圖鑑 — OP.GG-Inspired Dark Dashboard Design System
+   (Vanilla CSS, Curated HSL Tokens, Zero Purple, Bilingual CN/EN Typography)
+   ========================================================================== */
+
+:root {
+  /* OP.GG Dark Slate Surfaces */
+  --bg-page: hsl(220, 20%, 7.5%);
+  --bg-header: hsl(220, 22%, 9.5%);
+  --bg-subnav: hsl(220, 20%, 11%);
+  --surface-card: hsl(220, 18%, 12%);
+  --surface-row: hsl(220, 17%, 14.5%);
+  --surface-elevated: hsl(220, 17%, 17.5%);
+  --surface-hover: hsl(218, 19%, 20.5%);
+
+  /* Text Hierarchy */
+  --text-primary: hsl(214, 24%, 95%);
+  --text-secondary: hsl(215, 15%, 72%);
+  --text-muted: hsl(216, 12%, 52%);
+
+  /* OP.GG Signature Cobalt Blue + Hextech Gold */
+  --opgg-blue: hsl(214, 88%, 58%);
+  --opgg-blue-strong: hsl(214, 86%, 50%);
+  --opgg-blue-soft: hsla(214, 88%, 58%, 0.14);
+  --gold-accent: hsl(41, 82%, 62%);
+  --gold-soft: hsla(41, 82%, 62%, 0.14);
+
+  /* 4-Role Allocation Tokens: AD / AP / 坦克 / 輔助 (Zero Purple!) */
+  --cat-ad-fg: hsl(24, 92%, 64%);
+  --cat-ad-bg: hsla(24, 88%, 56%, 0.15);
+  --cat-ap-fg: hsl(194, 90%, 62%);
+  --cat-ap-bg: hsla(194, 86%, 54%, 0.15);
+  --cat-tank-fg: hsl(152, 66%, 54%);
+  --cat-tank-bg: hsla(152, 64%, 46%, 0.15);
+  --cat-sup-fg: hsl(43, 88%, 64%);
+  --cat-sup-bg: hsla(43, 84%, 56%, 0.15);
+
+  /* OP.GG Tier Badges (OP / T1 / T2) */
+  --tier-op-bg: hsl(12, 84%, 54%);
+  --tier-t1-bg: hsl(214, 84%, 54%);
+  --tier-t2-bg: hsl(172, 62%, 40%);
+
+  /* Augment Rarity (Prismatic = Ice-Cyan/Gold, Gold, Silver — Zero Purple) */
+  --aug-pris-fg: hsl(188, 86%, 72%);
+  --aug-pris-bg: linear-gradient(135deg, hsla(192, 82%, 56%, 0.2), hsla(42, 82%, 60%, 0.18));
+  --aug-gold-fg: hsl(42, 86%, 68%);
+  --aug-gold-bg: hsla(41, 78%, 54%, 0.17);
+  --aug-silver-fg: hsl(208, 26%, 80%);
+  --aug-silver-bg: hsla(210, 20%, 66%, 0.16);
+
+  --danger: hsl(6, 76%, 60%);
+  --border-subtle: hsla(215, 24%, 86%, 0.08);
+  --border-strong: hsla(215, 24%, 86%, 0.15);
+  --bevel: inset 0 1px 0 0 hsla(210, 35%, 96%, 0.05);
+  --shadow-card: 0 8px 24px -8px hsla(222, 50%, 3%, 0.65);
+  --shadow-dropdown: 0 18px 44px -8px hsla(222, 60%, 2%, 0.88);
+
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Chakra Petch", "Noto Sans TC", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 75% 40% at 20% -8%, hsla(214, 72%, 34%, 0.15), transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--opgg-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: hsl(210, 92%, 72%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsla(220, 20%, 8%, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(216, 16%, 28%, 0.85);
+  border-radius: 99px;
+}
+
+/* ==========================================================================
+   OP.GG Top Global Header & Bilingual Search Dropdown
+   ========================================================================== */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 18px hsla(222, 50%, 3%, 0.45);
+}
+
+.topbar-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0.6rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--opgg-blue-strong);
+  color: #fff;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.logo-gg {
+  color: hsl(42, 95%, 72%);
+}
+
+.brand-meta h1 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.patch-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--opgg-blue-soft);
+  color: hsl(212, 95%, 74%);
+}
+
+/* Global Search Dropdown */
+.global-search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 470px;
+  min-width: 240px;
+}
+
+.global-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.global-search-input {
+  width: 100%;
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 0.48rem 2.2rem 0.48rem 2.2rem;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  transition: border-color 0.15s ease;
+}
+
+.global-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.global-search-input:focus {
+  outline: none;
+  border-color: var(--opgg-blue);
+}
+
+.search-kbd {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 1px 6px;
+  pointer-events: none;
+}
+
+.global-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-dropdown);
+  max-height: 360px;
+  overflow-y: auto;
+  z-index: 90;
+}
+
+.gs-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  padding: 0.52rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.gs-item:hover {
+  background: var(--surface-hover);
+}
+
+.gs-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.gs-item-left img {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.gs-names strong {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.gs-names span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-left: 0.35rem;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.sync-status-text {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* Subnav Strip */
+.subnav-bar {
+  background: var(--bg-subnav);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.subnav-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.subnav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.subnav-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.subnav-tab:hover {
+  color: var(--text-primary);
+}
+
+.subnav-tab.active {
+  color: hsl(212, 95%, 74%);
+  border-bottom-color: var(--opgg-blue);
+}
+
+.subnav-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+
+.subnav-tab.active .subnav-badge {
+  background: var(--opgg-blue-soft);
+  color: hsl(212, 95%, 76%);
+}
+
+.featured-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  flex-wrap: wrap;
+}
+
+.featured-chip {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  padding: 0.18rem 0.55rem 0.18rem 0.25rem;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.featured-chip img {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.featured-chip:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.featured-chip.active {
+  background: var(--opgg-blue-soft);
+  color: hsl(212, 95%, 76%);
+  border-color: hsla(214, 88%, 58%, 0.35);
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  padding: 0.44rem 0.85rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  box-shadow: var(--bevel);
+  transition: background 0.14s ease, border-color 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--opgg-blue-strong);
+  border-color: hsla(212, 90%, 70%, 0.4);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--opgg-blue);
+}
+
+.btn-subtle {
+  background: var(--surface-card);
+  color: var(--text-secondary);
+}
+
+.btn-sm {
+  padding: 0.32rem 0.66rem;
+  font-size: 0.77rem;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   AD / AP / 坦克 / 輔助 4-Category Allocation Overview Strip
+   ========================================================================== */
+
+.allocation-wrap {
+  max-width: 1520px;
+  margin: 0.85rem auto 0;
+  padding: 0 1.15rem;
+}
+
+.allocation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.alloc-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  border-radius: var(--radius-sm);
+  padding: 0.68rem 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  box-shadow: var(--bevel);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.alloc-card:hover {
+  background: var(--surface-row);
+  transform: translateY(-1px);
+}
+
+.alloc-card.active {
+  background: var(--surface-elevated);
+  border-color: var(--opgg-blue);
+}
+
+.alloc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.alloc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.alloc-counts {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.alloc-bar-track {
+  height: 5px;
+  background: var(--bg-page);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.alloc-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.fill-ad { background: var(--cat-ad-fg); }
+.fill-ap { background: var(--cat-ap-fg); }
+.fill-tank { background: var(--cat-tank-fg); }
+.fill-sup { background: var(--cat-sup-fg); }
+
+.alloc-samples {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Category Pills (AD / AP / 坦克 / 輔助) */
+.cat-pill {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 1.35;
+}
+
+.cat-AD {
+  background: var(--cat-ad-bg);
+  color: var(--cat-ad-fg);
+}
+
+.cat-AP {
+  background: var(--cat-ap-bg);
+  color: var(--cat-ap-fg);
+}
+
+.cat-坦克 {
+  background: var(--cat-tank-bg);
+  color: var(--cat-tank-fg);
+}
+
+.cat-輔助 {
+  background: var(--cat-sup-bg);
+  color: var(--cat-sup-fg);
+}
+
+/* OP.GG Tier Badges */
+.opgg-tier {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: #fff;
+  line-height: 1.25;
+  display: inline-block;
+}
+
+.opgg-tier-OP { background: var(--tier-op-bg); }
+.opgg-tier-T1 { background: var(--tier-t1-bg); }
+.opgg-tier-T2 { background: var(--tier-t2-bg); }
+
+/* ==========================================================================
+   OP.GG Two-Column Workspace
+   ========================================================================== */
+
+.opgg-workspace {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0.8rem 1.15rem 2.5rem;
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Left Column: OP.GG Bilingual Champion Directory */
+.opgg-champ-sidebar {
+  position: sticky;
+  top: 108px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 124px);
+  overflow: hidden;
+}
+
+.sidebar-top {
+  padding: 0.8rem 0.85rem 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sidebar-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.sidebar-title-row h2 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.en-sub {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.champ-counter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 0.44rem 1.8rem 0.44rem 1.95rem;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--opgg-blue);
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: none;
+}
+
+.search-clear.visible {
+  display: block;
+}
+
+/* OP.GG 5-Button Role Filter Bar (ALL | AD | AP | 坦克 | 輔助) */
+.opgg-role-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--bg-page);
+  padding: 3px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.opgg-role-btn {
+  border: none;
+  background: transparent;
+  padding: 0.36rem 0.25rem;
+  border-radius: 4px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.opgg-role-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-card);
+}
+
+.opgg-role-btn.active {
+  background: var(--opgg-blue-strong);
+  color: #fff;
+}
+
+.role-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-ad { background: var(--cat-ad-fg); }
+.dot-ap { background: var(--cat-ap-fg); }
+.dot-tank { background: var(--cat-tank-fg); }
+.dot-sup { background: var(--cat-sup-fg); }
+
+.opgg-role-btn.active .role-dot {
+  background: #fff;
+}
+
+.sidebar-subfilters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.alpha-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.alpha-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 2px 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.alpha-btn:hover {
+  color: var(--text-primary);
+}
+
+.alpha-btn.active {
+  background: var(--surface-elevated);
+  color: hsl(212, 95%, 76%);
+  border-color: var(--opgg-blue);
+}
+
+.video-only-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* OP.GG 4-Column Bilingual Champion Tiles */
+.opgg-champ-grid {
+  padding: 0.65rem;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.champ-tile {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  border-radius: var(--radius-xs);
+  padding: 0.4rem 0.25rem 0.36rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.champ-tile:hover {
+  background: var(--surface-row);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.champ-tile.has-video {
+  background: var(--surface-row);
+}
+
+.champ-tile.selected {
+  background: hsla(214, 86%, 52%, 0.18);
+  border-color: var(--opgg-blue);
+}
+
+.champ-avatar-wrap {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 0.28rem;
+  background: #0d1015;
+}
+
+.champ-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.champ-corner-tier {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0 4px;
+  line-height: 1.3;
+  color: #fff;
+  border-top-left-radius: 4px;
+}
+
+.corner-OP { background: var(--tier-op-bg); }
+.corner-T1 { background: var(--tier-t1-bg); }
+
+.champ-video-dot {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  background: hsla(220, 30%, 8%, 0.86);
+  color: var(--gold-accent);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 3px;
+  line-height: 1.35;
+}
+
+.champ-cn {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.champ-en {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   Right Stage: OP.GG Champion Analysis & Build Dashboard
+   ========================================================================== */
+
+.opgg-main-stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* OP.GG Champion Header Card */
+.opgg-header-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.opgg-header-splash {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 18%;
+  opacity: 0.26;
+}
+
+.opgg-header-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, hsla(220, 22%, 10%, 0.96) 0%, hsla(220, 20%, 11%, 0.82) 55%, hsla(220, 20%, 10%, 0.6) 100%),
+    linear-gradient(180deg, transparent 0%, hsla(220, 20%, 11%, 0.98) 95%);
+}
+
+.opgg-header-body {
+  position: relative;
+  z-index: 2;
+  padding: 1.15rem 1.3rem 0;
+}
+
+.opgg-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.opgg-champ-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.opgg-portrait-box {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.opgg-portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opgg-portrait-tier {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  color: #fff;
+  border-top-left-radius: 6px;
+}
+
+.opgg-title-block h2 {
+  margin: 0;
+  font-size: 1.42rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.opgg-en-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.opgg-subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.opgg-epithet {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-right: 0.25rem;
+}
+
+/* OP.GG Build Variant Tabs Bar along bottom of Header */
+.opgg-build-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.opgg-build-tab {
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 210px;
+  max-width: 320px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.opgg-build-tab:hover {
+  background: hsla(215, 25%, 90%, 0.04);
+}
+
+.opgg-build-tab.active {
+  background: hsla(214, 88%, 58%, 0.1);
+  border-bottom-color: var(--opgg-blue);
+}
+
+.b-tab-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+.b-tab-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   OP.GG Dashboard Cards & Data Tables
+   ========================================================================== */
+
+.opgg-grid-2col {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.opgg-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.opgg-card-header {
+  padding: 0.72rem 1.05rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: hsla(220, 20%, 14%, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.opgg-card-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.opgg-card-body {
+  padding: 0.9rem 1.05rem;
+  flex: 1;
+}
+
+/* OP.GG Augments Table Rows */
+.aug-table-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.aug-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 88px;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.55rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-row);
+  border: 1px solid var(--border-subtle);
+}
+
+.aug-row-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.aug-row-icon img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.aug-row-main {
+  min-width: 0;
+}
+
+.aug-row-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.aug-row-title strong {
+  font-size: 0.86rem;
+}
+
+.aug-rarity-pill {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.rarity-prismatic {
+  background: var(--aug-pris-bg);
+  color: var(--aug-pris-fg);
+}
+
+.rarity-gold {
+  background: var(--aug-gold-bg);
+  color: var(--aug-gold-fg);
+}
+
+.rarity-silver {
+  background: var(--aug-silver-bg);
+  color: var(--aug-silver-fg);
+}
+
+.aug-row-desc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.42;
+}
+
+.aug-row-rate {
+  text-align: right;
+}
+
+.rate-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: hsl(212, 95%, 74%);
+}
+
+.rate-label {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+.rate-bar {
+  height: 4px;
+  background: var(--bg-page);
+  border-radius: 99px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.rate-bar-fill {
+  height: 100%;
+  background: var(--opgg-blue);
+  border-radius: 99px;
+}
+
+/* OP.GG Summoner Spells & 1-15 Skill Priority Matrix */
+.summoner-skill-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.summoners-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface-row);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.sum-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sum-icons img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+}
+
+.skill-prio-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.skill-key-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+.skill-Q { color: hsl(204, 92%, 68%); }
+.skill-W { color: hsl(152, 72%, 60%); }
+.skill-E { color: hsl(34, 92%, 66%); }
+.skill-R { background: var(--opgg-blue-strong); color: #fff; }
+
+/* OP.GG 1~15 Skill Matrix Table */
+.skill-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.skill-matrix th,
+.skill-matrix td {
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  height: 24px;
+  padding: 0;
+}
+
+.skill-matrix th {
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.skill-matrix td.sm-label {
+  background: var(--surface-row);
+  font-weight: 700;
+  width: 28px;
+}
+
+.skill-matrix td.sm-active {
+  background: hsla(214, 86%, 54%, 0.25);
+  color: hsl(210, 96%, 80%);
+  font-weight: 700;
+}
+
+.skill-matrix td.sm-ult {
+  background: var(--opgg-blue-strong);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* OP.GG Structured Item Builds Table */
+.opgg-item-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.opgg-item-table tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.opgg-item-table tr:last-child {
+  border-bottom: none;
+}
+
+.opgg-item-table th {
+  text-align: left;
+  width: 138px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: hsla(220, 20%, 10%, 0.45);
+  vertical-align: middle;
+}
+
+.opgg-item-table td {
+  padding: 0.75rem 0.95rem;
+  vertical-align: middle;
+}
+
+.opgg-inline-items {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.opgg-chevron {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+.item-slot {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-row);
+  border-radius: var(--radius-xs);
+  padding: 0.38rem 0.35rem;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.item-slot:hover,
+.item-slot.inspected {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--opgg-blue);
+}
+
+.item-step-num {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: hsl(212, 95%, 76%);
+  background: hsla(220, 30%, 7%, 0.88);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-bottom: 0.25rem;
+}
+
+.item-name {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 1.75em;
+}
+
+.item-gold {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--gold-accent);
+}
+
+.item-inspector {
+  margin: 0.75rem 0.95rem 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.item-inspector img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.situational-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 0.55rem;
+}
+
+.sit-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: var(--surface-row);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.sit-chip:hover {
+  background: var(--surface-hover);
+}
+
+.sit-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.sit-chip strong {
+  display: block;
+  font-size: 0.78rem;
+}
+
+.sit-chip span {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Mechanics & Video Card */
+.mechanics-video-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.05rem;
+  align-items: start;
+}
+
+.mechanics-copy {
+  font-size: 0.87rem;
+  line-height: 1.65;
+  margin: 0 0 0.8rem;
+  color: var(--text-primary);
+}
+
+.source-video-card {
+  background: var(--surface-row);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.video-media-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #090b0f;
+}
+
+.video-media-box img,
+.video-media-box iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, hsla(220, 35%, 5%, 0.82) 100%);
+  border: none;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.play-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--opgg-blue-strong);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px hsla(0, 0%, 0%, 0.6);
+  transition: transform 0.15s ease;
+}
+
+.video-play-overlay:hover .play-circle {
+  transform: scale(1.08);
+}
+
+.source-video-meta {
+  padding: 0.75rem 0.9rem;
+}
+
+/* ==========================================================================
+   OP.GG Tier List & AD/AP/坦克/輔助 Allocation Table View
+   ========================================================================== */
+
+.tierlist-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tier-filter-pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.tier-pill-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tier-pill-btn.active {
+  background: var(--opgg-blue-strong);
+  color: #fff;
+  border-color: var(--opgg-blue);
+}
+
+.opgg-tier-table-wrap {
+  overflow-x: auto;
+}
+
+.opgg-tier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.opgg-tier-table thead th {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.opgg-tier-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.opgg-tier-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.opgg-tier-table td {
+  padding: 0.58rem 0.8rem;
+  vertical-align: middle;
+}
+
+.tl-champ-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tl-champ-cell img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.tl-mini-icons {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tl-mini-icons img {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+/* ==========================================================================
+   Creator Feed & Modals
+   ========================================================================== */
+
+.feed-view {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0.9rem 1.15rem 2.5rem;
+}
+
+.feed-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.feed-header-bar h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.feed-channels-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.feed-ch-pill {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.65rem;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.feed-ch-pill:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.feed-ch-pill.active {
+  background: var(--opgg-blue-soft);
+  color: hsl(212, 95%, 78%);
+  border-color: var(--opgg-blue);
+}
+
+.feed-ch-pill img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.feed-sync-meta {
+  margin-left: auto;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.9rem;
+}
+
+.feed-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0a0c10;
+}
+
+.feed-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feed-champ-badge {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  background: hsla(220, 30%, 8%, 0.9);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.feed-body {
+  padding: 0.8rem 0.95rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.feed-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.feed-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  line-height: 1.38;
+}
+
+.feed-snippet {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.75rem;
+  flex: 1;
+}
+
+.feed-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: hsla(220, 40%, 4%, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 1.1rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.modal-footer {
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  background: var(--bg-page);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field label {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.input-control,
+.select-control,
+.textarea-control {
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 0.48rem 0.68rem;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.input-control:focus,
+.select-control:focus,
+.textarea-control:focus {
+  outline: none;
+  border-color: var(--opgg-blue);
+}
+
+.url-parse-bar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.selected-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.4rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.token-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem 0.2rem 0.25rem;
+  border-radius: 5px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.token-chip img {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.token-remove {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.token-remove:hover {
+  color: var(--danger);
+}
+
+.picker-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+  max-height: 126px;
+  overflow-y: auto;
+  padding: 0.4rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.picker-option {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  border-radius: 5px;
+  padding: 0.2rem 0.48rem 0.2rem 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.picker-option:hover {
+  background: var(--surface-hover);
+  border-color: var(--opgg-blue);
+}
+
+.picker-option img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.channel-info {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.channel-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: hsl(212, 95%, 76%);
+  overflow: hidden;
+}
+
+.channel-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.channel-meta strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.channel-meta span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  z-index: 120;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--opgg-blue);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-dropdown);
+  transform: translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .opgg-grid-2col,
+  .mechanics-video-grid {
+    grid-template-columns: 1fr;
+  }
+  .allocation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .opgg-workspace {
+    grid-template-columns: 1fr;
+  }
+  .opgg-champ-sidebar {
+    position: static;
+    max-height: 360px;
+  }
+  .opgg-champ-grid {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  }
+  .form-row,
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+}

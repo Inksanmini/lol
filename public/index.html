@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEX.GG 海克斯邪道圖鑑｜海克斯大亂鬥 AD / AP / 坦克 / 輔助 YouTuber 出裝網</title>
+  <meta
+    name="description"
+    content="參考 OP.GG 介面設計的《英雄聯盟》海克斯大亂鬥（ARAM: Mayhem）邪道出裝與海克斯強化圖鑑。支援全 173 位英雄中英文搜尋、AD / AP / 坦克 / 輔助四流派分配，並持續從寧靜的小貓咪等 YouTuber 與 Reels 自動更新套路。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2.4'%3E%3Cpolygon points='12 2 21 7 21 17 12 22 3 17 3 7 12 2'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- OP.GG-Inspired Top Global Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo" id="brand-home-btn" role="button" tabindex="0" title="返回首頁總覽">
+          <span class="logo-hex">HEX</span><span class="logo-gg">.GG</span>
+        </div>
+        <div class="brand-meta">
+          <h1>海克斯大亂鬥邪道出裝網</h1>
+          <div class="brand-sub">
+            <span id="patch-badge" class="patch-pill">v26.24</span>
+            <span>ARAM: Mayhem · YouTuber &amp; Reels 套路</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Bilingual Instant Search Dropdown (OP.GG Top Search) -->
+      <div class="global-search-wrap">
+        <svg class="global-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="global-search-input"
+          class="global-search-input"
+          type="text"
+          placeholder="搜尋 173 英雄 中文 / English / 俗稱 (例: 貪啃奇, Tahm Kench, Wukong)"
+          autocomplete="off"
+        />
+        <kbd class="search-kbd">/</kbd>
+        <div id="global-search-dropdown" class="global-search-dropdown hidden"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="sync-status-label" class="sync-status-text">自動同步就緒</span>
+        <button id="btn-sync-now" class="btn btn-subtle btn-sm" type="button" title="立即從追蹤頻道抓取最新影片與套路">
+          <svg id="icon-sync" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span>同步更新</span>
+        </button>
+        <button id="btn-open-channels" class="btn btn-sm" type="button">
+          <span>追蹤頻道 (<span id="channels-count">3</span>)</span>
+        </button>
+        <button id="btn-open-import" class="btn btn-primary btn-sm" type="button">
+          <span>+ 貼連結匯入出裝</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- OP.GG Sub-Navigation Strip -->
+    <div class="subnav-bar">
+      <div class="subnav-inner">
+        <nav class="subnav-tabs" aria-label="OP.GG 儀表板檢視切換">
+          <button id="tab-mode-builds" class="subnav-tab active" type="button">
+            <span>英雄分析與出裝 (Build)</span>
+          </button>
+          <button id="tab-mode-tierlist" class="subnav-tab" type="button">
+            <span>套路排行總覽 (Tier List)</span>
+            <span id="badge-builds-count" class="subnav-badge">0</span>
+          </button>
+          <button id="tab-mode-feed" class="subnav-tab" type="button">
+            <span>YouTuber 頻道動態</span>
+            <span id="badge-feed-count" class="subnav-badge">0</span>
+          </button>
+        </nav>
+
+        <!-- Quick Featured Off-Meta Chips -->
+        <div id="featured-strip" class="featured-strip" aria-label="熱門邪道流派快速跳轉"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- AD / AP / 坦克 / 輔助 Allocation Overview Bar -->
+  <section id="allocation-overview" class="allocation-wrap" aria-label="AD AP 坦克 輔助 流派分配概覽">
+    <div id="allocation-cards" class="allocation-grid"></div>
+  </section>
+
+  <!-- Main OP.GG Two-Column Dashboard (Left 173 Bilingual Champion Picker + Right Stage) -->
+  <main id="view-dashboard" class="opgg-workspace">
+    <!-- Left Column: OP.GG Champion Directory (中英文搜尋 + AD/AP/坦克/輔助篩選) -->
+    <aside class="opgg-champ-sidebar" aria-label="中英文英雄選取版">
+      <div class="sidebar-top">
+        <div class="sidebar-title-row">
+          <h2>英雄尋找 <span class="en-sub">Champions</span></h2>
+          <span id="champ-count-text" class="champ-counter">173 / 173</span>
+        </div>
+
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="champ-search"
+            class="search-input"
+            type="text"
+            placeholder="輸入中文 / English / 俗稱 (貪啃奇 / Tahm)..."
+            autocomplete="off"
+          />
+          <button id="btn-clear-search" class="search-clear" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <!-- OP.GG 5-Tab Role Allocation Bar: ALL | AD | AP | 坦克 | 輔助 -->
+        <div id="role-tabs" class="opgg-role-bar" role="tablist" aria-label="AD AP 坦克 輔助 分類篩選">
+          <button class="opgg-role-btn active" data-role="ALL" type="button">
+            <span>全部</span>
+          </button>
+          <button class="opgg-role-btn role-ad" data-role="AD" type="button">
+            <span class="role-dot dot-ad"></span>
+            <span>AD</span>
+          </button>
+          <button class="opgg-role-btn role-ap" data-role="AP" type="button">
+            <span class="role-dot dot-ap"></span>
+            <span>AP</span>
+          </button>
+          <button class="opgg-role-btn role-tank" data-role="坦克" type="button">
+            <span class="role-dot dot-tank"></span>
+            <span>坦克</span>
+          </button>
+          <button class="opgg-role-btn role-sup" data-role="輔助" type="button">
+            <span class="role-dot dot-sup"></span>
+            <span>輔助</span>
+          </button>
+        </div>
+
+        <!-- Sub-filters: A-Z English Index + Video Filter -->
+        <div class="sidebar-subfilters">
+          <div id="alpha-bar" class="alpha-bar" aria-label="英文字母快速索引">
+            <button type="button" class="alpha-btn active" data-alpha="ALL">ALL</button>
+            <button type="button" class="alpha-btn" data-alpha="A-D">A-D</button>
+            <button type="button" class="alpha-btn" data-alpha="E-I">E-I</button>
+            <button type="button" class="alpha-btn" data-alpha="J-M">J-M</button>
+            <button type="button" class="alpha-btn" data-alpha="N-R">N-R</button>
+            <button type="button" class="alpha-btn" data-alpha="S-U">S-U</button>
+            <button type="button" class="alpha-btn" data-alpha="V-Z">V-Z</button>
+          </div>
+          <label class="video-only-toggle">
+            <input type="checkbox" id="chk-video-only" />
+            <span>僅顯示 YouTuber 影片套路</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="champion-grid" class="opgg-champ-grid"></div>
+    </aside>
+
+    <!-- Right Column A: OP.GG Single Champion Build Dashboard -->
+    <section id="build-stage" class="opgg-main-stage" aria-live="polite"></section>
+
+    <!-- Right Column B: OP.GG Tier List & AD/AP/坦克/輔助 Build Table -->
+    <section id="tierlist-stage" class="opgg-main-stage hidden" aria-label="OP.GG 套路排行總覽表"></section>
+  </main>
+
+  <!-- Secondary View: Live Synced YouTuber / Shorts / Reels Feed -->
+  <section id="view-feed" class="feed-view hidden" aria-label="追蹤頻道最新海克斯大亂鬥影片動態">
+    <div class="feed-header-bar">
+      <div>
+        <h2>網上追蹤頻道最新動態（YouTube / Shorts）</h2>
+        <p id="feed-schedule-desc" style="margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--text-secondary);">
+          系統每 12 小時自動從網上追蹤頻道（如「寧靜的小貓咪」、「蟲蟲小祥」、「好狠的綠光」等）抓取最新海克斯大亂鬥影片與 Shorts，並自動分類至 AD / AP / 坦克 / 輔助。
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button id="btn-feed-add-channel" class="btn btn-sm" type="button">+ 新增追蹤頻道</button>
+        <button id="btn-feed-refresh" class="btn btn-primary btn-sm" type="button">立即重新抓取</button>
+      </div>
+    </div>
+    <div id="feed-channels-strip" class="feed-channels-strip" aria-label="追蹤頻道篩選與狀態"></div>
+    <div id="feed-grid" class="feed-grid"></div>
+  </section>
+
+  <!-- Modal 1: Import Build from YouTube / Shorts / IG Reels Link -->
+  <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-import-title">從 YouTube / Shorts / IG Reels 匯入邪道出裝</h3>
+        <button id="btn-close-import" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="import-url-input">影片連結（支援 YouTube、YouTube Shorts、IG Reels、TikTok）</label>
+          <div class="url-parse-bar">
+            <input
+              id="import-url-input"
+              class="input-control"
+              type="url"
+              placeholder="貼上網址，例如 https://www.youtube.com/watch?v=... 或 https://www.instagram.com/reel/..."
+            />
+            <button id="btn-parse-url" class="btn btn-primary" type="button">智慧解析連結</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="import-notes-input">補充文字／Reels 貼文簡介（選填，貼上裝備或海克斯關鍵字可提高自動識別準確度）</label>
+          <textarea
+            id="import-notes-input"
+            class="textarea-control"
+            rows="2"
+            placeholder="例如：AP貪啃奇 Tahm Kench 心之鋼 峽谷製造者 帽子 巫妖 蜜蜂來襲 坦克引擎..."
+          ></textarea>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="import-champ-select">對應英雄（中文 / English）</label>
+            <select id="import-champ-select" class="select-control"></select>
+          </div>
+          <div class="form-field">
+            <label for="import-category-select">流派分配定位</label>
+            <select id="import-category-select" class="select-control">
+              <option value="AP">AP（法術／邪道核彈）</option>
+              <option value="AD">AD（物理／攻速穿甲）</option>
+              <option value="坦克">坦克（心鋼／反傷巨獸）</option>
+              <option value="輔助">輔助（護盾／增益控制）</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="import-creator-input">創作者／頻道名稱</label>
+            <input id="import-creator-input" class="input-control" type="text" placeholder="例如：寧靜的小貓咪 / Reels" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="import-title-input">套路流派名稱</label>
+            <input id="import-title-input" class="input-control" type="text" placeholder="例如：萬血一口吞・心鋼轉AP巨舌流" />
+          </div>
+          <div class="form-field">
+            <label for="import-archetype-input">副標題／玩法定位</label>
+            <input id="import-archetype-input" class="input-control" type="text" placeholder="例如：邪道全AP / 百分比秒殺" />
+          </div>
+        </div>
+
+        <!-- Visual Core Item Builder -->
+        <div class="form-field">
+          <label>核心六神裝順序（點擊下方裝備加入，點擊已選裝備可移除）</label>
+          <div id="import-selected-items" class="selected-tokens"></div>
+          <input
+            id="import-item-search"
+            class="input-control"
+            type="text"
+            placeholder="搜尋裝備名稱或俗稱（如：電刀、心鋼、死帽、影焰、C44、月石、花劍）..."
+            style="margin-top: 0.35rem;"
+          />
+          <div id="import-item-picker" class="picker-results"></div>
+        </div>
+
+        <!-- Visual Hextech Augment Builder -->
+        <div class="form-field">
+          <label>核心海克斯強化搭配（最多 4 個，支援搜尋如：小蜜蜂、命定武器、雙刀流、基本功）</label>
+          <div id="import-selected-augments" class="selected-tokens"></div>
+          <input
+            id="import-augment-search"
+            class="input-control"
+            type="text"
+            placeholder="搜尋海克斯強化名稱..."
+            style="margin-top: 0.35rem;"
+          />
+          <div id="import-augment-picker" class="picker-results"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="import-mechanics-input">核心機制／彩蛋與玩法說明</label>
+          <textarea
+            id="import-mechanics-input"
+            class="textarea-control"
+            rows="3"
+            placeholder="說明這套邪道出裝的觸發機制、出裝順序細節與連招重點..."
+          ></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-import" class="btn btn-subtle" type="button">取消</button>
+        <button id="btn-save-build" class="btn btn-primary" type="button">儲存並發佈至出裝庫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Tracked YouTube Channels Manager -->
+  <div id="modal-channels" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-channels-title">
+    <div class="modal-dialog" style="max-width: 660px;">
+      <div class="modal-header">
+        <h3 id="modal-channels-title">網上持續更新（每 12 小時）・追蹤頻道管理</h3>
+        <button id="btn-close-channels" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary);">
+          系統每 12 小時自動透過 YouTube RSS 追蹤以下頻道的新上傳影片與 Shorts 動態，自動辨識中英文英雄、裝備與海克斯強化並分配至 AD / AP / 坦克 / 輔助（亦支援 GitHub Actions 每 12 小時自動同步）。
+        </p>
+        <div class="form-field">
+          <label for="new-channel-input">新增追蹤 YouTube 頻道（輸入頻道網址或 @Handle）</label>
+          <div class="url-parse-bar">
+            <input
+              id="new-channel-input"
+              class="input-control"
+              type="text"
+              placeholder="例如：https://www.youtube.com/@寧靜的小貓咪 或 @頻道名稱"
+            />
+            <button id="btn-add-channel" class="btn btn-primary" type="button">新增並同步</button>
+          </div>
+        </div>
+
+        <div id="channels-list" class="channel-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-done-channels" class="btn" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
