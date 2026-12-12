@@ -605,8 +605,9 @@ async function syncAllChannels(db, gamedata) {
           isBuildCandidate: parsed.isBuildCandidate
         });
 
-        // Auto-create build if channel has autoImportBuilds enabled and it's a clear champion build video
-        if (ch.autoImportBuilds && parsed.isBuildCandidate && parsed.champion) {
+        // STRICT ACCURACY GUARD: Only auto-create a build if the video text explicitly lists >= 3 real items.
+        // Never autofill generic preset items into db.builds (prevents mismatched/hallucinated builds like Renekton/Aatrox).
+        if (ch.autoImportBuilds && parsed.isBuildCandidate && parsed.champion && parsed.explicitItemsCount >= 3) {
           const key = `${entry.videoId}::${parsed.champion.id}`;
           if (!existingVideoChampKeys.has(key)) {
             existingVideoChampKeys.add(key);
@@ -626,6 +627,7 @@ async function syncAllChannels(db, gamedata) {
               patch: gamedata.seasonPatch || "26.24",
               featured: false,
               autoSynced: true,
+              verifiedExplicitItems: true,
               summoners: parsed.summoners || ["SummonerFlash", "SummonerSnowball"],
               skillPriority: parsed.skillPriority || ["Q", "W", "E"],
               tags: [ch.name, entry.isShorts ? "Shorts自動同步" : "頻道自動同步", parsed.archetype.replace(/ 流$/, "")],

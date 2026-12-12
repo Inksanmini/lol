@@ -726,6 +726,47 @@
       const resolvedSplash = resolveImgSrc(champ.splash);
       const rawSplash = normalizeRawImgUrl(champ.splash);
       const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${champ.nameEn} 套路`)}`;
+      const relatedVideos = (state.channelFeed || []).filter((v) => v.detectedChampionId === champ.id);
+
+      const relatedVideosHtml =
+        relatedVideos.length > 0
+          ? `
+            <div class="opgg-card">
+              <div class="opgg-card-header">
+                <h3>
+                  <span>追蹤頻道相關實戰影片（${relatedVideos.length} 部）</span>
+                  <span class="en-sub">未自動推測出裝，請睇原片確認後可一鍵手動收錄</span>
+                </h3>
+              </div>
+              <div class="opgg-card-body">
+                <div class="feed-grid">
+                  ${relatedVideos
+                    .map(
+                      (v) => `
+                        <article class="feed-card">
+                          <div class="feed-thumb">
+                            ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
+                          </div>
+                          <div class="feed-body">
+                            <div class="feed-meta">
+                              <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
+                              <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
+                            </div>
+                            <h3 class="feed-title">${escapeHtml(v.title)}</h3>
+                            <div class="feed-actions">
+                              <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">觀看原片確認出裝 ↗</a>
+                              <button type="button" class="btn btn-sm" data-import-feed-url="${escapeHtml(v.videoUrl)}">手動整理成出裝</button>
+                            </div>
+                          </div>
+                        </article>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          `
+          : "";
 
       els.buildStage.innerHTML = `
         <div class="opgg-header-card">
@@ -751,7 +792,7 @@
               </div>
 
               <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部已有記錄套路</button>
+                <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部已驗證套路</button>
                 <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
                   + 匯入 ${escapeHtml(champ.name)} 新影片套路
                 </button>
@@ -761,10 +802,14 @@
         </div>
 
         <div class="no-record-card">
-          <span class="no-record-badge">未有記錄 · No Video Build Yet</span>
-          <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有 YouTuber / Reels 實戰出裝記錄</h3>
+          <span class="no-record-badge">未有已驗證出裝記錄 · No Verified Build Yet</span>
+          <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有已核實的六神裝出裝表</h3>
           <p>
-            為免混入無實戰根據的預設推薦出裝，本網站只會顯示真實來自追蹤頻道影片或社群匯入的套路。你可以直接去 YouTube 搜尋最新實戰影片，或者貼上連結一鍵收錄！
+            為確保出裝與實戰影片 100% 一致，系統不會胡亂推測裝備。${
+              relatedVideos.length > 0
+                ? "下方已為你列出追蹤頻道抓取到的相關實戰影片，可直接觀看原片參考！"
+                : "你可以直接去 YouTube 搜尋最新實戰影片，或貼上連結手動整理收錄！"
+            }
           </p>
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem;">
             <a class="btn btn-sm" href="${escapeHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer">
@@ -775,6 +820,8 @@
             </button>
           </div>
         </div>
+
+        ${relatedVideosHtml}
       `;
       return;
     }

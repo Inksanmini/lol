@@ -36,6 +36,8 @@ async function main() {
       lastGlobalSyncAt: null
     };
   } else {
+    // Purge legacy unverified auto-guessed builds so wrong preset items never appear
+    db.builds = (db.builds || []).filter((b) => !b.autoSynced || b.verifiedExplicitItems === true);
     for (const seedCh of INITIAL_CHANNELS) {
       if (!db.channels.some((c) => c.id === seedCh.id)) {
         db.channels.push(JSON.parse(JSON.stringify(seedCh)));
