@@ -2306,3 +2306,126 @@ a:hover {
   border-radius: 3px;
   line-height: 1.25;
 }
+
+
+/* ==========================================================================
+   Augment-to-Champion Lookup Page (海克斯強化查英雄)
+   ========================================================================== */
+
+.aug-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 0.9rem;
+}
+
+.aug-dir-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--bevel);
+}
+
+.aug-dir-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.aug-dir-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.aug-dir-icon img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.aug-dir-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.aug-dir-title strong {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.aug-dir-desc {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  margin-top: 2px;
+}
+
+.aug-dir-champs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.65rem;
+}
+
+.aug-champ-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.aug-champ-row:hover {
+  background: var(--surface-hover);
+  border-color: var(--opgg-blue);
+}
+
+.aug-champ-row img {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.aug-champ-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.aug-champ-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.aug-champ-note {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -136,13 +136,15 @@
       timer: null
     },
 
-    activeView: "builds", // 'builds' | 'tierlist' | 'feed'
+    activeView: "builds", // 'builds' | 'augments' | 'tierlist' | 'feed'
     roleFilter: "ALL", // 'ALL' | 'AD' | 'AP' | '坦克' | '輔助'
     alphaFilter: "ALL", // 'ALL' | 'A-D' | 'E-I' | 'J-M' | 'N-R' | 'S-U' | 'V-Z'
     videoOnly: false,
     searchQuery: "",
     tierListRoleFilter: "ALL",
     feedChannelFilter: "ALL", // 'ALL' | 'BUILDS_ONLY' | channelId
+    augSearchQuery: "",
+    augRarityFilter: "ALL", // 'ALL' | 'prismatic' | 'gold' | 'silver'
 
     selectedChampionId: "TahmKench",
     selectedBuildId: null,
@@ -164,8 +166,10 @@
     globalSearchDropdown: document.getElementById("global-search-dropdown"),
 
     tabBuilds: document.getElementById("tab-mode-builds"),
+    tabAugments: document.getElementById("tab-mode-augments"),
     tabTierlist: document.getElementById("tab-mode-tierlist"),
     tabFeed: document.getElementById("tab-mode-feed"),
+    badgeAugmentsCount: document.getElementById("badge-augments-count"),
     badgeBuildsCount: document.getElementById("badge-builds-count"),
     badgeFeedCount: document.getElementById("badge-feed-count"),
 
@@ -184,9 +188,13 @@
     allocationCards: document.getElementById("allocation-cards"),
 
     viewDashboard: document.getElementById("view-dashboard"),
+    viewAugments: document.getElementById("view-augments"),
     viewFeed: document.getElementById("view-feed"),
     buildStage: document.getElementById("build-stage"),
     tierlistStage: document.getElementById("tierlist-stage"),
+    augViewSearch: document.getElementById("aug-view-search"),
+    augRarityPills: document.getElementById("aug-rarity-pills"),
+    augmentsDirGrid: document.getElementById("augments-dir-grid"),
 
     champCountText: document.getElementById("champ-count-text"),
     champSearch: document.getElementById("champ-search"),
@@ -468,6 +476,7 @@
     renderChampionGrid();
     renderBuildStage();
     renderTierListStage();
+    renderAugmentsView();
     renderFeedView();
   }
 
@@ -727,6 +736,56 @@
       const rawSplash = normalizeRawImgUrl(champ.splash);
       const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${champ.nameEn} 套路`)}`;
       const relatedVideos = (state.channelFeed || []).filter((v) => v.detectedChampionId === champ.id);
+      const explicitAugMap = new Map();
+      for (const v of relatedVideos) {
+        for (const aid of v.detectedAugmentIds || []) {
+          const augObj = state.augMap.get(aid);
+          if (augObj && !explicitAugMap.has(aid)) {
+            explicitAugMap.set(aid, { aug: augObj, video: v });
+          }
+        }
+      }
+      const explicitAugEntries = Array.from(explicitAugMap.values());
+
+      const explicitAugsHtml =
+        explicitAugEntries.length > 0
+          ? `
+            <div class="opgg-card">
+              <div class="opgg-card-header">
+                <h3>
+                  <span>已確認海克斯強化推薦（${explicitAugEntries.length} 項）</span>
+                  <span class="en-sub">僅顯示影片明確提及之海克斯強化，未額外推測裝備或 AD/AP 定位</span>
+                </h3>
+              </div>
+              <div class="opgg-card-body">
+                <div class="aug-table-list">
+                  ${explicitAugEntries
+                    .map(
+                      ({ aug, video }) => `
+                        <div class="aug-row">
+                          <div class="aug-row-icon">
+                            ${aug.icon ? renderImg(aug.icon, aug.name, 'loading="lazy" width="38" height="38"') : "✦"}
+                          </div>
+                          <div class="aug-row-main">
+                            <div class="aug-row-title">
+                              <strong>${escapeHtml(aug.name)}</strong>
+                              <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
+                              <span class="patch-pill">來自 @${escapeHtml(video.channelName)} 實戰片</span>
+                            </div>
+                            <div class="aug-row-desc">${escapeHtml(aug.description || video.title)}</div>
+                          </div>
+                          <div class="aug-row-rate" style="min-width: 112px;">
+                            <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(video.videoUrl))}" target="_blank" rel="noopener noreferrer">睇原片 ↗</a>
+                          </div>
+                        </div>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          `
+          : "";
 
       const relatedVideosHtml =
         relatedVideos.length > 0
@@ -735,7 +794,7 @@
               <div class="opgg-card-header">
                 <h3>
                   <span>追蹤頻道相關實戰影片（${relatedVideos.length} 部）</span>
-                  <span class="en-sub">未自動推測出裝，請睇原片確認後可一鍵手動收錄</span>
+                  <span class="en-sub">影片未列明六神裝故不自動推測，請睇原片確認</span>
                 </h3>
               </div>
               <div class="opgg-card-body">
@@ -777,7 +836,7 @@
               <div class="opgg-champ-profile">
                 <div class="opgg-portrait-box">
                   ${renderImg(champ.avatar, `${champ.name} ${champ.nameEn}`, 'width="64" height="64"')}
-                  <span class="opgg-portrait-tier opgg-tier-NONE">未有記錄</span>
+                  <span class="opgg-portrait-tier opgg-tier-NONE">${explicitAugEntries.length > 0 ? "僅海克斯" : "未有記錄"}</span>
                 </div>
                 <div class="opgg-title-block">
                   <h2>
@@ -786,7 +845,6 @@
                   </h2>
                   <div class="opgg-subtitle-row">
                     <span class="opgg-epithet">${escapeHtml(champ.title)} · ${escapeHtml(champ.titleEn || "")}</span>
-                    ${champCats.map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`).join("")}
                   </div>
                 </div>
               </div>
@@ -801,25 +859,33 @@
           </div>
         </div>
 
-        <div class="no-record-card">
-          <span class="no-record-badge">未有已驗證出裝記錄 · No Verified Build Yet</span>
-          <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有已核實的六神裝出裝表</h3>
-          <p>
-            為確保出裝與實戰影片 100% 一致，系統不會胡亂推測裝備。${
-              relatedVideos.length > 0
-                ? "下方已為你列出追蹤頻道抓取到的相關實戰影片，可直接觀看原片參考！"
-                : "你可以直接去 YouTube 搜尋最新實戰影片，或貼上連結手動整理收錄！"
-            }
-          </p>
-          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem;">
-            <a class="btn btn-sm" href="${escapeHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer">
-              去 YouTube 搜尋「${escapeHtml(champ.name)} 海克斯大亂鬥」↗
-            </a>
-            <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
-              + 貼上影片連結新增 ${escapeHtml(champ.name)} 套路
-            </button>
-          </div>
-        </div>
+        ${explicitAugsHtml}
+
+        ${
+          explicitAugEntries.length === 0
+            ? `
+              <div class="no-record-card">
+                <span class="no-record-badge">未有已驗證出裝記錄 · No Verified Build Yet</span>
+                <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有已核實的六神裝出裝表</h3>
+                <p>
+                  為確保資料 100% 準確不誤導，系統不會胡亂推測裝備或 AD/AP 定位。${
+                    relatedVideos.length > 0
+                      ? "下方已列出追蹤頻道抓取到的實戰影片，可直接觀看原片參考！"
+                      : "你可以直接去 YouTube 搜尋最新實戰影片，或貼上連結手動整理收錄！"
+                  }
+                </p>
+                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem;">
+                  <a class="btn btn-sm" href="${escapeHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer">
+                    去 YouTube 搜尋「${escapeHtml(champ.name)} 海克斯大亂鬥」↗
+                  </a>
+                  <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
+                    + 貼上影片連結新增 ${escapeHtml(champ.name)} 套路
+                  </button>
+                </div>
+              </div>
+            `
+            : ""
+        }
 
         ${relatedVideosHtml}
       `;
@@ -1388,7 +1454,7 @@
               ${
                 champ
                   ? `<span class="feed-champ-badge">
-                      <span class="cat-pill cat-${escapeHtml(v.detectedCategory || champ.primaryCategory || "AP")}">${escapeHtml(v.detectedCategory || champ.primaryCategory || "AP")}</span>
+                      ${v.detectedCategory ? `<span class="cat-pill cat-${escapeHtml(v.detectedCategory)}">${escapeHtml(v.detectedCategory)}</span>` : ""}
                       <span>${escapeHtml(champ.name)} ${escapeHtml(champ.nameEn)}</span>
                     </span>`
                   : `<span class="feed-champ-badge">海克斯大亂鬥情報</span>`
@@ -1410,6 +1476,149 @@
                 <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">觀看原片 ↗</a>
               </div>
             </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  /* ==========================================================================
+     Augment-to-Champion Recommendation Page (海克斯強化查英雄 — 零推測資料)
+     ========================================================================== */
+
+  function buildAugmentIndex() {
+    const byAug = new Map();
+    const ensure = (augId) => {
+      const aug = state.augMap.get(augId);
+      if (!aug) return null;
+      if (!byAug.has(augId)) {
+        byAug.set(augId, { aug, recs: [], seenKeys: new Set() });
+      }
+      return byAug.get(augId);
+    };
+
+    // 1. Verified full builds (curated + user-imported)
+    for (const b of state.builds) {
+      const champ = state.champMap.get(b.championId);
+      if (!champ) continue;
+      for (const ar of b.augments || []) {
+        const bucket = ensure(ar.id);
+        if (!bucket) continue;
+        const k = `build:${champ.id}:${b.id}`;
+        if (bucket.seenKeys.has(k)) continue;
+        bucket.seenKeys.add(k);
+        bucket.recs.push({
+          champ,
+          buildId: b.id,
+          category: b.category || null,
+          badge: ar.priority || "已驗證套路",
+          note: ar.synergy || b.title,
+          verifiedFull: true
+        });
+      }
+    }
+
+    // 2. Real tracked YouTube videos where BOTH champion & augment were explicitly mentioned
+    for (const v of state.channelFeed || []) {
+      if (!v.detectedChampionId || !Array.isArray(v.detectedAugmentIds) || v.detectedAugmentIds.length === 0) continue;
+      const champ = state.champMap.get(v.detectedChampionId);
+      if (!champ) continue;
+      for (const aid of v.detectedAugmentIds) {
+        const bucket = ensure(aid);
+        if (!bucket) continue;
+        const dup = bucket.recs.some((r) => r.champ.id === champ.id);
+        if (dup) continue;
+        bucket.recs.push({
+          champ,
+          buildId: null,
+          category: v.detectedCategory || null,
+          badge: `@${v.channelName} 實戰片`,
+          note: v.title,
+          verifiedFull: false
+        });
+      }
+    }
+
+    const rarityRank = { prismatic: 0, gold: 1, silver: 2 };
+    return Array.from(byAug.values())
+      .filter((x) => x.recs.length > 0)
+      .sort((a, b) => {
+        if (b.recs.length !== a.recs.length) return b.recs.length - a.recs.length;
+        return (rarityRank[a.aug.rarity] ?? 9) - (rarityRank[b.aug.rarity] ?? 9);
+      });
+  }
+
+  function renderAugmentsView() {
+    if (!els.augmentsDirGrid) return;
+    const allGroups = buildAugmentIndex();
+    if (els.badgeAugmentsCount) {
+      els.badgeAugmentsCount.textContent = `${allGroups.length}`;
+    }
+
+    const q = (state.augSearchQuery || "").trim().toLowerCase();
+    const filtered = allGroups.filter(({ aug, recs }) => {
+      if (state.augRarityFilter !== "ALL" && (aug.rarity || "gold") !== state.augRarityFilter) return false;
+      if (!q) return true;
+      if (aug.name.toLowerCase().includes(q) || (aug.description || "").toLowerCase().includes(q)) return true;
+      return recs.some(
+        (r) =>
+          r.champ.name.toLowerCase().includes(q) ||
+          (r.champ.nameEn || "").toLowerCase().includes(q) ||
+          (r.note || "").toLowerCase().includes(q)
+      );
+    });
+
+    if (filtered.length === 0) {
+      els.augmentsDirGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+          找不到符合「${escapeHtml(q)}」的已驗證海克斯強化或推薦英雄
+        </div>
+      `;
+      return;
+    }
+
+    els.augmentsDirGrid.innerHTML = filtered
+      .map(({ aug, recs }) => {
+        const champsHtml = recs
+          .map(
+            (r) => `
+              <button
+                type="button"
+                class="aug-champ-row"
+                data-jump-champ="${escapeHtml(r.champ.id)}"
+                ${r.buildId ? `data-jump-build="${escapeHtml(r.buildId)}"` : ""}
+              >
+                ${renderImg(r.champ.avatar, r.champ.name, 'loading="lazy" width="34" height="34"')}
+                <div class="aug-champ-info">
+                  <div class="aug-champ-name">
+                    <span>${escapeHtml(r.champ.name)}</span>
+                    <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">${escapeHtml(r.champ.nameEn || "")}</span>
+                    ${r.category ? `<span class="cat-pill cat-${escapeHtml(r.category)}" style="font-size:0.64rem;padding:0 5px;">${escapeHtml(r.category)}</span>` : ""}
+                    <span class="patch-pill" style="margin-left:auto;">${escapeHtml(r.badge)}</span>
+                  </div>
+                  <div class="aug-champ-note">${escapeHtml(r.note)}</div>
+                </div>
+              </button>
+            `
+          )
+          .join("");
+
+        return `
+          <article class="aug-dir-card">
+            <div class="aug-dir-head">
+              <div class="aug-dir-icon">
+                ${aug.icon ? renderImg(aug.icon, aug.name, 'loading="lazy" width="36" height="36"') : "✦"}
+              </div>
+              <div style="min-width: 0; flex: 1;">
+                <div class="aug-dir-title">
+                  <strong>${escapeHtml(aug.name)}</strong>
+                  <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
+                  <span class="patch-pill">${recs.length} 位推薦英雄</span>
+                </div>
+                <div class="aug-dir-desc">${escapeHtml(aug.description || "")}</div>
+              </div>
+            </div>
+            <div class="aug-dir-champs">${champsHtml}</div>
           </article>
         `;
       })
@@ -1956,6 +2165,7 @@
   function switchView(mode) {
     state.activeView = mode;
     els.tabBuilds.classList.toggle("active", mode === "builds");
+    if (els.tabAugments) els.tabAugments.classList.toggle("active", mode === "augments");
     els.tabTierlist.classList.toggle("active", mode === "tierlist");
     els.tabFeed.classList.toggle("active", mode === "feed");
 
@@ -1964,6 +2174,7 @@
     els.allocationOverview.classList.toggle("hidden", !isDash);
     els.buildStage.classList.toggle("hidden", mode !== "builds");
     els.tierlistStage.classList.toggle("hidden", mode !== "tierlist");
+    if (els.viewAugments) els.viewAugments.classList.toggle("hidden", mode !== "augments");
     els.viewFeed.classList.toggle("hidden", mode !== "feed");
   }
 
@@ -1974,8 +2185,25 @@
   function bindEvents() {
     els.brandHomeBtn.addEventListener("click", () => switchView("tierlist"));
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
+    if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
     els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
     els.tabFeed.addEventListener("click", () => switchView("feed"));
+
+    if (els.augViewSearch) {
+      els.augViewSearch.addEventListener("input", () => {
+        state.augSearchQuery = els.augViewSearch.value;
+        renderAugmentsView();
+      });
+    }
+    if (els.augRarityPills) {
+      els.augRarityPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-aug-rarity]");
+        if (!btn) return;
+        state.augRarityFilter = btn.getAttribute("data-aug-rarity") || "ALL";
+        els.augRarityPills.querySelectorAll("[data-aug-rarity]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderAugmentsView();
+      });
+    }
 
     if (els.feedChannelsStrip) {
       els.feedChannelsStrip.addEventListener("click", (e) => {

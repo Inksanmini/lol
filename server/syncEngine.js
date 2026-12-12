@@ -328,8 +328,35 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     { kw: "極度邪惡", id: "ARAM_PhenomenalEvil" },
     { kw: "煉獄使者", id: "ARAM_InfernalConduit" },
     { kw: "祕術拳擊", id: "ARAM_MysticPunch" },
+    { kw: "秘術拳擊", id: "ARAM_MysticPunch" },
+    { kw: "秘術衝拳", id: "ARAM_MysticPunch" },
+    { kw: "秘术冲拳", id: "ARAM_MysticPunch" },
     { kw: "電動力學", id: "ChainLightning" },
-    { kw: "連鎖閃電", id: "ChainLightning" }
+    { kw: "連鎖閃電", id: "ChainLightning" },
+    { kw: "大法師", id: "ARAM_Archmage" },
+    { kw: "大法师", id: "ARAM_Archmage" },
+    { kw: "寶石手套", id: "ARAM_JeweledGauntlet" },
+    { kw: "珠光護手", id: "ARAM_JeweledGauntlet" },
+    { kw: "珠光护手", id: "ARAM_JeweledGauntlet" },
+    { kw: "輕舞飛揚", id: "ARAM_TapDancer" },
+    { kw: "轻舞飞扬", id: "ARAM_TapDancer" },
+    { kw: "一片歌手", id: "OneHitWonder" },
+    { kw: "單曲紅人", id: "OneHitWonder" },
+    { kw: "单曲红人", id: "OneHitWonder" },
+    { kw: "轟鳴低音", id: "TheBoomAndTheBass" },
+    { kw: "低音轟鳴", id: "TheBoomAndTheBass" },
+    { kw: "低音轰鸣", id: "TheBoomAndTheBass" },
+    { kw: "牙仙", id: "BurstingTeeth" },
+    { kw: "縮小引擎", id: "ShrinkEngine" },
+    { kw: "缩小引擎", id: "ShrinkEngine" },
+    { kw: "究極九頭蛇", id: "Quest_UltraHydra" },
+    { kw: "究极九头蛇", id: "Quest_UltraHydra" },
+    { kw: "鋼化你心", id: "ARAM_Quest_SteelYourHeart" },
+    { kw: "钢化你心", id: "ARAM_Quest_SteelYourHeart" },
+    { kw: "疊角龍", id: "ARAM_StackosaurusRex" },
+    { kw: "叠角龙", id: "ARAM_StackosaurusRex" },
+    { kw: "神聖雪球", id: "GoldenSnowball" },
+    { kw: "神圣雪球", id: "GoldenSnowball" }
   ];
   for (const s of augSlang) {
     if (normText.includes(toTraditionalApprox(s.kw)) && !detectedAugIds.includes(s.id)) {
@@ -342,21 +369,27 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     }
   }
 
-  // 4. Determine Archetype Preset (AD / AP / 坦克 / 輔助)
+  // 4. Determine Archetype Preset (AD / AP / 坦克 / 輔助) + track whether category was EXPLICITLY stated
   let presetKey = "ap_burst";
+  let explicitCategory = null;
   const upperText = normText.toUpperCase();
   if (upperText.includes("護盾流") || upperText.includes("奶冠") || upperText.includes("月石") || upperText.includes("花劍") || upperText.includes("輔助")) {
     presetKey = "enchanter_sup";
+    explicitCategory = "輔助";
   } else if (upperText.includes("心鋼") || upperText.includes("萬血") || upperText.includes("裝甲衝擊") || upperText.includes("坦克") || upperText.includes("高壓鍋") || upperText.includes("蛋白")) {
     presetKey = upperText.includes("AP") ? "ap_bruiser" : "heartsteel_tank";
-  } else if (upperText.includes("電刀") || upperText.includes("攻速") || upperText.includes("特效") || upperText.includes("海妖") || upperText.includes("三度傷害") || upperText.includes("蜜蜂")) {
+    explicitCategory = upperText.includes("AP") ? "AP" : "坦克";
+  } else if (upperText.includes("電刀") || upperText.includes("攻速") || upperText.includes("特效") || upperText.includes("海妖") || upperText.includes("三度傷害")) {
     presetKey = upperText.includes("AP") ? "ap_bruiser" : "onhit_as";
-  } else if (upperText.includes("AP") || upperText.includes("法穿") || upperText.includes("核彈")) {
+    explicitCategory = upperText.includes("AP") ? "AP" : "AD";
+  } else if (/(^|[^A-Z])AP([^A-Z]|$)/.test(upperText) || upperText.includes("法穿") || upperText.includes("核彈") || upperText.includes("法師流")) {
     presetKey = (detectedChamp && (detectedChamp.tags.includes("Tank") || detectedChamp.tags.includes("Fighter")))
       ? "ap_bruiser"
       : "ap_burst";
-  } else if (upperText.includes("穿甲") || upperText.includes("破盾") || upperText.includes("一槍") || upperText.includes("暴擊") || upperText.includes("飛斧") || upperText.includes("物攻")) {
+    explicitCategory = "AP";
+  } else if (/(^|[^A-Z])AD([^A-Z]|$)/.test(upperText) || upperText.includes("穿甲") || upperText.includes("破盾") || upperText.includes("暴擊") || upperText.includes("物攻")) {
     presetKey = "lethality_crit";
+    explicitCategory = "AD";
   } else if (detectedChamp) {
     if (detectedChamp.primaryCategory === "輔助") presetKey = "enchanter_sup";
     else if (detectedChamp.primaryCategory === "坦克") presetKey = "heartsteel_tank";
@@ -385,6 +418,7 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     champion: detectedChamp,
     allMatchedChampions: matchedChamps.slice(0, 3).map((m) => m.champ),
     category: preset.category,
+    explicitCategory,
     archetype: preset.label,
     starter: preset.starter,
     boots: preset.boots,
@@ -392,6 +426,7 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     summoners: preset.summoners,
     skillPriority: preset.skillPriority,
     explicitItemsCount: detectedItemIds.length,
+    explicitAugmentIds: detectedAugIds.slice(0, 4),
     augments: finalAugIds.slice(0, 4).map((id, idx) => {
       const augObj = gamedata.augments.find((a) => a.id === id);
       return {
@@ -601,7 +636,8 @@ async function syncAllChannels(db, gamedata) {
           detectedChampionId: parsed.champion ? parsed.champion.id : null,
           detectedChampionName: parsed.champion ? parsed.champion.name : null,
           detectedChampionNameEn: parsed.champion ? parsed.champion.nameEn : null,
-          detectedCategory: parsed.category || null,
+          detectedCategory: parsed.explicitCategory || null,
+          detectedAugmentIds: parsed.explicitAugmentIds || [],
           isBuildCandidate: parsed.isBuildCandidate
         });
 

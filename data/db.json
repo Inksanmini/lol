@@ -1607,6 +1607,7 @@
       "detectedChampionName": "賽特",
       "detectedChampionNameEn": "Sett",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1623,7 +1624,12 @@
       "detectedChampionId": "Smolder",
       "detectedChampionName": "史矛德",
       "detectedChampionNameEn": "Smolder",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_JeweledGauntlet",
+        "ARAM_DrawYourSword",
+        "GetJinxed"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -1640,7 +1646,13 @@
       "detectedChampionId": "Ezreal",
       "detectedChampionName": "伊澤瑞爾",
       "detectedChampionNameEn": "Ezreal",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_TapDancer",
+        "ShrinkEngine",
+        "ARAM_ImTheJuggernaut",
+        "ARAM_Flashy"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -1657,7 +1669,8 @@
       "detectedChampionId": "Aatrox",
       "detectedChampionName": "厄薩斯",
       "detectedChampionNameEn": "Aatrox",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1674,7 +1687,8 @@
       "detectedChampionId": "Jayce",
       "detectedChampionName": "杰西",
       "detectedChampionNameEn": "Jayce",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1691,7 +1705,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1708,7 +1723,8 @@
       "detectedChampionId": "Rammus",
       "detectedChampionName": "拉姆斯",
       "detectedChampionNameEn": "Rammus",
-      "detectedCategory": "坦克",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1725,7 +1741,8 @@
       "detectedChampionId": "Karthus",
       "detectedChampionName": "卡爾瑟斯",
       "detectedChampionNameEn": "Karthus",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1742,7 +1759,8 @@
       "detectedChampionId": "Fiora",
       "detectedChampionName": "菲歐拉",
       "detectedChampionNameEn": "Fiora",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1759,7 +1777,11 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_Quest_SteelYourHeart",
+        "ARAM_StackosaurusRex"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -1776,7 +1798,12 @@
       "detectedChampionId": "Fiora",
       "detectedChampionName": "菲歐拉",
       "detectedChampionNameEn": "Fiora",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_DualWield",
+        "ARAM_EtherealWeapon",
+        "ARAM_MysticPunch"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -1793,7 +1820,13 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "TheBoomAndTheBass",
+        "BurstingTeeth",
+        "Totentanz",
+        "Upgrade_DeathDance"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -1811,6 +1844,7 @@
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
       "detectedCategory": "AD",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1828,6 +1862,9 @@
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
       "detectedCategory": "AP",
+      "detectedAugmentIds": [
+        "BurstingTeeth"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -1844,7 +1881,8 @@
       "detectedChampionId": "Lillia",
       "detectedChampionName": "莉莉亞",
       "detectedChampionNameEn": "Lillia",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1861,8 +1899,11 @@
       "detectedChampionId": "Jayce",
       "detectedChampionName": "杰西",
       "detectedChampionNameEn": "Jayce",
-      "detectedCategory": "AD",
-      "isBuildCandidate": false
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "OneHitWonder"
+      ],
+      "isBuildCandidate": true
     },
     {
       "videoId": "LTRb443ettA",
@@ -1878,7 +1919,8 @@
       "detectedChampionId": "Trundle",
       "detectedChampionName": "特朗德",
       "detectedChampionNameEn": "Trundle",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1895,7 +1937,8 @@
       "detectedChampionId": "Hecarim",
       "detectedChampionName": "赫克林",
       "detectedChampionNameEn": "Hecarim",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1912,7 +1955,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1929,7 +1973,10 @@
       "detectedChampionId": "MissFortune",
       "detectedChampionName": "好運姐",
       "detectedChampionNameEn": "Miss Fortune",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_Archmage"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -1946,7 +1993,11 @@
       "detectedChampionId": "Draven",
       "detectedChampionName": "達瑞文",
       "detectedChampionNameEn": "Draven",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BEES",
+        "BouncingBees"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -1964,6 +2015,7 @@
       "detectedChampionName": "賽特",
       "detectedChampionNameEn": "Sett",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1980,7 +2032,8 @@
       "detectedChampionId": "Sett",
       "detectedChampionName": "賽特",
       "detectedChampionNameEn": "Sett",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -1997,7 +2050,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2014,7 +2068,10 @@
       "detectedChampionId": "Ekko",
       "detectedChampionName": "艾克",
       "detectedChampionNameEn": "Ekko",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_EtherealWeapon"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2031,7 +2088,8 @@
       "detectedChampionId": "Akshan",
       "detectedChampionName": "埃可尚",
       "detectedChampionNameEn": "Akshan",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2048,7 +2106,8 @@
       "detectedChampionId": "Veigar",
       "detectedChampionName": "維迦",
       "detectedChampionNameEn": "Veigar",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2065,7 +2124,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2082,8 +2142,11 @@
       "detectedChampionId": "Jhin",
       "detectedChampionName": "燼",
       "detectedChampionNameEn": "Jhin",
-      "detectedCategory": "AD",
-      "isBuildCandidate": false
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BurstingTeeth"
+      ],
+      "isBuildCandidate": true
     },
     {
       "videoId": "4IHAYmvScT0",
@@ -2099,7 +2162,8 @@
       "detectedChampionId": "Nautilus",
       "detectedChampionName": "納帝魯斯",
       "detectedChampionNameEn": "Nautilus",
-      "detectedCategory": "坦克",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2116,7 +2180,8 @@
       "detectedChampionId": "TwistedFate",
       "detectedChampionName": "逆命",
       "detectedChampionNameEn": "Twisted Fate",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2134,6 +2199,7 @@
       "detectedChampionName": "努努和威朗普",
       "detectedChampionNameEn": "Nunu & Willump",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2150,7 +2216,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2167,7 +2234,11 @@
       "detectedChampionId": "Jax",
       "detectedChampionName": "賈克斯",
       "detectedChampionNameEn": "Jax",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "WeaponOfDestiny",
+        "BurstingTeeth"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2184,7 +2255,10 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_Quest_SteelYourHeart"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -2201,7 +2275,11 @@
       "detectedChampionId": "Jax",
       "detectedChampionName": "賈克斯",
       "detectedChampionNameEn": "Jax",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "WeaponOfDestiny",
+        "BurstingTeeth"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2218,7 +2296,11 @@
       "detectedChampionId": "Ezreal",
       "detectedChampionName": "伊澤瑞爾",
       "detectedChampionNameEn": "Ezreal",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BEES",
+        "BouncingBees"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2236,6 +2318,10 @@
       "detectedChampionName": "達瑞斯",
       "detectedChampionNameEn": "Darius",
       "detectedCategory": "AP",
+      "detectedAugmentIds": [
+        "WeaponOfDestiny",
+        "ARAM_ClownCollege"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2252,7 +2338,8 @@
       "detectedChampionId": "Tryndamere",
       "detectedChampionName": "泰達米爾",
       "detectedChampionNameEn": "Tryndamere",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2269,7 +2356,8 @@
       "detectedChampionId": "Jax",
       "detectedChampionName": "賈克斯",
       "detectedChampionNameEn": "Jax",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2286,7 +2374,10 @@
       "detectedChampionId": "Graves",
       "detectedChampionName": "葛雷夫",
       "detectedChampionNameEn": "Graves",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_Archmage"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2304,7 +2395,10 @@
       "detectedChampionName": "伊澤瑞爾",
       "detectedChampionNameEn": "Ezreal",
       "detectedCategory": "AD",
-      "isBuildCandidate": false
+      "detectedAugmentIds": [
+        "ARAM_JeweledGauntlet"
+      ],
+      "isBuildCandidate": true
     },
     {
       "videoId": "jsJZbkrKDR4",
@@ -2320,8 +2414,11 @@
       "detectedChampionId": "Karthus",
       "detectedChampionName": "卡爾瑟斯",
       "detectedChampionNameEn": "Karthus",
-      "detectedCategory": "AP",
-      "isBuildCandidate": false
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_JeweledGauntlet"
+      ],
+      "isBuildCandidate": true
     },
     {
       "videoId": "4O7rEOrbFfk",
@@ -2337,7 +2434,11 @@
       "detectedChampionId": "Yasuo",
       "detectedChampionName": "犽宿",
       "detectedChampionNameEn": "Yasuo",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_CourageoftheColossus",
+        "ARAM_MysticPunch"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2355,6 +2456,7 @@
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2372,6 +2474,7 @@
       "detectedChampionName": "弗拉迪米爾",
       "detectedChampionNameEn": "Vladimir",
       "detectedCategory": "AP",
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2388,7 +2491,8 @@
       "detectedChampionId": "Nasus",
       "detectedChampionName": "納瑟斯",
       "detectedChampionNameEn": "Nasus",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2405,7 +2509,8 @@
       "detectedChampionId": "Azir",
       "detectedChampionName": "阿祈爾",
       "detectedChampionNameEn": "Azir",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2422,7 +2527,8 @@
       "detectedChampionId": "Varus",
       "detectedChampionName": "法洛士",
       "detectedChampionNameEn": "Varus",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2439,7 +2545,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2456,7 +2563,11 @@
       "detectedChampionId": "TahmKench",
       "detectedChampionName": "貪啃奇",
       "detectedChampionNameEn": "Tahm Kench",
-      "detectedCategory": "坦克",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_EtherealWeapon",
+        "TheBoomAndTheBass"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2473,7 +2584,13 @@
       "detectedChampionId": "Ezreal",
       "detectedChampionName": "伊澤瑞爾",
       "detectedChampionNameEn": "Ezreal",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_TapDancer",
+        "TheBoomAndTheBass",
+        "ARAM_ClownCollege",
+        "ARAM_DrawYourSword"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2491,6 +2608,7 @@
       "detectedChampionName": "伊澤瑞爾",
       "detectedChampionNameEn": "Ezreal",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2507,7 +2625,8 @@
       "detectedChampionId": "Varus",
       "detectedChampionName": "法洛士",
       "detectedChampionNameEn": "Varus",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2525,6 +2644,7 @@
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2541,7 +2661,8 @@
       "detectedChampionId": "TwistedFate",
       "detectedChampionName": "逆命",
       "detectedChampionNameEn": "Twisted Fate",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2558,7 +2679,8 @@
       "detectedChampionId": "Riven",
       "detectedChampionName": "雷玟",
       "detectedChampionNameEn": "Riven",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2575,7 +2697,11 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BurstingTeeth",
+        "ShrinkEngine"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -2592,7 +2718,10 @@
       "detectedChampionId": "AurelionSol",
       "detectedChampionName": "翱銳龍獸",
       "detectedChampionNameEn": "Aurelion Sol",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_StackosaurusRex"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2609,7 +2738,10 @@
       "detectedChampionId": "Ashe",
       "detectedChampionName": "艾希",
       "detectedChampionNameEn": "Ashe",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_Archmage"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2626,7 +2758,10 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_Archmage"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -2643,7 +2778,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2660,7 +2796,8 @@
       "detectedChampionId": "Jax",
       "detectedChampionName": "賈克斯",
       "detectedChampionNameEn": "Jax",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2677,7 +2814,8 @@
       "detectedChampionId": "Lucian",
       "detectedChampionName": "路西恩",
       "detectedChampionNameEn": "Lucian",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2694,7 +2832,8 @@
       "detectedChampionId": "Kalista",
       "detectedChampionName": "克黎思妲",
       "detectedChampionNameEn": "Kalista",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2711,7 +2850,8 @@
       "detectedChampionId": "Lucian",
       "detectedChampionName": "路西恩",
       "detectedChampionNameEn": "Lucian",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2728,7 +2868,8 @@
       "detectedChampionId": "Azir",
       "detectedChampionName": "阿祈爾",
       "detectedChampionNameEn": "Azir",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2745,7 +2886,10 @@
       "detectedChampionId": "Zilean",
       "detectedChampionName": "極靈",
       "detectedChampionNameEn": "Zilean",
-      "detectedCategory": "輔助",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ShrinkEngine"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2763,6 +2907,12 @@
       "detectedChampionName": "犽宿",
       "detectedChampionNameEn": "Yasuo",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [
+        "BEES",
+        "TheBoomAndTheBass",
+        "BouncingBees",
+        "ARAM_DrawYourSword"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2779,7 +2929,11 @@
       "detectedChampionId": "Draven",
       "detectedChampionName": "達瑞文",
       "detectedChampionNameEn": "Draven",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BEES",
+        "BouncingBees"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2796,7 +2950,11 @@
       "detectedChampionId": "Smolder",
       "detectedChampionName": "史矛德",
       "detectedChampionNameEn": "Smolder",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BurstingTeeth",
+        "ARAM_Multishot"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2813,7 +2971,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2830,7 +2989,8 @@
       "detectedChampionId": "Caitlyn",
       "detectedChampionName": "凱特琳",
       "detectedChampionNameEn": "Caitlyn",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -2847,7 +3007,8 @@
       "detectedChampionId": "Senna",
       "detectedChampionName": "姍娜",
       "detectedChampionNameEn": "Senna",
-      "detectedCategory": "輔助",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2864,7 +3025,8 @@
       "detectedChampionId": "Nasus",
       "detectedChampionName": "納瑟斯",
       "detectedChampionNameEn": "Nasus",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2881,7 +3043,8 @@
       "detectedChampionId": "Lucian",
       "detectedChampionName": "路西恩",
       "detectedChampionNameEn": "Lucian",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2899,6 +3062,7 @@
       "detectedChampionName": "辛吉德",
       "detectedChampionNameEn": "Singed",
       "detectedCategory": "AP",
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2915,7 +3079,8 @@
       "detectedChampionId": "Lucian",
       "detectedChampionName": "路西恩",
       "detectedChampionNameEn": "Lucian",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2932,7 +3097,8 @@
       "detectedChampionId": "DrMundo",
       "detectedChampionName": "蒙多醫生",
       "detectedChampionNameEn": "Dr. Mundo",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2949,7 +3115,8 @@
       "detectedChampionId": "Samira",
       "detectedChampionName": "煞蜜拉",
       "detectedChampionNameEn": "Samira",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -2966,7 +3133,10 @@
       "detectedChampionId": "Aatrox",
       "detectedChampionName": "厄薩斯",
       "detectedChampionNameEn": "Aatrox",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "OneHitWonder"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -2983,7 +3153,8 @@
       "detectedChampionId": "Ezreal",
       "detectedChampionName": "伊澤瑞爾",
       "detectedChampionNameEn": "Ezreal",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3000,7 +3171,11 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "SurgeField",
+        "TakeemDownDownDown"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -3018,6 +3193,7 @@
       "detectedChampionName": "趙信",
       "detectedChampionNameEn": "Xin Zhao",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3034,7 +3210,8 @@
       "detectedChampionId": "Twitch",
       "detectedChampionName": "圖奇",
       "detectedChampionNameEn": "Twitch",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3051,7 +3228,10 @@
       "detectedChampionId": "Yunara",
       "detectedChampionName": "尤娜拉",
       "detectedChampionNameEn": "Yunara",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_TapDancer"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3068,7 +3248,8 @@
       "detectedChampionId": "Skarner",
       "detectedChampionName": "史加納",
       "detectedChampionNameEn": "Skarner",
-      "detectedCategory": "坦克",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3085,7 +3266,10 @@
       "detectedChampionId": "Samira",
       "detectedChampionName": "煞蜜拉",
       "detectedChampionNameEn": "Samira",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_BladeWaltz"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3103,6 +3287,9 @@
       "detectedChampionName": "汎",
       "detectedChampionNameEn": "Vayne",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [
+        "TickleMonster"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3119,7 +3306,12 @@
       "detectedChampionId": "Samira",
       "detectedChampionName": "煞蜜拉",
       "detectedChampionNameEn": "Samira",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_FeyMagic",
+        "ARAM_DrawYourSword",
+        "GoH_PentakillAug_Q"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3137,6 +3329,7 @@
       "detectedChampionName": "拉姆斯",
       "detectedChampionNameEn": "Rammus",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3153,7 +3346,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3170,7 +3364,11 @@
       "detectedChampionId": "Skarner",
       "detectedChampionName": "史加納",
       "detectedChampionNameEn": "Skarner",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "TheBoomAndTheBass",
+        "Quest_UltraHydra"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3188,6 +3386,9 @@
       "detectedChampionName": "菲歐拉",
       "detectedChampionNameEn": "Fiora",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [
+        "ArmoredImpact"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3205,6 +3406,9 @@
       "detectedChampionName": "菲歐拉",
       "detectedChampionNameEn": "Fiora",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [
+        "ArmoredImpact"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3221,7 +3425,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3238,7 +3443,10 @@
       "detectedChampionId": "Fiora",
       "detectedChampionName": "菲歐拉",
       "detectedChampionNameEn": "Fiora",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_MysticPunch"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3255,7 +3463,8 @@
       "detectedChampionId": "MasterYi",
       "detectedChampionName": "易大師",
       "detectedChampionNameEn": "Master Yi",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3273,6 +3482,7 @@
       "detectedChampionName": "瑟雷西",
       "detectedChampionNameEn": "Thresh",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3290,6 +3500,7 @@
       "detectedChampionName": "雷尼克頓",
       "detectedChampionNameEn": "Renekton",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3306,7 +3517,8 @@
       "detectedChampionId": "Samira",
       "detectedChampionName": "煞蜜拉",
       "detectedChampionNameEn": "Samira",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3323,7 +3535,11 @@
       "detectedChampionId": "Jinx",
       "detectedChampionName": "吉茵珂絲",
       "detectedChampionNameEn": "Jinx",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "WeaponOfDestiny",
+        "ARAM_TapDancer"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3340,7 +3556,11 @@
       "detectedChampionId": "Corki",
       "detectedChampionName": "庫奇",
       "detectedChampionNameEn": "Corki",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_JeweledGauntlet",
+        "BigShot"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3357,7 +3577,8 @@
       "detectedChampionId": "Akshan",
       "detectedChampionName": "埃可尚",
       "detectedChampionNameEn": "Akshan",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3375,6 +3596,9 @@
       "detectedChampionName": "弗力貝爾",
       "detectedChampionNameEn": "Volibear",
       "detectedCategory": "AP",
+      "detectedAugmentIds": [
+        "ChainLightning"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3392,6 +3616,7 @@
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3409,6 +3634,10 @@
       "detectedChampionName": "納瑟斯",
       "detectedChampionNameEn": "Nasus",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [
+        "BEES",
+        "BouncingBees"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3425,7 +3654,8 @@
       "detectedChampionId": "Fizz",
       "detectedChampionName": "飛斯",
       "detectedChampionNameEn": "Fizz",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3442,7 +3672,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3459,7 +3690,11 @@
       "detectedChampionId": "Jayce",
       "detectedChampionName": "杰西",
       "detectedChampionNameEn": "Jayce",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "OneHitWonder",
+        "InfiniteRecursion"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3476,7 +3711,10 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_UltimateRevolution"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -3493,7 +3731,11 @@
       "detectedChampionId": "Smolder",
       "detectedChampionName": "史矛德",
       "detectedChampionNameEn": "Smolder",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_JeweledGauntlet",
+        "OneHitWonder"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3510,7 +3752,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3527,7 +3770,10 @@
       "detectedChampionId": "Illaoi",
       "detectedChampionName": "伊羅旖",
       "detectedChampionNameEn": "Illaoi",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "GetJinxed"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3544,7 +3790,8 @@
       "detectedChampionId": "Belveth",
       "detectedChampionName": "貝爾薇斯",
       "detectedChampionNameEn": "Bel'Veth",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3561,7 +3808,11 @@
       "detectedChampionId": "Akshan",
       "detectedChampionName": "埃可尚",
       "detectedChampionNameEn": "Akshan",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BigShot",
+        "JeweledBracelet"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3579,6 +3830,9 @@
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [
+        "BurstingTeeth"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -3596,6 +3850,11 @@
       "detectedChampionName": "克黎思妲",
       "detectedChampionNameEn": "Kalista",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [
+        "BEES",
+        "ThirdTimesTheHarm",
+        "ARAM_SpinToWin"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3612,7 +3871,12 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BEES",
+        "OneHitWonder",
+        "BouncingBees"
+      ],
       "isBuildCandidate": false
     },
     {
@@ -3629,7 +3893,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3646,7 +3911,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3663,7 +3929,10 @@
       "detectedChampionId": "Hecarim",
       "detectedChampionName": "赫克林",
       "detectedChampionNameEn": "Hecarim",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "TakeemDownDownDown"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3681,6 +3950,7 @@
       "detectedChampionName": "燼",
       "detectedChampionNameEn": "Jhin",
       "detectedCategory": "AD",
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3697,7 +3967,13 @@
       "detectedChampionId": "Fizz",
       "detectedChampionName": "飛斯",
       "detectedChampionNameEn": "Fizz",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "ARAM_EtherealWeapon",
+        "BurstingTeeth",
+        "ARAM_Quest_VoidImmolation",
+        "SquishySlappyGrab"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3714,7 +3990,8 @@
       "detectedChampionId": null,
       "detectedChampionName": null,
       "detectedChampionNameEn": null,
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": false
     },
     {
@@ -3731,7 +4008,8 @@
       "detectedChampionId": "Lucian",
       "detectedChampionName": "路西恩",
       "detectedChampionNameEn": "Lucian",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3749,6 +4027,11 @@
       "detectedChampionName": "賈克斯",
       "detectedChampionNameEn": "Jax",
       "detectedCategory": "坦克",
+      "detectedAugmentIds": [
+        "BEES",
+        "WeaponOfDestiny",
+        "ArmoredImpact"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3765,7 +4048,8 @@
       "detectedChampionId": "Locke",
       "detectedChampionName": "洛克",
       "detectedChampionNameEn": "Locke",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     },
     {
@@ -3782,7 +4066,13 @@
       "detectedChampionId": "Hecarim",
       "detectedChampionName": "赫克林",
       "detectedChampionNameEn": "Hecarim",
-      "detectedCategory": "AD",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "TheBoomAndTheBass",
+        "ARAM_InfernoTriggered",
+        "TakeemDownDownDown",
+        "GetJinxed"
+      ],
       "isBuildCandidate": true
     },
     {
@@ -3799,7 +4089,8 @@
       "detectedChampionId": "Zeri",
       "detectedChampionName": "婕莉",
       "detectedChampionNameEn": "Zeri",
-      "detectedCategory": "AP",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
       "isBuildCandidate": true
     }
   ],

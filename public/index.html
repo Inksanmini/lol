@@ -86,6 +86,10 @@
           <button id="tab-mode-builds" class="subnav-tab active" type="button">
             <span>英雄分析與出裝 (Build)</span>
           </button>
+          <button id="tab-mode-augments" class="subnav-tab" type="button">
+            <span>海克斯強化查英雄 (Augments)</span>
+            <span id="badge-augments-count" class="subnav-badge">0</span>
+          </button>
           <button id="tab-mode-tierlist" class="subnav-tab" type="button">
             <span>套路排行總覽 (Tier List)</span>
             <span id="badge-builds-count" class="subnav-badge">0</span>
@@ -185,6 +189,34 @@
     <!-- Right Column B: OP.GG Tier List & AD/AP/坦克/輔助 Build Table -->
     <section id="tierlist-stage" class="opgg-main-stage hidden" aria-label="OP.GG 套路排行總覽表"></section>
   </main>
+
+  <!-- Augment-to-Champion Recommendation View (海克斯強化推薦 → 推薦英雄) -->
+  <section id="view-augments" class="feed-view hidden" aria-label="海克斯強化推薦對應英雄一覽">
+    <div class="feed-header-bar">
+      <div>
+        <h2>海克斯強化推薦 → 推薦英雄一覽（僅顯示已核實／影片明確提及組合）</h2>
+        <p style="margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--text-secondary);">
+          選角或局內彈出 3 選 1 海克斯強化時，直接搜尋強化名稱即可反查最契合的已驗證英雄與原片，絕不混入推測錯裝。
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <input
+          id="aug-view-search"
+          class="input-control"
+          type="text"
+          placeholder="搜尋海克斯名稱或英雄（例：蜜蜂、大法師、幻影武器、貪啃奇）..."
+          style="width: 300px;"
+        />
+        <div id="aug-rarity-pills" class="tier-filter-pills">
+          <button type="button" class="tier-pill-btn active" data-aug-rarity="ALL">全部</button>
+          <button type="button" class="tier-pill-btn" data-aug-rarity="prismatic">稜鏡</button>
+          <button type="button" class="tier-pill-btn" data-aug-rarity="gold">黃金</button>
+          <button type="button" class="tier-pill-btn" data-aug-rarity="silver">白銀</button>
+        </div>
+      </div>
+    </div>
+    <div id="augments-dir-grid" class="aug-dir-grid"></div>
+  </section>
 
   <!-- Secondary View: Live Synced YouTuber / Shorts / Reels Feed -->
   <section id="view-feed" class="feed-view hidden" aria-label="追蹤頻道最新海克斯大亂鬥影片動態">
