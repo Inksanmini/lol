@@ -35,6 +35,12 @@ async function main() {
       channelFeed: [],
       lastGlobalSyncAt: null
     };
+  } else {
+    for (const seedCh of INITIAL_CHANNELS) {
+      if (!db.channels.some((c) => c.id === seedCh.id)) {
+        db.channels.push(JSON.parse(JSON.stringify(seedCh)));
+      }
+    }
   }
 
   const summary = await syncAllChannels(db, gamedata);

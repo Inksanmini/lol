@@ -57,6 +57,10 @@
 
       <div class="topbar-actions">
         <span id="sync-status-label" class="sync-status-text">自動同步就緒</span>
+        <button id="btn-lcu-link" class="btn btn-sm btn-lcu" type="button" title="自動連動你的 LoL 客戶端選角房與 ARAM 備戰席">
+          <span class="lcu-dot"></span>
+          <span id="lcu-btn-label">連結 LoL</span>
+        </button>
         <button id="btn-sync-now" class="btn btn-subtle btn-sm" type="button" title="立即從追蹤頻道抓取最新影片與套路">
           <svg id="icon-sync" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -67,7 +71,7 @@
           <span>同步更新</span>
         </button>
         <button id="btn-open-channels" class="btn btn-sm" type="button">
-          <span>追蹤頻道 (<span id="channels-count">3</span>)</span>
+          <span>追蹤頻道 (<span id="channels-count">10</span>)</span>
         </button>
         <button id="btn-open-import" class="btn btn-primary btn-sm" type="button">
           <span>+ 貼連結匯入出裝</span>
@@ -102,6 +106,9 @@
   <section id="allocation-overview" class="allocation-wrap" aria-label="AD AP 坦克 輔助 流派分配概覽">
     <div id="allocation-cards" class="allocation-grid"></div>
   </section>
+
+  <!-- Live LoL Client ARAM Champ Select & Bench Quick-Switch Bar -->
+  <section id="lcu-bench-bar" class="lcu-bench-wrap hidden" aria-label="LoL 選角房與備戰席英雄快速切換"></section>
 
   <!-- Main OP.GG Two-Column Dashboard (Left 173 Bilingual Champion Picker + Right Stage) -->
   <main id="view-dashboard" class="opgg-workspace">
@@ -332,6 +339,34 @@
       </div>
       <div class="modal-footer">
         <button id="btn-done-channels" class="btn" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: LoL Client (LCU) Auto-Link Setup Modal -->
+  <div id="modal-lcu" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-lcu-title">
+    <div class="modal-dialog" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 id="modal-lcu-title">自動連動 LoL 客戶端選角房（ARAM 選角秒跳轉）</h3>
+        <button id="btn-close-lcu" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="lcu-modal-status" class="lcu-status-banner">尚未偵測到本地 LoL 橋接器（http://127.0.0.1:29999）</div>
+        <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6;">
+          由於瀏覽器安全限制，網頁無法直接讀取你電腦上的 LoL Client。只要啟動一個 <b>100% 唯讀官方 LCU API</b> 的本機輕量橋接檔，進入 ARAM 選角房或換英雄時，本網站就會<b>自動跳去你抽中的英雄</b>，並同步顯示<b>隊友備戰席（Bench）英雄</b>一鍵查裝！
+        </p>
+        <div class="lcu-steps-box">
+          <div><b>步驟 1：</b>下載本專案的 <a href="https://raw.githubusercontent.com/Inksanmini/lol/main/tools/lcu-bridge.js" target="_blank" rel="noopener noreferrer">tools/lcu-bridge.js</a>（需安裝 <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer">Node.js</a>）或直接下載 <a href="https://github.com/Inksanmini/lol/tree/main/tools" target="_blank" rel="noopener noreferrer">tools/ 啟動檔</a>。</div>
+          <div><b>步驟 2：</b>在電腦打開終端機執行：<code>node lcu-bridge.js</code>（Windows 可雙擊 <code>啟動LoL自動連動.bat</code>）。</div>
+          <div><b>步驟 3：</b>點擊下方「開始自動連動」，進 ARAM 選角房即自動同步！</div>
+        </div>
+        <p style="margin: 0; font-size: 0.76rem; color: var(--text-muted);">
+          資安說明：橋接器只監聽本機 <code>127.0.0.1:29999</code>，僅唯讀選角英雄 ID，不修改遊戲檔案、不注入記憶體，完全安全。
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-lcu-stop" class="btn btn-subtle hidden" type="button">中斷連動</button>
+        <button id="btn-lcu-connect" class="btn btn-primary" type="button">開始自動連動</button>
       </div>
     </div>
   </div>

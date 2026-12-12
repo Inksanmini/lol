@@ -66,7 +66,15 @@ function loadOrInitDb() {
     try {
       const parsed = JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
       if (parsed && Array.isArray(parsed.builds) && Array.isArray(parsed.channels)) {
-        exportStaticBootstrap(parsed);
+        let added = false;
+        for (const seedCh of INITIAL_CHANNELS) {
+          if (!parsed.channels.some((c) => c.id === seedCh.id)) {
+            parsed.channels.push(JSON.parse(JSON.stringify(seedCh)));
+            added = true;
+          }
+        }
+        if (added) saveDb(parsed);
+        else exportStaticBootstrap(parsed);
         return parsed;
       }
     } catch (err) {

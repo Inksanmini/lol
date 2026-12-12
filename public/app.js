@@ -117,6 +117,7 @@
     seasonPatch: "26.24",
     champions: [],
     champMap: new Map(),
+    champKeyMap: new Map(),
     items: {},
     augments: [],
     augMap: new Map(),
@@ -124,6 +125,16 @@
     channels: [],
     channelFeed: [],
     lastGlobalSyncAt: null,
+
+    lcu: {
+      enabled: false,
+      connected: false,
+      inChampSelect: false,
+      lastChampId: null,
+      benchChampIds: [],
+      phase: "Offline",
+      timer: null
+    },
 
     activeView: "builds", // 'builds' | 'tierlist' | 'feed'
     roleFilter: "ALL", // 'ALL' | 'AD' | 'AP' | '坦克' | '輔助'
@@ -159,6 +170,9 @@
     badgeFeedCount: document.getElementById("badge-feed-count"),
 
     syncStatusLabel: document.getElementById("sync-status-label"),
+    btnLcuLink: document.getElementById("btn-lcu-link"),
+    lcuBtnLabel: document.getElementById("lcu-btn-label"),
+    lcuBenchBar: document.getElementById("lcu-bench-bar"),
     btnSyncNow: document.getElementById("btn-sync-now"),
     iconSync: document.getElementById("icon-sync"),
     btnOpenChannels: document.getElementById("btn-open-channels"),
@@ -213,6 +227,12 @@
     newChannelInput: document.getElementById("new-channel-input"),
     btnAddChannel: document.getElementById("btn-add-channel"),
     channelsList: document.getElementById("channels-list"),
+
+    modalLcu: document.getElementById("modal-lcu"),
+    btnCloseLcu: document.getElementById("btn-close-lcu"),
+    lcuModalStatus: document.getElementById("lcu-modal-status"),
+    btnLcuConnect: document.getElementById("btn-lcu-connect"),
+    btnLcuStop: document.getElementById("btn-lcu-stop"),
 
     toast: document.getElementById("toast")
   };
@@ -340,47 +360,9 @@
     return state.builds.filter((b) => b.championId === champId);
   }
 
-  // Generate fallback OP.GG builds for any of the 173 champions without video builds yet
+  // Only return real video/imported builds — never mix in unverified template builds
   function getEffectiveBuildsForChampion(champ) {
-    const saved = getSavedBuildsForChampion(champ.id);
-    if (saved.length > 0) return saved;
-
-    const cats = champ.baseCategories && champ.baseCategories.length > 0 ? champ.baseCategories : [champ.primaryCategory || "AP"];
-    return cats.map((cat) => {
-      const tpl = FALLBACK_CATEGORY_TEMPLATES[cat] || FALLBACK_CATEGORY_TEMPLATES.AP;
-      return {
-        id: `tpl-${champ.id.toLowerCase()}-${cat}`,
-        championId: champ.id,
-        category: cat,
-        tier: tpl.tier,
-        isTemplate: true,
-        title: `${champ.name} (${champ.nameEn})・${tpl.titleSuffix}`,
-        archetype: tpl.archetype,
-        patch: state.seasonPatch,
-        summoners: tpl.summoners,
-        skillPriority: tpl.skillPriority,
-        tags: [`${cat}定位`, "海克斯通用套路", "歡迎匯入影片"],
-        source: {
-          platform: "YouTube 搜尋",
-          creator: "海克斯圖鑑預設配置",
-          creatorUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${cat} 出裝`)}`,
-          videoUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} 套路`)}`,
-          videoId: "",
-          videoTitle: `在 YouTube 搜尋更多「${champ.name} / ${champ.nameEn}」海克斯大亂鬥邪道影片`,
-          thumbnail: champ.splash,
-          publishedAt: state.seasonPatch
-        },
-        items: {
-          starter: tpl.starter,
-          boots: tpl.boots,
-          core: tpl.core,
-          situational: tpl.situational
-        },
-        augments: tpl.augments,
-        mechanics: `系統根據 ${champ.name}（${champ.nameEn}）的【${cat}】技能組分配的海克斯大亂鬥基礎推薦配置。若你在 YouTube / Shorts / IG Reels 看到更邪道的實戰套路，點擊右上角「+ 貼連結匯入出裝」即可一鍵覆蓋收錄！`,
-        skillOrder: `主 ${tpl.skillPriority[0]} 副 ${tpl.skillPriority[1]}，有 R 點 R`
-      };
-    });
+    return getSavedBuildsForChampion(champ.id);
   }
 
   function getChampionCategories(champ) {
@@ -447,6 +429,7 @@
     if (data.champions) {
       state.champions = data.champions;
       state.champMap = new Map(data.champions.map((c) => [c.id, c]));
+      state.champKeyMap = new Map(data.champions.map((c) => [String(c.key), c]));
     }
     if (data.items) state.items = data.items;
     if (data.augments) {
@@ -615,13 +598,13 @@
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 ? "has-video" : ""} ${isSelected ? "selected" : ""}"
+            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
-            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${escapeHtml(getChampionCategories(c).join(" · "))}）"
+            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
-              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : ""}
+              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
               ${bestTier ? `<span class="champ-corner-tier corner-${bestTier}">${bestTier}</span>` : ""}
             </div>
             <span class="champ-cn">${escapeHtml(c.name)}</span>
@@ -736,12 +719,71 @@
     if (!champ) return;
 
     const effBuilds = getEffectiveBuildsForChampion(champ);
+    const champCats = getChampionCategories(champ);
+
+    if (effBuilds.length === 0) {
+      state.selectedBuildId = null;
+      const resolvedSplash = resolveImgSrc(champ.splash);
+      const rawSplash = normalizeRawImgUrl(champ.splash);
+      const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${champ.nameEn} 套路`)}`;
+
+      els.buildStage.innerHTML = `
+        <div class="opgg-header-card">
+          <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
+          <div class="opgg-header-overlay"></div>
+          <div class="opgg-header-body">
+            <div class="opgg-header-top">
+              <div class="opgg-champ-profile">
+                <div class="opgg-portrait-box">
+                  ${renderImg(champ.avatar, `${champ.name} ${champ.nameEn}`, 'width="64" height="64"')}
+                  <span class="opgg-portrait-tier opgg-tier-NONE">未有記錄</span>
+                </div>
+                <div class="opgg-title-block">
+                  <h2>
+                    <span>${escapeHtml(champ.name)}</span>
+                    <span class="opgg-en-name">${escapeHtml(champ.nameEn || champ.id)}</span>
+                  </h2>
+                  <div class="opgg-subtitle-row">
+                    <span class="opgg-epithet">${escapeHtml(champ.title)} · ${escapeHtml(champ.titleEn || "")}</span>
+                    ${champCats.map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部已有記錄套路</button>
+                <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
+                  + 匯入 ${escapeHtml(champ.name)} 新影片套路
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-record-card">
+          <span class="no-record-badge">未有記錄 · No Video Build Yet</span>
+          <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有 YouTuber / Reels 實戰出裝記錄</h3>
+          <p>
+            為免混入無實戰根據的預設推薦出裝，本網站只會顯示真實來自追蹤頻道影片或社群匯入的套路。你可以直接去 YouTube 搜尋最新實戰影片，或者貼上連結一鍵收錄！
+          </p>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem;">
+            <a class="btn btn-sm" href="${escapeHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer">
+              去 YouTube 搜尋「${escapeHtml(champ.name)} 海克斯大亂鬥」↗
+            </a>
+            <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
+              + 貼上影片連結新增 ${escapeHtml(champ.name)} 套路
+            </button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     let activeBuild = effBuilds.find((b) => b.id === state.selectedBuildId) || effBuilds[0];
     if (activeBuild && state.selectedBuildId !== activeBuild.id) {
       state.selectedBuildId = activeBuild.id;
     }
 
-    const champCats = getChampionCategories(champ);
     const tier = activeBuild.tier || "T1";
     const cat = activeBuild.category || champ.primaryCategory || "AP";
 
@@ -2176,6 +2218,31 @@
       renderDraftSelectedAugments();
     });
 
+    // LoL Client (LCU) Auto-Link Events
+    if (els.btnLcuLink) {
+      els.btnLcuLink.addEventListener("click", () => {
+        updateLcuUi();
+        els.modalLcu.classList.remove("hidden");
+        if (!state.lcu.enabled) pollLcuBridge(true);
+      });
+    }
+    if (els.btnCloseLcu) {
+      els.btnCloseLcu.addEventListener("click", () => els.modalLcu.classList.add("hidden"));
+    }
+    if (els.btnLcuConnect) {
+      els.btnLcuConnect.addEventListener("click", startLcuLink);
+    }
+    if (els.btnLcuStop) {
+      els.btnLcuStop.addEventListener("click", stopLcuLink);
+    }
+    if (els.lcuBenchBar) {
+      els.lcuBenchBar.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-lcu-champ]");
+        if (!chip) return;
+        selectChampion(chip.getAttribute("data-lcu-champ"));
+      });
+    }
+
     // Keyboard shortcuts: '/' focuses global bilingual search, Escape closes modals/dropdown
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
@@ -2185,8 +2252,149 @@
         els.globalSearchDropdown.classList.add("hidden");
         els.modalImport.classList.add("hidden");
         els.modalChannels.classList.add("hidden");
+        if (els.modalLcu) els.modalLcu.classList.add("hidden");
       }
     });
+  }
+
+  /* ==========================================================================
+     LoL Client (LCU) Local Bridge Auto-Link & ARAM Bench Quick-Switch
+     ========================================================================== */
+
+  function updateLcuUi() {
+    if (!els.btnLcuLink) return;
+    const isLive = state.lcu.enabled && state.lcu.connected;
+    els.btnLcuLink.classList.toggle("lcu-connected", isLive);
+
+    if (isLive && state.lcu.inChampSelect && state.lcu.lastChampId) {
+      const ch = state.champMap.get(state.lcu.lastChampId);
+      els.lcuBtnLabel.textContent = ch ? `選角中: ${ch.name}` : "已連動 LoL";
+    } else if (isLive) {
+      els.lcuBtnLabel.textContent = "已連動 LoL";
+    } else if (state.lcu.enabled) {
+      els.lcuBtnLabel.textContent = "等待 LoL...";
+    } else {
+      els.lcuBtnLabel.textContent = "連結 LoL";
+    }
+
+    if (els.lcuModalStatus) {
+      els.lcuModalStatus.classList.toggle("connected", isLive);
+      if (isLive) {
+        els.lcuModalStatus.textContent = `已連線至本地 LoL Client（目前狀態：${state.lcu.phase}）`;
+      } else if (state.lcu.enabled) {
+        els.lcuModalStatus.textContent = "自動連動已開啟，正在等待本地橋接器（http://127.0.0.1:29999）與 LoL Client...";
+      } else {
+        els.lcuModalStatus.textContent = "尚未偵測到本地 LoL 橋接器（http://127.0.0.1:29999）";
+      }
+    }
+    if (els.btnLcuStop) {
+      els.btnLcuStop.classList.toggle("hidden", !state.lcu.enabled);
+    }
+    renderLcuBenchBar();
+  }
+
+  function renderLcuBenchBar() {
+    if (!els.lcuBenchBar) return;
+    if (!state.lcu.enabled || !state.lcu.inChampSelect) {
+      els.lcuBenchBar.classList.add("hidden");
+      return;
+    }
+
+    const myChamp = state.lcu.lastChampId ? state.champMap.get(state.lcu.lastChampId) : null;
+    const benchChamps = (state.lcu.benchChampIds || [])
+      .map((cid) => state.champMap.get(cid))
+      .filter(Boolean);
+
+    const chips = [];
+    if (myChamp) {
+      const cnt = getSavedBuildsForChampion(myChamp.id).length;
+      chips.push(`
+        <button type="button" class="lcu-bench-chip ${state.selectedChampionId === myChamp.id ? "active" : ""}" data-lcu-champ="${escapeHtml(myChamp.id)}">
+          ${renderImg(myChamp.avatar, myChamp.name, 'width="24" height="24"')}
+          <span>我方選角：${escapeHtml(myChamp.name)} (${cnt > 0 ? `${cnt}套` : "未有記錄"})</span>
+        </button>
+      `);
+    }
+    for (const bc of benchChamps) {
+      const cnt = getSavedBuildsForChampion(bc.id).length;
+      chips.push(`
+        <button type="button" class="lcu-bench-chip ${state.selectedChampionId === bc.id ? "active" : ""}" data-lcu-champ="${escapeHtml(bc.id)}">
+          ${renderImg(bc.avatar, bc.name, 'width="24" height="24"')}
+          <span>備戰席：${escapeHtml(bc.name)} (${cnt > 0 ? `${cnt}套` : "未有記錄"})</span>
+        </button>
+      `);
+    }
+
+    if (chips.length === 0) {
+      els.lcuBenchBar.classList.add("hidden");
+      return;
+    }
+
+    els.lcuBenchBar.innerHTML = `
+      <div class="lcu-bench-inner">
+        <span class="lcu-bench-label">● LoL 選角房即時同步</span>
+        ${chips.join("")}
+      </div>
+    `;
+    els.lcuBenchBar.classList.remove("hidden");
+  }
+
+  async function pollLcuBridge(oneShot = false) {
+    try {
+      const res = await fetch("http://127.0.0.1:29999/current-champion", { cache: "no-store" });
+      if (!res.ok) throw new Error("Bridge offline");
+      const data = await res.json();
+      state.lcu.connected = Boolean(data.connected);
+      state.lcu.inChampSelect = Boolean(data.inChampSelect);
+      state.lcu.phase = data.phase || "Lobby";
+
+      const benchIds = (data.benchChampionKeys || [])
+        .map((k) => state.champKeyMap.get(String(k))?.id)
+        .filter(Boolean);
+      state.lcu.benchChampIds = benchIds;
+
+      const myChamp = data.championKey ? state.champKeyMap.get(String(data.championKey)) : null;
+      if (myChamp && myChamp.id !== state.lcu.lastChampId) {
+        state.lcu.lastChampId = myChamp.id;
+        if (state.lcu.enabled) {
+          selectChampion(myChamp.id);
+          const cnt = getSavedBuildsForChampion(myChamp.id).length;
+          showToast(`LoL 選角同步：已自動切換至 ${myChamp.name} (${myChamp.nameEn})${cnt === 0 ? "（未有記錄）" : ""}`);
+        }
+      } else if (!myChamp) {
+        state.lcu.lastChampId = null;
+      }
+    } catch (_) {
+      state.lcu.connected = false;
+      state.lcu.inChampSelect = false;
+      state.lcu.phase = "Offline";
+      if (!oneShot && !state.lcu.enabled) return;
+    }
+    updateLcuUi();
+  }
+
+  function startLcuLink() {
+    state.lcu.enabled = true;
+    localStorage.setItem("HEXTECH_LCU_AUTO_LINK", "1");
+    if (state.lcu.timer) clearInterval(state.lcu.timer);
+    pollLcuBridge(false);
+    state.lcu.timer = setInterval(() => pollLcuBridge(false), 2000);
+    els.modalLcu.classList.add("hidden");
+    showToast("已開啟 LoL 選角房自動連動（每 2 秒偵測一次選角與備戰席）");
+  }
+
+  function stopLcuLink() {
+    state.lcu.enabled = false;
+    state.lcu.connected = false;
+    state.lcu.inChampSelect = false;
+    localStorage.removeItem("HEXTECH_LCU_AUTO_LINK");
+    if (state.lcu.timer) {
+      clearInterval(state.lcu.timer);
+      state.lcu.timer = null;
+    }
+    updateLcuUi();
+    els.modalLcu.classList.add("hidden");
+    showToast("已中斷 LoL 客戶端自動連動");
   }
 
   async function init() {
@@ -2218,6 +2426,13 @@
       } catch (err) {
         showToast(`資料載入失敗：${err.message}`);
       }
+    }
+
+    // Auto-resume LoL Client link-up if user enabled it previously
+    if (localStorage.getItem("HEXTECH_LCU_AUTO_LINK") === "1") {
+      state.lcu.enabled = true;
+      pollLcuBridge(false);
+      state.lcu.timer = setInterval(() => pollLcuBridge(false), 2000);
     }
 
     // Update relative sync label locally every minute without unnecessary network polling

@@ -236,7 +236,7 @@ const ARCHETYPE_PRESETS = {
 function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
   const stripCreator = (s) => {
     let t = s || "";
-    t = t.replace(/寧靜的小貓咪|蟲蟲小祥|好狠的綠光|好狠的绿光/g, " ");
+    t = t.replace(/寧靜的小貓咪|蟲蟲小祥|好狠的綠光|好狠的绿光|不專業褪色者-阿青|不專業褪色者|大亂鬥錄像廳|大乱斗录像厅|海鬥爽局錄像|海斗爽局录像|亂鬥博士|乱斗博士|不死斬劍聖|不死斩剑圣|不死斩海斗|不死斬海鬥|Body Those Fools|Hextech Lab/gi, " ");
     if (creatorName) t = t.split(creatorName).join(" ");
     return t;
   };
@@ -246,22 +246,31 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
   const normText = toTraditionalApprox(combinedRaw);
   const normTitle = toTraditionalApprox(cleanedTitle);
 
+  const matchKeyword = (haystack, kw) => {
+    if (!haystack || !kw) return false;
+    // Use word-boundary matching for pure ASCII/English tokens to prevent 'Vi' matching 'video', 'Mel' matching 'melt', etc.
+    if (/^[a-zA-Z0-9\s.'-]+$/.test(kw)) {
+      const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-zA-Z0-9])${escaped}([^a-zA-Z0-9]|$)`, "i").test(haystack);
+    }
+    return haystack.toLowerCase().includes(kw.toLowerCase());
+  };
+
   // 1. Detect Champion (prioritize matches in title over description, supports Chinese + English)
   const matchedChamps = [];
   for (const c of gamedata.champions) {
-    const candidates = [c.name, c.nameEn, ...(c.aliases || [])].filter(Boolean);
+    const candidates = [c.name, c.nameEn, c.id, ...(c.aliases || [])].filter(Boolean);
     let bestScore = 0;
     for (const kw of candidates) {
       const normKw = toTraditionalApprox(kw);
       if (normKw.length === 1) {
-        const titleIdx = normTitle.indexOf(normKw);
-        if (titleIdx !== -1) {
+        if (normTitle.indexOf(normKw) !== -1) {
           bestScore = Math.max(bestScore, 90);
         }
       } else {
-        if (normTitle.toLowerCase().includes(normKw.toLowerCase()) || (cleanedTitle || "").toLowerCase().includes(c.id.toLowerCase())) {
+        if (matchKeyword(normTitle, normKw) || matchKeyword(cleanedTitle, kw)) {
           bestScore = Math.max(bestScore, 100 + normKw.length);
-        } else if (normText.toLowerCase().includes(normKw.toLowerCase())) {
+        } else if (matchKeyword(normText, normKw) || matchKeyword(combinedRaw, kw)) {
           bestScore = Math.max(bestScore, 40 + normKw.length);
         }
       }
@@ -369,7 +378,7 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     if (!finalAugIds.includes(fallbackAug)) finalAugIds.push(fallbackAug);
   }
 
-  const hasBuildKeywords = /(套路|出裝|玩法|流|實戰|實測|邪道|黑科技|AP|AD|電刀|破盾|心鋼|一口吞|秒殺|無敵|一打五|傷害|毀了)/i.test(normTitle);
+  const hasBuildKeywords = /(套路|出裝|玩法|流|實戰|實測|邪道|黑科技|爽局|海鬥|海斗|AP|AD|電刀|破盾|心鋼|一口吞|秒殺|暴殺|爆殺|無敵|一打五|傷害|毀了|Mayhem|Augment|Build|Infinite|Haste|Crit|Oneshot|Spam|Range|Tank|Exodia)/i.test(normTitle);
   const isBuildCandidate = Boolean(detectedChamp && (hasBuildKeywords || detectedItemIds.length >= 1 || detectedAugIds.length >= 1));
 
   return {
@@ -568,10 +577,10 @@ async function syncAllChannels(db, gamedata) {
       ch.lastStatus = "ok";
       ch.videoCount = entries.length;
 
-      for (const entry of entries.slice(0, 12)) {
+      for (const entry of entries.slice(0, 15)) {
         const parsed = extractBuildFromText(entry.title, entry.description, gamedata, ch.name);
         const isHextechAramRelated =
-          /(海克斯|大亂鬥|大乱斗|隨機單中|大混戰|海鬥|海斗|ARAM|套路|英雄聯盟|LOL)/i.test(
+          /(海克斯|大亂鬥|大乱斗|隨機單中|大混戰|海鬥|海斗|ARAM|Mayhem|套路|爽局|英雄聯盟|LOL|Augment)/i.test(
             `${entry.title} ${entry.description}`
           );
         if (!isHextechAramRelated && !parsed.isBuildCandidate) continue;
@@ -663,7 +672,7 @@ async function syncAllChannels(db, gamedata) {
 
   db.channelFeed = Array.from(feedById.values())
     .sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""))
-    .slice(0, 40);
+    .slice(0, 150);
   db.lastGlobalSyncAt = new Date().toISOString();
 
   return {
