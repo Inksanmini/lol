@@ -1831,6 +1831,90 @@
           }
         ]
       }
+    },
+    {
+      "id": "samira-crit-hud",
+      "championId": "Samira",
+      "category": "AD",
+      "tier": null,
+      "title": "暴擊煞蜜拉",
+      "archetype": "AD暴擊",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=jf54xir82TM",
+        "videoId": "jf54xir82TM",
+        "videoTitle": "煞蜜拉四場三次五連殺，最爽收割合輯！【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/jf54xir82TM/hqdefault.jpg",
+        "publishedAt": "2026-12-02"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "1043",
+          "1053",
+          "3006",
+          "3032",
+          "3036",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.798-0.927）。召喚師技能、技能點法、起始裝未有記錄。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "1043",
+        "1053",
+        "3006",
+        "3032",
+        "3036",
+        "3031"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match",
+        "timestampSec": 590,
+        "note": "6/6 slots accepted; player row matched title champion Samira",
+        "slots": [
+          {
+            "id": "1043",
+            "score": 0.886
+          },
+          {
+            "id": "1053",
+            "score": 0.874
+          },
+          {
+            "id": "3006",
+            "score": 0.927
+          },
+          {
+            "id": "3032",
+            "score": 0.798
+          },
+          {
+            "id": "3036",
+            "score": 0.81
+          },
+          {
+            "id": "3031",
+            "score": 0.824
+          }
+        ]
+      }
     }
   ],
   "channelFeed": [
