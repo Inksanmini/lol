@@ -337,7 +337,8 @@
     try {
       const raw = localStorage.getItem(LOCAL_BUILDS_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((b) => !(b.archetype || "").startsWith("海克斯大亂鬥推薦"));
     } catch (_) {
       return [];
     }
@@ -1698,12 +1699,9 @@
     els.importMechanicsInput.value = "";
 
     state.draft.sourceMeta = null;
-    state.draft.starter = ["3112", "1001"];
-    state.draft.core = ["3084", "4633", "3020", "3089", "3100", "4645"];
-    state.draft.augments = [
-      { id: "WeaponOfDestiny", priority: "S+ 核心", rate: 96, synergy: state.augMap.get("WeaponOfDestiny")?.description || "" },
-      { id: "BEES", priority: "S 搭配", rate: 92, synergy: state.augMap.get("BEES")?.description || "" }
-    ];
+    state.draft.starter = [];
+    state.draft.core = [];
+    state.draft.augments = [];
 
     renderDraftSelectedItems();
     renderDraftItemPicker();
@@ -1720,7 +1718,7 @@
 
   function renderDraftSelectedItems() {
     if (state.draft.core.length === 0) {
-      els.importSelectedItems.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入核心裝備（最多 6 件）</span>`;
+      els.importSelectedItems.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">未偵測到明確裝備 — 請從下方手動點擊影片實際出裝（最多 6 件）</span>`;
       return;
     }
     els.importSelectedItems.innerHTML = state.draft.core
@@ -1763,7 +1761,7 @@
 
   function renderDraftSelectedAugments() {
     if (state.draft.augments.length === 0) {
-      els.importSelectedAugments.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入海克斯強化（最多 4 個）</span>`;
+      els.importSelectedAugments.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入影片實際使用的海克斯強化（最多 4 個）</span>`;
       return;
     }
     els.importSelectedAugments.innerHTML = state.draft.augments
@@ -1809,6 +1807,7 @@
   }
 
   // Client-side URL parser fallback for GitHub Pages / Google Sites static hosting
+  // STRICT: Only extract items & augments explicitly mentioned in title/notes — never autofill generic templates!
   async function parseUrlClientSide(url, extraNotes) {
     const m =
       url.match(/[?&]v=([a-zA-Z0-9_-]{11})/) ||
@@ -1850,15 +1849,41 @@
 
     let category = matchedChamp?.primaryCategory || "AP";
     if (/輔助|護盾|月石|奶冠|花劍/.test(combined)) category = "輔助";
-    else if (/坦克|心鋼|萬血|裝甲衝擊/.test(combined) && !combined.includes("ap")) category = "坦克";
+    else if (/坦克|心鋼|心之鋼|萬血|裝甲衝擊/.test(combined) && !/\bap\b/.test(combined)) category = "坦克";
     else if (/\bap\b|法穿|死帽|巫妖|峽谷/.test(combined)) category = "AP";
     else if (/\bad\b|穿甲|暴擊|電刀|破盾/.test(combined)) category = "AD";
 
-    const tpl = FALLBACK_CATEGORY_TEMPLATES[category] || FALLBACK_CATEGORY_TEMPLATES.AP;
     const detectedItems = Object.values(state.items)
       .filter((it) => it.gold >= 900 && [it.name, ...(it.aliases || [])].some((nm) => nm && nm.length >= 2 && combined.includes(nm.toLowerCase())))
-      .map((it) => it.id);
-    const core = [...detectedItems, ...tpl.core.filter((id) => !detectedItems.includes(id))].slice(0, 6);
+      .map((it) => it.id)
+      .slice(0, 6);
+
+    const augAliasMap = [
+      ["小蜜蜂", "BEES"], ["蜜蜂", "BEES"], ["命定武器", "WeaponOfDestiny"], ["基本功", "ARAM_BacktoBasics"],
+      ["大法師", "ARAM_Archmage"], ["寶石手套", "ARAM_JeweledGauntlet"], ["輕舞飛揚", "ARAM_TapDancer"],
+      ["一片歌手", "OneHitWonder"], ["轟鳴低音", "TheBoomAndTheBass"], ["牙仙", "BurstingTeeth"],
+      ["雙刀流", "ARAM_DualWield"], ["雙重命中", "ARAM_DoubleTap"], ["幻影武器", "ARAM_EtherealWeapon"],
+      ["心鋼起來", "ARAM_Quest_SteelYourHeart"], ["坦克引擎", "ARAM_TankEngine"], ["祕術拳擊", "ARAM_MysticPunch"],
+      ["秘術拳擊", "ARAM_MysticPunch"], ["終極革新", "ARAM_UltimateRevolution"], ["極度邪惡", "ARAM_PhenomenalEvil"]
+    ];
+    const detectedAugIds = [];
+    for (const [kw, aid] of augAliasMap) {
+      if (combined.includes(kw.toLowerCase()) && !detectedAugIds.includes(aid)) detectedAugIds.push(aid);
+    }
+    for (const aug of state.augments) {
+      if (aug.name.length >= 3 && combined.includes(aug.name.toLowerCase()) && !detectedAugIds.includes(aug.id)) {
+        detectedAugIds.push(aug.id);
+      }
+    }
+    const detectedAugs = detectedAugIds.slice(0, 4).map((aid, idx) => {
+      const aug = state.augMap.get(aid);
+      return {
+        id: aid,
+        priority: idx === 0 ? "S+ 核心" : "S 搭配",
+        rate: 95 - idx * 3,
+        synergy: aug ? aug.description : ""
+      };
+    });
 
     const cleanTitle = (videoTitle || extraNotes || `${matchedChamp.name} 邪道套路`)
       .replace(/【[^】]*】/g, "")
@@ -1870,13 +1895,13 @@
       championId: matchedChamp.id,
       category,
       title: cleanTitle || `${matchedChamp.name} ${category} 套路`,
-      archetype: tpl.archetype,
+      archetype: "實戰影片套路（請核對下方裝備）",
       mechanics: (extraNotes || videoTitle || `來自 ${creator} 的海克斯大亂鬥套路`).trim(),
       items: {
-        starter: tpl.starter,
-        core
+        starter: [],
+        core: detectedItems
       },
-      augments: tpl.augments,
+      augments: detectedAugs,
       source: {
         platform,
         creator,

@@ -547,13 +547,24 @@ async function parseUrlToBuildDraft(url, extraNotes, gamedata) {
     .trim()
     .slice(0, 36);
 
+  const explicitCore = coreItems.slice(0, parsed.explicitItemsCount);
+  const explicitAugments = (parsed.explicitAugmentIds || []).map((id, idx) => {
+    const augObj = gamedata.augments.find((a) => a.id === id);
+    return {
+      id,
+      priority: idx === 0 ? "S+ 核心" : "S 搭配",
+      rate: 95 - idx * 3,
+      synergy: augObj ? augObj.description : "契合本套路核心機制"
+    };
+  });
+
   return {
     championId: champ.id,
-    category: parsed.category || champ.primaryCategory || "AP",
+    category: parsed.explicitCategory || parsed.category || champ.primaryCategory || "AP",
     tier: "T1",
     detectedChampion: Boolean(parsed.champion),
     title: cleanHeadline || `${champ.name} ${parsed.archetype}`,
-    archetype: parsed.archetype,
+    archetype: "實戰影片套路（請核對下方裝備）",
     patch: gamedata.seasonPatch || "26.24",
     summoners: parsed.summoners || ["SummonerFlash", "SummonerSnowball"],
     skillPriority: parsed.skillPriority || ["Q", "W", "E"],
@@ -569,15 +580,12 @@ async function parseUrlToBuildDraft(url, extraNotes, gamedata) {
       publishedAt: new Date().toISOString().slice(0, 10)
     },
     items: {
-      starter: parsed.starter,
-      boots: parsed.boots || "3020",
-      core: parsed.core,
-      situational: [
-        { id: "3157", note: "需要規避關鍵爆發與集火時補出保命裝" },
-        { id: "6695", note: "敵方護盾極多時針對性替換" }
-      ]
+      starter: [],
+      boots: "",
+      core: explicitCore,
+      situational: []
     },
-    augments: parsed.augments,
+    augments: explicitAugments,
     mechanics: (extraNotes || description || effectiveTitle).trim().slice(0, 320) || `來自 ${creator} 分享的 ${champ.name} 海克斯大亂鬥套路。`,
     skillOrder: "依戰況主點核心輸出技能，有 R 點 R",
     meta: {
