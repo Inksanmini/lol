@@ -56,6 +56,7 @@
     channels: [],
     channelFeed: [],
     lastGlobalSyncAt: null,
+    patchChanges: null,
 
     lcu: {
       enabled: false,
@@ -117,6 +118,7 @@
     featuredStrip: document.getElementById("featured-strip"),
     allocationOverview: document.getElementById("allocation-overview"),
     allocationCards: document.getElementById("allocation-cards"),
+    patchChanges: document.getElementById("patch-changes"),
 
     viewDashboard: document.getElementById("view-dashboard"),
     viewAugments: document.getElementById("view-augments"),
@@ -432,6 +434,7 @@
     renderHeaderCounters();
     renderFeaturedStrip();
     renderAllocationOverview();
+    renderPatchChanges();
     renderChampionGrid();
     renderBuildStage();
     renderTierListStage();
@@ -472,6 +475,61 @@
         `;
       })
       .join("");
+  }
+
+  // 符文改了什麼 — official patch augment changes (public/data/patch-changes.json).
+  // Counts come from the data arrays; never hardcode the summary numbers.
+  function renderPatchChanges() {
+    const el = els.patchChanges;
+    const pc = state.patchChanges;
+    if (!el || !pc) return;
+    const changed = pc.augmentsChanged || [];
+    const added = pc.augmentsAdded || [];
+    const removed = pc.augmentsRemoved || [];
+    const buffed = pc.championsBuffed || [];
+    const nerfed = pc.championsNerfed || [];
+    const heroCount = buffed.length + nerfed.length;
+    const kindLabel = { buff: "增強", nerf: "削弱", adjust: "調整", "new-effect": "新效果", rework: "重做" };
+
+    const augRow = (a) => {
+      const aug = state.augMap.get(a.id);
+      return `
+        <li class="patch-change-row">
+          ${aug?.icon ? renderImg(aug.icon, a.name, 'loading="lazy" width="32" height="32"') : ""}
+          <div>
+            <strong>${escapeHtml(a.name)}</strong>
+            <span class="patch-kind kind-${escapeHtml(a.kind || "adjust")}">${escapeHtml(kindLabel[a.kind] || "調整")}</span>
+            <span class="patch-change-detail">${escapeHtml(a.detail || "")}</span>
+          </div>
+        </li>`;
+    };
+    const champChip = (id, cls) => {
+      const c = state.champMap.get(id);
+      if (!c) return "";
+      return `<span class="patch-champ-chip ${cls}">${renderImg(c.avatar, c.name, 'loading="lazy" width="20" height="20"')}${escapeHtml(c.name)}</span>`;
+    };
+
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <details class="patch-changes-card">
+        <summary>
+          <span class="patch-changes-title">符文改了什麼</span>
+          <span class="patch-changes-summary">${escapeHtml(pc.patch)} 更新・增幅實際改動 ${changed.length}・新增 ${added.length}・移除 ${removed.length}・英雄 ${heroCount}</span>
+          <span class="patch-changes-toggle">展開</span>
+        </summary>
+        <div class="patch-changes-body">
+          <h3>增幅實際改動（${changed.length}）</h3>
+          <ul class="patch-change-list">${changed.map(augRow).join("") || "<li>無</li>"}</ul>
+          <h3>新增（${added.length}）／移除（${removed.length}）</h3>
+          <ul class="patch-change-list">${[...added.map(augRow), ...removed.map(augRow)].join("") || "<li>今版增幅池無新增、無移除</li>"}</ul>
+          <h3>英雄平衡（${heroCount}）</h3>
+          <div class="patch-champ-row"><span class="patch-kind kind-buff">增強 ${buffed.length}</span>${buffed.map((id) => champChip(id, "is-buff")).join("")}</div>
+          <div class="patch-champ-row"><span class="patch-kind kind-nerf">削弱 ${nerfed.length}</span>${nerfed.map((id) => champChip(id, "is-nerf")).join("")}</div>
+          <p class="patch-changes-note">${escapeHtml(pc.note || "")}
+            ${pc.source?.url ? `<a href="${escapeHtml(pc.source.url)}" target="_blank" rel="noopener">${escapeHtml(pc.source.label || "來源")}</a>` : ""}
+          </p>
+        </div>
+      </details>`;
   }
 
   function renderAllocationOverview() {
@@ -2681,6 +2739,17 @@
 
   async function init() {
     bindEvents();
+
+    // 符文改了什麼 data (optional; section stays hidden if missing)
+    fetch("./data/patch-changes.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((pc) => {
+        if (pc) {
+          state.patchChanges = pc;
+          renderPatchChanges();
+        }
+      })
+      .catch(() => {});
 
     // Mode 1: Single-file inline bundle (for Google Sites "Embed Code")
     if (window.__HEX_INLINE_BOOTSTRAP__) {

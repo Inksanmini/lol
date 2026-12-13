@@ -2664,3 +2664,115 @@ body {
 }
 
 .dc-badge-inline { vertical-align: middle; }
+
+/* 符文改了什麼 — patch augment changes */
+.patch-changes-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1rem 0.9rem;
+}
+
+.patch-changes-card {
+  background: var(--surface-1, hsl(222, 24%, 13%));
+  border: 1px solid var(--border, hsla(41, 60%, 55%, 0.25));
+  border-radius: 18px;
+  padding: 0.85rem 1.1rem;
+}
+
+.patch-changes-card summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.patch-changes-card summary::-webkit-details-marker { display: none; }
+
+.patch-changes-title {
+  font-weight: 900;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.patch-changes-summary {
+  font-weight: 700;
+  color: hsl(41, 88%, 64%);
+}
+
+.patch-changes-toggle {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border, hsla(41, 60%, 55%, 0.25));
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.patch-changes-body h3 {
+  margin: 1rem 0 0.45rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.patch-change-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.55rem;
+}
+
+.patch-change-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  background: hsla(222, 24%, 20%, 0.55);
+  border-radius: 12px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+.patch-change-row img { border-radius: 8px; flex: none; }
+.patch-change-detail { display: block; color: var(--text-muted); margin-top: 2px; line-height: 1.45; }
+
+.patch-kind {
+  font-size: 0.68rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.kind-buff, .kind-new-effect { background: hsla(145, 70%, 45%, 0.2); color: hsl(145, 75%, 62%); }
+.kind-nerf { background: hsla(350, 75%, 55%, 0.2); color: hsl(350, 85%, 70%); }
+.kind-adjust, .kind-rework { background: hsla(41, 88%, 55%, 0.2); color: hsl(41, 90%, 66%); }
+
+.patch-champ-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.patch-champ-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: hsla(222, 24%, 20%, 0.55);
+  border-radius: 999px;
+  padding: 2px 10px 2px 3px;
+}
+
+.patch-champ-chip img { border-radius: 50%; }
+.patch-changes-note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
+.patch-changes-note a { color: hsl(41, 88%, 64%); }
