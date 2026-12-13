@@ -55,6 +55,7 @@
     builds: [],
     channels: [],
     channelFeed: [],
+    hudCheckedIds: new Set(),
     lastGlobalSyncAt: null,
     patchChanges: null,
 
@@ -299,7 +300,16 @@
   }
 
   function getSavedBuildsForChampion(champId) {
-    return state.builds.filter((b) => b.championId === champId);
+    // Sort: 已Verified first, then newest video date.
+    return state.builds
+      .filter((b) => b.championId === champId)
+      .sort(
+        (a, b) =>
+          Number(isHudVerified(b)) - Number(isHudVerified(a)) ||
+          String(b.source?.publishedAt || "").localeCompare(
+            String(a.source?.publishedAt || "")
+          )
+      );
   }
 
   // Only return real video/imported builds — never mix in unverified template builds
@@ -365,7 +375,39 @@
   }
 
   function unverifiedBadgeHtml(extraClass = "") {
-    return `<span class="unverified-badge ${extraClass}" title="未Verified：HUD 未能肯定 6 格裝備，只作 YouTube 參考">未Verified</span>`;
+    return `<span class="unverified-badge ${extraClass}" title="未Verified：仲未睇過 HUD，未能肯定 6 格裝備，只作 YouTube 參考">未Verified</span>`;
+  }
+
+  function unidentifiedBadgeHtml(extraClass = "") {
+    return `<span class="unidentified-badge ${extraClass}" title="無法辨認：已經睇過 HUD，但分類不到 6 格裝備，只作 YouTube 參考">無法辨認</span>`;
+  }
+
+  // Video HUD status: verified build > already watched but could not
+  // classify （無法辨認） > not watched yet （未Verified）.
+  function videoHudStatus(video) {
+    const build = state.builds.find(
+      (b) => b.source?.videoId && b.source.videoId === video.videoId
+    );
+    if (build && isHudVerified(build)) return "verified";
+    if (state.hudCheckedIds?.has(video.videoId)) return "unidentified";
+    return "unverified";
+  }
+
+  function videoStatusBadgeHtml(video, extraClass = "") {
+    const status = videoHudStatus(video);
+    if (status === "verified") return verifiedBadgeHtml(extraClass);
+    if (status === "unidentified") return unidentifiedBadgeHtml(extraClass);
+    return unverifiedBadgeHtml(extraClass);
+  }
+
+  // Sort videos: 已Verified first, then newest video date.
+  function sortVideosByVerifiedThenDate(videos) {
+    return [...videos].sort(
+      (a, b) =>
+        Number(videoHudStatus(b) === "verified") -
+          Number(videoHudStatus(a) === "verified") ||
+        String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))
+    );
   }
 
   function getChampionBestTier(champId) {
@@ -773,12 +815,12 @@
   // Only place a video under a champion when the champion is in the
   // title (isBuildCandidate is the proxy in older feed data).
   function getUncertainVideoRefs(champ, excludeVideoIds = new Set()) {
-    return (state.channelFeed || []).filter(
+    return sortVideosByVerifiedThenDate((state.channelFeed || []).filter(
       (v) =>
         v.detectedChampionId === champ.id &&
         !excludeVideoIds.has(v.videoId) &&
         (v.championInTitle === true || v.isBuildCandidate === true)
-    );
+    ));
   }
 
   function renderUncertainVideoRefsHtml(videos) {
@@ -796,14 +838,14 @@
             ${videos
               .map(
                 (v) => `
-                  <article class="feed-card is-unverified">
+                  <article class="feed-card is-${videoHudStatus(v)}">
                     <div class="feed-thumb">
                       ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
-                      ${unverifiedBadgeHtml("badge-on-thumb")}
+                      ${videoStatusBadgeHtml(v, "badge-on-thumb")}
                     </div>
                     <div class="feed-body">
                       <div class="feed-meta">
-                        ${unverifiedBadgeHtml()}
+                        ${videoStatusBadgeHtml(v)}
                         <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
                         <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
                       </div>
@@ -1394,7 +1436,7 @@
         <div class="opgg-card-header">
           <div class="tierlist-toolbar" style="width: 100%;">
             <h3>
-              <span>海克斯大亂鬥邪道套路排行總覽</span>
+              <span>海克斯大亂鬥非主流出裝排行總覽</span>
               <span class="en-sub">HEX.GG Build Tier List</span>
             </h3>
             <div class="tier-filter-pills">
@@ -1515,15 +1557,15 @@
       return;
     }
 
-    els.feedGrid.innerHTML = filteredFeed
+    els.feedGrid.innerHTML = sortVideosByVerifiedThenDate(filteredFeed)
       .map((v) => {
         const existingBuild = state.builds.find((b) => b.source?.videoId && b.source.videoId === v.videoId);
         const champ = v.detectedChampionId ? state.champMap.get(v.detectedChampionId) : null;
         return `
-          <article class="feed-card ${existingBuild && isHudVerified(existingBuild) ? "is-verified" : "is-unverified"}">
+          <article class="feed-card is-${videoHudStatus(v)}">
             <div class="feed-thumb">
               ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
-              ${existingBuild && isHudVerified(existingBuild) ? verifiedBadgeHtml("badge-on-thumb") : unverifiedBadgeHtml("badge-on-thumb")}
+              ${videoStatusBadgeHtml(v, "badge-on-thumb")}
               ${
                 champ
                   ? `<span class="feed-champ-badge">
@@ -1535,7 +1577,7 @@
             </div>
             <div class="feed-body">
               <div class="feed-meta">
-                ${existingBuild && isHudVerified(existingBuild) ? verifiedBadgeHtml() : unverifiedBadgeHtml()}
+                ${videoStatusBadgeHtml(v)}
                 <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
                 <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
               </div>
@@ -2453,7 +2495,7 @@
         if (b && champ) {
           const coreNames = (b.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ");
           const augNames = (b.augments || []).map((a) => state.augMap.get(a.id)?.name || a.id).join(" / ");
-          const text = `【HEX.GG 海克斯大亂鬥】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
+          const text = `【HEX.GG 海克斯大亂鬥非主流出裝】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
           try {
             await navigator.clipboard.writeText(text);
             showToast("已複製中英文英雄出裝與海克斯懶人包！");
@@ -2778,6 +2820,17 @@
         if (pc) {
           state.patchChanges = pc;
           renderPatchChanges();
+        }
+      })
+      .catch(() => {});
+
+    // HUD checked list: watched-but-unclassified videos show 無法辨認
+    fetch("./data/hud-checked.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((hc) => {
+        if (hc?.checkedVideoIds) {
+          state.hudCheckedIds = new Set(hc.checkedVideoIds);
+          renderAll();
         }
       })
       .catch(() => {});
