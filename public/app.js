@@ -1394,7 +1394,7 @@
         <div class="opgg-card-header">
           <div class="tierlist-toolbar" style="width: 100%;">
             <h3>
-              <span>海克斯大亂鬥邪道套路排行總覽</span>
+              <span>海克斯大亂鬥非主流出裝排行總覽</span>
               <span class="en-sub">HEX.GG Build Tier List</span>
             </h3>
             <div class="tier-filter-pills">
@@ -2453,7 +2453,7 @@
         if (b && champ) {
           const coreNames = (b.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ");
           const augNames = (b.augments || []).map((a) => state.augMap.get(a.id)?.name || a.id).join(" / ");
-          const text = `【HEX.GG 海克斯大亂鬥】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
+          const text = `【HEX.GG 海克斯大亂鬥非主流出裝】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
           try {
             await navigator.clipboard.writeText(text);
             showToast("已複製中英文英雄出裝與海克斯懶人包！");
