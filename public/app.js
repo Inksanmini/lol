@@ -343,6 +343,31 @@
     return `<span class="dc-recommend-badge ${extraClass}" title="DC幫推薦：6格裝備 HUD 精準度全部 ≥80%">DC幫推薦</span>`;
   }
 
+  // 已Verified: HUD batch successfully recognised all 6 item slots
+  // (70% rule) and the build was recorded with hudEvidence. This is
+  // how verified builds/videos are told apart from uncertain refs.
+  function isHudVerified(build) {
+    const slots = build?.hudEvidence?.slots;
+    return (
+      build?.verifiedExplicitItems === true &&
+      build?.completeness === "full" &&
+      Array.isArray(slots) &&
+      slots.length === 6
+    );
+  }
+
+  function championHasHudVerified(champId) {
+    return getSavedBuildsForChampion(champId).some(isHudVerified);
+  }
+
+  function verifiedBadgeHtml(extraClass = "") {
+    return `<span class="verified-badge ${extraClass}" title="已Verified：HUD 成功認到 6 格裝備">✓ 已Verified</span>`;
+  }
+
+  function unverifiedBadgeHtml(extraClass = "") {
+    return `<span class="unverified-badge ${extraClass}" title="未Verified：HUD 未能肯定 6 格裝備，只作 YouTube 參考">未Verified</span>`;
+  }
+
   function getChampionBestTier(champId) {
     const saved = getSavedBuildsForChampion(champId);
     if (saved.some((b) => b.tier === "OP")) return "OP";
@@ -622,14 +647,15 @@
         const bestTier = getChampionBestTier(c.id);
         const isSelected = c.id === state.selectedChampionId;
         const hasDc = championHasDcRecommended(c.id);
+        const hasVerified = championHasHudVerified(c.id);
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasDc ? "has-dc" : ""}"
+            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasDc ? "has-dc" : ""} ${hasVerified ? "has-verified" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
-            ${hasDc ? dcBadgeHtml("dc-badge-tile") : ""}
+            ${hasDc || hasVerified ? `<span class="tile-badges">${hasDc ? dcBadgeHtml() : ""}${hasVerified ? verifiedBadgeHtml() : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
@@ -770,12 +796,14 @@
             ${videos
               .map(
                 (v) => `
-                  <article class="feed-card">
+                  <article class="feed-card is-unverified">
                     <div class="feed-thumb">
                       ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
+                      ${unverifiedBadgeHtml("badge-on-thumb")}
                     </div>
                     <div class="feed-body">
                       <div class="feed-meta">
+                        ${unverifiedBadgeHtml()}
                         <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
                         <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
                       </div>
@@ -944,6 +972,7 @@
             data-select-build="${escapeHtml(b.id)}"
           >
             <div class="b-tab-meta">
+              ${isHudVerified(b) ? verifiedBadgeHtml("dc-badge-inline") : ""}
               ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
               ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
@@ -1097,7 +1126,7 @@
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
-        ${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}
+        ${isDcRecommended(activeBuild) || isHudVerified(activeBuild) ? `<span class="header-badges">${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}${isHudVerified(activeBuild) ? verifiedBadgeHtml("dc-badge-header") : ""}</span>` : ""}
         <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
         <div class="opgg-header-overlay"></div>
         <div class="opgg-header-body">
@@ -1260,7 +1289,7 @@
               ${mediaBoxHtml}
               <div class="source-video-meta">
                 <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.25rem;">
-                  <span>創作者：<a href="${escapeHtml(safeExternalUrl(src.creatorUrl || src.videoUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(src.creator || "YouTuber")}</a></span>
+                  <span>創作者：<a href="${escapeHtml(safeExternalUrl(src.creatorUrl || src.videoUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(src.creator || "YouTuber")}</a> ${isHudVerified(activeBuild) ? verifiedBadgeHtml() : ""}</span>
                   <span>${escapeHtml(src.publishedAt || "")}</span>
                 </div>
                 <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 0.55rem; line-height: 1.38;">
@@ -1342,7 +1371,7 @@
               <div class="tl-champ-cell">
                 ${renderImg(champ.avatar, champ.name, 'loading="lazy" width="36" height="36"')}
                 <div>
-                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}</div>
+                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${isHudVerified(b) ? verifiedBadgeHtml("dc-badge-inline") : ""} ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(champ.nameEn || champ.id)}</div>
                 </div>
               </div>
@@ -1491,9 +1520,10 @@
         const existingBuild = state.builds.find((b) => b.source?.videoId && b.source.videoId === v.videoId);
         const champ = v.detectedChampionId ? state.champMap.get(v.detectedChampionId) : null;
         return `
-          <article class="feed-card">
+          <article class="feed-card ${existingBuild && isHudVerified(existingBuild) ? "is-verified" : "is-unverified"}">
             <div class="feed-thumb">
               ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
+              ${existingBuild && isHudVerified(existingBuild) ? verifiedBadgeHtml("badge-on-thumb") : unverifiedBadgeHtml("badge-on-thumb")}
               ${
                 champ
                   ? `<span class="feed-champ-badge">
@@ -1505,6 +1535,7 @@
             </div>
             <div class="feed-body">
               <div class="feed-meta">
+                ${existingBuild && isHudVerified(existingBuild) ? verifiedBadgeHtml() : unverifiedBadgeHtml()}
                 <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
                 <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
               </div>
