@@ -1933,6 +1933,103 @@
           }
         ]
       }
+    },
+    {
+      "id": "jinx-crit-hud",
+      "championId": "Jinx",
+      "category": "攻速",
+      "tier": null,
+      "title": "命定武器輕舞飛揚・吉茵珂絲",
+      "archetype": "AD暴擊攻速",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=wHwAc0aWe3M",
+        "videoId": "wHwAc0aWe3M",
+        "videoTitle": "命定武器+輕舞飛揚吉茵珂絲，麵對三個幻物大師！這場怎麼打？【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/wHwAc0aWe3M/hqdefault.jpg",
+        "publishedAt": "2026-11-25"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3008",
+          "6699",
+          "3508",
+          "3095",
+          "3036",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "WeaponOfDestiny",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        },
+        {
+          "id": "ARAM_TapDancer",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        }
+      ],
+      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.812-0.926，全部 >=80%）。海克斯：命定武器、輕舞飛揚。召喚師技能、技能點法、起始裝未有記錄。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3008",
+        "6699",
+        "3508",
+        "3095",
+        "3036",
+        "3031"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match",
+        "timestampSec": 618,
+        "note": "6/6 slots all >=0.80; row matched title champion Jinx",
+        "slots": [
+          {
+            "id": "3008",
+            "score": 0.845
+          },
+          {
+            "id": "6699",
+            "score": 0.926
+          },
+          {
+            "id": "3508",
+            "score": 0.912
+          },
+          {
+            "id": "3095",
+            "score": 0.856
+          },
+          {
+            "id": "3036",
+            "score": 0.813
+          },
+          {
+            "id": "3031",
+            "score": 0.812
+          }
+        ]
+      }
     }
   ],
   "channelFeed": [
