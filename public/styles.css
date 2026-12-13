@@ -2899,3 +2899,10 @@ body {
   border: 1px solid hsla(190, 90%, 60%, 0.55);
 }
 .feed-card.is-partial { outline: 1px solid hsla(190, 90%, 60%, 0.4); }
+
+.segment-label {
+  margin: 2px 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: hsl(190, 90%, 72%);
+}

@@ -1751,11 +1751,11 @@
       }
     },
     {
-      "id": "yasuo-ad-partial-hud",
-      "championId": "Yasuo",
+      "id": "kindred-ad-partial-hud",
+      "championId": "Kindred",
       "category": "AD",
       "tier": null,
-      "title": "AD犽宿（部分核實 5/6）",
+      "title": "AD鏡爪（部分核實 5/6）",
       "archetype": "AD暴擊",
       "patch": "26.24",
       "featured": false,
@@ -1773,7 +1773,12 @@
         "videoId": "xfhvfsX5lZk",
         "videoTitle": "犽宿追進塔下拿三連殺！5場AD特輯一次看！【ARAM海克斯大亂鬥4.0】",
         "thumbnail": "https://i.ytimg.com/vi/xfhvfsX5lZk/hqdefault.jpg",
-        "publishedAt": "2026-12-08"
+        "publishedAt": "2026-12-08",
+        "segment": {
+          "start": 69,
+          "end": 156,
+          "label": "鏡爪｜彈跳蜜蜂＋升級無盡之刃"
+        }
       },
       "items": {
         "starter": [],
@@ -1787,8 +1792,21 @@
         ],
         "situational": []
       },
-      "augments": [],
-      "mechanics": "計分板 HUD 核實到 5/6 格（信心 0.765-0.94）：長劍、輕靈之靴、致死宣告、電流旋風劍、無盡飢渴。第 3 格未能辨認，唔估。未齊 6 格，只作部分出裝參考。",
+      "augments": [
+        {
+          "id": "BouncingBees",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        },
+        {
+          "id": "ARAM_Upgrade_IE",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        }
+      ],
+      "mechanics": "合輯影片分段：呢套係 01:09-02:36 鏡爪段（彈跳蜜蜂＋升級無盡之刃）。計分板 HUD 核實到 5/6 格（信心 0.765-0.94）：長劍、輕靈之靴、致死宣告、電流旋風劍、無盡飢渴。第 3 格未能辨認，唔估。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -1803,7 +1821,7 @@
       "hudEvidence": {
         "method": "scoreboard-template-match",
         "timestampSec": 143,
-        "note": "5/6 slots accepted; slot 3 unrecognised (best 0.438, margin 0.05)",
+        "note": "5/6 slots; segment Kindred 69-156s; slot 3 unrecognised",
         "slots": [
           {
             "id": "1036",

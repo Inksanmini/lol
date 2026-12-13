@@ -56,6 +56,7 @@
     channels: [],
     channelFeed: [],
     hudCheckedIds: new Set(),
+    videoSegments: {},
     lastGlobalSyncAt: null,
 
     lcu: {
@@ -788,12 +789,29 @@
   // Only place a video under a champion when the champion is in the
   // title (isBuildCandidate is the proxy in older feed data).
   function getUncertainVideoRefs(champ, excludeVideoIds = new Set()) {
-    return sortVideosByVerifiedThenDate((state.channelFeed || []).filter(
-      (v) =>
+    const refs = [];
+    for (const v of state.channelFeed || []) {
+      if (excludeVideoIds.has(v.videoId)) continue;
+      // Compilation segment for this champion beats whole-video detection.
+      const seg = (state.videoSegments[v.videoId] || []).find(
+        (sg) => sg.championId === champ.id
+      );
+      if (seg) {
+        refs.push({ ...v, segment: seg });
+      } else if (
         v.detectedChampionId === champ.id &&
-        !excludeVideoIds.has(v.videoId) &&
         (v.championInTitle === true || v.isBuildCandidate === true)
-    ));
+      ) {
+        refs.push(v);
+      }
+    }
+    return sortVideosByVerifiedThenDate(refs);
+  }
+
+  function segmentTimeLabel(sec) {
+    const m = Math.floor((sec || 0) / 60);
+    const s = String((sec || 0) % 60).padStart(2, "0");
+    return `${m}:${s}`;
   }
 
   function renderUncertainVideoRefsHtml(videos) {
@@ -823,8 +841,9 @@
                         <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
                       </div>
                       <h3 class="feed-title">${escapeHtml(v.title)}</h3>
+                      ${v.segment ? `<p class="segment-label">合輯分段 ${segmentTimeLabel(v.segment.start)}–${segmentTimeLabel(v.segment.end)}｜${escapeHtml(v.segment.label)}</p>` : ""}
                       <div class="feed-actions">
-                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片 ↗</a>
+                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
                       </div>
                     </div>
                   </article>
@@ -2792,6 +2811,17 @@
       .then((hc) => {
         if (hc?.checkedVideoIds) {
           state.hudCheckedIds = new Set(hc.checkedVideoIds);
+          renderAll();
+        }
+      })
+      .catch(() => {});
+
+    // Compilation video segments: one video, several champions.
+    fetch("./data/video-segments.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((vs) => {
+        if (vs?.videos) {
+          state.videoSegments = vs.videos;
           renderAll();
         }
       })
