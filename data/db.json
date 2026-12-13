@@ -9,7 +9,7 @@
       "avatar": "https://yt3.googleusercontent.com/sQ-m-Hou2U_DUSnWJJb1Qk0cuXXVW1EGH4Er25Kn3R3oAK1QrcxVA-yol5nDFms4_fCZB6vg=s176-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥套路實測・隱藏機制・版本暗改",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:33.881Z",
+      "lastSyncedAt": "2026-12-13T23:39:19.897Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -22,7 +22,7 @@
       "avatar": "https://yt3.googleusercontent.com/wET546_6G31KncVUR9k4l47cXr5UetHupESSOW9xqdupEl5GmwnnPiKz6VxTth91N78WUi9nBXk=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM 海克斯大亂鬥邪道流派・AP貪啃奇實戰",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:34.050Z",
+      "lastSyncedAt": "2026-12-13T23:39:20.079Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -35,7 +35,7 @@
       "avatar": "https://yt3.googleusercontent.com/Vv_acorqOOsJk9kdKolU3oEukOLzuZdn9bcixsOK6U6OJV7bqn9hEbhNeQFiVX4q_I4BwNw8_w=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 極限攻速與黑科技套路",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:34.270Z",
+      "lastSyncedAt": "2026-12-13T23:39:20.253Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -48,7 +48,7 @@
       "avatar": "https://yt3.googleusercontent.com/kXQ25nlDnZmr0HjM77LbMQrCsSp6DvRLPt-Q0TzVvPFWihBDsOXhpmAT81_oXp0fvtMuJa8USA=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 每日高能爽局與符文聯動套路",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:34.402Z",
+      "lastSyncedAt": "2026-12-13T23:39:20.403Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -61,7 +61,7 @@
       "avatar": "https://yt3.googleusercontent.com/u6D89fTvfcgshf0vXCguRIl2TtKZ8zRJUD-26GrspB96juy091ZqTQqTVwr3G96JysDTvKXFJbM=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 究極聯動與千層心鋼邪道流",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:34.535Z",
+      "lastSyncedAt": "2026-12-13T23:39:20.505Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -74,7 +74,7 @@
       "avatar": "https://yt3.googleusercontent.com/pK15WUVrVu3MoXnt17NsDFayyOmNZIN3HQV8Xn2ygyGivH2k_E9Gxjly4K1S8OUiwYoPhTDV=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥穿甲暴擊與無限連招解壓套路",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:34.772Z",
+      "lastSyncedAt": "2026-12-13T23:39:20.712Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -87,7 +87,7 @@
       "avatar": "https://yt3.googleusercontent.com/HoQawrPB-J_gY6Xe_arztjp6zM2twypKz-txzS-rMEljlIh4Xot7ra3AF3OCTXVGBnlsa8TGXg=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM: Mayhem Augment Synergies & Hidden Mechanics",
       "autoImportBuilds": true,
-      "lastSyncedAt": "2026-12-13T15:30:34.979Z",
+      "lastSyncedAt": "2026-12-13T23:39:20.819Z",
       "lastStatus": "ok",
       "videoCount": 15
     }
@@ -2300,6 +2300,107 @@
       "championInTitle": true
     },
     {
+      "videoId": "bk5YwXbc3ss",
+      "channelId": "UCs4v6BiEyrMjZzVxn_O2b4A",
+      "channelName": "大亂鬥錄像廳",
+      "channelUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+      "title": "【海克斯大亂鬥4.0】开席了！牙仙子塔姆，舔到就是一Q斩殺！",
+      "videoUrl": "https://www.youtube.com/watch?v=bk5YwXbc3ss",
+      "isShorts": false,
+      "thumbnail": "https://i.ytimg.com/vi/bk5YwXbc3ss/hqdefault.jpg",
+      "publishedAt": "2026-12-13",
+      "descriptionSnippet": "亂鬥教授",
+      "detectedChampionId": "TahmKench",
+      "detectedChampionName": "貪啃奇",
+      "detectedChampionNameEn": "Tahm Kench",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BurstingTeeth"
+      ],
+      "isBuildCandidate": true,
+      "championInTitle": true
+    },
+    {
+      "videoId": "QyAdZ3wvNaE",
+      "channelId": "UCs4v6BiEyrMjZzVxn_O2b4A",
+      "channelName": "大亂鬥錄像廳",
+      "channelUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+      "title": "【海克斯大亂鬥4.0】10秒一首安魂曲！法強無限成长，4000法強死歌越唱越要命！",
+      "videoUrl": "https://www.youtube.com/watch?v=QyAdZ3wvNaE",
+      "isShorts": false,
+      "thumbnail": "https://i.ytimg.com/vi/QyAdZ3wvNaE/hqdefault.jpg",
+      "publishedAt": "2026-12-13",
+      "descriptionSnippet": "某不知名网友小傅",
+      "detectedChampionId": "Karthus",
+      "detectedChampionName": "卡爾瑟斯",
+      "detectedChampionNameEn": "Karthus",
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
+      "isBuildCandidate": false,
+      "championInTitle": true
+    },
+    {
+      "videoId": "GFpoODTFlC8",
+      "channelId": "UCs4v6BiEyrMjZzVxn_O2b4A",
+      "channelName": "大亂鬥錄像廳",
+      "channelUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+      "title": "【海克斯大亂鬥4.0】死神挥镰！红凱Q技能三倍傷害，轉一圈对麵全没了！",
+      "videoUrl": "https://www.youtube.com/watch?v=GFpoODTFlC8",
+      "isShorts": false,
+      "thumbnail": "https://i.ytimg.com/vi/GFpoODTFlC8/hqdefault.jpg",
+      "publishedAt": "2026-12-13",
+      "descriptionSnippet": "某不知名网友小傅",
+      "detectedChampionId": null,
+      "detectedChampionName": null,
+      "detectedChampionNameEn": null,
+      "detectedCategory": null,
+      "detectedAugmentIds": [],
+      "isBuildCandidate": false,
+      "championInTitle": false
+    },
+    {
+      "videoId": "nS8tKIDkPK4",
+      "channelId": "UCs4v6BiEyrMjZzVxn_O2b4A",
+      "channelName": "大亂鬥錄像廳",
+      "channelUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+      "title": "【海克斯大亂鬥4.0】魔法少女金克斯！一顶帽子换滿攻速暴擊，火箭越叠越疼！",
+      "videoUrl": "https://www.youtube.com/watch?v=nS8tKIDkPK4",
+      "isShorts": false,
+      "thumbnail": "https://i.ytimg.com/vi/nS8tKIDkPK4/hqdefault.jpg",
+      "publishedAt": "2026-12-13",
+      "descriptionSnippet": "某不知名网友小傅",
+      "detectedChampionId": null,
+      "detectedChampionName": null,
+      "detectedChampionNameEn": null,
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "MagicalGirl"
+      ],
+      "isBuildCandidate": false,
+      "championInTitle": false
+    },
+    {
+      "videoId": "ML4zsmlTjCg",
+      "channelId": "UCs4v6BiEyrMjZzVxn_O2b4A",
+      "channelName": "大亂鬥錄像廳",
+      "channelUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+      "title": "【海克斯大亂鬥4.0】开大扫！一局喊了20遍，140颗牙的牙仙子EZ大招根本停不下来！",
+      "videoUrl": "https://www.youtube.com/watch?v=ML4zsmlTjCg",
+      "isShorts": false,
+      "thumbnail": "https://i.ytimg.com/vi/ML4zsmlTjCg/hqdefault.jpg",
+      "publishedAt": "2026-12-13",
+      "descriptionSnippet": "亂鬥教授",
+      "detectedChampionId": "Ezreal",
+      "detectedChampionName": "伊澤瑞爾",
+      "detectedChampionNameEn": "Ezreal",
+      "detectedCategory": null,
+      "detectedAugmentIds": [
+        "BurstingTeeth"
+      ],
+      "isBuildCandidate": true,
+      "championInTitle": true
+    },
+    {
       "videoId": "z3TQfzHIyjY",
       "channelId": "UCvpw8eonFUI0ON-z25asr8Q",
       "channelName": "不死斬劍聖",
@@ -4351,7 +4452,7 @@
       "championInTitle": true
     }
   ],
-  "lastGlobalSyncAt": "2026-12-13T15:30:35.069Z",
+  "lastGlobalSyncAt": "2026-12-13T23:39:20.906Z",
   "rejectedVideoIds": [
     "-Y6ZNnBlkrk",
     "12hRNY587BI",
