@@ -2852,3 +2852,21 @@ body {
   outline: 1px solid hsla(145, 72%, 45%, 0.55);
   outline-offset: -1px;
 }
+
+/* 無法辨認 — already watched by HUD batch, could not classify 6 slots */
+.unidentified-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: hsla(32, 85%, 45%, 0.28);
+  color: hsl(36, 95%, 72%);
+  border: 1px solid hsla(36, 90%, 60%, 0.55);
+}
+.feed-card.is-unidentified { outline: 1px solid hsla(36, 90%, 60%, 0.35); }
