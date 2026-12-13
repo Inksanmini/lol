@@ -735,17 +735,19 @@
     `;
   }
 
-  function renderItemSlot(itemId, stepNum = null) {
+  function renderItemSlot(itemId, stepNum = null, build = null) {
     const it = state.items[itemId];
     if (!it) return "";
     const isInspected = state.inspectedItemId === itemId;
     return `
       <button
         type="button"
-        class="item-slot ${isInspected ? "inspected" : ""}"
+        class="item-slot ${isInspected ? "inspected" : ""} ${build?.destinyItemId === itemId ? "is-destiny" : ""}"
+        ${build?.destinyItemId === itemId ? 'title="命定武器：呢件裝備擊殺會永久成長"' : ""}
         data-inspect-item="${escapeHtml(itemId)}"
       >
         ${stepNum !== null ? `<span class="item-step-num">#${stepNum}</span>` : ""}
+        ${build?.destinyItemId === itemId ? `<span class="destiny-badge">命定</span>` : ""}
         ${renderImg(it.icon, it.name, 'class="item-icon" loading="lazy" width="42" height="42"')}
         <span class="item-name">${escapeHtml(it.name)}</span>
         <span class="item-gold">${it.gold}g</span>
@@ -1090,14 +1092,14 @@
 
     const core3Html = core3Ids
       .map((iid, idx) => {
-        const slot = renderItemSlot(iid, idx + 1);
+        const slot = renderItemSlot(iid, idx + 1, activeBuild);
         return idx < core3Ids.length - 1 ? `${slot}<span class="opgg-chevron">▶</span>` : slot;
       })
       .join("");
 
     const full6Html = coreIds
       .map((iid, idx) => {
-        const slot = renderItemSlot(iid, idx + 1);
+        const slot = renderItemSlot(iid, idx + 1, activeBuild);
         return idx < coreIds.length - 1 ? `${slot}<span class="opgg-chevron">→</span>` : slot;
       })
       .join("");
