@@ -170,69 +170,6 @@ async function resolveYouTubeChannel(input) {
   };
 }
 
-const ARCHETYPE_PRESETS = {
-  ap_burst: {
-    category: "AP",
-    label: "邪道爆發 AP 流",
-    starter: ["3112", "1001"],
-    boots: "3020",
-    core: ["6655", "3020", "4645", "3100", "3089", "3135"],
-    augments: ["WeaponOfDestiny", "ARAM_EtherealWeapon", "ARAM_PhenomenalEvil"],
-    summoners: ["SummonerFlash", "SummonerSnowball"],
-    skillPriority: ["Q", "W", "E"]
-  },
-  ap_bruiser: {
-    category: "AP",
-    label: "法坦持續輸出 AP 流",
-    starter: ["3112", "1001"],
-    boots: "3020",
-    core: ["4633", "3115", "3020", "3084", "3089", "3065"],
-    augments: ["ARAM_Quest_SteelYourHeart", "ARAM_Marksmage", "ARAM_CourageoftheColossus"],
-    summoners: ["SummonerSnowball", "SummonerFlash"],
-    skillPriority: ["Q", "W", "E"]
-  },
-  onhit_as: {
-    category: "AD",
-    label: "極限攻速特效 AD 流",
-    starter: ["3184", "1001"],
-    boots: "3006",
-    core: ["3087", "3006", "3153", "3124", "6672", "3091"],
-    augments: ["ARAM_DualWield", "ThirdTimesTheHarm", "ARAM_DoubleTap"],
-    summoners: ["SummonerFlash", "SummonerHaste"],
-    skillPriority: ["Q", "E", "W"]
-  },
-  lethality_crit: {
-    category: "AD",
-    label: "命定穿甲一擊秒殺 AD 流",
-    starter: ["3184", "1001"],
-    boots: "3158",
-    core: ["6695", "3158", "6676", "3031", "2523", "3036"],
-    augments: ["WeaponOfDestiny", "ARAM_BacktoBasics", "ARAM_HighRoller"],
-    summoners: ["SummonerFlash", "SummonerSnowball"],
-    skillPriority: ["Q", "W", "E"]
-  },
-  heartsteel_tank: {
-    category: "坦克",
-    label: "心鋼巨獸百分比坦克流",
-    starter: ["2051", "1001"],
-    boots: "3111",
-    core: ["3084", "3111", "3748", "2502", "3065", "6665"],
-    augments: ["ARAM_Quest_SteelYourHeart", "ARAM_TankEngine", "ArmoredImpact"],
-    summoners: ["SummonerSnowball", "SummonerFlash"],
-    skillPriority: ["Q", "W", "E"]
-  },
-  enchanter_sup: {
-    category: "輔助",
-    label: "無限護盾增益輔助流",
-    starter: ["3112", "1001"],
-    boots: "3158",
-    core: ["6617", "3158", "3504", "6616", "124011", "3107"],
-    augments: ["BreadSandwich", "ARAM_BacktoBasics", "ARAM_PhenomenalEvil"],
-    summoners: ["SummonerFlash", "SummonerHaste"],
-    skillPriority: ["W", "E", "Q"]
-  }
-};
-
 function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
   const stripCreator = (s) => {
     let t = s || "";
@@ -261,14 +198,15 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
   for (const c of gamedata.champions) {
     const candidates = [c.name, c.nameEn, c.id, ...(c.aliases || [])].filter(Boolean);
     let bestScore = 0;
+    let inTitle = false;
     for (const kw of candidates) {
       const normKw = toTraditionalApprox(kw);
       if (normKw.length === 1) {
-        if (normTitle.indexOf(normKw) !== -1) {
-          bestScore = Math.max(bestScore, 90);
-        }
+        // Single-character aliases are too ambiguous to identify a champion.
+        continue;
       } else {
         if (matchKeyword(normTitle, normKw) || matchKeyword(cleanedTitle, kw)) {
+          inTitle = true;
           bestScore = Math.max(bestScore, 100 + normKw.length);
         } else if (matchKeyword(normText, normKw) || matchKeyword(combinedRaw, kw)) {
           bestScore = Math.max(bestScore, 40 + normKw.length);
@@ -276,22 +214,32 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
       }
     }
     if (bestScore > 0) {
-      matchedChamps.push({ champ: c, score: bestScore });
+      matchedChamps.push({ champ: c, score: bestScore, inTitle });
     }
   }
   matchedChamps.sort((a, b) => b.score - a.score);
   const detectedChamp = matchedChamps.length > 0 ? matchedChamps[0].champ : null;
 
-  // 2. Detect Items mentioned in text
+  // 2. Detect items explicitly mentioned in text, with evidence.
+  // Short aliases (2 chars) are a major false-positive source in Chinese
+  // titles/descriptions, so only the full item name may be that short.
   const detectedItemIds = [];
+  const itemEvidence = [];
   const allItems = Object.values(gamedata.items);
   for (const it of allItems) {
     if (it.gold < 900) continue;
-    const names = [it.name, ...(it.aliases || [])].filter((s) => s && s.length >= 2);
+    const names = [it.name, ...(it.aliases || [])].filter(
+      (s, i) => s && (i === 0 ? s.length >= 2 : s.length >= 3)
+    );
     for (const nm of names) {
       const normNm = toTraditionalApprox(nm);
-      if (normText.toLowerCase().includes(normNm.toLowerCase())) {
-        if (!detectedItemIds.includes(it.id)) detectedItemIds.push(it.id);
+      const inTitle = normTitle.toLowerCase().includes(normNm.toLowerCase());
+      const inText = normText.toLowerCase().includes(normNm.toLowerCase());
+      if (inText) {
+        if (!detectedItemIds.includes(it.id)) {
+          detectedItemIds.push(it.id);
+          itemEvidence.push({ id: it.id, matched: nm, where: inTitle ? "title" : "description" });
+        }
         break;
       }
     }
@@ -301,7 +249,6 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
   const detectedAugIds = [];
   const augSlang = [
     { kw: "小蜜蜂", id: "BEES" },
-    { kw: "蜜蜂", id: "BEES" },
     { kw: "命定武器", id: "WeaponOfDestiny" },
     { kw: "命運武器", id: "WeaponOfDestiny" },
     { kw: "命運之武器", id: "WeaponOfDestiny" },
@@ -310,8 +257,6 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     { kw: "終極革新", id: "ARAM_UltimateRevolution" },
     { kw: "豪氣賭客", id: "ARAM_HighRoller" },
     { kw: "土豪賭客", id: "ARAM_HighRoller" },
-    { kw: "暴龍", id: "ARAM_StackosaurusRex" },
-    { kw: "麵包", id: "BreadSandwich" },
     { kw: "三度傷害", id: "ThirdTimesTheHarm" },
     { kw: "雙刀", id: "ARAM_DualWield" },
     { kw: "雙重命中", id: "ARAM_DoubleTap" },
@@ -324,7 +269,6 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     { kw: "坦克引擎", id: "ARAM_TankEngine" },
     { kw: "一轉就贏", id: "ARAM_SpinToWin" },
     { kw: "射手法師", id: "ARAM_Marksmage" },
-    { kw: "巨像", id: "ARAM_CourageoftheColossus" },
     { kw: "極度邪惡", id: "ARAM_PhenomenalEvil" },
     { kw: "煉獄使者", id: "ARAM_InfernalConduit" },
     { kw: "祕術拳擊", id: "ARAM_MysticPunch" },
@@ -369,74 +313,59 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
     }
   }
 
-  // 4. Determine Archetype Preset (AD / AP / 坦克 / 輔助) + track whether category was EXPLICITLY stated
-  let presetKey = "ap_burst";
+  // 4. Category only when explicitly stated. Never infer a full build
+  // from a champion, a category word, or an archetype preset: anything
+  // not written in the title/description stays empty / null, so the UI
+  // can show "未有記錄" instead of a fabricated 6-item build.
   let explicitCategory = null;
   const upperText = normText.toUpperCase();
-  if (upperText.includes("護盾流") || upperText.includes("奶冠") || upperText.includes("月石") || upperText.includes("花劍") || upperText.includes("輔助")) {
-    presetKey = "enchanter_sup";
+  if (upperText.includes("護盾流") || upperText.includes("輔助流")) {
     explicitCategory = "輔助";
-  } else if (upperText.includes("心鋼") || upperText.includes("萬血") || upperText.includes("裝甲衝擊") || upperText.includes("坦克") || upperText.includes("高壓鍋") || upperText.includes("蛋白")) {
-    presetKey = upperText.includes("AP") ? "ap_bruiser" : "heartsteel_tank";
-    explicitCategory = upperText.includes("AP") ? "AP" : "坦克";
-  } else if (upperText.includes("電刀") || upperText.includes("攻速") || upperText.includes("特效") || upperText.includes("海妖") || upperText.includes("三度傷害")) {
-    presetKey = upperText.includes("AP") ? "ap_bruiser" : "onhit_as";
-    explicitCategory = upperText.includes("AP") ? "AP" : "AD";
-  } else if (/(^|[^A-Z])AP([^A-Z]|$)/.test(upperText) || upperText.includes("法穿") || upperText.includes("核彈") || upperText.includes("法師流")) {
-    presetKey = (detectedChamp && (detectedChamp.tags.includes("Tank") || detectedChamp.tags.includes("Fighter")))
-      ? "ap_bruiser"
-      : "ap_burst";
+  } else if (/(^|[^A-Z])AP([^A-Z]|$)/.test(upperText) || upperText.includes("法穿") || upperText.includes("法師流")) {
     explicitCategory = "AP";
-  } else if (/(^|[^A-Z])AD([^A-Z]|$)/.test(upperText) || upperText.includes("穿甲") || upperText.includes("破盾") || upperText.includes("暴擊") || upperText.includes("物攻")) {
-    presetKey = "lethality_crit";
+  } else if (/(^|[^A-Z])AD([^A-Z]|$)/.test(upperText) || upperText.includes("穿甲流") || upperText.includes("暴擊流")) {
     explicitCategory = "AD";
-  } else if (detectedChamp) {
-    if (detectedChamp.primaryCategory === "輔助") presetKey = "enchanter_sup";
-    else if (detectedChamp.primaryCategory === "坦克") presetKey = "heartsteel_tank";
-    else if (detectedChamp.primaryCategory === "AP") presetKey = "ap_burst";
-    else if (detectedChamp.tags.includes("Marksman") || detectedChamp.tags.includes("Assassin")) presetKey = "lethality_crit";
-    else presetKey = "onhit_as";
+  } else if (upperText.includes("坦克流") || upperText.includes("心鋼流")) {
+    explicitCategory = "坦克";
   }
 
-  const preset = ARCHETYPE_PRESETS[presetKey];
-  const coreItems = [...detectedItemIds];
-  for (const fallbackId of preset.core) {
-    if (coreItems.length >= 6) break;
-    if (!coreItems.includes(fallbackId)) coreItems.push(fallbackId);
-  }
-
-  const finalAugIds = [...detectedAugIds];
-  for (const fallbackAug of preset.augments) {
-    if (finalAugIds.length >= 3) break;
-    if (!finalAugIds.includes(fallbackAug)) finalAugIds.push(fallbackAug);
-  }
-
-  const hasBuildKeywords = /(套路|出裝|玩法|流|實戰|實測|邪道|黑科技|爽局|海鬥|海斗|AP|AD|電刀|破盾|心鋼|一口吞|秒殺|暴殺|爆殺|無敵|一打五|傷害|毀了|Mayhem|Augment|Build|Infinite|Haste|Crit|Oneshot|Spam|Range|Tank|Exodia)/i.test(normTitle);
-  const isBuildCandidate = Boolean(detectedChamp && (hasBuildKeywords || detectedItemIds.length >= 1 || detectedAugIds.length >= 1));
+  const hasBuildKeywords = /(套路|出裝|玩法|實戰|實測|邪道|黑科技|Mayhem|Augment|Build)/i.test(normTitle);
+  const championInTitle = Boolean(matchedChamps[0] && matchedChamps[0].inTitle);
+  const isBuildCandidate = Boolean(
+    detectedChamp && championInTitle &&
+    (hasBuildKeywords || detectedItemIds.length >= 1 || detectedAugIds.length >= 1)
+  );
 
   return {
     champion: detectedChamp,
+    championInTitle,
     allMatchedChampions: matchedChamps.slice(0, 3).map((m) => m.champ),
-    category: preset.category,
+    // No guessed category/archetype/starter/boots/summoners/skills.
+    category: explicitCategory,
     explicitCategory,
-    archetype: preset.label,
-    starter: preset.starter,
-    boots: preset.boots,
-    core: coreItems.slice(0, 6),
-    summoners: preset.summoners,
-    skillPriority: preset.skillPriority,
+    archetype: null,
+    starter: [],
+    boots: "",
+    // Explicit items only, in detection order. Partial stays partial.
+    core: detectedItemIds.slice(0, 6),
+    explicitItemIds: detectedItemIds.slice(0, 6),
+    itemEvidence,
+    summoners: [],
+    skillPriority: [],
     explicitItemsCount: detectedItemIds.length,
     explicitAugmentIds: detectedAugIds.slice(0, 4),
-    augments: finalAugIds.slice(0, 4).map((id, idx) => {
+    augments: detectedAugIds.slice(0, 4).map((id) => {
       const augObj = gamedata.augments.find((a) => a.id === id);
       return {
         id,
-        priority: idx === 0 ? "S+ 核心" : "S 搭配",
-        rate: idx === 0 ? 96 : 91 - idx * 3,
-        synergy: augObj ? augObj.description : "契合本套路核心機制"
+        priority: "影片提及",
+        // No invented synergy rate.
+        rate: null,
+        synergy: augObj ? augObj.description : ""
       };
     }),
     explicitAugmentsCount: detectedAugIds.length,
+    completeness: detectedItemIds.length >= 6 ? "full" : "partial",
     isBuildCandidate
   };
 }
@@ -547,28 +476,28 @@ async function parseUrlToBuildDraft(url, extraNotes, gamedata) {
     .trim()
     .slice(0, 36);
 
-  const explicitCore = coreItems.slice(0, parsed.explicitItemsCount);
+  const explicitCore = (parsed.explicitItemIds || parsed.core || []).slice(0, 6);
   const explicitAugments = (parsed.explicitAugmentIds || []).map((id, idx) => {
     const augObj = gamedata.augments.find((a) => a.id === id);
     return {
       id,
-      priority: idx === 0 ? "S+ 核心" : "S 搭配",
-      rate: 95 - idx * 3,
+      priority: "影片提及",
+      rate: null,
       synergy: augObj ? augObj.description : "契合本套路核心機制"
     };
   });
 
   return {
     championId: champ.id,
-    category: parsed.explicitCategory || parsed.category || champ.primaryCategory || "AP",
-    tier: "T1",
+    category: parsed.explicitCategory || null,
+    tier: null,
     detectedChampion: Boolean(parsed.champion),
-    title: cleanHeadline || `${champ.name} ${parsed.archetype}`,
+    title: cleanHeadline || `${champ.name} 影片套路`,
     archetype: "實戰影片套路（請核對下方裝備）",
     patch: gamedata.seasonPatch || "26.24",
-    summoners: parsed.summoners || ["SummonerFlash", "SummonerSnowball"],
-    skillPriority: parsed.skillPriority || ["Q", "W", "E"],
-    tags: [platform, creator, parsed.archetype.replace(/ 流$/, "")].filter(Boolean).slice(0, 4),
+    summoners: parsed.summoners || [],
+    skillPriority: parsed.skillPriority || [],
+    tags: [platform, creator].filter(Boolean).slice(0, 4),
     source: {
       platform,
       creator,
@@ -651,7 +580,7 @@ async function syncAllChannels(db, gamedata) {
 
         // STRICT ACCURACY GUARD: Only auto-create a build if the video text explicitly lists >= 3 real items.
         // Never autofill generic preset items into db.builds (prevents mismatched/hallucinated builds like Renekton/Aatrox).
-        if (ch.autoImportBuilds && parsed.isBuildCandidate && parsed.champion && parsed.explicitItemsCount >= 3) {
+        if (ch.autoImportBuilds && parsed.isBuildCandidate && parsed.champion && parsed.championInTitle && parsed.explicitItemsCount >= 3) {
           const key = `${entry.videoId}::${parsed.champion.id}`;
           if (!existingVideoChampKeys.has(key)) {
             existingVideoChampKeys.add(key);
@@ -664,17 +593,20 @@ async function syncAllChannels(db, gamedata) {
             db.builds.push({
               id: `auto-${parsed.champion.id.toLowerCase()}-${entry.videoId.toLowerCase()}`,
               championId: parsed.champion.id,
-              category: parsed.category || parsed.champion.primaryCategory || "AP",
-              tier: "T1",
-              title: cleanTitle || `${parsed.champion.name}・${parsed.archetype}`,
-              archetype: parsed.archetype,
+              category: parsed.explicitCategory || null,
+              tier: null,
+              title: cleanTitle || `${parsed.champion.name}・影片套路`,
+              archetype: "影片提及裝備（未核實完整出裝）",
+              completeness: parsed.completeness,
+              explicitItemIds: parsed.explicitItemIds,
+              itemEvidence: parsed.itemEvidence,
               patch: gamedata.seasonPatch || "26.24",
               featured: false,
               autoSynced: true,
               verifiedExplicitItems: true,
-              summoners: parsed.summoners || ["SummonerFlash", "SummonerSnowball"],
-              skillPriority: parsed.skillPriority || ["Q", "W", "E"],
-              tags: [ch.name, entry.isShorts ? "Shorts自動同步" : "頻道自動同步", parsed.archetype.replace(/ 流$/, "")],
+              summoners: parsed.summoners || [],
+              skillPriority: parsed.skillPriority || [],
+              tags: [ch.name, entry.isShorts ? "Shorts自動同步" : "頻道自動同步"],
               source: {
                 platform: entry.isShorts ? "YouTube Shorts" : "YouTube",
                 creator: ch.name,
@@ -686,13 +618,11 @@ async function syncAllChannels(db, gamedata) {
                 publishedAt: entry.publishedAt
               },
               items: {
-                starter: parsed.starter,
-                boots: parsed.boots || "3020",
-                core: parsed.core,
-                situational: [
-                  { id: "3157", note: "敵方爆發過高時補出保命容錯裝備" },
-                  { id: "6695", note: "對面多護盾陣容時可靈活替換針對" }
-                ]
+                starter: [],
+                boots: "",
+                // Explicitly mentioned items only; never pad to six.
+                core: parsed.explicitItemIds,
+                situational: []
               },
               augments: parsed.augments,
               mechanics:
@@ -704,7 +634,7 @@ async function syncAllChannels(db, gamedata) {
                     .join(" ")
                 ).slice(0, 260) ||
                 `系統從追蹤頻道【${ch.name}】自動抓取更新之最新海克斯大亂鬥影片套路：${toTraditionalApprox(entry.title)}`,
-              skillOrder: "依影片套路核心技能主點，有 R 點 R"
+              skillOrder: ""
             });
             autoBuildsCreated++;
           }

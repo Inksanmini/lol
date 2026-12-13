@@ -25,89 +25,6 @@
     silver: "白銀"
   };
 
-  const FALLBACK_CATEGORY_TEMPLATES = {
-    AP: {
-      category: "AP",
-      tier: "T2",
-      titleSuffix: "海克斯命定魔穿核彈 AP 流",
-      archetype: "海克斯大亂鬥推薦 AP 配置",
-      summoners: ["SummonerFlash", "SummonerSnowball"],
-      skillPriority: ["Q", "W", "E"],
-      starter: ["3112", "1001"],
-      boots: "3020",
-      core: ["6655", "3020", "4645", "3100", "3089", "3135"],
-      situational: [
-        { id: "3157", note: "敵方突進刺客多時補出中婭沙漏保命" },
-        { id: "4633", note: "持續作戰英雄可改出峽谷製造者轉真傷與全能吸血" }
-      ],
-      augments: [
-        { id: "WeaponOfDestiny", priority: "S+ 首選", rate: 95, synergy: "首件黯影之炎或盧登綁定命定武器，滾雪球極快。" },
-        { id: "ARAM_EtherealWeapon", priority: "S 質變", rate: 92, synergy: "技能自動附帶巫妖等命中特效，爆發瞬間傾瀉。" },
-        { id: "ARAM_PhenomenalEvil", priority: "S 成長", rate: 90, synergy: "單線高頻率技能消耗免費疊出數百點 AP。" }
-      ]
-    },
-    AD: {
-      category: "AD",
-      tier: "T2",
-      titleSuffix: "海克斯命定穿甲／特效爆發 AD 流",
-      archetype: "海克斯大亂鬥推薦 AD 配置",
-      summoners: ["SummonerFlash", "SummonerHaste"],
-      skillPriority: ["Q", "E", "W"],
-      starter: ["3184", "1001"],
-      boots: "3006",
-      core: ["3087", "3006", "6676", "3031", "2523", "3036"],
-      situational: [
-        { id: "6695", note: "對面護盾角多時必出巨蛇鋒牙（破盾刀）" },
-        { id: "3153", note: "敵方兩名以上心鋼萬血坦克時換殞落王者之劍" }
-      ],
-      augments: [
-        { id: "ARAM_DualWield", priority: "S+ 稜鏡", rate: 96, synergy: "雙刀流大幅拉高攻速與雙重特效觸發。" },
-        { id: "WeaponOfDestiny", priority: "S 核心", rate: 93, synergy: "首件傳說武器的穿甲與攻擊力隨團戰無限成長。" },
-        { id: "ARAM_BacktoBasics", priority: "A 技能流", rate: 88, synergy: "依賴小技能爆發時可拿基本功夫換取超高增傷與急速。" }
-      ]
-    },
-    坦克: {
-      category: "坦克",
-      tier: "T2",
-      titleSuffix: "心鋼巨獸・裝甲衝擊不死坦克流",
-      archetype: "海克斯大亂鬥推薦坦克配置",
-      summoners: ["SummonerSnowball", "SummonerFlash"],
-      skillPriority: ["Q", "W", "E"],
-      starter: ["2051", "1001"],
-      boots: "3111",
-      core: ["3084", "3111", "3748", "2502", "3065", "6665"],
-      situational: [
-        { id: "3075", note: "搭配「裝甲衝擊」或克制敵方高回血射手時補荊棘之甲" },
-        { id: "2504", note: "敵方全 AP 陣容時補凱尼克欺瞞者拿巨額魔盾" }
-      ],
-      augments: [
-        { id: "ARAM_Quest_SteelYourHeart", priority: "S+ 核心", rate: 97, synergy: "心鋼層數翻倍成長，輕鬆突破萬血並放大巨九傷害。" },
-        { id: "ARAM_TankEngine", priority: "S+ 巨獸", rate: 95, synergy: "參與擊殺無限放大體型與最大生命值。" },
-        { id: "ARAM_CourageoftheColossus", priority: "S 護盾", rate: 93, synergy: "硬控命中獲得數千點巨像白盾，雪球開戰無傷吸收第一波集火。" }
-      ]
-    },
-    輔助: {
-      category: "輔助",
-      tier: "T2",
-      titleSuffix: "月石花劍・無限急速護盾增益輔助流",
-      archetype: "海克斯大亂鬥推薦輔助配置",
-      summoners: ["SummonerFlash", "SummonerHaste"],
-      skillPriority: ["W", "E", "Q"],
-      starter: ["3112", "1001"],
-      boots: "3158",
-      core: ["6617", "3158", "124011", "3504", "6616", "3107"],
-      situational: [
-        { id: "3222", note: "敵方關鍵開戰控制多時出米凱的祝福秒解控" },
-        { id: "3190", note: "日輪的加冕防敵方範圍核彈大招秒殺全隊" }
-      ],
-      augments: [
-        { id: "BreadSandwich", priority: "S+ 零冷卻", rate: 96, synergy: "超高技能急速實現每 1~2 秒無縫套盾與群體回血。" },
-        { id: "ARAM_BacktoBasics", priority: "S 護盾增幅", rate: 92, synergy: "大幅提升治療與護盾量並給予高額基礎技能急速。" },
-        { id: "BEES", priority: "A 騷擾", rate: 88, synergy: "走位拉扯期間自動施放毒蜂減速敵方突進前排。" }
-      ]
-    }
-  };
-
   const LOCAL_BUILDS_KEY = "HEXTECH_ARAM_LOCAL_BUILDS_V1";
 
   const state = {
@@ -925,7 +842,7 @@
     // Summoners & Skill Priority
     const sumSpells = activeBuild.summoners && activeBuild.summoners.length === 2
       ? activeBuild.summoners
-      : ["SummonerSnowball", "SummonerFlash"];
+      : []; // 未有記錄: never invent summoner spells
     const sumIconsHtml = sumSpells
       .map((sp) => {
         const spUrl = `https://ddragon.leagueoflegends.com/cdn/${state.version}/img/spell/${sp}.png`;
@@ -936,7 +853,7 @@
 
     const prio = activeBuild.skillPriority && activeBuild.skillPriority.length === 3
       ? activeBuild.skillPriority
-      : ["Q", "W", "E"];
+      : []; // 未有記錄: never invent skill order
     const prioHtml = prio
       .map((sk, i) => {
         const box = `<span class="skill-key-box skill-${sk}">${sk}</span>`;
@@ -954,7 +871,7 @@
           icon: "",
           description: ""
         };
-        const rate = augRef.rate || (98 - idx * 4);
+        const rate = typeof augRef.rate === "number" ? augRef.rate : null;
         return `
           <div class="aug-row">
             <div class="aug-row-icon">
@@ -968,11 +885,11 @@
               </div>
               <div class="aug-row-desc">${escapeHtml(augRef.synergy || aug.description)}</div>
             </div>
-            <div class="aug-row-rate">
+            ${rate === null ? "" : `<div class="aug-row-rate">
               <span class="rate-num">${rate}%</span>
               <span class="rate-label">套路契合度</span>
               <div class="rate-bar"><div class="rate-bar-fill" style="width: ${rate}%;"></div></div>
-            </div>
+            </div>`}
           </div>
         `;
       })
@@ -987,7 +904,7 @@
     const detectedBootsId =
       activeBuild.items?.boots ||
       coreIds.find((id) => ["3020", "3006", "3158", "3111", "3009", "3047"].includes(id)) ||
-      "3020";
+      ""; // no boots recorded, do not invent Sorcerer's Shoes
     const nonBootsCore = coreIds.filter((id) => id !== detectedBootsId);
     const core3Ids = nonBootsCore.slice(0, 3);
 
@@ -1129,11 +1046,11 @@
               <div class="summoners-row">
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">推薦召喚師技能</div>
-                  <div class="sum-icons">${sumIconsHtml}</div>
+                  <div class="sum-icons">${sumIconsHtml || "<span>未有記錄</span>"}</div>
                 </div>
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; text-align: right;">主副點優先級</div>
-                  <div class="skill-prio-badges">${prioHtml}</div>
+                  <div class="skill-prio-badges">${prioHtml || "<span>未有記錄</span>"}</div>
                 </div>
               </div>
 
@@ -1986,7 +1903,7 @@
     const payload = {
       championId,
       category,
-      tier: "T1",
+      tier: null,
       title,
       archetype: els.importArchetypeInput.value.trim() || `${category} 社群邪道套路`,
       patch: state.seasonPatch,
@@ -1999,10 +1916,7 @@
       items: {
         starter: state.draft.starter,
         core: state.draft.core,
-        situational: [
-          { id: "3157", note: "需要保命規避集火時替換" },
-          { id: "6695", note: "對面多護盾陣容時針對出裝" }
-        ]
+        situational: []
       },
       augments: state.draft.augments,
       mechanics: els.importMechanicsInput.value.trim()
@@ -2016,8 +1930,8 @@
           ...payload,
           id: `custom-${championId.toLowerCase()}-${Date.now().toString(36)}`,
           customCreated: true,
-          summoners: ["SummonerFlash", "SummonerSnowball"],
-          skillPriority: ["Q", "W", "E"],
+          summoners: [],
+          skillPriority: [],
           mechanics: payload.mechanics || "搭配核心海克斯強化與關鍵裝備打出超模化學反應。"
         };
         const savedLocal = [localBuild, ...loadLocalCustomBuilds()];
