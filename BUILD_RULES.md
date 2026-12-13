@@ -1,0 +1,68 @@
+# HEXTEC 出裝擷取規則 (Build Extraction Rules)
+
+呢份文件係 HEXTEC 所有出裝數據嘅入庫規則。任何人／AI 更新資料庫之前都要跟。
+原則一句講晒：**只出畫面真係顯示嘅嘢，永遠唔估、唔生成。**
+
+## 1. 證據規則 (Evidence)
+
+- 入庫前先審計現有出裝來源。Preset、archetype、前端 fallback 呢類會自動補裝備／海克斯／召喚師技能嘅 code 一律禁用——假出裝就係咁入庫嘅。
+- 只發布畫面實際顯示嘅裝備。唔可以用片名、縮圖、英雄定位、或者「通常會配咩」去補齊一套出裝。
+- 接受門檻（同用戶確認，2026-12-13）：
+  - 每格裝備 template matching 分數 **>= 0.70**，同第二名差距 **>= 0.15**，先算認到。
+  - 容許 **一格** 低至 **>= 0.65**，但差距要 **>= 0.25**。
+  - **DC幫推薦**：6 格全部 **>= 0.80** 先有金色徽章。
+- 一條片講幾個英雄（合輯）要**按英雄分段**，每段一個候選。用 YouTube 章節分段（`scripts/video_segments.py` → `public/data/video-segments.json`）。
+- 入庫前確認玩家行／HUD 屬於邊個英雄。行身份未確認嘅候選，就算 6 格全認到都**唔入庫**（例：牙仙子 6/6 候選）。
+- 唔好靠旁白認裝備。抽樣轉錄證實：呢啲 channel 基本唔講裝備名，HUD 係唯一可用證據。
+
+## 2. 分類標籤 (Classification)
+
+每條片／每段只可以係以下其中一個狀態，標籤要同證據相符：
+
+| 狀態 | 徽章 | 意思 |
+|---|---|---|
+| Verified | ✓ 已Verified（綠） | 6 格全部達門檻，顯示 6 格 |
+| Partial | 部分Verified n/6（青） | 認到 n 格就顯示 n 格，未認到留空，唔補齊 |
+| Reference only | 未Verified（灰） | 英雄肯定、出裝唔肯定：只放 YouTube 連結，唔顯示裝備格 |
+| Unclassifiable | 無法辨認（橙） | 已睇過 HUD 但分類唔到（`public/data/hud-checked.json`） |
+| Unchecked | 未Verified（灰） | 未處理 |
+| Blocklisted | — | 奇怪／模糊／錯英雄／用戶指定刪除：入 `rejectedVideoIds`，由 feed 刪除，sync 唔再抓 |
+
+- 列表排序：**已Verified > 部分Verified > 影片日期（新到舊）**。
+- 冇計分板或者出裝唔齊，唔等於要刪片；可以留喺 feed 做參考，唔入出裝庫。
+- 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。
+
+## 3. 認裝方法 (Recognition) — A+B
+
+- 下載 **1080p**，每 **2 秒**抽一幀。720p 圖示太細，認唔準。
+- **計分板**：用已知格位幾何做 template matching，按畫面大小縮放。真計分板平均分約 0.78–0.83，遊戲畫面誤判約 0.55–0.64，計分板幀門檻 **>= 0.72**。
+- **底欄裝備格**：第二來源，多幀投票；單幀可能係 overlay／商店／其他玩家，多幀一致先可信。
+- **OCR**（`scripts/hud_ocr.py`）：讀畫面裝備／海克斯名做交叉核對，信心 **>= 0.7** 先保留。OCR 係輔助，唔取代圖示匹配。
+- 每套出裝保存 **每格分數**（`hudEvidence.slots`）。冇分數就冇得喺門檻改變時重新分類；改門檻應該重判已存結果，唔使重下載。
+- 入庫記錄格式：`verifiedExplicitItems=true`、`explicitItemIds=core`、`completeness=full|partial`、`hudEvidence{method,timestampSec,slots}`；召喚師技能／技能點法／起始裝冇記錄就留空，`tier=null`。
+- 合輯分段出裝要記錄 `source.segment{start,end,label}`。
+
+## 4. Batch 運行 (Batch operation)
+
+- 先建可恢復 queue 先好下載。每條片同時只處於一個狀態（queued / deferred / verified / partial / reference / unclassifiable / blocklisted），結果逐行 append JSONL，重啟自動續跑。
+- 長過用戶定嘅長度（現行：**>10 分鐘**）放入 deferred 清單，唔係掉棄；規則中途加入時，已完成嘅長片結果保留。
+- 下載失敗要保留錯誤文字。冇錯誤記錄就分唔到係限流定其他問題，處理方法完全唔同。
+- 平行下載會被限流：由 **2 workers** 起步，失敗率低先加，失敗急升就減返。
+- 同一時間只跑一組 batch worker，結果按 videoId 去重。重疊程序會產生重複行，要清。
+- 環境注意：呢部機 venv 入面 yt-dlp 同 certifi 一齊用會出 self-signed certificate 錯誤；移除 certifi 用系統證書先正常。重裝 certifi 前要再驗證。
+- 主動報告進度，唔好等用戶問：已檢查條數、新 verified／partial、邊度塞住同原因、每條片用幾耐、token／每週限額百分比。
+
+## 5. 發布 (Publishing)
+
+- 每個改動先開 PR 俾用戶睇，**用戶批准嗰個 PR 先 merge**。上一個 PR 嘅批准唔自動延伸到下一個。
+- Yield 低要講明數字同瓶頸，提出方法改進俾用戶揀。唔好為咗數字好睇降低門檻或者補假裝——信任冇咗就冇。
+- 提升 yield 先改善認裝（高解像、多幀投票、OCR），後先考慮門檻。
+- 新方法先用細樣本（已知答案）測試，報告 yield 同每條片時間，先至跑成個 queue。
+
+## 6. 現行參數速查
+
+- 門檻：0.70（差距 0.15）；一格例外 0.65（差距 0.25）；DC幫推薦全格 0.80
+- 計分板幀：平均 >= 0.72；OCR 信心 >= 0.7
+- 下載：1080p，每 2 秒一幀；>600 秒 deferred
+- Channel（7 個）：寧靜的小貓咪、蟲蟲小祥、好狠的綠光、大亂鬥錄像廳、海鬥爽局錄像、不死斬劍聖、Hextech Lab
+- 工具：`scripts/hud_extract.py`（計分板＋底欄）、`scripts/hud_ocr.py`、`scripts/video_segments.py`、`scripts/hud_checked.py`
