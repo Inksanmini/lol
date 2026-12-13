@@ -1751,106 +1751,6 @@
       }
     },
     {
-      "id": "kindred-ad-partial-hud",
-      "championId": "Kindred",
-      "category": "AD",
-      "tier": null,
-      "title": "AD鏡爪（部分核實 5/6）",
-      "archetype": "AD暴擊",
-      "patch": "26.24",
-      "featured": false,
-      "tags": [
-        "HUD部分核實",
-        "YouTuber實戰"
-      ],
-      "summoners": [],
-      "skillPriority": [],
-      "source": {
-        "platform": "YouTube",
-        "creator": "蟲蟲小祥",
-        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
-        "videoUrl": "https://www.youtube.com/watch?v=xfhvfsX5lZk",
-        "videoId": "xfhvfsX5lZk",
-        "videoTitle": "犽宿追進塔下拿三連殺！5場AD特輯一次看！【ARAM海克斯大亂鬥4.0】",
-        "thumbnail": "https://i.ytimg.com/vi/xfhvfsX5lZk/hqdefault.jpg",
-        "publishedAt": "2026-12-08",
-        "segment": {
-          "start": 69,
-          "end": 156,
-          "label": "鏡爪｜彈跳蜜蜂＋升級無盡之刃"
-        }
-      },
-      "items": {
-        "starter": [],
-        "boots": "3009",
-        "core": [
-          "1036",
-          "3009",
-          "3033",
-          "6699",
-          "2517"
-        ],
-        "situational": []
-      },
-      "augments": [
-        {
-          "id": "BouncingBees",
-          "priority": "影片提及",
-          "rate": null,
-          "synergy": ""
-        },
-        {
-          "id": "ARAM_Upgrade_IE",
-          "priority": "影片提及",
-          "rate": null,
-          "synergy": ""
-        }
-      ],
-      "mechanics": "合輯影片分段：呢套係 01:09-02:36 鏡爪段（彈跳蜜蜂＋升級無盡之刃）。計分板 HUD 核實到 5/6 格（信心 0.765-0.94）：長劍、輕靈之靴、致死宣告、電流旋風劍、無盡飢渴。第 3 格未能辨認，唔估。",
-      "skillOrder": "",
-      "autoSynced": true,
-      "verifiedExplicitItems": true,
-      "explicitItemIds": [
-        "1036",
-        "3009",
-        "3033",
-        "6699",
-        "2517"
-      ],
-      "completeness": "partial",
-      "hudEvidence": {
-        "method": "scoreboard-template-match",
-        "timestampSec": 143,
-        "note": "5/6 slots; segment Kindred 69-156s; slot 3 unrecognised",
-        "slots": [
-          {
-            "id": "1036",
-            "score": 0.94
-          },
-          {
-            "id": "3009",
-            "score": 0.918
-          },
-          {
-            "id": null,
-            "score": 0.438
-          },
-          {
-            "id": "3033",
-            "score": 0.765
-          },
-          {
-            "id": "6699",
-            "score": 0.872
-          },
-          {
-            "id": "2517",
-            "score": 0.868
-          }
-        ]
-      }
-    },
-    {
       "id": "samira-crit-hud",
       "championId": "Samira",
       "category": "AD",
@@ -1986,7 +1886,7 @@
           "synergy": ""
         }
       ],
-      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.812-0.926，全部 >=80%）。海克斯：命定武器、輕舞飛揚。召喚師技能、技能點法、起始裝未有記錄。",
+      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.812-0.926，全部 >=80%）。海克斯：命定武器、輕舞飛揚。召喚師技能、技能點法、起始裝未有記錄。 命定武器：第一件傳說裝備電流旋風劍（裝備格順序第一件非鞋傳說），擊殺會永久成長。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -2029,7 +1929,8 @@
             "score": 0.812
           }
         ]
-      }
+      },
+      "destinyItemId": "6699"
     }
   ],
   "channelFeed": [

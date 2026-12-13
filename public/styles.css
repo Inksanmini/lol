@@ -2906,3 +2906,23 @@ body {
   font-weight: 700;
   color: hsl(190, 90%, 72%);
 }
+
+/* 命定武器 highlight */
+.item-slot.is-destiny {
+  outline: 2px solid hsl(45, 95%, 55%);
+  box-shadow: 0 0 12px hsla(45, 95%, 55%, 0.55);
+  position: relative;
+}
+.destiny-badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  z-index: 2;
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, hsl(45,95%,55%), hsl(35,95%,45%));
+  color: #1a1200;
+  border: 1px solid hsla(45,100%,75%,0.9);
+}
