@@ -370,6 +370,10 @@
     return getSavedBuildsForChampion(champId).some(isHudVerified);
   }
 
+  function championPartialBuild(champId) {
+    return getSavedBuildsForChampion(champId).find(isPartialHud) || null;
+  }
+
   // 部分Verified: HUD recognised some but not all 6 slots; the build
   // is shown with only the recognised items, never padded to six.
   function isPartialHud(build) {
@@ -664,14 +668,15 @@
         const isSelected = c.id === state.selectedChampionId;
         const hasDc = championHasDcRecommended(c.id);
         const hasVerified = championHasHudVerified(c.id);
+        const partialBuild = championPartialBuild(c.id);
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasDc ? "has-dc" : ""} ${hasVerified ? "has-verified" : ""}"
+            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasDc ? "has-dc" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
-            ${hasDc || hasVerified ? `<span class="tile-badges">${hasDc ? dcBadgeHtml() : ""}${hasVerified ? verifiedBadgeHtml() : ""}</span>` : ""}
+            ${hasDc || hasVerified || partialBuild ? `<span class="tile-badges">${hasDc ? dcBadgeHtml() : ""}${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
@@ -2292,6 +2297,11 @@
     renderFeaturedStrip();
     renderChampionGrid();
     renderBuildStage();
+    // Detail panel sits below the champion grid; bring it into view
+    // so clicking a tile visibly opens that champion's build.
+    requestAnimationFrame(() => {
+      els.buildStage.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   function switchView(mode) {

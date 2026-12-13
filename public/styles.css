@@ -2926,3 +2926,13 @@ body {
   color: #1a1200;
   border: 1px solid hsla(45,100%,75%,0.9);
 }
+
+/* Tile partial badge + header badge clipping fix */
+.champ-tile.has-partial { padding-top: 1.35rem; }
+.champ-tile.has-verified.has-partial { padding-top: 2.45rem; }
+.champ-tile.has-dc.has-partial { padding-top: 2.45rem; }
+.champ-tile.has-dc.has-verified.has-partial { padding-top: 3.55rem; }
+.champ-tile.has-partial .champ-video-dot { left: auto; right: 3px; }
+.tile-badges { max-width: calc(100% - 12px); }
+.header-badges { max-width: calc(100% - 24px); }
+#build-stage { scroll-margin-top: 12px; }
