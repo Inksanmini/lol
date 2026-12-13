@@ -1589,6 +1589,205 @@
       ],
       "mechanics": "海克斯大亂鬥最無腦快樂的車頭玩法！利用「終極革新」雙大招機制，搭配盧登＋影焰＋雷霆風暴，第一撞破女妖／逼閃現，0.5 秒後第二撞直接五殺收尾。",
       "skillOrder": "主 Q 副 E，有 R 點 R"
+    },
+    {
+      "id": "lucian-bursting-teeth-hud",
+      "championId": "Lucian",
+      "category": "AD",
+      "tier": null,
+      "title": "牙仙易損手鐲・路西恩",
+      "archetype": "暴擊穿甲 / 牙仙",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "亂鬥博士",
+        "creatorUrl": "https://www.youtube.com/channel/UCN73J1rslg6VqvcjPePvoLA",
+        "videoUrl": "https://www.youtube.com/watch?v=zgtaeLIIqNE",
+        "videoId": "zgtaeLIIqNE",
+        "videoTitle": "63%输出，这就是牙仙易损手镯盧錫安，泉水里的牙都数不过来【海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/zgtaeLIIqNE/hqdefault.jpg",
+        "publishedAt": "2026-12-12"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6696",
+          "6694",
+          "6676",
+          "2517",
+          "6333",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "BurstingTeeth",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        }
+      ],
+      "mechanics": "6 件裝由影片 16:35 計分板 HUD 圖示 template matching 核實（每件信心 0.87-0.90），唔係由標題推測。召喚師技能、技能點法、起始裝未有記錄。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6696",
+        "6694",
+        "6676",
+        "2517",
+        "6333",
+        "3031"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match",
+        "timestampSec": 995,
+        "slots": [
+          {
+            "id": "6696",
+            "score": 0.87
+          },
+          {
+            "id": "6694",
+            "score": 0.88
+          },
+          {
+            "id": "6676",
+            "score": 0.898
+          },
+          {
+            "id": "2517",
+            "score": 0.887
+          },
+          {
+            "id": "6333",
+            "score": 0.894
+          },
+          {
+            "id": "3031",
+            "score": 0.87
+          }
+        ]
+      }
+    },
+    {
+      "id": "ezreal-tapdancer-tank-hud",
+      "championId": "Ezreal",
+      "category": "坦克",
+      "tier": null,
+      "title": "輕舞飛揚1500層・坦克伊澤瑞爾",
+      "archetype": "坦克疊層 / 跑速",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=5hZmMP0HMGI",
+        "videoId": "5hZmMP0HMGI",
+        "videoTitle": "輕舞飛揚1500層、跑速11000伊澤瑞爾！搭配泰坦的決意疊到36層！茂凱W後直接上高鐵！【ARAM 海克斯大亂鬥重映版】",
+        "thumbnail": "https://i.ytimg.com/vi/5hZmMP0HMGI/hqdefault.jpg",
+        "publishedAt": "2026-12-11"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3153",
+          "6665",
+          "3087",
+          "3065",
+          "2525",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_TapDancer",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        },
+        {
+          "id": "ARAM_ImTheJuggernaut",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        },
+        {
+          "id": "ARAM_Flashy",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        },
+        {
+          "id": "ShrinkEngine",
+          "priority": "影片提及",
+          "rate": null,
+          "synergy": ""
+        }
+      ],
+      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.68-0.87，振奮盔甲 0.684 為最低但大幅高於第二名）。海克斯由影片說明確認：輕舞飛揚、泰坦的決意、閃光俠、縮小引擎。召喚師技能、技能點法、起始裝未有記錄。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3153",
+        "6665",
+        "3087",
+        "3065",
+        "2525",
+        "3008"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match",
+        "timestampSec": 633,
+        "note": "player on right team, KDA 36/7/43",
+        "slots": [
+          {
+            "id": "3153",
+            "score": 0.722
+          },
+          {
+            "id": "6665",
+            "score": 0.817
+          },
+          {
+            "id": "3087",
+            "score": 0.873
+          },
+          {
+            "id": "3065",
+            "score": 0.684
+          },
+          {
+            "id": "2525",
+            "score": 0.755
+          },
+          {
+            "id": "3008",
+            "score": 0.855
+          }
+        ]
+      }
     }
   ],
   "channelFeed": [
