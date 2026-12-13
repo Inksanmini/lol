@@ -304,6 +304,7 @@
       .sort(
         (a, b) =>
           Number(isHudVerified(b)) - Number(isHudVerified(a)) ||
+          Number(isPartialHud(b)) - Number(isPartialHud(a)) ||
           String(b.source?.publishedAt || "").localeCompare(
             String(a.source?.publishedAt || "")
           )
@@ -368,6 +369,29 @@
     return getSavedBuildsForChampion(champId).some(isHudVerified);
   }
 
+  // 部分Verified: HUD recognised some but not all 6 slots; the build
+  // is shown with only the recognised items, never padded to six.
+  function isPartialHud(build) {
+    return (
+      build?.completeness === "partial" &&
+      Array.isArray(build?.hudEvidence?.slots) &&
+      Array.isArray(build?.explicitItemIds) &&
+      build.explicitItemIds.length > 0 &&
+      build.explicitItemIds.length < 6
+    );
+  }
+
+  function partialBadgeHtml(build, extraClass = "") {
+    const n = build?.explicitItemIds?.length || 0;
+    return `<span class="partial-badge ${extraClass}" title="部分Verified：HUD 認到 ${n}/6 格裝備，未齊，未認到嘅格唔估">部分Verified ${n}/6</span>`;
+  }
+
+  function buildBadgeHtml(build, extraClass = "") {
+    if (isHudVerified(build)) return verifiedBadgeHtml(extraClass);
+    if (isPartialHud(build)) return partialBadgeHtml(build, extraClass);
+    return "";
+  }
+
   function verifiedBadgeHtml(extraClass = "") {
     return `<span class="verified-badge ${extraClass}" title="已Verified：HUD 成功認到 6 格裝備">✓ 已Verified</span>`;
   }
@@ -387,6 +411,7 @@
       (b) => b.source?.videoId && b.source.videoId === video.videoId
     );
     if (build && isHudVerified(build)) return "verified";
+    if (build && isPartialHud(build)) return "partial";
     if (state.hudCheckedIds?.has(video.videoId)) return "unidentified";
     return "unverified";
   }
@@ -394,6 +419,12 @@
   function videoStatusBadgeHtml(video, extraClass = "") {
     const status = videoHudStatus(video);
     if (status === "verified") return verifiedBadgeHtml(extraClass);
+    if (status === "partial") {
+      const build = state.builds.find(
+        (b) => b.source?.videoId && b.source.videoId === video.videoId
+      );
+      return partialBadgeHtml(build, extraClass);
+    }
     if (status === "unidentified") return unidentifiedBadgeHtml(extraClass);
     return unverifiedBadgeHtml(extraClass);
   }
@@ -956,7 +987,7 @@
             data-select-build="${escapeHtml(b.id)}"
           >
             <div class="b-tab-meta">
-              ${isHudVerified(b) ? verifiedBadgeHtml("dc-badge-inline") : ""}
+              ${buildBadgeHtml(b, "dc-badge-inline")}
               ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
               ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
@@ -1110,7 +1141,7 @@
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
-        ${isDcRecommended(activeBuild) || isHudVerified(activeBuild) ? `<span class="header-badges">${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}${isHudVerified(activeBuild) ? verifiedBadgeHtml("dc-badge-header") : ""}</span>` : ""}
+        ${isDcRecommended(activeBuild) || isHudVerified(activeBuild) || isPartialHud(activeBuild) ? `<span class="header-badges">${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}${buildBadgeHtml(activeBuild, "dc-badge-header")}</span>` : ""}
         <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
         <div class="opgg-header-overlay"></div>
         <div class="opgg-header-body">
@@ -1273,7 +1304,7 @@
               ${mediaBoxHtml}
               <div class="source-video-meta">
                 <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.25rem;">
-                  <span>創作者：<a href="${escapeHtml(safeExternalUrl(src.creatorUrl || src.videoUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(src.creator || "YouTuber")}</a> ${isHudVerified(activeBuild) ? verifiedBadgeHtml() : ""}</span>
+                  <span>創作者：<a href="${escapeHtml(safeExternalUrl(src.creatorUrl || src.videoUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(src.creator || "YouTuber")}</a> ${buildBadgeHtml(activeBuild)}</span>
                   <span>${escapeHtml(src.publishedAt || "")}</span>
                 </div>
                 <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 0.55rem; line-height: 1.38;">
@@ -1355,7 +1386,7 @@
               <div class="tl-champ-cell">
                 ${renderImg(champ.avatar, champ.name, 'loading="lazy" width="36" height="36"')}
                 <div>
-                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${isHudVerified(b) ? verifiedBadgeHtml("dc-badge-inline") : ""} ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}</div>
+                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${buildBadgeHtml(b, "dc-badge-inline")} ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(champ.nameEn || champ.id)}</div>
                 </div>
               </div>
