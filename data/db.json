@@ -1931,6 +1931,314 @@
         ]
       },
       "destinyItemId": "6699"
+    },
+    {
+      "id": "riven-partial3-hud",
+      "championId": "Riven",
+      "category": "AD",
+      "tier": null,
+      "title": "銳雯（部分核實 3/6）",
+      "archetype": "",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD部分核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "videoUrl": "https://www.youtube.com/watch?v=lkmR3dRqVdo",
+        "videoId": "lkmR3dRqVdo",
+        "videoTitle": "【海克斯大亂鬥4.0】銳雯军团！無限EW一个人晕全场，对麵一步都動不了！",
+        "thumbnail": "https://i.ytimg.com/vi/lkmR3dRqVdo/hqdefault.jpg",
+        "publishedAt": "2026-12-09"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "3161",
+          "2019"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "底欄 HUD 核實到 3/6 格：傲慢、精進之矛、鋼鐵紋章（信心 0.721-0.76）。其餘格未能辨認，唔估。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3161",
+        "2019"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 568,
+        "note": "bottom HUD 3/6 slots accepted >=0.70; other slots unrecognised, not guessed",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.69
+          },
+          {
+            "id": "126697",
+            "score": 0.76
+          },
+          {
+            "id": null,
+            "score": 0.499
+          },
+          {
+            "id": "3161",
+            "score": 0.74
+          },
+          {
+            "id": "2019",
+            "score": 0.721
+          },
+          {
+            "id": null,
+            "score": 0.478
+          }
+        ]
+      }
+    },
+    {
+      "id": "jarvaniv-partial3-hud",
+      "championId": "JarvanIV",
+      "category": null,
+      "tier": null,
+      "title": "嘉文四世（部分核實 3/6）",
+      "archetype": "",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD部分核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "videoUrl": "https://www.youtube.com/watch?v=bQr81tM6PxY",
+        "videoId": "bQr81tM6PxY",
+        "videoTitle": "【海克斯大亂鬥4.0】插秧流皇子！德瑪西亞农民，滿地旗帜全部插死！",
+        "thumbnail": "https://i.ytimg.com/vi/bQr81tM6PxY/hqdefault.jpg",
+        "publishedAt": "2026-12-12"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4633",
+          "3083",
+          "3803"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "底欄 HUD 核實到 3/6 格：峽谷製造者、好戰者鎧甲、催化魔方（信心 0.729-0.829）。其餘格未能辨認，唔估。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4633",
+        "3083",
+        "3803"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1497,
+        "note": "bottom HUD 3/6 slots accepted >=0.70; other slots unrecognised, not guessed",
+        "slots": [
+          {
+            "id": "4633",
+            "score": 0.729
+          },
+          {
+            "id": null,
+            "score": 0.576
+          },
+          {
+            "id": null,
+            "score": 0.44
+          },
+          {
+            "id": "3083",
+            "score": 0.745
+          },
+          {
+            "id": "3803",
+            "score": 0.829
+          },
+          {
+            "id": null,
+            "score": 0.516
+          }
+        ]
+      }
+    },
+    {
+      "id": "smolder-partial3-hud",
+      "championId": "Smolder",
+      "category": "AD",
+      "tier": null,
+      "title": "史矛德（部分核實 3/6）",
+      "archetype": "",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD部分核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "videoUrl": "https://www.youtube.com/watch?v=hXR40vCC_TI",
+        "videoId": "hXR40vCC_TI",
+        "videoTitle": "【 海鬥4.0爽局】多重射擊+牙仙子小火龍，一个W四个！無死角全地圖扫荡轰炸！",
+        "thumbnail": "https://i.ytimg.com/vi/hXR40vCC_TI/hqdefault.jpg",
+        "publishedAt": "2026-12-08"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "1038",
+          "3177",
+          "6696"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "底欄 HUD 核實到 3/6 格：暴風之劍、保衛者之刃、公理弧刃（信心 0.741-0.806）。其餘格未能辨認，唔估。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "1038",
+        "3177",
+        "6696"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 437,
+        "note": "bottom HUD 3/6 slots accepted >=0.70; other slots unrecognised, not guessed",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.677
+          },
+          {
+            "id": "1038",
+            "score": 0.741
+          },
+          {
+            "id": null,
+            "score": 0.519
+          },
+          {
+            "id": "3177",
+            "score": 0.806
+          },
+          {
+            "id": "6696",
+            "score": 0.757
+          },
+          {
+            "id": null,
+            "score": 0.554
+          }
+        ]
+      }
+    },
+    {
+      "id": "drmundo-partial3-hud",
+      "championId": "DrMundo",
+      "category": "坦克",
+      "tier": null,
+      "title": "蒙多醫生（部分核實 3/6）",
+      "archetype": "",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD部分核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "videoUrl": "https://www.youtube.com/watch?v=qgw-62uOBXA",
+        "videoId": "qgw-62uOBXA",
+        "videoTitle": "你是说你蒙多开局三个彩色海克斯？然后锻体四锻四彩？",
+        "thumbnail": "https://i.ytimg.com/vi/qgw-62uOBXA/hqdefault.jpg",
+        "publishedAt": "2026-12-10"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3111",
+          "1029",
+          "1029"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "底欄 HUD 核實到 3/6 格：水星之靴、布甲、布甲（信心 0.705-0.896）。其餘格未能辨認，唔估。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3111",
+        "1029",
+        "1029"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 467,
+        "note": "bottom HUD 3/6 slots accepted >=0.70; other slots unrecognised, not guessed",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.381
+          },
+          {
+            "id": null,
+            "score": 0.229
+          },
+          {
+            "id": null,
+            "score": 0.577
+          },
+          {
+            "id": "3111",
+            "score": 0.705
+          },
+          {
+            "id": "1029",
+            "score": 0.896
+          },
+          {
+            "id": "1029",
+            "score": 0.885
+          }
+        ]
+      }
     }
   ],
   "channelFeed": [
