@@ -13,7 +13,9 @@ only be read from the video itself. This script:
 
 A slot is only accepted when its best match is strong (>= 0.70) and
 clearly ahead of the runner-up (>= 0.15 margin). Anything else is
-reported as unverified -- never guessed.
+reported as unverified -- never guessed. A build is only usable when
+all 6 slots meet this bar; weird / blurry / ambiguous videos are
+ignored or rejected from the YouTube feed data, never padded.
 
 Usage:
   python3 scripts/hud_extract.py VIDEO_ID [VIDEO_ID ...] \

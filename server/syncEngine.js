@@ -319,7 +319,9 @@ function extractBuildFromText(rawTitle, rawDesc, gamedata, creatorName = "") {
   // can show "未有記錄" instead of a fabricated 6-item build.
   let explicitCategory = null;
   const upperText = normText.toUpperCase();
-  if (upperText.includes("護盾流") || upperText.includes("輔助流")) {
+  if (upperText.includes("攻速流") || upperText.includes("特效流") || upperText.includes("攻速特效")) {
+    explicitCategory = "攻速";
+  } else if (upperText.includes("護盾流") || upperText.includes("輔助流")) {
     explicitCategory = "輔助";
   } else if (/(^|[^A-Z])AP([^A-Z]|$)/.test(upperText) || upperText.includes("法穿") || upperText.includes("法師流")) {
     explicitCategory = "AP";
@@ -530,7 +532,14 @@ async function syncAllChannels(db, gamedata) {
   const existingVideoChampKeys = new Set(
     db.builds.map((b) => `${b.source?.videoId || b.source?.videoUrl}::${b.championId}`)
   );
-  const feedById = new Map((db.channelFeed || []).map((f) => [f.videoId, f]));
+  // Videos rejected after HUD review (ambiguous / unverifiable builds)
+  // are removed from the feed and never re-synced.
+  const rejectedVideoIds = new Set(db.rejectedVideoIds || []);
+  const feedById = new Map(
+    (db.channelFeed || [])
+      .filter((f) => !rejectedVideoIds.has(f.videoId))
+      .map((f) => [f.videoId, f])
+  );
 
   for (const ch of db.channels) {
     if (ch.platform !== "youtube" || !ch.id) continue;
@@ -550,6 +559,7 @@ async function syncAllChannels(db, gamedata) {
       ch.videoCount = entries.length;
 
       for (const entry of entries.slice(0, 15)) {
+        if (rejectedVideoIds.has(entry.videoId)) continue;
         const parsed = extractBuildFromText(entry.title, entry.description, gamedata, ch.name);
         const isHextechAramRelated =
           /(海克斯|大亂鬥|大乱斗|隨機單中|大混戰|海鬥|海斗|ARAM|Mayhem|套路|爽局|英雄聯盟|LOL|Augment)/i.test(
@@ -575,7 +585,10 @@ async function syncAllChannels(db, gamedata) {
           detectedChampionNameEn: parsed.champion ? parsed.champion.nameEn : null,
           detectedCategory: parsed.explicitCategory || null,
           detectedAugmentIds: parsed.explicitAugmentIds || [],
-          isBuildCandidate: parsed.isBuildCandidate
+          isBuildCandidate: parsed.isBuildCandidate,
+          // Champion page may show this as a video-only reference when
+          // the 6-item build is unverified; no items are shown for it.
+          championInTitle: parsed.championInTitle
         });
 
         // STRICT ACCURACY GUARD: Only auto-create a build if the video text explicitly lists >= 3 real items.

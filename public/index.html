@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HEX.GG 海克斯邪道圖鑑｜海克斯大亂鬥 AD / AP / 坦克 / 輔助 YouTuber 出裝網</title>
+  <title>HEX.GG 海克斯邪道圖鑑｜海克斯大亂鬥 戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助 YouTuber 出裝網</title>
   <meta
     name="description"
-    content="參考 OP.GG 介面設計的《英雄聯盟》海克斯大亂鬥（ARAM: Mayhem）邪道出裝與海克斯強化圖鑑。支援全 173 位英雄中英文搜尋、AD / AP / 坦克 / 輔助四流派分配，並持續從寧靜的小貓咪等 YouTuber 與 Reels 自動更新套路。"
+    content="《英雄聯盟》海克斯大亂鬥（ARAM: Mayhem）邪道出裝與海克斯強化影片圖鑑。支援全 173 位英雄中英文搜尋、戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助六大類，並持續從寧靜的小貓咪等 YouTuber 與 Reels 自動更新套路。"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- OP.GG-Inspired Top Global Bar -->
+  <!-- HEX.GG top bar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
@@ -38,7 +38,7 @@
         </div>
       </div>
 
-      <!-- Global Bilingual Instant Search Dropdown (OP.GG Top Search) -->
+      <!-- Global bilingual search -->
       <div class="global-search-wrap">
         <svg class="global-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"></circle>
@@ -79,10 +79,10 @@
       </div>
     </div>
 
-    <!-- OP.GG Sub-Navigation Strip -->
+    <!-- Sub-navigation -->
     <div class="subnav-bar">
       <div class="subnav-inner">
-        <nav class="subnav-tabs" aria-label="OP.GG 儀表板檢視切換">
+        <nav class="subnav-tabs" aria-label="HEX.GG 檢視切換">
           <button id="tab-mode-builds" class="subnav-tab active" type="button">
             <span>英雄分析與出裝 (Build)</span>
           </button>
@@ -106,17 +106,17 @@
     </div>
   </header>
 
-  <!-- AD / AP / 坦克 / 輔助 Allocation Overview Bar -->
-  <section id="allocation-overview" class="allocation-wrap" aria-label="AD AP 坦克 輔助 流派分配概覽">
+  <!-- 6大類 overview -->
+  <section id="allocation-overview" class="allocation-wrap" aria-label="戰士 法師 刺客 射手 坦克 輔助 六大類概覽">
     <div id="allocation-cards" class="allocation-grid"></div>
   </section>
 
   <!-- Live LoL Client ARAM Champ Select & Bench Quick-Switch Bar -->
   <section id="lcu-bench-bar" class="lcu-bench-wrap hidden" aria-label="LoL 選角房與備戰席英雄快速切換"></section>
 
-  <!-- Main OP.GG Two-Column Dashboard (Left 173 Bilingual Champion Picker + Right Stage) -->
+  <!-- Main layout v2: champion wall on top, build story below -->
   <main id="view-dashboard" class="opgg-workspace">
-    <!-- Left Column: OP.GG Champion Directory (中英文搜尋 + AD/AP/坦克/輔助篩選) -->
+    <!-- Champion wall (中英文搜尋 + 6大類篩選) -->
     <aside class="opgg-champ-sidebar" aria-label="中英文英雄選取版">
       <div class="sidebar-top">
         <div class="sidebar-title-row">
@@ -139,18 +139,26 @@
           <button id="btn-clear-search" class="search-clear" type="button" aria-label="清除搜尋">✕</button>
         </div>
 
-        <!-- OP.GG 5-Tab Role Allocation Bar: ALL | AD | AP | 坦克 | 輔助 -->
-        <div id="role-tabs" class="opgg-role-bar" role="tablist" aria-label="AD AP 坦克 輔助 分類篩選">
+        <!-- 6大類 tabs: ALL | 戰士 | 法師 | 刺客 | 射手 | 坦克 | 輔助 -->
+        <div id="role-tabs" class="opgg-role-bar" role="tablist" aria-label="戰士 法師 刺客 射手 坦克 輔助 六大類篩選">
           <button class="opgg-role-btn active" data-role="ALL" type="button">
             <span>全部</span>
           </button>
-          <button class="opgg-role-btn role-ad" data-role="AD" type="button">
-            <span class="role-dot dot-ad"></span>
-            <span>AD</span>
+          <button class="opgg-role-btn role-fighter" data-role="戰士" type="button">
+            <span class="role-dot dot-fighter"></span>
+            <span>戰士</span>
           </button>
-          <button class="opgg-role-btn role-ap" data-role="AP" type="button">
-            <span class="role-dot dot-ap"></span>
-            <span>AP</span>
+          <button class="opgg-role-btn role-mage" data-role="法師" type="button">
+            <span class="role-dot dot-mage"></span>
+            <span>法師</span>
+          </button>
+          <button class="opgg-role-btn role-assassin" data-role="刺客" type="button">
+            <span class="role-dot dot-assassin"></span>
+            <span>刺客</span>
+          </button>
+          <button class="opgg-role-btn role-marksman" data-role="射手" type="button">
+            <span class="role-dot dot-marksman"></span>
+            <span>射手</span>
           </button>
           <button class="opgg-role-btn role-tank" data-role="坦克" type="button">
             <span class="role-dot dot-tank"></span>
@@ -183,11 +191,11 @@
       <div id="champion-grid" class="opgg-champ-grid"></div>
     </aside>
 
-    <!-- Right Column A: OP.GG Single Champion Build Dashboard -->
+    <!-- Champion build story -->
     <section id="build-stage" class="opgg-main-stage" aria-live="polite"></section>
 
-    <!-- Right Column B: OP.GG Tier List & AD/AP/坦克/輔助 Build Table -->
-    <section id="tierlist-stage" class="opgg-main-stage hidden" aria-label="OP.GG 套路排行總覽表"></section>
+    <!-- Tier list -->
+    <section id="tierlist-stage" class="opgg-main-stage hidden" aria-label="HEX.GG 套路排行總覽"></section>
   </main>
 
   <!-- Augment-to-Champion Recommendation View (海克斯強化推薦 → 推薦英雄) -->
@@ -224,7 +232,7 @@
       <div>
         <h2>網上追蹤頻道最新動態（YouTube / Shorts）</h2>
         <p id="feed-schedule-desc" style="margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-          系統每 12 小時自動從網上追蹤頻道（如「寧靜的小貓咪」、「蟲蟲小祥」、「好狠的綠光」等）抓取最新海克斯大亂鬥影片與 Shorts，並自動分類至 AD / AP / 坦克 / 輔助。
+          系統每 12 小時自動從網上追蹤頻道（如「寧靜的小貓咪」、「蟲蟲小祥」、「好狠的綠光」等）抓取最新海克斯大亂鬥影片與 Shorts，並按英雄定位分類至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助。
         </p>
       </div>
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -273,10 +281,11 @@
             <select id="import-champ-select" class="select-control"></select>
           </div>
           <div class="form-field">
-            <label for="import-category-select">流派分配定位</label>
+            <label for="import-category-select">出裝流派</label>
             <select id="import-category-select" class="select-control">
               <option value="AP">AP（法術／邪道核彈）</option>
-              <option value="AD">AD（物理／攻速穿甲）</option>
+              <option value="AD">AD（物理／穿甲暴擊）</option>
+              <option value="攻速">攻速（特效／連打疊層）</option>
               <option value="坦克">坦克（心鋼／反傷巨獸）</option>
               <option value="輔助">輔助（護盾／增益控制）</option>
             </select>
@@ -352,7 +361,7 @@
       </div>
       <div class="modal-body">
         <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary);">
-          系統每 12 小時自動透過 YouTube RSS 追蹤以下頻道的新上傳影片與 Shorts 動態，自動辨識中英文英雄、裝備與海克斯強化並分配至 AD / AP / 坦克 / 輔助（亦支援 GitHub Actions 每 12 小時自動同步）。
+          系統每 12 小時自動透過 YouTube RSS 追蹤以下頻道的新上傳影片與 Shorts 動態，自動辨識中英文英雄、裝備與海克斯強化並按英雄定位分配至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助（亦支援 GitHub Actions 每 12 小時自動同步）。
         </p>
         <div class="form-field">
           <label for="new-channel-input">新增追蹤 YouTube 頻道（輸入頻道網址或 @Handle）</label>

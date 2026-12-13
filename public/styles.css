@@ -2429,3 +2429,238 @@ a:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================================================================
+   HEX.GG Layout v2 — 海克斯影片圖鑑 (not a stats dashboard)
+   Second layout type: category cards + champion wall on top, then a
+   full-width build story with video references below. Warm charcoal,
+   hextech gold and teal instead of cobalt dashboard blue.
+   ========================================================================== */
+
+:root {
+  --bg-page: hsl(36, 14%, 7%);
+  --bg-header: hsl(36, 16%, 9%);
+  --bg-subnav: hsl(36, 14%, 11%);
+  --surface-card: hsl(36, 13%, 12%);
+  --surface-row: hsl(36, 12%, 15%);
+  --surface-elevated: hsl(36, 12%, 18%);
+  --surface-hover: hsl(36, 12%, 21%);
+  --opgg-blue: hsl(174, 72%, 46%);
+  --opgg-blue-strong: hsl(174, 78%, 34%);
+  --opgg-blue-soft: hsla(174, 72%, 46%, 0.16);
+  --cat-as-fg: hsl(96, 72%, 58%);
+  --cat-as-bg: hsla(96, 72%, 50%, 0.16);
+  --radius-xs: 9px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -10%, hsla(41, 82%, 52%, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 36% at 90% 0%, hsla(174, 72%, 40%, 0.12), transparent 60%);
+}
+
+.topbar {
+  background: linear-gradient(180deg, hsl(36, 18%, 11%), hsl(36, 16%, 8%));
+  border-bottom: 1px solid hsla(41, 82%, 62%, 0.28);
+}
+
+.brand-logo {
+  background: linear-gradient(135deg, hsl(41, 86%, 52%), hsl(28, 84%, 42%));
+  color: hsl(36, 30%, 10%);
+  border-radius: 12px;
+  padding: 0.3rem 0.8rem;
+  font-size: 1.55rem;
+}
+
+.logo-gg { color: hsl(174, 72%, 30%); }
+
+.subnav-tabs { gap: 0.45rem; }
+
+.subnav-tab {
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+}
+
+.subnav-tab.active {
+  background: var(--gold-soft);
+  border-color: hsla(41, 82%, 62%, 0.55);
+  color: var(--gold-accent);
+}
+
+/* 6大類 cards */
+.allocation-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.alloc-card {
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+  background: linear-gradient(160deg, var(--surface-elevated), var(--surface-card));
+}
+
+.alloc-card.active {
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 1px hsla(41, 82%, 62%, 0.45), var(--shadow-card);
+}
+
+.fill-as { background: var(--cat-as-fg); }
+.cat-攻速 { background: var(--cat-as-bg); color: var(--cat-as-fg); }
+.dot-as { background: var(--cat-as-fg); }
+
+/* Single-column flow: champion wall first, build story below */
+.opgg-workspace {
+  display: block;
+  max-width: 1280px;
+}
+
+.opgg-champ-sidebar {
+  position: static;
+  max-height: none;
+  border-radius: 22px;
+  margin-bottom: 1rem;
+}
+
+.sidebar-top { padding: 1rem 1.1rem 0.8rem; }
+
+.opgg-role-bar { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+.opgg-role-btn {
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.45rem 0.25rem;
+}
+
+.opgg-role-btn.active {
+  background: var(--gold-soft);
+  border-color: hsla(41, 82%, 62%, 0.55);
+  color: var(--gold-accent);
+}
+
+.opgg-champ-grid {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.6rem;
+  padding: 0.9rem;
+  max-height: 430px;
+}
+
+.champ-tile {
+  border-radius: 16px;
+  padding: 0.6rem 0.3rem 0.5rem;
+  background: var(--surface-row);
+}
+
+.champ-tile.selected {
+  background: hsla(41, 82%, 52%, 0.16);
+  border-color: var(--gold-accent);
+}
+
+.champ-avatar-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+}
+
+.opgg-main-stage { gap: 1rem; }
+
+.opgg-card,
+.opgg-header-card {
+  border-radius: 22px;
+}
+
+.opgg-header-splash { opacity: 0.42; }
+
+.feed-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.feed-card { border-radius: 18px; overflow: hidden; }
+
+.btn { border-radius: 999px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(174, 78%, 38%), hsl(174, 72%, 30%));
+  border-color: hsla(174, 72%, 56%, 0.5);
+}
+
+@media (max-width: 1180px) {
+  .allocation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .allocation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opgg-role-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .opgg-champ-grid {
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    max-height: 360px;
+  }
+}
+
+/* 6大類: 戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助 */
+:root {
+  --cat-fighter-fg: hsl(16, 88%, 64%);
+  --cat-fighter-bg: hsla(16, 88%, 56%, 0.16);
+  --cat-mage-fg: hsl(194, 90%, 64%);
+  --cat-mage-bg: hsla(194, 90%, 56%, 0.16);
+  --cat-assassin-fg: hsl(340, 82%, 66%);
+  --cat-assassin-bg: hsla(340, 82%, 56%, 0.16);
+  --cat-marksman-fg: hsl(96, 72%, 58%);
+  --cat-marksman-bg: hsla(96, 72%, 50%, 0.16);
+}
+
+.fill-fighter { background: var(--cat-fighter-fg); }
+.fill-mage { background: var(--cat-mage-fg); }
+.fill-assassin { background: var(--cat-assassin-fg); }
+.fill-marksman { background: var(--cat-marksman-fg); }
+
+.cat-戰士 { background: var(--cat-fighter-bg); color: var(--cat-fighter-fg); }
+.cat-法師 { background: var(--cat-mage-bg); color: var(--cat-mage-fg); }
+.cat-刺客 { background: var(--cat-assassin-bg); color: var(--cat-assassin-fg); }
+.cat-射手 { background: var(--cat-marksman-bg); color: var(--cat-marksman-fg); }
+
+.dot-fighter { background: var(--cat-fighter-fg); }
+.dot-mage { background: var(--cat-mage-fg); }
+.dot-assassin { background: var(--cat-assassin-fg); }
+.dot-marksman { background: var(--cat-marksman-fg); }
+
+/* DC幫推薦 badge: high-precision HUD builds only (all 6 slots >=80%) */
+.dc-recommend-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, hsl(41, 92%, 58%), hsl(28, 88%, 46%));
+  color: hsl(36, 35%, 10%);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  padding: 1px 7px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px hsla(36, 80%, 20%, 0.45);
+  white-space: nowrap;
+}
+
+.dc-badge-tile {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+}
+
+.champ-tile.has-dc { padding-top: 1.35rem; }
+
+.champ-tile.has-dc .champ-video-dot {
+  left: auto;
+  right: 3px;
+}
+
+.dc-badge-header {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  font-size: 0.78rem;
+  padding: 3px 12px;
+}
+
+.dc-badge-inline { vertical-align: middle; }

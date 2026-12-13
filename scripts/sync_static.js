@@ -62,7 +62,11 @@ async function main() {
     augments: gamedata.augments,
     builds: db.builds,
     channels: db.channels,
-    channelFeed: db.channelFeed || [],
+    // Rejected after HUD review (weird / blurry / ambiguous / <70% match):
+    // never publish them in the YouTube feed data again.
+    channelFeed: (db.channelFeed || []).filter(
+      (f) => !(db.rejectedVideoIds || []).includes(f.videoId)
+    ),
     lastGlobalSyncAt: db.lastGlobalSyncAt,
     autoSyncIntervalMinutes: 720
   };

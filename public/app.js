@@ -1,11 +1,25 @@
 (() => {
   "use strict";
 
-  const CATEGORIES = ["AD", "AP", "坦克", "輔助"];
+  // 6大類: champion classes. A champion can belong to more than one
+  // (e.g. Fighter/Tank = 戰士 + 坦克). Build playstyle (AD/AP/攻速…)
+  // stays on the build itself and is shown as a secondary tag.
+  const CATEGORIES = ["戰士", "法師", "刺客", "射手", "坦克", "輔助"];
+
+  const TAG_CATEGORY = {
+    Fighter: "戰士",
+    Mage: "法師",
+    Assassin: "刺客",
+    Marksman: "射手",
+    Tank: "坦克",
+    Support: "輔助"
+  };
 
   const CATEGORY_META = {
-    AD: { label: "物理／特效", fillClass: "fill-ad", desc: "暴擊穿甲・電刀攻速特效" },
-    AP: { label: "法術／邪道", fillClass: "fill-ap", desc: "全AP核彈・魔武轉換秒殺" },
+    戰士: { label: "近戰／持續", fillClass: "fill-fighter", desc: "跳臉纏鬥・半坦輸出" },
+    法師: { label: "法術／爆發", fillClass: "fill-mage", desc: "技能核彈・範圍清場" },
+    刺客: { label: "切入／收割", fillClass: "fill-assassin", desc: "瞬間蒸發・殘血收割" },
+    射手: { label: "遠程／普攻", fillClass: "fill-marksman", desc: "站樁輸出・攻速特效" },
     坦克: { label: "巨獸／反傷", fillClass: "fill-tank", desc: "心鋼萬血・裝甲衝擊法坦" },
     輔助: { label: "護盾／黑科技", fillClass: "fill-sup", desc: "無限白盾・全隊狂暴增益" }
   };
@@ -54,7 +68,7 @@
     },
 
     activeView: "builds", // 'builds' | 'augments' | 'tierlist' | 'feed'
-    roleFilter: "ALL", // 'ALL' | 'AD' | 'AP' | '坦克' | '輔助'
+    roleFilter: "ALL", // 'ALL' | 戰士 | 法師 | 刺客 | 射手 | 坦克 | 輔助
     alphaFilter: "ALL", // 'ALL' | 'A-D' | 'E-I' | 'J-M' | 'N-R' | 'S-U' | 'V-Z'
     videoOnly: false,
     searchQuery: "",
@@ -292,12 +306,39 @@
   }
 
   function getChampionCategories(champ) {
-    const set = new Set(champ.baseCategories || []);
-    if (champ.primaryCategory) set.add(champ.primaryCategory);
-    for (const b of getSavedBuildsForChampion(champ.id)) {
-      if (b.category) set.add(b.category);
-    }
+    const set = new Set(
+      (champ.tags || []).map((t) => TAG_CATEGORY[t]).filter(Boolean)
+    );
     return CATEGORIES.filter((c) => set.has(c));
+  }
+
+  function getChampionPrimaryCategory(champ) {
+    const first = (champ.tags || []).map((t) => TAG_CATEGORY[t]).find(Boolean);
+    return first || getChampionCategories(champ)[0] || "戰士";
+  }
+
+  function getBuildCategories(build) {
+    const champ = state.champMap.get(build.championId);
+    return champ ? getChampionCategories(champ) : [];
+  }
+
+  // DC幫推薦: only high-precision HUD builds, where every one of the
+  // 6 item slots matched at >=80%. No hudEvidence = no badge.
+  function isDcRecommended(build) {
+    const slots = build?.hudEvidence?.slots;
+    return (
+      Array.isArray(slots) &&
+      slots.length === 6 &&
+      slots.every((s) => typeof s.score === "number" && s.score >= 0.8)
+    );
+  }
+
+  function championHasDcRecommended(champId) {
+    return getSavedBuildsForChampion(champId).some(isDcRecommended);
+  }
+
+  function dcBadgeHtml(extraClass = "") {
+    return `<span class="dc-recommend-badge ${extraClass}" title="DC幫推薦：6格裝備 HUD 精準度全部 ≥80%">DC幫推薦</span>`;
   }
 
   function getChampionBestTier(champId) {
@@ -425,7 +466,7 @@
             data-jump-build="${escapeHtml(b.id)}"
           >
             ${renderImg(champ.avatar, champ.name, 'loading="lazy"')}
-            <span class="cat-pill cat-${escapeHtml(b.category || "AP")}" style="padding: 0 4px; font-size: 0.64rem;">${escapeHtml(b.category || "AP")}</span>
+            <span class="cat-pill cat-${escapeHtml(getChampionPrimaryCategory(champ))}" style="padding: 0 4px; font-size: 0.64rem;">${escapeHtml(getChampionPrimaryCategory(champ))}</span>
             <span>${escapeHtml(champ.name)} ${escapeHtml(champ.nameEn)}</span>
           </button>
         `;
@@ -437,7 +478,7 @@
     const totalBuilds = Math.max(1, state.builds.length);
     els.allocationCards.innerHTML = CATEGORIES.map((cat) => {
       const meta = CATEGORY_META[cat];
-      const catBuilds = state.builds.filter((b) => (b.category || "AP") === cat);
+      const catBuilds = state.builds.filter((b) => getBuildCategories(b).includes(cat));
       const catChamps = state.champions.filter((c) => getChampionCategories(c).includes(cat));
       const pct = Math.max(10, Math.round((catBuilds.length / totalBuilds) * 100));
       const isActive = state.roleFilter === cat;
@@ -456,7 +497,7 @@
           type="button"
           class="alloc-card ${isActive ? "active" : ""}"
           data-alloc-role="${escapeHtml(cat)}"
-          title="點擊篩選 ${escapeHtml(cat)} 流派英雄與套路"
+          title="點擊篩選 ${escapeHtml(cat)} 英雄與套路"
         >
           <div class="alloc-top">
             <span class="alloc-title">
@@ -491,7 +532,7 @@
       return matchesBilingualSearch(c, state.searchQuery);
     });
 
-    // OP.GG style sort: OP / Video builds pinned on top when not filtering by A-Z, otherwise alphabetical by English name
+    // HEX.GG sort: OP / Video builds pinned on top when not filtering by A-Z, otherwise alphabetical by English name
     filtered.sort((a, b) => {
       if (state.alphaFilter !== "ALL") {
         return (a.nameEn || a.id).localeCompare(b.nameEn || b.id);
@@ -522,13 +563,15 @@
         const vCount = buildsCountByChamp.get(c.id) || 0;
         const bestTier = getChampionBestTier(c.id);
         const isSelected = c.id === state.selectedChampionId;
+        const hasDc = championHasDcRecommended(c.id);
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""}"
+            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasDc ? "has-dc" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
+            ${hasDc ? dcBadgeHtml("dc-badge-tile") : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
@@ -543,7 +586,7 @@
   }
 
   /* ==========================================================================
-     OP.GG 1~15 Level Skill Priority Matrix Generator
+     HEX.GG 1~15 Level Skill Priority Matrix Generator
      ========================================================================== */
 
   function buildSkillMatrixHtml(prio) {
@@ -638,8 +681,60 @@
   }
 
   /* ==========================================================================
-     OP.GG Single Champion Build Analysis Stage
+     HEX.GG Single Champion Build Analysis Stage
      ========================================================================== */
+
+  // Uncertain builds still belong on the champion page, but as a
+  // YouTube video reference only: never show guessed 6-item slots.
+  // Only place a video under a champion when the champion is in the
+  // title (isBuildCandidate is the proxy in older feed data).
+  function getUncertainVideoRefs(champ, excludeVideoIds = new Set()) {
+    return (state.channelFeed || []).filter(
+      (v) =>
+        v.detectedChampionId === champ.id &&
+        !excludeVideoIds.has(v.videoId) &&
+        (v.championInTitle === true || v.isBuildCandidate === true)
+    );
+  }
+
+  function renderUncertainVideoRefsHtml(videos) {
+    if (!videos.length) return "";
+    return `
+      <div class="opgg-card">
+        <div class="opgg-card-header">
+          <h3>
+            <span>未肯定出裝影片（${videos.length} 部）</span>
+            <span class="en-sub">唔肯定 6 格裝備，所以唔顯示裝備，可 refer YouTube 原片</span>
+          </h3>
+        </div>
+        <div class="opgg-card-body">
+          <div class="feed-grid">
+            ${videos
+              .map(
+                (v) => `
+                  <article class="feed-card">
+                    <div class="feed-thumb">
+                      ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
+                    </div>
+                    <div class="feed-body">
+                      <div class="feed-meta">
+                        <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
+                        <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
+                      </div>
+                      <h3 class="feed-title">${escapeHtml(v.title)}</h3>
+                      <div class="feed-actions">
+                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片 ↗</a>
+                      </div>
+                    </div>
+                  </article>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   function renderBuildStage() {
     const champ = state.champMap.get(state.selectedChampionId) || state.champions[0];
@@ -653,7 +748,7 @@
       const resolvedSplash = resolveImgSrc(champ.splash);
       const rawSplash = normalizeRawImgUrl(champ.splash);
       const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${champ.nameEn} 套路`)}`;
-      const relatedVideos = (state.channelFeed || []).filter((v) => v.detectedChampionId === champ.id);
+      const relatedVideos = getUncertainVideoRefs(champ);
       const explicitAugMap = new Map();
       for (const v of relatedVideos) {
         for (const aid of v.detectedAugmentIds || []) {
@@ -705,45 +800,7 @@
           `
           : "";
 
-      const relatedVideosHtml =
-        relatedVideos.length > 0
-          ? `
-            <div class="opgg-card">
-              <div class="opgg-card-header">
-                <h3>
-                  <span>追蹤頻道相關實戰影片（${relatedVideos.length} 部）</span>
-                  <span class="en-sub">影片未列明六神裝故不自動推測，請睇原片確認</span>
-                </h3>
-              </div>
-              <div class="opgg-card-body">
-                <div class="feed-grid">
-                  ${relatedVideos
-                    .map(
-                      (v) => `
-                        <article class="feed-card">
-                          <div class="feed-thumb">
-                            ${renderImg(v.thumbnail, v.title, 'loading="lazy"')}
-                          </div>
-                          <div class="feed-body">
-                            <div class="feed-meta">
-                              <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
-                              <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
-                            </div>
-                            <h3 class="feed-title">${escapeHtml(v.title)}</h3>
-                            <div class="feed-actions">
-                              <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">觀看原片確認出裝 ↗</a>
-                              <button type="button" class="btn btn-sm" data-import-feed-url="${escapeHtml(v.videoUrl)}">手動整理成出裝</button>
-                            </div>
-                          </div>
-                        </article>
-                      `
-                    )
-                    .join("")}
-                </div>
-              </div>
-            </div>
-          `
-          : "";
+      const relatedVideosHtml = renderUncertainVideoRefsHtml(relatedVideos);
 
       els.buildStage.innerHTML = `
         <div class="opgg-header-card">
@@ -816,12 +873,12 @@
     }
 
     const tier = activeBuild.tier || "T1";
-    const cat = activeBuild.category || champ.primaryCategory || "AP";
+    const cat = getChampionPrimaryCategory(champ);
 
     const buildTabsHtml = effBuilds
       .map((b) => {
         const isAct = b.id === activeBuild.id;
-        const bCat = b.category || "AP";
+        const bCat = getChampionPrimaryCategory(champ);
         return `
           <button
             type="button"
@@ -829,7 +886,9 @@
             data-select-build="${escapeHtml(b.id)}"
           >
             <div class="b-tab-meta">
+              ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
+              ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
               <span>${b.isTemplate ? "通用推薦" : `@${escapeHtml(b.source?.creator || "YouTuber")}`}</span>
               <span class="opgg-tier opgg-tier-${escapeHtml(b.tier || "T1")}">${escapeHtml(b.tier || "T1")}</span>
             </div>
@@ -895,7 +954,7 @@
       })
       .join("");
 
-    // Items Rows (OP.GG Structured Table)
+    // Items Rows (HEX.GG structured table)
     const starterHtml = (activeBuild.items?.starter || [])
       .map((iid) => renderItemSlot(iid))
       .join("");
@@ -978,8 +1037,9 @@
     const rawSplash = normalizeRawImgUrl(champ.splash);
 
     els.buildStage.innerHTML = `
-      <!-- OP.GG Champion Header -->
+      <!-- Champion header -->
       <div class="opgg-header-card">
+        ${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}
         <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
         <div class="opgg-header-overlay"></div>
         <div class="opgg-header-body">
@@ -1017,7 +1077,7 @@
         </div>
       </div>
 
-      <!-- OP.GG Row 1: Hextech Augments Table + Summoner Spells & 1-15 Skill Matrix -->
+      <!-- Row 1: Hextech Augments Table + Summoner Spells & 1-15 Skill Matrix -->
       <div class="opgg-grid-2col">
         <div class="opgg-card">
           <div class="opgg-card-header">
@@ -1065,7 +1125,7 @@
         </div>
       </div>
 
-      <!-- OP.GG Row 2: Structured Item Build Progression Table -->
+      <!-- Row 2: Structured Item Build Progression Table -->
       <div class="opgg-card">
         <div class="opgg-card-header">
           <h3>
@@ -1121,7 +1181,7 @@
         ${renderItemInspector(activeBuild)}
       </div>
 
-      <!-- OP.GG Row 3: Mechanics & Creator Source Video -->
+      <!-- Row 3: Mechanics & Creator Source Video -->
       <div class="opgg-card">
         <div class="opgg-card-header">
           <h3>
@@ -1165,16 +1225,23 @@
           </div>
         </div>
       </div>
+
+      ${renderUncertainVideoRefsHtml(
+        getUncertainVideoRefs(
+          champ,
+          new Set(effBuilds.map((b) => b.source?.videoId).filter(Boolean))
+        )
+      )}
     `;
   }
 
   /* ==========================================================================
-     OP.GG Tier List & AD/AP/坦克/輔助 Allocation Table Stage
+     HEX.GG Tier List & 6大類 Allocation Table Stage
      ========================================================================== */
 
   function renderTierListStage() {
     const filteredBuilds = state.builds.filter((b) => {
-      if (state.tierListRoleFilter !== "ALL" && (b.category || "AP") !== state.tierListRoleFilter) {
+      if (state.tierListRoleFilter !== "ALL" && !getBuildCategories(b).includes(state.tierListRoleFilter)) {
         return false;
       }
       const champ = state.champMap.get(b.championId);
@@ -1190,7 +1257,7 @@
       .map((b, idx) => {
         const champ = state.champMap.get(b.championId);
         if (!champ) return "";
-        const cat = b.category || "AP";
+        const cat = getChampionPrimaryCategory(champ);
         const tier = b.tier || "T1";
         const miniItems = (b.items?.core || [])
           .slice(0, 4)
@@ -1217,7 +1284,7 @@
               <div class="tl-champ-cell">
                 ${renderImg(champ.avatar, champ.name, 'loading="lazy" width="36" height="36"')}
                 <div>
-                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)}</div>
+                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(champ.nameEn || champ.id)}</div>
                 </div>
               </div>
@@ -1241,7 +1308,7 @@
           <div class="tierlist-toolbar" style="width: 100%;">
             <h3>
               <span>海克斯大亂鬥邪道套路排行總覽</span>
-              <span class="en-sub">OP.GG Style Build Tier List</span>
+              <span class="en-sub">HEX.GG Build Tier List</span>
             </h3>
             <div class="tier-filter-pills">
               ${["ALL", ...CATEGORIES]
@@ -1252,7 +1319,7 @@
                       class="tier-pill-btn ${state.tierListRoleFilter === r ? "active" : ""}"
                       data-tl-role="${escapeHtml(r)}"
                     >
-                      ${r === "ALL" ? "全部流派" : escapeHtml(r)}
+                      ${r === "ALL" ? "全部" : escapeHtml(r)}
                     </button>
                   `
                 )
@@ -1599,7 +1666,7 @@
   function populateImportChampSelect() {
     const sorted = [...state.champions].sort((a, b) => (a.nameEn || a.id).localeCompare(b.nameEn || b.id));
     els.importChampSelect.innerHTML = sorted
-      .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)} (${escapeHtml(c.primaryCategory)})</option>`)
+      .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)} (${escapeHtml(getChampionPrimaryCategory(c))})</option>`)
       .join("");
   }
 
@@ -1768,6 +1835,7 @@
     if (/輔助|護盾|月石|奶冠|花劍/.test(combined)) category = "輔助";
     else if (/坦克|心鋼|心之鋼|萬血|裝甲衝擊/.test(combined) && !/\bap\b/.test(combined)) category = "坦克";
     else if (/\bap\b|法穿|死帽|巫妖|峽谷/.test(combined)) category = "AP";
+    else if (/攻速流|特效流|攻速特效/.test(combined)) category = "攻速";
     else if (/\bad\b|穿甲|暴擊|電刀|破盾/.test(combined)) category = "AD";
 
     const detectedItems = Object.values(state.items)
