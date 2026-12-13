@@ -2870,3 +2870,14 @@ body {
   border: 1px solid hsla(36, 90%, 60%, 0.55);
 }
 .feed-card.is-unidentified { outline: 1px solid hsla(36, 90%, 60%, 0.35); }
+
+/* Category card layout fix: stack title/counts, never wrap mid-word */
+.alloc-top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+.alloc-title { white-space: nowrap; }
+.alloc-title .cat-pill { white-space: nowrap; flex: none; }
+.alloc-counts { white-space: nowrap; font-size: 0.72rem; }
+.alloc-card { min-width: 0; text-align: left; }
