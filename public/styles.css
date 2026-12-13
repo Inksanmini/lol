@@ -2776,3 +2776,79 @@ body {
 .patch-champ-chip img { border-radius: 50%; }
 .patch-changes-note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
 .patch-changes-note a { color: hsl(41, 88%, 64%); }
+
+/* 已Verified / 未Verified — HUD recognition status */
+.verified-badge,
+.unverified-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.verified-badge {
+  background: linear-gradient(135deg, hsl(145, 72%, 42%), hsl(160, 78%, 32%));
+  color: hsl(140, 60%, 96%);
+  box-shadow: 0 4px 14px hsla(150, 70%, 18%, 0.45);
+}
+
+.unverified-badge {
+  background: hsla(222, 18%, 45%, 0.35);
+  color: hsl(222, 20%, 78%);
+  border: 1px solid hsla(222, 20%, 65%, 0.35);
+}
+
+.tile-badges {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.champ-tile.has-verified { padding-top: 1.35rem; }
+.champ-tile.has-dc.has-verified { padding-top: 2.45rem; }
+
+.champ-tile.has-verified .champ-video-dot {
+  left: auto;
+  right: 3px;
+}
+
+.header-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.header-badges .dc-badge-header {
+  position: static;
+}
+
+.feed-thumb { position: relative; }
+
+.badge-on-thumb {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  font-size: 0.72rem;
+  padding: 2px 9px;
+}
+
+.feed-card.is-verified {
+  outline: 1px solid hsla(145, 72%, 45%, 0.55);
+  outline-offset: -1px;
+}
