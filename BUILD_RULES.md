@@ -13,7 +13,8 @@
   - **DC幫推薦**：6 格全部 **>= 0.80** 先有金色徽章。
 - 一條片講幾個英雄（合輯）要**按英雄分段**，每段一個候選。用 YouTube 章節分段（`scripts/video_segments.py` → `public/data/video-segments.json`）。
 - 入庫前確認玩家行／HUD 屬於邊個英雄。行身份未確認嘅候選，就算 6 格全認到都**唔入庫**（例：牙仙子 6/6 候選）。
-- 唔好靠旁白認裝備。抽樣轉錄證實：呢啲 channel 基本唔講裝備名，HUD 係唯一可用證據。
+- 唔好靠旁白認裝備。抽樣轉錄證實：呢啲 channel 基本唔講裝備名，HUD 係主要證據。
+- **字幕 verify**：有字幕／自動字幕嘅片，用 `scripts/subtitle_check.py` 下載字幕，配對裝備／海克斯名（繁簡）同時間戳，做交叉核對——確認海克斯、核對 HUD 裝備、確認分段英雄。字幕提及只係輔助證據，唔可以單靠字幕砌一套出裝；同 HUD 衝突時以畫面為準並標記待查。
 
 ## 2. 分類標籤 (Classification)
 
@@ -65,4 +66,4 @@
 - 計分板幀：平均 >= 0.72；OCR 信心 >= 0.7
 - 下載：1080p，每 2 秒一幀；>600 秒 deferred
 - Channel（7 個）：寧靜的小貓咪、蟲蟲小祥、好狠的綠光、大亂鬥錄像廳、海鬥爽局錄像、不死斬劍聖、Hextech Lab
-- 工具：`scripts/hud_extract.py`（計分板＋底欄）、`scripts/hud_ocr.py`、`scripts/video_segments.py`、`scripts/hud_checked.py`
+- 工具：`scripts/hud_extract.py`（計分板＋底欄）、`scripts/hud_ocr.py`、`scripts/video_segments.py`、`scripts/hud_checked.py`、`scripts/subtitle_check.py`
