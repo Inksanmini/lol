@@ -37,7 +37,13 @@ async function main() {
     };
   } else {
     // Purge legacy unverified auto-guessed builds so wrong preset items never appear
-    db.builds = (db.builds || []).filter((b) => !b.autoSynced || b.verifiedExplicitItems === true);
+    // Purge legacy auto builds: verified flag alone is not enough, because
+    // older code padded explicit items with preset items to reach six.
+    // Keep only auto builds that record their explicit items + completeness.
+    db.builds = (db.builds || []).filter(
+      (b) => !b.autoSynced ||
+        (b.verifiedExplicitItems === true && Array.isArray(b.explicitItemIds) && b.completeness)
+    );
     for (const seedCh of INITIAL_CHANNELS) {
       if (!db.channels.some((c) => c.id === seedCh.id)) {
         db.channels.push(JSON.parse(JSON.stringify(seedCh)));
