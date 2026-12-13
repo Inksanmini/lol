@@ -30,16 +30,6 @@ const INITIAL_CHANNELS = [
     autoImportBuilds: true
   },
   {
-    id: "UCxH2vWrG1gAlI9kFs8SlKQQ",
-    name: "不專業褪色者-阿青",
-    handle: "@不專業褪色者-阿青",
-    platform: "youtube",
-    url: "https://www.youtube.com/channel/UCxH2vWrG1gAlI9kFs8SlKQQ",
-    avatar: "",
-    focus: "ARAM 海克斯大亂鬥單英雄實戰・一片歌手與爆殺流",
-    autoImportBuilds: true
-  },
-  {
     id: "UCs4v6BiEyrMjZzVxn_O2b4A",
     name: "大亂鬥錄像廳",
     handle: "@大乱斗录像厅",
@@ -60,16 +50,6 @@ const INITIAL_CHANNELS = [
     autoImportBuilds: true
   },
   {
-    id: "UCN73J1rslg6VqvcjPePvoLA",
-    name: "亂鬥博士",
-    handle: "@乱斗博士",
-    platform: "youtube",
-    url: "https://www.youtube.com/channel/UCN73J1rslg6VqvcjPePvoLA",
-    avatar: "",
-    focus: "海克斯大亂鬥 4.0 黑科技測試與冷門流派開發",
-    autoImportBuilds: true
-  },
-  {
     id: "UCvpw8eonFUI0ON-z25asr8Q",
     name: "不死斬劍聖",
     handle: "@不死斩剑圣",
@@ -77,16 +57,6 @@ const INITIAL_CHANNELS = [
     url: "https://www.youtube.com/channel/UCvpw8eonFUI0ON-z25asr8Q",
     avatar: "",
     focus: "海克斯大亂鬥穿甲暴擊與無限連招解壓套路",
-    autoImportBuilds: true
-  },
-  {
-    id: "UCAnzXbVagFFXnikKr0LjTUg",
-    name: "Body Those Fools",
-    handle: "@BodyThoseFools",
-    platform: "youtube",
-    url: "https://www.youtube.com/channel/UCAnzXbVagFFXnikKr0LjTUg",
-    avatar: "",
-    focus: "English ARAM: Mayhem Off-Meta Builds & Exodia Augments",
     autoImportBuilds: true
   },
   {
