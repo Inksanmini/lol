@@ -2936,3 +2936,11 @@ body {
 .tile-badges { max-width: calc(100% - 12px); }
 .header-badges { max-width: calc(100% - 24px); }
 #build-stage { scroll-margin-top: 12px; }
+
+/* Uncertain-build estimate (always remarked 未肯定估算) */
+.estimate-box { margin: 0.55rem 0; padding: 0.55rem 0.65rem; border: 1px dashed hsla(38, 90%, 55%, 0.55); border-radius: 10px; background: hsla(38, 90%, 55%, 0.07); }
+.estimate-head { display: flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.45rem; }
+.estimate-badge { flex: none; font-weight: 800; color: hsl(38, 95%, 62%); border: 1px solid hsla(38, 90%, 55%, 0.6); border-radius: 999px; padding: 1px 8px; }
+.estimate-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.estimate-item { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 52px; font-size: 0.62rem; color: var(--text-secondary); text-align: center; opacity: 0.85; }
+.estimate-item img { border-radius: 7px; filter: saturate(0.75); }

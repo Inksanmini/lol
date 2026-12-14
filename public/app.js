@@ -772,8 +772,9 @@
      HEX.GG Single Champion Build Analysis Stage
      ========================================================================== */
 
-  // Uncertain builds still belong on the champion page, but as a
-  // YouTube video reference only: never show guessed 6-item slots.
+  // Uncertain builds belong on the champion page with a 6-slot
+  // ESTIMATE shown for reference, always remarked 未肯定估算:
+  // it is not the video's confirmed equipment.
   // Only place a video under a champion when the champion is in the
   // title (isBuildCandidate is the proxy in older feed data).
   function getUncertainVideoRefs(champ, excludeVideoIds = new Set()) {
@@ -802,6 +803,47 @@
     return `${m}:${s}`;
   }
 
+  const ESTIMATE_TEMPLATES = {
+    AD: ["6676", "3006", "3031", "3036", "3072", "3094"],
+    AP: ["6655", "3020", "4645", "3089", "3135", "3157"],
+    "攻速": ["3153", "3006", "3124", "3091", "3085", "6665"],
+    "坦克": ["3084", "3111", "3065", "3143", "3075", "2502"],
+    "輔助": ["6617", "3158", "3504", "6616", "3190", "3107"],
+  };
+
+  function estimateItemsForVideo(v) {
+    // Prefer this champion's existing build core as the estimate basis;
+    // otherwise fall back to a category template. Either way it is an
+    // estimate only and must be remarked 未肯定.
+    const champId = v.segment?.championId || v.detectedChampionId;
+    const existing = getSavedBuildsForChampion(champId).find(
+      (b) => (b.items?.core || []).length >= 6
+    );
+    if (existing) return { ids: existing.items.core.slice(0, 6), basis: "同英雄現有出裝估算" };
+    const cat = v.detectedCategory;
+    const ids = ESTIMATE_TEMPLATES[cat] || ESTIMATE_TEMPLATES.AD;
+    return { ids, basis: `${cat || "AD"} 類型估算` };
+  }
+
+  function estimateItemsHtml(v) {
+    const { ids, basis } = estimateItemsForVideo(v);
+    const icons = ids
+      .map((iid) => {
+        const it = state.items[iid];
+        if (!it) return "";
+        return `<span class="estimate-item" title="${escapeHtml(it.name)}（未肯定估算）">${renderImg(it.icon, it.name, 'loading="lazy" width="34" height="34"')}<span>${escapeHtml(it.name)}</span></span>`;
+      })
+      .join("");
+    return `
+      <div class="estimate-box">
+        <div class="estimate-head">
+          <span class="estimate-badge">未肯定估算</span>
+          <span>6 格裝備估算（${escapeHtml(basis)}），唔係影片確認實裝，請以原片為準</span>
+        </div>
+        <div class="estimate-items">${icons}</div>
+      </div>`;
+  }
+
   function renderUncertainVideoRefsHtml(videos) {
     if (!videos.length) return "";
     return `
@@ -809,7 +851,7 @@
         <div class="opgg-card-header">
           <h3>
             <span>未肯定出裝影片（${videos.length} 部）</span>
-            <span class="en-sub">唔肯定 6 格裝備，所以唔顯示裝備，可 refer YouTube 原片</span>
+            <span class="en-sub">6 格裝備為估算，未肯定，請 refer YouTube 原片確認</span>
           </h3>
         </div>
         <div class="opgg-card-body">
@@ -830,6 +872,7 @@
                       </div>
                       <h3 class="feed-title">${escapeHtml(v.title)}</h3>
                       ${v.segment ? `<p class="segment-label">合輯分段 ${segmentTimeLabel(v.segment.start)}–${segmentTimeLabel(v.segment.end)}｜${escapeHtml(v.segment.label)}</p>` : ""}
+                      ${estimateItemsHtml(v)}
                       <div class="feed-actions">
                         <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
                       </div>

@@ -24,7 +24,7 @@
 |---|---|---|
 | Verified | ✓ 已Verified（綠） | 6 格全部達門檻，顯示 6 格 |
 | Partial | 部分Verified n/6（青） | 認到 n 格就顯示 n 格，未認到留空，唔補齊 |
-| Reference only | 未Verified（灰） | 英雄肯定、出裝唔肯定：只放 YouTube 連結，唔顯示裝備格 |
+| Reference only | 未Verified（灰） | 英雄肯定、出裝唔肯定：顯示 6 格估算裝備（同英雄現有出裝或類型模板），必須 remark「未肯定估算」，唔係影片確認實裝，附 YouTube 連結 |
 | Unclassifiable | 無法辨認（橙） | 已睇過 HUD 但分類唔到（`public/data/hud-checked.json`） |
 | Unchecked | 未Verified（灰） | 未處理 |
 | Blocklisted | — | 奇怪／模糊／錯英雄／用戶指定刪除：入 `rejectedVideoIds`，由 feed 刪除，sync 唔再抓 |
