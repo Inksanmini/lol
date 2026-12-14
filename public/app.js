@@ -299,13 +299,14 @@
   }
 
   function getSavedBuildsForChampion(champId) {
-    // Sort: 已Verified first, then newest video date.
+    // Sort: 已Verified (>=4/6 recognised) first, then 部分Verified
+    // (1-3/6), then unverified; newest video date within a rank.
     return state.builds
       .filter((b) => b.championId === champId)
       .sort(
         (a, b) =>
-          Number(isHudVerified(b)) - Number(isHudVerified(a)) ||
-          Number(isPartialHud(b)) - Number(isPartialHud(a)) ||
+          hudRank(a) - hudRank(b) ||
+          recognizedSlotCount(b) - recognizedSlotCount(a) ||
           String(b.source?.publishedAt || "").localeCompare(
             String(a.source?.publishedAt || "")
           )
@@ -335,54 +336,80 @@
   }
 
 
-  // 已Verified: HUD batch successfully recognised all 6 item slots
-  // (70% rule) and the build was recorded with hudEvidence. This is
-  // how verified builds/videos are told apart from uncertain refs.
-  function isHudVerified(build) {
+  // Badge rule (user, 2026-12-14): recognised >=4 slots =>
+  // 「已Verified n/6」green (6/6 => 「✓ 已Verified 6/6」);
+  // recognised 1-3 slots => 「部分Verified n/6」cyan.
+  // n is always the honest recognised count — a 4/6 or 5/6 build is
+  // never presented as 6/6, and completeness stays "partial" in data
+  // until all 6 slots are recognised.
+  function recognizedSlotCount(build) {
     const slots = build?.hudEvidence?.slots;
+    if (build?.verifiedExplicitItems !== true || !Array.isArray(slots)) return 0;
+    const ids = Array.isArray(build.explicitItemIds)
+      ? build.explicitItemIds.filter(Boolean)
+      : slots.filter((slot) => slot?.id).map((slot) => slot.id);
+    return Math.min(6, ids.length);
+  }
+
+  // Display-level verified: >=4 recognised slots (not only full 6/6).
+  function isHudVerified(build) {
+    return recognizedSlotCount(build) >= 4;
+  }
+
+  function hudRank(build) {
+    if (isHudVerified(build)) return 0;
+    if (isPartialHud(build)) return 1;
+    return 2;
+  }
+
+  function championVerifiedBuild(champId) {
     return (
-      build?.verifiedExplicitItems === true &&
-      build?.completeness === "full" &&
-      Array.isArray(slots) &&
-      slots.length === 6
+      getSavedBuildsForChampion(champId)
+        .filter(isHudVerified)
+        .sort((a, b) => recognizedSlotCount(b) - recognizedSlotCount(a))[0] || null
     );
   }
 
   function championHasHudVerified(champId) {
-    return getSavedBuildsForChampion(champId).some(isHudVerified);
+    return Boolean(championVerifiedBuild(champId));
   }
 
   function championPartialBuild(champId) {
-    return getSavedBuildsForChampion(champId).find(isPartialHud) || null;
-  }
-
-  // 部分Verified: HUD recognised some but not all 6 slots; the build
-  // is shown with only the recognised items, never padded to six.
-  function isPartialHud(build) {
     return (
-      build?.completeness === "partial" &&
-      Array.isArray(build?.hudEvidence?.slots) &&
-      Array.isArray(build?.explicitItemIds) &&
-      build.explicitItemIds.length > 0 &&
-      build.explicitItemIds.length < 6
+      getSavedBuildsForChampion(champId)
+        .filter(isPartialHud)
+        .sort((a, b) => recognizedSlotCount(b) - recognizedSlotCount(a))[0] || null
     );
   }
 
+  // 部分Verified: HUD recognised 1-3 of 6 slots; the build is shown
+  // with only the recognised items, never padded to six.
+  function isPartialHud(build) {
+    const n = recognizedSlotCount(build);
+    return n >= 1 && n <= 3;
+  }
+
   function partialBadgeHtml(build, extraClass = "") {
-    const n = build?.explicitItemIds?.length || 0;
+    const n = recognizedSlotCount(build);
     return `<span class="partial-badge ${extraClass}" title="部分Verified：HUD 認到 ${n}/6 格裝備，未齊，未認到嘅格唔估">部分Verified ${n}/6</span>`;
   }
 
   function buildBadgeHtml(build, extraClass = "") {
-    if (isHudVerified(build)) return verifiedBadgeHtml(extraClass);
+    if (isHudVerified(build)) return verifiedBadgeHtml(extraClass, build);
     if (isPartialHud(build)) return partialBadgeHtml(build, extraClass);
     // Curated/reference builds stay visible but are honestly labelled:
     // no HUD evidence backs their items, augments or tier.
     return unverifiedBadgeHtml(extraClass);
   }
 
-  function verifiedBadgeHtml(extraClass = "") {
-    return `<span class="verified-badge ${extraClass}" title="已Verified：HUD 成功認到 6 格裝備">✓ 已Verified</span>`;
+  function verifiedBadgeHtml(extraClass = "", build = null) {
+    const n = build ? recognizedSlotCount(build) : 6;
+    const label = n >= 6 ? "✓ 已Verified 6/6" : `已Verified ${n}/6`;
+    const title =
+      n >= 6
+        ? "已Verified：HUD 成功認到 6/6 格裝備"
+        : `已Verified：HUD 認到 ${n}/6 格裝備（≥4 格），未認到嘅格留空唔估，唔係 6/6`;
+    return `<span class="verified-badge ${extraClass}" title="${title}">${label}</span>`;
   }
 
   function unverifiedBadgeHtml(extraClass = "") {
@@ -408,6 +435,11 @@
     if (!isHudVerified(build) && !isPartialHud(build)) {
       return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">未肯定估算</span><span>呢套未經 HUD 核實：裝備／起手／情境裝／召喚師／技能序全部係估算參考，唔係影片確認實裝，請以原片為準。</span></div></div>`;
     }
+    const n = recognizedSlotCount(build);
+    if (n < 6) {
+      const label = n >= 4 ? `已Verified ${n}/6` : `部分Verified ${n}/6`;
+      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">${label}</span><span>HUD 認到 ${n}/6 格，下面只顯示認到嘅裝備；未認到嘅格留空唔估，唔係完整六神裝。</span></div></div>`;
+    }
     return "";
   }
 
@@ -417,10 +449,22 @@
 
   // Video HUD status: verified build > already watched but could not
   // classify （無法辨認） > not watched yet （未AI核實）.
-  function videoHudStatus(video) {
-    const build = state.builds.find(
-      (b) => b.source?.videoId && b.source.videoId === video.videoId
+  function bestBuildForVideo(video) {
+    // Compilations share one videoId across champions; badge the video
+    // by its best-evidenced build (>=4 verified > 1-3 partial > rest).
+    return (
+      state.builds
+        .filter((b) => b.source?.videoId && b.source.videoId === video.videoId)
+        .sort(
+          (a, b) =>
+            hudRank(a) - hudRank(b) ||
+            recognizedSlotCount(b) - recognizedSlotCount(a)
+        )[0] || null
     );
+  }
+
+  function videoHudStatus(video) {
+    const build = bestBuildForVideo(video);
     if (build && isHudVerified(build)) return "verified";
     if (build && isPartialHud(build)) return "partial";
     if (state.hudCheckedIds?.has(video.videoId)) return "unidentified";
@@ -429,23 +473,24 @@
 
   function videoStatusBadgeHtml(video, extraClass = "") {
     const status = videoHudStatus(video);
-    if (status === "verified") return verifiedBadgeHtml(extraClass);
+    if (status === "verified") return verifiedBadgeHtml(extraClass, bestBuildForVideo(video));
     if (status === "partial") {
-      const build = state.builds.find(
-        (b) => b.source?.videoId && b.source.videoId === video.videoId
-      );
-      return partialBadgeHtml(build, extraClass);
+      return partialBadgeHtml(bestBuildForVideo(video), extraClass);
     }
     if (status === "unidentified") return unidentifiedBadgeHtml(extraClass);
     return unverifiedBadgeHtml(extraClass);
   }
 
-  // Sort videos: 已Verified first, then newest video date.
+  // Sort videos: 已Verified (>=4/6) first, then 部分Verified (1-3/6),
+  // then the rest; newest video date within a rank.
   function sortVideosByVerifiedThenDate(videos) {
+    const rank = (v) => {
+      const status = videoHudStatus(v);
+      return status === "verified" ? 0 : status === "partial" ? 1 : 2;
+    };
     return [...videos].sort(
       (a, b) =>
-        Number(videoHudStatus(b) === "verified") -
-          Number(videoHudStatus(a) === "verified") ||
+        rank(a) - rank(b) ||
         String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))
     );
   }
@@ -555,11 +600,12 @@
   }
 
   function renderFeaturedStrip() {
-    const rank = (b) => (isHudVerified(b) ? 0 : isPartialHud(b) ? 1 : 2);
+    const rank = hudRank;
     const featured = [...state.builds]
       .sort(
         (a, b) =>
           rank(a) - rank(b) ||
+          recognizedSlotCount(b) - recognizedSlotCount(a) ||
           Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
           String(b.source?.publishedAt || "").localeCompare(String(a.source?.publishedAt || ""))
       )
@@ -695,7 +741,8 @@
         const uCount = uncertainCountByChamp.get(c.id) || 0;
         const bestTier = getChampionBestTier(c.id);
         const isSelected = c.id === state.selectedChampionId;
-        const hasVerified = championHasHudVerified(c.id);
+        const verifiedBuild = championVerifiedBuild(c.id);
+        const hasVerified = Boolean(verifiedBuild);
         const partialBuild = championPartialBuild(c.id);
         const showUnverified = !hasVerified && !partialBuild && (vCount > 0 || uCount > 0);
         return `
@@ -705,7 +752,7 @@
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
-            ${hasVerified || partialBuild || showUnverified ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}${showUnverified ? unverifiedBadgeHtml() : ""}</span>` : ""}
+            ${hasVerified || partialBuild || showUnverified ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml("", verifiedBuild) : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}${showUnverified ? unverifiedBadgeHtml() : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : uCount > 0 ? `<span class="champ-video-dot champ-uncertain-dot">未肯定${uCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
@@ -902,6 +949,7 @@
                       </div>
                       <h3 class="feed-title">${escapeHtml(v.title)}</h3>
                       ${v.segment ? `<p class="segment-label">合輯分段 ${segmentTimeLabel(v.segment.start)}–${segmentTimeLabel(v.segment.end)}｜${escapeHtml(v.segment.label)}</p>` : ""}
+                      ${v.detectionNote ? `<p class="segment-label">⚠ ${escapeHtml(v.detectionNote)}</p>` : ""}
                       ${estimateItemsHtml(v)}
                       <div class="feed-actions">
                         <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
@@ -1150,7 +1198,7 @@
     const coreIds = activeBuild.items?.core || [];
     const detectedBootsId =
       activeBuild.items?.boots ||
-      coreIds.find((id) => ["3020", "3006", "3158", "3111", "3009", "3047"].includes(id)) ||
+      coreIds.find((id) => ["3020", "3006", "3008", "3158", "3111", "3009", "3047"].includes(id)) ||
       ""; // no boots recorded, do not invent Sorcerer's Shoes
     const nonBootsCore = coreIds.filter((id) => id !== detectedBootsId);
     const core3Ids = nonBootsCore.slice(0, 3);
@@ -1459,8 +1507,8 @@
       return matchesBilingualSearch(champ, state.searchQuery);
     });
 
-    const rank = (b) => (isHudVerified(b) ? 0 : isPartialHud(b) ? 1 : 2);
-    filteredBuilds.sort((a, b) => rank(a) - rank(b));
+    const rank = hudRank;
+    filteredBuilds.sort((a, b) => rank(a) - rank(b) || recognizedSlotCount(b) - recognizedSlotCount(a) || String(b.source?.publishedAt || "").localeCompare(String(a.source?.publishedAt || "")));
 
     const rowsHtml = filteredBuilds
       .map((b, idx) => {
@@ -1662,6 +1710,7 @@
                 <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
               </div>
               <h3 class="feed-title">${escapeHtml(v.title)}</h3>
+              ${v.detectionNote ? `<p class="segment-label">⚠ ${escapeHtml(v.detectionNote)}</p>` : ""}
               <p class="feed-snippet">${escapeHtml(v.descriptionSnippet || "點擊下方一鍵解析為英雄出裝套路，或前往觀看原片。")}</p>
               <div class="feed-actions">
                 ${
