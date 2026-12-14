@@ -121,3 +121,4 @@
 - 每次 sync 重新 prune `public/data/hud-checked.json`（移除出裝來源／rejected／已離開 feed 嘅片）同 `video-segments.json`（移除已離開 feed／rejected 嘅片）；合輯章節分段由 `scripts/video_segments.py` 補，缺口記錄喺 segments 檔 `gaps`。
 - 首頁 featured 排序：已Verified（>=4/6）> 部分Verified（1–3/6）> 其他；unverified curated 唔可以 featured。
 - 技能點法冇證據就顯示「未有記錄」，唔可以生成 Q>W>E 矩陣，唔可以出現 `undefined`。
+- 連續 merge 時 Pages 部署可能相撞失敗；live 未更新先查 Actions 最新 run，失敗就推 retrigger commit 重新部署，唔好齋等。
