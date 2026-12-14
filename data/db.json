@@ -6547,8 +6547,8 @@
       "championId": "Draven",
       "category": "AP",
       "tier": null,
-      "title": "AP達瑞文（截圖實戰 6/6）",
-      "archetype": "AP達瑞文（截圖實戰 6/6）",
+      "title": "銅管爆破流・AP達瑞文（截圖實戰 6/6）",
+      "archetype": "銅管爆破流・AP達瑞文",
       "patch": "26.24",
       "featured": false,
       "tags": [
@@ -6580,8 +6580,15 @@
         ],
         "situational": []
       },
-      "augments": [],
-      "mechanics": "用戶提供計分板截圖，6格裝備逐格 template match 認到（分數0.61-0.73，margin大），KDA 6/10/20。海克斯圖示未辨認，唔估。",
+      "augments": [
+        {
+          "id": "BrassBlast",
+          "priority": "用戶提供",
+          "rate": null,
+          "synergy": ""
+        }
+      ],
+      "mechanics": "銅管爆破流。用戶提供計分板截圖，6格裝備逐格 template match 認到（分數0.61-0.73，margin大），KDA 6/10/20。",
       "skillOrder": "",
       "autoSynced": false,
       "verifiedExplicitItems": true,
@@ -6627,7 +6634,7 @@
       },
       "evidence": {
         "items": "截圖計分板 6/6",
-        "augments": "未有證據"
+        "augments": "用戶提供：銅管爆破"
       }
     }
   ],
