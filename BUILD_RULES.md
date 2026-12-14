@@ -62,14 +62,16 @@
 
 | 狀態 | 徽章 | 意思 |
 |---|---|---|
-| Verified | ✓ 已Verified（綠） | 6 格全部達門檻，顯示 6 格 |
-| Partial | 部分Verified n/6（青） | 認到 n 格就顯示 n 格，未認到留空，唔補齊 |
+| Verified 6/6 | ✓ 已Verified 6/6（綠） | 6 格全部達門檻，顯示 6 格，`completeness=full` |
+| Verified 4–5/6 | 已Verified n/6（綠） | 認到 n>=4 格（用戶 2026-12-14 新徽章規則）；顯示 n 格，未認到留空唔估，`completeness` 仍然係 `partial`，唔可以扮 6/6 |
+| Partial 1–3/6 | 部分Verified n/6（青） | 認到 1–3 格就顯示 n 格，未認到留空，唔補齊 |
 | Reference only | 未AI核實（紫） | 英雄肯定、出裝唔肯定：唔顯示估算裝備（類型模板／同英雄出裝估算一律 hide），只顯示 AI 由該影片認到嘅資訊（符文等），remark「未AI核實」，附 YouTube 連結 |
 | Unclassifiable | 無法辨認（橙） | 已睇過 HUD 但分類唔到（`public/data/hud-checked.json`） |
 | Unchecked | 未AI核實（紫） | 未處理 |
 | Blocklisted | — | 奇怪／模糊／錯英雄／用戶指定刪除：入 `rejectedVideoIds`，由 feed 刪除，sync 唔再抓 |
 
-- 列表排序：**已Verified > 部分Verified > 影片日期（新到舊）**。
+- 徽章規則（2026-12-14）：**認到 >=4 格 = 已Verified n/6（綠），1–3 格 = 部分Verified n/6（青），6/6 = ✓ 已Verified 6/6**。n 永遠係真認到格數；4/6、5/6 唔等於完整六神裝，數據 `completeness=partial`、`explicitItemIds` 只放認到嘅裝備，未認到 slot 喺 `hudEvidence.slots` 記 `id=null`（連分數／原因）。組件／起手裝認到但唔計入 core 時，要喺 slot note 講明。
+- 列表排序：**已Verified（>=4/6）> 部分Verified（1–3/6）> 未AI核實**，同級再按認到格數／影片日期（新到舊）。英雄格、build tabs、header、tier list、featured、影片徽章全部跟同一規則。
 - 冇計分板或者出裝唔齊，唔等於要刪片；可以留喺 feed 做參考，唔入出裝庫。
 - 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。刪除記錄入 `db.tombstones{channelNames,channelIds,buildIds,videoIds}`，seed re-add 同 RSS sync 都唔可以復活已刪頻道／出裝／影片。
 - 未AI核實 出裝頁必須有「未肯定估算」remark（裝備／起手／情境裝／召喚師／技能序全部估算）；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
@@ -117,5 +119,5 @@
 - **禁止文字自動入庫**：sync 只更新 feed 參考，唔可以由標題／描述提及裝備自動生成出裝。新出裝必須經 HUD/OCR batch 核實，帶 `hudEvidence` + `evidence` 先入庫。`autoImportBuilds` 已停用。
 - `data/db.json` 係出裝／頻道唯一來源；缺失或損壞時 sync/server **大聲失敗**，唔可以 reseed 舊 seed 出裝（`INITIAL_BUILDS` 已清空）。
 - 每次 sync 重新 prune `public/data/hud-checked.json`（移除出裝來源／rejected／已離開 feed 嘅片）同 `video-segments.json`（移除已離開 feed／rejected 嘅片）；合輯章節分段由 `scripts/video_segments.py` 補，缺口記錄喺 segments 檔 `gaps`。
-- 首頁 featured 排序：已Verified > 部分Verified > 其他；unverified curated 唔可以 featured。
+- 首頁 featured 排序：已Verified（>=4/6）> 部分Verified（1–3/6）> 其他；unverified curated 唔可以 featured。
 - 技能點法冇證據就顯示「未有記錄」，唔可以生成 Q>W>E 矩陣，唔可以出現 `undefined`。
