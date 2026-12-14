@@ -744,14 +744,15 @@
         const verifiedBuild = championVerifiedBuild(c.id);
         const hasVerified = Boolean(verifiedBuild);
         const partialBuild = championPartialBuild(c.id);
+        const showUnverified = !hasVerified && !partialBuild && (vCount > 0 || uCount > 0);
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 || uCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
+            class="champ-tile ${vCount > 0 || uCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""} ${showUnverified ? "has-unverified" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
-            ${hasVerified || partialBuild ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml("", verifiedBuild) : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}</span>` : ""}
+            ${hasVerified || partialBuild || showUnverified ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml("", verifiedBuild) : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}${showUnverified ? unverifiedBadgeHtml() : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : uCount > 0 ? `<span class="champ-video-dot champ-uncertain-dot">未肯定${uCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
@@ -900,44 +901,23 @@
     return `${m}:${s}`;
   }
 
-  const ESTIMATE_TEMPLATES = {
-    AD: ["6676", "3006", "3031", "3036", "3072", "3094"],
-    AP: ["6655", "3020", "4645", "3089", "3135", "3157"],
-    "攻速": ["3153", "3006", "3124", "3091", "3085", "6665"],
-    "坦克": ["3084", "3111", "3065", "3143", "3075", "2502"],
-    "輔助": ["6617", "3158", "3504", "6616", "3190", "3107"],
-  };
-
-  function estimateItemsForVideo(v) {
-    // Prefer this champion's existing build core as the estimate basis;
-    // otherwise fall back to a category template. Either way it is an
-    // estimate only and must be remarked 未肯定.
-    const champId = v.segment?.championId || v.detectedChampionId;
-    const existing = getSavedBuildsForChampion(champId).find(
-      (b) => (b.items?.core || []).length >= 6
-    );
-    if (existing) return { ids: existing.items.core.slice(0, 6), basis: "同英雄現有出裝估算" };
-    const cat = v.detectedCategory;
-    const ids = ESTIMATE_TEMPLATES[cat] || ESTIMATE_TEMPLATES.AD;
-    return { ids, basis: `${cat || "AD"} 類型估算` };
-  }
-
   function estimateItemsHtml(v) {
-    const { ids, basis } = estimateItemsForVideo(v);
-    const icons = ids
-      .map((iid) => {
-        const it = state.items[iid];
-        if (!it) return "";
-        return `<span class="estimate-item" title="${escapeHtml(it.name)}（未肯定估算）">${renderImg(it.icon, it.name, 'loading="lazy" width="34" height="34"')}<span>${escapeHtml(it.name)}</span></span>`;
-      })
-      .join("");
+    // Only AI-recognized info from THIS video is shown. Template /
+    // category estimates are hidden: not recognized from the video,
+    // so do not display invented item icons.
+    const augs = (v.detectedAugmentIds || [])
+      .map((aid) => state.augMap.get(aid))
+      .filter(Boolean);
+    const augHtml = augs.length
+      ? `<div class="estimate-items">${augs.map((a) => `<span class="estimate-item" title="${escapeHtml(a.name)}">${a.icon ? renderImg(a.icon, a.name, 'loading="lazy" width="34" height="34"') : ""}<span>${escapeHtml(a.name)}</span></span>`).join("")}</div>`
+      : "";
     return `
       <div class="estimate-box">
         <div class="estimate-head">
-          <span class="estimate-badge">未肯定估算</span>
-          <span>6 格裝備估算（${escapeHtml(basis)}），唔係影片確認實裝，請以原片為準</span>
+          <span class="estimate-badge">未AI核實</span>
+          <span>裝備未經 AI 圖像核實，唔顯示估算裝備，請 refer 原片</span>
         </div>
-        <div class="estimate-items">${icons}</div>
+        ${augHtml}
       </div>`;
   }
 
@@ -948,7 +928,7 @@
         <div class="opgg-card-header">
           <h3>
             <span>未肯定出裝影片（${videos.length} 部）</span>
-            <span class="en-sub">6 格裝備為估算，未肯定，請 refer YouTube 原片確認</span>
+            <span class="en-sub">裝備未經 AI 核實，唔顯示估算裝備，只顯示認到嘅資訊，請 refer YouTube 原片</span>
           </h3>
         </div>
         <div class="opgg-card-body">
