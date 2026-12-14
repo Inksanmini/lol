@@ -491,6 +491,7 @@
     return [...videos].sort(
       (a, b) =>
         rank(a) - rank(b) ||
+        recognizedSlotCount(bestBuildForVideo(b)) - recognizedSlotCount(bestBuildForVideo(a)) ||
         String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))
     );
   }
@@ -641,7 +642,7 @@
       const pct = Math.max(10, Math.round((catBuilds.length / totalBuilds) * 100));
       const isActive = state.roleFilter === cat;
 
-      const sampleNames = catBuilds
+      const sampleNames = [...catBuilds].sort((a,b)=>hudRank(a)-hudRank(b)||recognizedSlotCount(b)-recognizedSlotCount(a))
         .slice(0, 3)
         .map((b) => {
           const ch = state.champMap.get(b.championId);
@@ -706,23 +707,22 @@
       return matchesBilingualSearch(c, state.searchQuery);
     });
 
-    // HEX.GG sort: OP / Video builds pinned on top when not filtering by A-Z, otherwise alphabetical by English name
-    filtered.sort((a, b) => {
-      if (state.alphaFilter !== "ALL") {
-        return (a.nameEn || a.id).localeCompare(b.nameEn || b.id);
-      }
-      const ca = buildsCountByChamp.get(a.id) || 0;
-      const cb = buildsCountByChamp.get(b.id) || 0;
-      if ((ca > 0) !== (cb > 0)) return cb - ca;
-      const ua = uncertainCountByChamp.get(a.id) || 0;
-      const ub = uncertainCountByChamp.get(b.id) || 0;
-      if (ca === 0 && cb === 0 && ua !== ub) return ub - ua;
-      const ta = getChampionBestTier(a.id) === "OP" ? 1 : 0;
-      const tb = getChampionBestTier(b.id) === "OP" ? 1 : 0;
-      if (ta !== tb) return tb - ta;
-      if (ca !== cb) return cb - ca;
-      return (a.nameEn || a.id).localeCompare(b.nameEn || b.id);
-    });
+    // Sort rule (user 2026-12-14): Verified pinned top, unverified last.
+    // 已Verified (>=4/6, more slots first) > 部分Verified (1-3/6) >
+    // 未AI核實/未肯定 > no record. Applies even under A-Z filter.
+    const champRank = (c) => {
+      const builds = getSavedBuildsForChampion(c.id);
+      if (!builds.length) return (uncertainCountByChamp.get(c.id) || 0) > 0 ? 2 : 3;
+      return Math.min(...builds.map(hudRank));
+    };
+    const champSlots = (c) => Math.max(0, ...getSavedBuildsForChampion(c.id).map(recognizedSlotCount));
+    filtered.sort((a, b) =>
+      champRank(a) - champRank(b) ||
+      champSlots(b) - champSlots(a) ||
+      (buildsCountByChamp.get(b.id) || 0) - (buildsCountByChamp.get(a.id) || 0) ||
+      (uncertainCountByChamp.get(b.id) || 0) - (uncertainCountByChamp.get(a.id) || 0) ||
+      (a.nameEn || a.id).localeCompare(b.nameEn || b.id)
+    );
 
     els.champCountText.textContent = `${filtered.length} / ${state.champions.length} 英雄`;
 
