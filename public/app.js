@@ -697,14 +697,15 @@
         const isSelected = c.id === state.selectedChampionId;
         const hasVerified = championHasHudVerified(c.id);
         const partialBuild = championPartialBuild(c.id);
+        const showUnverified = !hasVerified && !partialBuild && (vCount > 0 || uCount > 0);
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 || uCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
+            class="champ-tile ${vCount > 0 || uCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""} ${showUnverified ? "has-unverified" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
-            ${hasVerified || partialBuild ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}</span>` : ""}
+            ${hasVerified || partialBuild || showUnverified ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}${showUnverified ? unverifiedBadgeHtml() : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : uCount > 0 ? `<span class="champ-video-dot champ-uncertain-dot">未肯定${uCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
