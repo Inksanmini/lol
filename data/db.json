@@ -6541,6 +6541,94 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       }
+    },
+    {
+      "id": "draven-ap-screenshot",
+      "championId": "Draven",
+      "category": "AP",
+      "tier": null,
+      "title": "AP達瑞文（截圖實戰 6/6）",
+      "archetype": "AP達瑞文（截圖實戰 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "用戶截圖",
+        "實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "截圖",
+        "creator": "用戶提供",
+        "creatorUrl": "",
+        "videoUrl": "",
+        "videoId": "",
+        "videoTitle": "計分板截圖：菅原咲月 達瑞文 6/10/20",
+        "thumbnail": "",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3158",
+        "core": [
+          "4646",
+          "4628",
+          "4645",
+          "3135",
+          "3158",
+          "3165"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "用戶提供計分板截圖，6格裝備逐格 template match 認到（分數0.61-0.73，margin大），KDA 6/10/20。海克斯圖示未辨認，唔估。",
+      "skillOrder": "",
+      "autoSynced": false,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4646",
+        "4628",
+        "4645",
+        "3135",
+        "3158",
+        "3165"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-screenshot-template-match",
+        "timestampSec": null,
+        "note": "用戶截圖計分板行，英雄達瑞文，玩家菅原咲月，KDA 6/10/20。",
+        "slots": [
+          {
+            "id": "4646",
+            "score": 0.661
+          },
+          {
+            "id": "4628",
+            "score": 0.627
+          },
+          {
+            "id": "4645",
+            "score": 0.718
+          },
+          {
+            "id": "3135",
+            "score": 0.734
+          },
+          {
+            "id": "3158",
+            "score": 0.693
+          },
+          {
+            "id": "3165",
+            "score": 0.614
+          }
+        ]
+      },
+      "evidence": {
+        "items": "截圖計分板 6/6",
+        "augments": "未有證據"
+      }
     }
   ],
   "channelFeed": [
