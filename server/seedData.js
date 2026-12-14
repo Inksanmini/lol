@@ -68,6 +68,16 @@ const INITIAL_CHANNELS = [
     avatar: "",
     focus: "ARAM: Mayhem Augment Synergies & Hidden Mechanics",
     autoImportBuilds: false
+  },
+  {
+    id: "UCs3uyp_kFapuagJkM7jCfTA",
+    name: "泡泡老兔",
+    handle: "@泡泡老兔",
+    platform: "youtube",
+    url: "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+    avatar: "",
+    focus: "數據流教學・overlay 出裝表・裝備數據分析",
+    autoImportBuilds: false
   }
 ];
 
