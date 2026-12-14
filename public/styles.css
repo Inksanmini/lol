@@ -2949,3 +2949,4 @@ body {
 .wrong-source-box { border-color: hsla(0, 85%, 60%, 0.65); background: hsla(0, 85%, 60%, 0.08); }
 .wrong-source-box .estimate-badge { color: hsl(0, 90%, 68%); border-color: hsla(0, 85%, 60%, 0.65); }
 .rarity-unknown { background: hsla(222, 18%, 45%, 0.35); color: hsl(222, 20%, 78%); }
+.champ-uncertain-dot { background: hsla(38, 90%, 45%, 0.9); }
