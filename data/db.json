@@ -3015,6 +3015,3532 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       }
+    },
+    {
+      "id": "katarina-ad-onhit-overlay",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "常規特效流（overlay 6/6）",
+      "archetype": "常規特效流（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=tRX9SC8Od8Y",
+        "videoId": "tRX9SC8Od8Y",
+        "videoTitle": "AD卡特大招極限傷害裝備數據",
+        "thumbnail": "https://i.ytimg.com/vi/tRX9SC8Od8Y/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "3032",
+          "3302",
+          "3153",
+          "3124",
+          "2501"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6，作者推薦配置，唔係實戰 HUD。無核心海克斯",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3032",
+        "3302",
+        "3153",
+        "3124",
+        "2501"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。無核心海克斯",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.965,
+            "timestampSec": 8
+          },
+          {
+            "id": "3032",
+            "score": 0.985,
+            "timestampSec": 8
+          },
+          {
+            "id": "3302",
+            "score": 0.975,
+            "timestampSec": 8
+          },
+          {
+            "id": "3153",
+            "score": 0.968,
+            "timestampSec": 8
+          },
+          {
+            "id": "3124",
+            "score": 0.975,
+            "timestampSec": 8
+          },
+          {
+            "id": "2501",
+            "score": 0.971,
+            "timestampSec": 8
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "katarina-27hydra-overlay",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "27頭蛇面板流（overlay 5/6，27頭蛇新裝未收錄）",
+      "archetype": "27頭蛇面板流（overlay 5/6，27頭蛇新裝未收錄）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=tRX9SC8Od8Y",
+        "videoId": "tRX9SC8Od8Y",
+        "videoTitle": "AD卡特大招極限傷害裝備數據",
+        "thumbnail": "https://i.ytimg.com/vi/tRX9SC8Od8Y/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3032",
+          "3302",
+          "3073",
+          "2501",
+          "2512"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6，作者推薦配置，唔係實戰 HUD。27頭蛇格新icon未收錄留空；數據段另有泰坦九頭蛇版本",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "3302",
+        "3073",
+        "2501",
+        "2512"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。27頭蛇格新icon未收錄留空；數據段另有泰坦九頭蛇版本",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.983,
+            "timestampSec": 8
+          },
+          {
+            "id": "3302",
+            "score": 0.977,
+            "timestampSec": 8
+          },
+          {
+            "id": "3073",
+            "score": 0.968,
+            "timestampSec": 8
+          },
+          {
+            "id": "2501",
+            "score": 0.963,
+            "timestampSec": 8
+          },
+          {
+            "id": "2512",
+            "score": 0.969,
+            "timestampSec": 8
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "katarina-ethereal-overlay",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "虛幻武器流（overlay 6/6）",
+      "archetype": "虛幻武器流（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=tRX9SC8Od8Y",
+        "videoId": "tRX9SC8Od8Y",
+        "videoTitle": "AD卡特大招極限傷害裝備數據",
+        "thumbnail": "https://i.ytimg.com/vi/tRX9SC8Od8Y/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "3153",
+          "3302",
+          "3124",
+          "6631",
+          "2501"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6，作者推薦配置，唔係實戰 HUD。符文虛幻武器行標籤證據，未收錄",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3153",
+        "3302",
+        "3124",
+        "6631",
+        "2501"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。符文虛幻武器行標籤證據，未收錄",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.956,
+            "timestampSec": 8
+          },
+          {
+            "id": "3153",
+            "score": 0.963,
+            "timestampSec": 8
+          },
+          {
+            "id": "3302",
+            "score": 0.974,
+            "timestampSec": 8
+          },
+          {
+            "id": "3124",
+            "score": 0.975,
+            "timestampSec": 8
+          },
+          {
+            "id": "6631",
+            "score": 0.968,
+            "timestampSec": 8
+          },
+          {
+            "id": "2501",
+            "score": 0.968,
+            "timestampSec": 8
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "katarina-jeweled-overlay",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "珠光/易損流（overlay 6/6）",
+      "archetype": "珠光/易損流（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=tRX9SC8Od8Y",
+        "videoId": "tRX9SC8Od8Y",
+        "videoTitle": "AD卡特大招極限傷害裝備數據",
+        "thumbnail": "https://i.ytimg.com/vi/tRX9SC8Od8Y/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3032",
+          "3031",
+          "2512",
+          "3302",
+          "2501",
+          "3073"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6，作者推薦配置，唔係實戰 HUD。符文珠光護手/易損行標籤證據，未收錄",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "3031",
+        "2512",
+        "3302",
+        "2501",
+        "3073"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。符文珠光護手/易損行標籤證據，未收錄",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.967,
+            "timestampSec": 8
+          },
+          {
+            "id": "3031",
+            "score": 0.968,
+            "timestampSec": 8
+          },
+          {
+            "id": "2512",
+            "score": 0.962,
+            "timestampSec": 8
+          },
+          {
+            "id": "3302",
+            "score": 0.98,
+            "timestampSec": 8
+          },
+          {
+            "id": "2501",
+            "score": 0.967,
+            "timestampSec": 8
+          },
+          {
+            "id": "3073",
+            "score": 0.975,
+            "timestampSec": 8
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "tahmkench-bees-overlay",
+      "championId": "TahmKench",
+      "category": "AP",
+      "tier": null,
+      "title": "丟子小蜜蜂（overlay 6/6）",
+      "archetype": "丟子小蜜蜂（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=9v8ivfyriLI",
+        "videoId": "9v8ivfyriLI",
+        "videoTitle": "最強丟子蛤蟆如何出裝",
+        "thumbnail": "https://i.ytimg.com/vi/9v8ivfyriLI/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "3083",
+          "4633",
+          "4645",
+          "3135",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "BEES",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "overlay行標籤小蜜蜂"
+        }
+      ],
+      "mechanics": "overlay 出裝表認到 6/6，作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "3083",
+        "4633",
+        "4645",
+        "3135",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 5,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3084",
+            "score": 0.937,
+            "timestampSec": 5
+          },
+          {
+            "id": "3083",
+            "score": 0.927,
+            "timestampSec": 5
+          },
+          {
+            "id": "4633",
+            "score": 0.943,
+            "timestampSec": 5
+          },
+          {
+            "id": "4645",
+            "score": 0.919,
+            "timestampSec": 5
+          },
+          {
+            "id": "3135",
+            "score": 0.949,
+            "timestampSec": 5
+          },
+          {
+            "id": "3089",
+            "score": 0.948,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "tahmkench-ethereal-overlay",
+      "championId": "TahmKench",
+      "category": "坦克",
+      "tier": null,
+      "title": "丟子虛幻武器（overlay 6/6）",
+      "archetype": "丟子虛幻武器（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=9v8ivfyriLI",
+        "videoId": "9v8ivfyriLI",
+        "videoTitle": "最強丟子蛤蟆如何出裝",
+        "thumbnail": "https://i.ytimg.com/vi/9v8ivfyriLI/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "3083",
+          "2510",
+          "4633",
+          "3135",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6，作者推薦配置，唔係實戰 HUD。符文虛幻武器行標籤，未收錄",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "3083",
+        "2510",
+        "4633",
+        "3135",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 5,
+        "note": "overlay出裝表證據，非實戰HUD。符文虛幻武器行標籤，未收錄",
+        "slots": [
+          {
+            "id": "3084",
+            "score": 0.933,
+            "timestampSec": 5
+          },
+          {
+            "id": "3083",
+            "score": 0.937,
+            "timestampSec": 5
+          },
+          {
+            "id": "2510",
+            "score": 0.915,
+            "timestampSec": 5
+          },
+          {
+            "id": "4633",
+            "score": 0.944,
+            "timestampSec": 5
+          },
+          {
+            "id": "3135",
+            "score": 0.957,
+            "timestampSec": 5
+          },
+          {
+            "id": "3089",
+            "score": 0.951,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "tahmkench-tank-overlay",
+      "championId": "TahmKench",
+      "category": "坦克",
+      "tier": null,
+      "title": "坦克半肉（overlay 4/6核心）",
+      "archetype": "坦克半肉（overlay 4/6核心）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=9v8ivfyriLI",
+        "videoId": "9v8ivfyriLI",
+        "videoTitle": "最強丟子蛤蟆如何出裝",
+        "thumbnail": "https://i.ytimg.com/vi/9v8ivfyriLI/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "3083",
+          "2502",
+          "2510"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 4/6，作者推薦配置，唔係實戰 HUD。只4格固定核心，其餘情境",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "3083",
+        "2502",
+        "2510"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 5,
+        "note": "overlay出裝表證據，非實戰HUD。只4格固定核心，其餘情境",
+        "slots": [
+          {
+            "id": "3084",
+            "score": 0.932,
+            "timestampSec": 5
+          },
+          {
+            "id": "3083",
+            "score": 0.937,
+            "timestampSec": 5
+          },
+          {
+            "id": "2502",
+            "score": 0.943,
+            "timestampSec": 5
+          },
+          {
+            "id": "2510",
+            "score": 0.913,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 4/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "ezreal-doubletear-overlay",
+      "championId": "Ezreal",
+      "category": "AD",
+      "tier": null,
+      "title": "雙眼淚技能流（overlay 4/6，魔切/大天使未收錄）",
+      "archetype": "雙眼淚技能流（overlay 4/6，魔切/大天使未收錄）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=xAJE3M7_sac",
+        "videoId": "xAJE3M7_sac",
+        "videoTitle": "雙眼淚EZ強度如何",
+        "thumbnail": "https://i.ytimg.com/vi/xAJE3M7_sac/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3078",
+          "6694",
+          "3161",
+          "2517"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 4/6，作者推薦配置，唔係實戰 HUD。魔切+大天使新icon未收錄留空",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3078",
+        "6694",
+        "3161",
+        "2517"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 5,
+        "note": "overlay出裝表證據，非實戰HUD。魔切+大天使新icon未收錄留空",
+        "slots": [
+          {
+            "id": "3078",
+            "score": 0.98,
+            "timestampSec": 5
+          },
+          {
+            "id": "6694",
+            "score": 0.981,
+            "timestampSec": 5
+          },
+          {
+            "id": "3161",
+            "score": 0.984,
+            "timestampSec": 5
+          },
+          {
+            "id": "2517",
+            "score": 0.976,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 4/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "ezreal-doubletear-ap-overlay",
+      "championId": "Ezreal",
+      "category": "AP",
+      "tier": null,
+      "title": "雙眼淚技能流AP（overlay 4/6）",
+      "archetype": "雙眼淚技能流AP（overlay 4/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=xAJE3M7_sac",
+        "videoId": "xAJE3M7_sac",
+        "videoTitle": "雙眼淚EZ強度如何",
+        "thumbnail": "https://i.ytimg.com/vi/xAJE3M7_sac/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3100",
+          "3137",
+          "4628",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 4/6，作者推薦配置，唔係實戰 HUD。魔切+大天使未收錄留空",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3100",
+        "3137",
+        "4628",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 5,
+        "note": "overlay出裝表證據，非實戰HUD。魔切+大天使未收錄留空",
+        "slots": [
+          {
+            "id": "3100",
+            "score": 0.962,
+            "timestampSec": 5
+          },
+          {
+            "id": "3137",
+            "score": 0.938,
+            "timestampSec": 5
+          },
+          {
+            "id": "4628",
+            "score": 0.874,
+            "timestampSec": 5
+          },
+          {
+            "id": "3089",
+            "score": 0.934,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 4/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "ezreal-dps-overlay",
+      "championId": "Ezreal",
+      "category": "AD",
+      "tier": null,
+      "title": "持續輸出實戰最高（overlay 5/6）",
+      "archetype": "持續輸出實戰最高（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=xAJE3M7_sac",
+        "videoId": "xAJE3M7_sac",
+        "videoTitle": "雙眼淚EZ強度如何",
+        "thumbnail": "https://i.ytimg.com/vi/xAJE3M7_sac/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "3036",
+          "3508",
+          "3031",
+          "2517"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6，作者推薦配置，唔係實戰 HUD。魔切未收錄留空",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3036",
+        "3508",
+        "3031",
+        "2517"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 5,
+        "note": "overlay出裝表證據，非實戰HUD。魔切未收錄留空",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.947,
+            "timestampSec": 5
+          },
+          {
+            "id": "3036",
+            "score": 0.94,
+            "timestampSec": 5
+          },
+          {
+            "id": "3508",
+            "score": 0.966,
+            "timestampSec": 5
+          },
+          {
+            "id": "3031",
+            "score": 0.939,
+            "timestampSec": 5
+          },
+          {
+            "id": "2517",
+            "score": 0.961,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "ezreal-theory-overlay",
+      "championId": "Ezreal",
+      "category": "AD",
+      "tier": null,
+      "title": "理論極限輸出（overlay 6/6）",
+      "archetype": "理論極限輸出（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=xAJE3M7_sac",
+        "videoId": "xAJE3M7_sac",
+        "videoTitle": "雙眼淚EZ強度如何",
+        "thumbnail": "https://i.ytimg.com/vi/xAJE3M7_sac/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "3036",
+          "3032",
+          "3031",
+          "2523",
+          "3124"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6，作者推薦配置，唔係實戰 HUD。作者註0急速無耀光不好POKE",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3036",
+        "3032",
+        "3031",
+        "2523",
+        "3124"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 485,
+        "note": "overlay出裝表證據，非實戰HUD。作者註0急速無耀光不好POKE",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.839,
+            "timestampSec": 485
+          },
+          {
+            "id": "3036",
+            "score": 0.806,
+            "timestampSec": 485
+          },
+          {
+            "id": "3032",
+            "score": 0.874,
+            "timestampSec": 485
+          },
+          {
+            "id": "3031",
+            "score": 0.823,
+            "timestampSec": 485
+          },
+          {
+            "id": "2523",
+            "score": 0.847,
+            "timestampSec": 485
+          },
+          {
+            "id": "3124",
+            "score": 0.912,
+            "timestampSec": 485
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "行標籤"
+      }
+    },
+    {
+      "id": "udyr-ap-overlay",
+      "championId": "Udyr",
+      "category": "AP",
+      "tier": null,
+      "title": "AP實戰順序通用（overlay 5/6）",
+      "archetype": "AP實戰順序通用（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=WbPWFfTbEy0",
+        "videoId": "WbPWFfTbEy0",
+        "videoTitle": "AP實戰順序通用（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/WbPWFfTbEy0/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6653",
+          "3135",
+          "4645",
+          "3089",
+          "4646"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。符文比較珠光護手/烏莉特法帽",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6653",
+        "3135",
+        "4645",
+        "3089",
+        "4646"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 735,
+        "note": "overlay出裝表證據，非實戰HUD。符文比較珠光護手/烏莉特法帽",
+        "slots": [
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4646",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "udyr-ad-overlay",
+      "championId": "Udyr",
+      "category": "AD",
+      "tier": null,
+      "title": "AD實戰順序（overlay 6/6）",
+      "archetype": "AD實戰順序（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=WbPWFfTbEy0",
+        "videoId": "WbPWFfTbEy0",
+        "videoTitle": "AD實戰順序（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/WbPWFfTbEy0/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6676",
+          "3036",
+          "6699",
+          "6698",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6676",
+        "3036",
+        "6699",
+        "6698",
+        "3031"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 735,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6676",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6699",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6698",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 735,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "masteryi-burst-overlay",
+      "championId": "MasterYi",
+      "category": "AD",
+      "tier": null,
+      "title": "計算爆發對脆皮（overlay 5/6）",
+      "archetype": "計算爆發對脆皮（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=CyoJfiM8uRg",
+        "videoId": "CyoJfiM8uRg",
+        "videoTitle": "計算爆發對脆皮（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/CyoJfiM8uRg/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3031",
+          "3036",
+          "6698",
+          "6676",
+          "3032"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。第5格禁忌時機未收錄留空",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3031",
+        "3036",
+        "6698",
+        "6676",
+        "3032"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 382,
+        "note": "overlay出裝表證據，非實戰HUD。第5格禁忌時機未收錄留空",
+        "slots": [
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6698",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6676",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3032",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "masteryi-practical-overlay",
+      "championId": "MasterYi",
+      "category": "AD",
+      "tier": null,
+      "title": "實戰建議（overlay 6/6）",
+      "archetype": "實戰建議（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=CyoJfiM8uRg",
+        "videoId": "CyoJfiM8uRg",
+        "videoTitle": "實戰建議（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/CyoJfiM8uRg/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6676",
+          "3036",
+          "3031",
+          "6698",
+          "3814"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6676",
+        "3036",
+        "3031",
+        "6698",
+        "3814"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 382,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6676",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6698",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3814",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "masteryi-dps-overlay",
+      "championId": "MasterYi",
+      "category": "攻速",
+      "tier": null,
+      "title": "計算DPS對戰坦（overlay 6/6）",
+      "archetype": "計算DPS對戰坦（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=CyoJfiM8uRg",
+        "videoId": "CyoJfiM8uRg",
+        "videoTitle": "計算DPS對戰坦（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/CyoJfiM8uRg/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3153",
+          "3124",
+          "6675",
+          "3036",
+          "6672",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3153",
+        "3124",
+        "6675",
+        "3036",
+        "6672",
+        "3031"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 382,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3153",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3124",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6675",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6672",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "masteryi-general-overlay",
+      "championId": "MasterYi",
+      "category": "攻速",
+      "tier": null,
+      "title": "泛用出裝（overlay 5/6）",
+      "archetype": "泛用出裝（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=CyoJfiM8uRg",
+        "videoId": "CyoJfiM8uRg",
+        "videoTitle": "泛用出裝（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/CyoJfiM8uRg/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3087",
+          "3073",
+          "6333",
+          "3302",
+          "6665"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3087",
+        "3073",
+        "6333",
+        "3302",
+        "6665"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 382,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3087",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3073",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6333",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3302",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6665",
+            "score": null,
+            "timestampSec": 382,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "kayle-aram-overlay",
+      "championId": "Kayle",
+      "category": "攻速",
+      "tier": null,
+      "title": "大亂鬥核心羊刀破敗界弓（overlay 3/6）",
+      "archetype": "大亂鬥核心羊刀破敗界弓（overlay 3/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=QPg52oQnx84",
+        "videoId": "QPg52oQnx84",
+        "videoTitle": "大亂鬥核心羊刀破敗界弓（overlay 3/6）",
+        "thumbnail": "https://i.ytimg.com/vi/QPg52oQnx84/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3124",
+          "3153",
+          "3302"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 3/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。核心裝，完整順序文字證據",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3124",
+        "3153",
+        "3302"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 573,
+        "note": "overlay出裝表證據，非實戰HUD。核心裝，完整順序文字證據",
+        "slots": [
+          {
+            "id": "3124",
+            "score": null,
+            "timestampSec": 573,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3153",
+            "score": null,
+            "timestampSec": 573,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3302",
+            "score": null,
+            "timestampSec": 573,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 3/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "aurelionsol-theory-overlay",
+      "championId": "AurelionSol",
+      "category": "AP",
+      "tier": null,
+      "title": "理論極限（overlay 6/6）",
+      "archetype": "理論極限（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=e1EjckOzvGo",
+        "videoId": "e1EjckOzvGo",
+        "videoTitle": "理論極限（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/e1EjckOzvGo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4645",
+          "3135",
+          "3089",
+          "4646",
+          "6653",
+          "4628"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4645",
+        "3135",
+        "3089",
+        "4646",
+        "6653",
+        "4628"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 565,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4646",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4628",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "aurelionsol-practical-overlay",
+      "championId": "AurelionSol",
+      "category": "AP",
+      "tier": null,
+      "title": "考慮實戰（overlay 6/6）",
+      "archetype": "考慮實戰（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=e1EjckOzvGo",
+        "videoId": "e1EjckOzvGo",
+        "videoTitle": "考慮實戰（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/e1EjckOzvGo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2503",
+          "4645",
+          "3135",
+          "3089",
+          "6653",
+          "4633"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "4645",
+        "3135",
+        "3089",
+        "6653",
+        "4633"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 565,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "2503",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 565,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "brand-calc-overlay",
+      "championId": "Brand",
+      "category": "AP",
+      "tier": null,
+      "title": "計算順序（overlay 5/6）",
+      "archetype": "計算順序（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=mv4Qm2sDMWU",
+        "videoId": "mv4Qm2sDMWU",
+        "videoTitle": "計算順序（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/mv4Qm2sDMWU/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2503",
+          "6653",
+          "3135",
+          "4645",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。末欄替代雷霆/時現者",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "6653",
+        "3135",
+        "4645",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 495,
+        "note": "overlay出裝表證據，非實戰HUD。末欄替代雷霆/時現者",
+        "slots": [
+          {
+            "id": "2503",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "brand-practical-overlay",
+      "championId": "Brand",
+      "category": "AP",
+      "tier": null,
+      "title": "實戰公式（overlay 4/6）",
+      "archetype": "實戰公式（overlay 4/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=mv4Qm2sDMWU",
+        "videoId": "mv4Qm2sDMWU",
+        "videoTitle": "實戰公式（overlay 4/6）",
+        "thumbnail": "https://i.ytimg.com/vi/mv4Qm2sDMWU/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2503",
+          "6653",
+          "3165",
+          "3116"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 4/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "6653",
+        "3165",
+        "3116"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 495,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "2503",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3165",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3116",
+            "score": null,
+            "timestampSec": 495,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 4/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "belveth-damage-overlay",
+      "championId": "Belveth",
+      "category": "AD",
+      "tier": null,
+      "title": "傷害最高（overlay 6/6）",
+      "archetype": "傷害最高（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=JAHJjTvxCeA",
+        "videoId": "JAHJjTvxCeA",
+        "videoTitle": "傷害最高（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/JAHJjTvxCeA/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3031",
+          "3036",
+          "3032",
+          "6676",
+          "3153",
+          "3124"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3031",
+        "3036",
+        "3032",
+        "6676",
+        "3153",
+        "3124"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 460,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3032",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6676",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3153",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3124",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "belveth-kraken-overlay",
+      "championId": "Belveth",
+      "category": "AD",
+      "tier": null,
+      "title": "海妖首發最高傷（overlay 5/6）",
+      "archetype": "海妖首發最高傷（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=JAHJjTvxCeA",
+        "videoId": "JAHJjTvxCeA",
+        "videoTitle": "海妖首發最高傷（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/JAHJjTvxCeA/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "3036",
+          "3031",
+          "3124",
+          "3032"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3036",
+        "3031",
+        "3124",
+        "3032"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 460,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "6672",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3124",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3032",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "belveth-bruiser-overlay",
+      "championId": "Belveth",
+      "category": "AD",
+      "tier": null,
+      "title": "半肉戰士打坦（overlay 5/6）",
+      "archetype": "半肉戰士打坦（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=JAHJjTvxCeA",
+        "videoId": "JAHJjTvxCeA",
+        "videoTitle": "半肉戰士打坦（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/JAHJjTvxCeA/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3153",
+          "3302",
+          "6665",
+          "2501",
+          "3124"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3153",
+        "3302",
+        "6665",
+        "2501",
+        "3124"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 460,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3153",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3302",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6665",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "2501",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3124",
+            "score": null,
+            "timestampSec": 460,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "veigar-normal-overlay",
+      "championId": "Veigar",
+      "category": "AP",
+      "tier": null,
+      "title": "正常（overlay 5/6）",
+      "archetype": "正常（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=bPWl_ZpWToo",
+        "videoId": "bPWl_ZpWToo",
+        "videoTitle": "正常（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/bPWl_ZpWToo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6655",
+          "3135",
+          "3089",
+          "4645",
+          "4646"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6655",
+        "3135",
+        "3089",
+        "4645",
+        "4646"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "6655",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4646",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "veigar-jeweled-overlay",
+      "championId": "Veigar",
+      "category": "AP",
+      "tier": null,
+      "title": "珠光（overlay 5/6）",
+      "archetype": "珠光（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=bPWl_ZpWToo",
+        "videoId": "bPWl_ZpWToo",
+        "videoTitle": "珠光（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/bPWl_ZpWToo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6655",
+          "3089",
+          "3135",
+          "4645",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6655",
+        "3089",
+        "3135",
+        "4645",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "6655",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "veigar-adap-overlay",
+      "championId": "Veigar",
+      "category": "AP",
+      "tier": null,
+      "title": "物轉法（overlay 5/6）",
+      "archetype": "物轉法（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=bPWl_ZpWToo",
+        "videoId": "bPWl_ZpWToo",
+        "videoTitle": "物轉法（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/bPWl_ZpWToo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6655",
+          "3146",
+          "3135",
+          "4645",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6655",
+        "3146",
+        "3135",
+        "4645",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "6655",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3146",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "jhin-antitank-overlay",
+      "championId": "Jhin",
+      "category": "AD",
+      "tier": null,
+      "title": "打丟子穿甲技能流（overlay 4/6）",
+      "archetype": "打丟子穿甲技能流（overlay 4/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=rIHYORmq0_Q",
+        "videoId": "rIHYORmq0_Q",
+        "videoTitle": "打丟子穿甲技能流（overlay 4/6）",
+        "thumbnail": "https://i.ytimg.com/vi/rIHYORmq0_Q/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6696",
+          "3036",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 4/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。基礎無盡+多明尼克",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6696",
+        "3036",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 440,
+        "note": "overlay出裝表證據，非實戰HUD。基礎無盡+多明尼克",
+        "slots": [
+          {
+            "id": "126697",
+            "score": null,
+            "timestampSec": 440,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6696",
+            "score": null,
+            "timestampSec": 440,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3036",
+            "score": null,
+            "timestampSec": 440,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 440,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 4/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "vladimir-burst-overlay",
+      "championId": "Vladimir",
+      "category": "AP",
+      "tier": null,
+      "title": "爆發最高全技能（overlay 6/6）",
+      "archetype": "爆發最高全技能（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=D--LBN9Fozo",
+        "videoId": "D--LBN9Fozo",
+        "videoTitle": "爆發最高全技能（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/D--LBN9Fozo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4645",
+          "3089",
+          "3135",
+          "4633",
+          "6653",
+          "4646"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4645",
+        "3089",
+        "3135",
+        "4633",
+        "6653",
+        "4646"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4646",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "vladimir-dps-overlay",
+      "championId": "Vladimir",
+      "category": "AP",
+      "tier": null,
+      "title": "DPS最高QE（overlay 6/6）",
+      "archetype": "DPS最高QE（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=D--LBN9Fozo",
+        "videoId": "D--LBN9Fozo",
+        "videoTitle": "DPS最高QE（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/D--LBN9Fozo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3100",
+          "3137",
+          "3089",
+          "4633",
+          "4645",
+          "4628"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3100",
+        "3137",
+        "3089",
+        "4633",
+        "4645",
+        "4628"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3100",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3137",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4628",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "vladimir-bruiser-overlay",
+      "championId": "Vladimir",
+      "category": "AP",
+      "tier": null,
+      "title": "公式法戰副T（overlay 6/6）",
+      "archetype": "公式法戰副T（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=D--LBN9Fozo",
+        "videoId": "D--LBN9Fozo",
+        "videoTitle": "公式法戰副T（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/D--LBN9Fozo/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4633",
+          "3137",
+          "3089",
+          "8020",
+          "3157",
+          "6653"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4633",
+        "3137",
+        "3089",
+        "8020",
+        "3157",
+        "6653"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 8,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3137",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "8020",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3157",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 8,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "smolder-crit-overlay",
+      "championId": "Smolder",
+      "category": "AD",
+      "tier": null,
+      "title": "暴擊流核心（overlay 3/6）",
+      "archetype": "暴擊流核心（overlay 3/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=WjzNgi7d6N4",
+        "videoId": "WjzNgi7d6N4",
+        "videoTitle": "暴擊流核心（overlay 3/6）",
+        "thumbnail": "https://i.ytimg.com/vi/WjzNgi7d6N4/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3508",
+          "3031",
+          "3033"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 3/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。末段多替代件",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3508",
+        "3031",
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 500,
+        "note": "overlay出裝表證據，非實戰HUD。末段多替代件",
+        "slots": [
+          {
+            "id": "3508",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3033",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 3/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "smolder-lethality-overlay",
+      "championId": "Smolder",
+      "category": "AD",
+      "tier": null,
+      "title": "穿甲流對丟子（overlay 6/6）",
+      "archetype": "穿甲流對丟子（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=WjzNgi7d6N4",
+        "videoId": "WjzNgi7d6N4",
+        "videoTitle": "穿甲流對丟子（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/WjzNgi7d6N4/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "3004",
+          "3033",
+          "6696",
+          "3161",
+          "6699"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3004",
+        "3033",
+        "6696",
+        "3161",
+        "6699"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 500,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3004",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3033",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6696",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3161",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6699",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "smolder-triforce-overlay",
+      "championId": "Smolder",
+      "category": "AD",
+      "tier": null,
+      "title": "三項技能流（overlay 6/6）",
+      "archetype": "三項技能流（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=WjzNgi7d6N4",
+        "videoId": "WjzNgi7d6N4",
+        "videoTitle": "三項技能流（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/WjzNgi7d6N4/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3078",
+          "3004",
+          "3161",
+          "3033",
+          "6696",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3078",
+        "3004",
+        "3161",
+        "3033",
+        "6696",
+        "3031"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 500,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3078",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3004",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3161",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3033",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6696",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3031",
+            "score": null,
+            "timestampSec": 500,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "chogath-damage-overlay",
+      "championId": "Chogath",
+      "category": "AP",
+      "tier": null,
+      "title": "最高傷害裝（overlay 6/6）",
+      "archetype": "最高傷害裝（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=Bfy9OOA5LbY",
+        "videoId": "Bfy9OOA5LbY",
+        "videoTitle": "最高傷害裝（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/Bfy9OOA5LbY/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4645",
+          "4633",
+          "3161",
+          "3083",
+          "6653",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4645",
+        "4633",
+        "3161",
+        "3083",
+        "6653",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 25,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3161",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3083",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6653",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "chogath-ap-overlay",
+      "championId": "Chogath",
+      "category": "AP",
+      "tier": null,
+      "title": "實戰AP對丟子（overlay 6/6）",
+      "archetype": "實戰AP對丟子（overlay 6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=Bfy9OOA5LbY",
+        "videoId": "Bfy9OOA5LbY",
+        "videoTitle": "實戰AP對丟子（overlay 6/6）",
+        "thumbnail": "https://i.ytimg.com/vi/Bfy9OOA5LbY/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6657",
+          "3152",
+          "4633",
+          "4645",
+          "3089",
+          "3135"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6657",
+        "3152",
+        "4633",
+        "4645",
+        "3089",
+        "3135"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 25,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "6657",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3152",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4645",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3089",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3135",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "chogath-tank-overlay",
+      "championId": "Chogath",
+      "category": "坦克",
+      "tier": null,
+      "title": "實戰肉裝（overlay 5/6）",
+      "archetype": "實戰肉裝（overlay 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=Bfy9OOA5LbY",
+        "videoId": "Bfy9OOA5LbY",
+        "videoTitle": "實戰肉裝（overlay 5/6）",
+        "thumbnail": "https://i.ytimg.com/vi/Bfy9OOA5LbY/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "3083",
+          "6665",
+          "3143",
+          "4633"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "3083",
+        "6665",
+        "3143",
+        "4633"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 25,
+        "note": "overlay出裝表證據，非實戰HUD。",
+        "slots": [
+          {
+            "id": "3084",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3083",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "6665",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "3143",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          },
+          {
+            "id": "4633",
+            "score": null,
+            "timestampSec": 25,
+            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 5/6",
+        "augments": "未有證據"
+      }
     }
   ],
   "channelFeed": [

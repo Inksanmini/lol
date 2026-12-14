@@ -128,3 +128,4 @@
 - **排序全站統一**：已Verified（>=4/6，格數多先）置頂 > 部分Verified（1–3/6）> 未AI核實／未肯定排最後（次選）> 無記錄。適用英雄牆、build tabs、tier list、featured、feed、filter 結果、分類卡樣本。
 - **overlay 出裝表證據**：數據教學片嘅大圖示 overlay 出裝表可作證據，template matching 門檻同 HUD 一樣（>=0.70、margin>=0.15），但證據標籤必須寫明「overlay 出裝表」，唔可以扮實戰 HUD；出裝係作者推薦配置。
 - **追蹤頻道新增泡泡老兔**（UCs3uyp_kFapuagJkM7jCfTA，數據流教學、overlay 出裝表），現共 8 個頻道。
+- 連續 merge 時 Pages 部署可能相撞失敗；live 未更新先查 Actions 最新 run，失敗就推 retrigger commit 重新部署，唔好齋等。
