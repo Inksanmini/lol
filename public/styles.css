@@ -2951,3 +2951,5 @@ body {
 .wrong-source-box .estimate-badge { color: hsl(0, 90%, 68%); border-color: hsla(0, 85%, 60%, 0.65); }
 .rarity-unknown { background: hsla(222, 18%, 45%, 0.35); color: hsl(222, 20%, 78%); }
 .champ-uncertain-dot { background: hsla(38, 90%, 45%, 0.9); }
+.champ-tile.has-unverified { padding-top: 1.35rem; }
+.champ-tile.has-unverified .champ-video-dot { left: auto; right: 3px; }
