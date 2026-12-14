@@ -90,6 +90,19 @@
       "lastSyncedAt": "2026-12-14T09:38:17.539Z",
       "lastStatus": "ok",
       "videoCount": 15
+    },
+    {
+      "id": "UCs3uyp_kFapuagJkM7jCfTA",
+      "name": "泡泡老兔",
+      "handle": "@泡泡老兔",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+      "avatar": "",
+      "focus": "數據流教學・overlay 出裝表・裝備數據分析",
+      "autoImportBuilds": false,
+      "lastSyncedAt": null,
+      "lastStatus": "new",
+      "videoCount": 0
     }
   ],
   "builds": [
@@ -2719,6 +2732,288 @@
         "stats": "同局 nzpSMNRHVbs 顯示 HP3006、KDA約45/13/1（同一局，較差畫質）",
         "gameplay": "祕術衝拳+雙刀流+虛幻武器劍姬、手動利刃華爾茲（標題）",
         "sourceNote": "2026-12-14 re-verify：底欄@900s認到傲慢0.718／死亡之舞0.837／多明尼克0.864／無盡飢渴0.793（4/6）；pos2未辨認、pos5疑似奪魄之鐮0.649/m0.088唔計入。符文只係標題證據。"
+      }
+    },
+    {
+      "id": "sylas-ap-assassin-overlay",
+      "championId": "Sylas",
+      "category": "AP",
+      "tier": null,
+      "title": "AP法刺極限（overlay出裝表6/6）",
+      "archetype": "AP法刺極限（overlay出裝表6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=b4con6Ma5MU",
+        "videoId": "b4con6Ma5MU",
+        "videoTitle": "AD塞拉斯盾書死舞流為什麼強勢",
+        "thumbnail": "https://i.ytimg.com/vi/b4con6Ma5MU/hqdefault.jpg",
+        "publishedAt": "2026-12-13"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3146",
+          "3135",
+          "4645",
+          "3089",
+          "3100",
+          "4633"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（總結段 ~636-642s），作者推薦配置，唔係實戰 HUD。符文冇證據，留空。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3146",
+        "3135",
+        "4645",
+        "3089",
+        "3100",
+        "4633"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 639,
+        "note": "overlay出裝表證據，非實戰HUD",
+        "slots": [
+          {
+            "id": "3146",
+            "score": 0.934,
+            "timestampSec": 639
+          },
+          {
+            "id": "3135",
+            "score": 0.958,
+            "timestampSec": 639
+          },
+          {
+            "id": "4645",
+            "score": 0.876,
+            "timestampSec": 639
+          },
+          {
+            "id": "3089",
+            "score": 0.915,
+            "timestampSec": 639
+          },
+          {
+            "id": "3100",
+            "score": 0.949,
+            "timestampSec": 639
+          },
+          {
+            "id": "4633",
+            "score": 0.893,
+            "timestampSec": 639
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "sylas-ad-crit-overlay",
+      "championId": "Sylas",
+      "category": "AD",
+      "tier": null,
+      "title": "AD暴擊極限（overlay出裝表6/6）",
+      "archetype": "AD暴擊極限（overlay出裝表6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=b4con6Ma5MU",
+        "videoId": "b4con6Ma5MU",
+        "videoTitle": "AD塞拉斯盾書死舞流為什麼強勢",
+        "thumbnail": "https://i.ytimg.com/vi/b4con6Ma5MU/hqdefault.jpg",
+        "publishedAt": "2026-12-13"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3508",
+          "3031",
+          "3135",
+          "4645",
+          "3036",
+          "3004"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（總結段 ~636-642s），作者推薦配置，唔係實戰 HUD。符文冇證據，留空。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3508",
+        "3031",
+        "3135",
+        "4645",
+        "3036",
+        "3004"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 639,
+        "note": "overlay出裝表證據，非實戰HUD",
+        "slots": [
+          {
+            "id": "3508",
+            "score": 0.96,
+            "timestampSec": 639
+          },
+          {
+            "id": "3031",
+            "score": 0.908,
+            "timestampSec": 639
+          },
+          {
+            "id": "3135",
+            "score": 0.957,
+            "timestampSec": 639
+          },
+          {
+            "id": "4645",
+            "score": 0.873,
+            "timestampSec": 639
+          },
+          {
+            "id": "3036",
+            "score": 0.861,
+            "timestampSec": 639
+          },
+          {
+            "id": "3004",
+            "score": 0.935,
+            "timestampSec": 639
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
+      }
+    },
+    {
+      "id": "sylas-ad-fighter-overlay",
+      "championId": "Sylas",
+      "category": "AD",
+      "tier": null,
+      "title": "AD戰士實戰・盾書死舞推薦（overlay出裝表6/6）",
+      "archetype": "AD戰士實戰・盾書死舞推薦（overlay出裝表6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "數據教學"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "泡泡老兔",
+        "creatorUrl": "https://www.youtube.com/channel/UCs3uyp_kFapuagJkM7jCfTA",
+        "videoUrl": "https://www.youtube.com/watch?v=b4con6Ma5MU",
+        "videoId": "b4con6Ma5MU",
+        "videoTitle": "AD塞拉斯盾書死舞流為什麼強勢",
+        "thumbnail": "https://i.ytimg.com/vi/b4con6Ma5MU/hqdefault.jpg",
+        "publishedAt": "2026-12-13"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3508",
+          "123430",
+          "6333",
+          "3031",
+          "3135",
+          "2517"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "overlay 出裝表認到 6/6（總結段 ~636-642s），作者推薦配置，唔係實戰 HUD。符文冇證據，留空。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3508",
+        "123430",
+        "6333",
+        "3031",
+        "3135",
+        "2517"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 639,
+        "note": "overlay出裝表證據，非實戰HUD",
+        "slots": [
+          {
+            "id": "3508",
+            "score": 0.836,
+            "timestampSec": 639
+          },
+          {
+            "id": "123430",
+            "score": 0.913,
+            "timestampSec": 639
+          },
+          {
+            "id": "6333",
+            "score": 0.919,
+            "timestampSec": 639
+          },
+          {
+            "id": "3031",
+            "score": 0.907,
+            "timestampSec": 639
+          },
+          {
+            "id": "3135",
+            "score": 0.957,
+            "timestampSec": 639
+          },
+          {
+            "id": "2517",
+            "score": 0.915,
+            "timestampSec": 639
+          }
+        ]
+      },
+      "evidence": {
+        "items": "overlay出裝表 6/6",
+        "augments": "未有證據"
       }
     }
   ],
