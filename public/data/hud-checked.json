@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13",
-  "note": "Videos already watched by the HUD batch (successful extraction) but not recorded as a verified 6-item build: shown as 無法辨認. Videos not listed and without a verified build are 未Verified (not checked yet).",
+  "updatedAt": "2026-12-14",
+  "note": "Videos already watched by the HUD batch (successful extraction) but not recorded as a verified/partial build: shown as 無法辨認. Build-source videos are excluded (their badge comes from the build). Pruned by scripts/sync_static.js on every sync: build sources, rejected and aged-out feed videos are removed.",
   "checkedVideoIds": [
     "-dKeGHMYSLA",
     "1wkjVuHtHqU",
@@ -40,14 +40,12 @@
     "hTRoZ1MUWLk",
     "iWjyLlnxUSw",
     "jZqDUZX811o",
-    "jf54xir82TM",
     "kpgTNGSS1_s",
     "lkhIcHzfmG0",
     "mS-9rvsUEEI",
     "pntbJDVZ_xQ",
     "pv7rRzYORRs",
     "qdVbzm2c1zo",
-    "qgw-62uOBXA",
     "qnjKA66bGvs",
     "rPhOUuZ-LHM",
     "sO8QGv7Yiks",

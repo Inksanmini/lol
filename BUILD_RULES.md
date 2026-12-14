@@ -31,7 +31,10 @@
 
 - 列表排序：**已Verified > 部分Verified > 影片日期（新到舊）**。
 - 冇計分板或者出裝唔齊，唔等於要刪片；可以留喺 feed 做參考，唔入出裝庫。
-- 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。
+- 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。刪除記錄入 `db.tombstones{channelNames,channelIds,buildIds,videoIds}`，seed re-add 同 RSS sync 都唔可以復活已刪頻道／出裝／影片。
+- 未Verified 出裝頁必須有「未肯定估算」remark（裝備／起手／情境裝／召喚師／技能序全部估算）；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
+- `rejectedVideoIds` 唔可以包含 verified 出裝嘅來源片（2026-12-14 移除 `zgtaeLIIqNE`：佢係 verified 路西恩來源，之前同時喺 blocklist 係矛盾）。
+- 符文未收錄入數據庫（例：吉茵珂絲「颶風」`Typhoon`，唔係「颱風」`ARAM_Typhoon`，唔可以亂 map）要顯示「未收錄／效果資料未有」，唔可以作稀有度。
 
 ## 3. 認裝方法 (Recognition) — A+B
 
@@ -47,7 +50,7 @@
 ## 4. Batch 運行 (Batch operation)
 
 - 先建可恢復 queue 先好下載。每條片同時只處於一個狀態（queued / deferred / verified / partial / reference / unclassifiable / blocklisted），結果逐行 append JSONL，重啟自動續跑。
-- 長過用戶定嘅長度（現行：**>10 分鐘**）放入 deferred 清單，唔係掉棄；規則中途加入時，已完成嘅長片結果保留。
+- 長片照分析（用戶 2026-12-13 解除 >10 分鐘 deferred 限制）。
 - 下載失敗要保留錯誤文字。冇錯誤記錄就分唔到係限流定其他問題，處理方法完全唔同。
 - 平行下載會被限流：由 **2 workers** 起步，失敗率低先加，失敗急升就減返。
 - 同一時間只跑一組 batch worker，結果按 videoId 去重。重疊程序會產生重複行，要清。
@@ -68,3 +71,11 @@
 - 下載：1080p，每 2 秒一幀；>600 秒 deferred
 - Channel（7 個）：寧靜的小貓咪、蟲蟲小祥、好狠的綠光、大亂鬥錄像廳、海鬥爽局錄像、不死斬劍聖、Hextech Lab
 - 工具：`scripts/hud_extract.py`（計分板＋底欄）、`scripts/hud_ocr.py`、`scripts/video_segments.py`、`scripts/hud_checked.py`、`scripts/subtitle_check.py`
+
+## 7. Sync 安全 (Sync safety)
+
+- **禁止文字自動入庫**：sync 只更新 feed 參考，唔可以由標題／描述提及裝備自動生成出裝。新出裝必須經 HUD/OCR batch 核實，帶 `hudEvidence` + `evidence` 先入庫。`autoImportBuilds` 已停用。
+- `data/db.json` 係出裝／頻道唯一來源；缺失或損壞時 sync/server **大聲失敗**，唔可以 reseed 舊 seed 出裝（`INITIAL_BUILDS` 已清空）。
+- 每次 sync 重新 prune `public/data/hud-checked.json`（移除出裝來源／rejected／已離開 feed 嘅片）同 `video-segments.json`（移除已離開 feed／rejected 嘅片）；合輯章節分段由 `scripts/video_segments.py` 補，缺口記錄喺 segments 檔 `gaps`。
+- 首頁 featured 排序：已Verified > 部分Verified > 其他；unverified curated 唔可以 featured。
+- 技能點法冇證據就顯示「未有記錄」，唔可以生成 Q>W>E 矩陣，唔可以出現 `undefined`。

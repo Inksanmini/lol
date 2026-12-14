@@ -2,7 +2,7 @@ const crypto = require("crypto");
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
-const { INITIAL_CHANNELS, INITIAL_BUILDS } = require("./server/seedData");
+const { DELETED_CHANNEL_NAMES } = require("./server/seedData");
 const {
   resolveYouTubeChannel,
   parseUrlToBuildDraft,
@@ -45,7 +45,10 @@ function buildBootstrapPayload(dbObj) {
     augments: gamedata.augments,
     builds: dbObj.builds,
     channels: dbObj.channels,
-    channelFeed: dbObj.channelFeed || [],
+    channelFeed: (dbObj.channelFeed || []).filter(
+      (f) => !(dbObj.rejectedVideoIds || []).includes(f.videoId) &&
+        !((dbObj.tombstones || {}).videoIds || []).includes(f.videoId)
+    ),
     lastGlobalSyncAt: dbObj.lastGlobalSyncAt,
     autoSyncIntervalMinutes: AUTO_SYNC_MINUTES
   };
@@ -62,33 +65,28 @@ function exportStaticBootstrap(dbObj) {
 }
 
 function loadOrInitDb() {
-  if (fs.existsSync(DB_PATH)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
-      if (parsed && Array.isArray(parsed.builds) && Array.isArray(parsed.channels)) {
-        let added = false;
-        for (const seedCh of INITIAL_CHANNELS) {
-          if (!parsed.channels.some((c) => c.id === seedCh.id)) {
-            parsed.channels.push(JSON.parse(JSON.stringify(seedCh)));
-            added = true;
-          }
-        }
-        if (added) saveDb(parsed);
-        else exportStaticBootstrap(parsed);
-        return parsed;
-      }
-    } catch (err) {
-      console.error("Failed reading db.json, re-seeding:", err.message);
-    }
+  // data/db.json is the only source of builds/channels. Missing/corrupt
+  // db fails loudly — never silently reseed pre-audit builds.
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
+  } catch (err) {
+    throw new Error(`data/db.json unreadable (${err.message}); refusing to reseed. Restore db.json from git.`);
   }
-  const initial = {
-    channels: JSON.parse(JSON.stringify(INITIAL_CHANNELS)),
-    builds: JSON.parse(JSON.stringify(INITIAL_BUILDS)),
-    channelFeed: [],
-    lastGlobalSyncAt: null
-  };
-  saveDb(initial);
-  return initial;
+  if (!parsed || !Array.isArray(parsed.builds) || !Array.isArray(parsed.channels)) {
+    throw new Error("data/db.json missing builds/channels arrays; refusing to reseed. Restore db.json from git.");
+  }
+  parsed.tombstones = parsed.tombstones || {};
+  parsed.tombstones.channelNames = [
+    ...new Set([...(parsed.tombstones.channelNames || []), ...DELETED_CHANNEL_NAMES])
+  ];
+  const deletedNames = new Set(parsed.tombstones.channelNames);
+  const deletedIds = new Set(parsed.tombstones.channelIds || []);
+  parsed.channels = parsed.channels.filter(
+    (c) => !deletedNames.has(c.name) && !deletedIds.has(c.id)
+  );
+  exportStaticBootstrap(parsed);
+  return parsed;
 }
 
 function saveDb(dbObj) {
