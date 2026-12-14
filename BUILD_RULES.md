@@ -24,15 +24,15 @@
 |---|---|---|
 | Verified | ✓ 已Verified（綠） | 6 格全部達門檻，顯示 6 格 |
 | Partial | 部分Verified n/6（青） | 認到 n 格就顯示 n 格，未認到留空，唔補齊 |
-| Reference only | 未Verified（灰） | 英雄肯定、出裝唔肯定：顯示 6 格估算裝備（同英雄現有出裝或類型模板），必須 remark「未肯定估算」，唔係影片確認實裝，附 YouTube 連結 |
+| Reference only | 未AI核實（紫） | 英雄肯定、出裝唔肯定：顯示 6 格估算裝備（同英雄現有出裝或類型模板），必須 remark「未肯定估算」，唔係影片確認實裝，附 YouTube 連結 |
 | Unclassifiable | 無法辨認（橙） | 已睇過 HUD 但分類唔到（`public/data/hud-checked.json`） |
-| Unchecked | 未Verified（灰） | 未處理 |
+| Unchecked | 未AI核實（紫） | 未處理 |
 | Blocklisted | — | 奇怪／模糊／錯英雄／用戶指定刪除：入 `rejectedVideoIds`，由 feed 刪除，sync 唔再抓 |
 
 - 列表排序：**已Verified > 部分Verified > 影片日期（新到舊）**。
 - 冇計分板或者出裝唔齊，唔等於要刪片；可以留喺 feed 做參考，唔入出裝庫。
 - 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。刪除記錄入 `db.tombstones{channelNames,channelIds,buildIds,videoIds}`，seed re-add 同 RSS sync 都唔可以復活已刪頻道／出裝／影片。
-- 未Verified 出裝頁必須有「未肯定估算」remark（裝備／起手／情境裝／召喚師／技能序全部估算）；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
+- 未AI核實 出裝頁必須有「未肯定估算」remark（裝備／起手／情境裝／召喚師／技能序全部估算）；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
 - `rejectedVideoIds` 唔可以包含 verified 出裝嘅來源片（2026-12-14 移除 `zgtaeLIIqNE`：佢係 verified 路西恩來源，之前同時喺 blocklist 係矛盾）。
 - 符文未收錄入數據庫（例：吉茵珂絲「颶風」`Typhoon`，唔係「颱風」`ARAM_Typhoon`，唔可以亂 map）要顯示「未收錄／效果資料未有」，唔可以作稀有度。
 
