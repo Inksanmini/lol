@@ -394,7 +394,9 @@
   function buildBadgeHtml(build, extraClass = "") {
     if (isHudVerified(build)) return verifiedBadgeHtml(extraClass);
     if (isPartialHud(build)) return partialBadgeHtml(build, extraClass);
-    return "";
+    // Curated/reference builds stay visible but are honestly labelled:
+    // no HUD evidence backs their items, augments or tier.
+    return unverifiedBadgeHtml(extraClass);
   }
 
   function verifiedBadgeHtml(extraClass = "") {
@@ -445,9 +447,7 @@
   }
 
   function getChampionBestTier(champId) {
-    const saved = getSavedBuildsForChampion(champId);
-    if (saved.some((b) => b.tier === "OP")) return "OP";
-    if (saved.length > 0) return "T1";
+    // No build carries evidenced tier data; OP/T1 labels were generated.
     return null;
   }
 
@@ -999,7 +999,7 @@
       state.selectedBuildId = activeBuild.id;
     }
 
-    const tier = activeBuild.tier || "T1";
+    const tier = null; // tier labels are not evidenced; never display
     const cat = getChampionPrimaryCategory(champ);
 
     const buildTabsHtml = effBuilds
@@ -1018,7 +1018,7 @@
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
               ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
               <span>${b.isTemplate ? "通用推薦" : `@${escapeHtml(b.source?.creator || "YouTuber")}`}</span>
-              <span class="opgg-tier opgg-tier-${escapeHtml(b.tier || "T1")}">${escapeHtml(b.tier || "T1")}</span>
+              ${buildBadgeHtml(b)}
             </div>
             <div class="b-tab-title">${escapeHtml(b.title)}</div>
           </button>
@@ -1167,7 +1167,7 @@
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
-        ${isDcRecommended(activeBuild) || isHudVerified(activeBuild) || isPartialHud(activeBuild) ? `<span class="header-badges">${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}${buildBadgeHtml(activeBuild, "dc-badge-header")}</span>` : ""}
+        <span class="header-badges">${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}${buildBadgeHtml(activeBuild, "dc-badge-header")}</span>
         <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
         <div class="opgg-header-overlay"></div>
         <div class="opgg-header-body">
@@ -1175,7 +1175,7 @@
             <div class="opgg-champ-profile">
               <div class="opgg-portrait-box">
                 ${renderImg(champ.avatar, `${champ.name} ${champ.nameEn}`, 'width="64" height="64"')}
-                <span class="opgg-portrait-tier opgg-tier-${escapeHtml(tier)}">${escapeHtml(tier)}</span>
+
               </div>
               <div class="opgg-title-block">
                 <h2>
@@ -1377,16 +1377,15 @@
       return matchesBilingualSearch(champ, state.searchQuery);
     });
 
-    // Sort OP first, then T1, then T2
-    const tierRank = { OP: 0, T1: 1, T2: 2 };
-    filteredBuilds.sort((a, b) => (tierRank[a.tier || "T1"] ?? 1) - (tierRank[b.tier || "T1"] ?? 1));
+    const rank = (b) => (isHudVerified(b) ? 0 : isPartialHud(b) ? 1 : 2);
+    filteredBuilds.sort((a, b) => rank(a) - rank(b));
 
     const rowsHtml = filteredBuilds
       .map((b, idx) => {
         const champ = state.champMap.get(b.championId);
         if (!champ) return "";
         const cat = getChampionPrimaryCategory(champ);
-        const tier = b.tier || "T1";
+        const tier = null;
         const miniItems = (b.items?.core || [])
           .slice(0, 4)
           .map((iid) => {
@@ -1418,7 +1417,7 @@
               </div>
             </td>
             <td><span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span></td>
-            <td><span class="opgg-tier opgg-tier-${escapeHtml(tier)}">${escapeHtml(tier)}</span></td>
+            <td>${buildBadgeHtml(b)}</td>
             <td>
               <div style="font-weight: 700; color: var(--text-primary);">${escapeHtml(b.title)}</div>
               <div style="font-size: 0.72rem; color: var(--text-muted);">@${escapeHtml(b.source?.creator || "YouTuber")} · ${escapeHtml(b.source?.platform || "YouTube")}</div>
