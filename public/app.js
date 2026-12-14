@@ -632,10 +632,26 @@
     for (const b of state.builds) {
       buildsCountByChamp.set(b.championId, (buildsCountByChamp.get(b.championId) || 0) + 1);
     }
+    // Uncertain-video champions also count as YouTuber video套路 for
+    // filtering/sorting, even without a build (no build table shown).
+    const buildSourceIds = new Set(state.builds.map((b) => b.source?.videoId).filter(Boolean));
+    const uncertainCountByChamp = new Map();
+    for (const v of state.channelFeed || []) {
+      if (buildSourceIds.has(v.videoId)) continue;
+      const segChamp = (state.videoSegments[v.videoId] || []).map((sg) => sg.championId);
+      const champIds = segChamp.length
+        ? segChamp
+        : v.detectedChampionId && (v.championInTitle === true || v.isBuildCandidate === true)
+          ? [v.detectedChampionId]
+          : [];
+      for (const cid of champIds) {
+        uncertainCountByChamp.set(cid, (uncertainCountByChamp.get(cid) || 0) + 1);
+      }
+    }
 
     const filtered = state.champions.filter((c) => {
       const count = buildsCountByChamp.get(c.id) || 0;
-      if (state.videoOnly && count === 0) return false;
+      if (state.videoOnly && count === 0 && !(uncertainCountByChamp.get(c.id) > 0)) return false;
       if (state.roleFilter !== "ALL") {
         const cats = getChampionCategories(c);
         if (!cats.includes(state.roleFilter)) return false;
@@ -652,6 +668,9 @@
       const ca = buildsCountByChamp.get(a.id) || 0;
       const cb = buildsCountByChamp.get(b.id) || 0;
       if ((ca > 0) !== (cb > 0)) return cb - ca;
+      const ua = uncertainCountByChamp.get(a.id) || 0;
+      const ub = uncertainCountByChamp.get(b.id) || 0;
+      if (ca === 0 && cb === 0 && ua !== ub) return ub - ua;
       const ta = getChampionBestTier(a.id) === "OP" ? 1 : 0;
       const tb = getChampionBestTier(b.id) === "OP" ? 1 : 0;
       if (ta !== tb) return tb - ta;
@@ -673,6 +692,7 @@
     els.championGrid.innerHTML = filtered
       .map((c) => {
         const vCount = buildsCountByChamp.get(c.id) || 0;
+        const uCount = uncertainCountByChamp.get(c.id) || 0;
         const bestTier = getChampionBestTier(c.id);
         const isSelected = c.id === state.selectedChampionId;
         const hasVerified = championHasHudVerified(c.id);
@@ -680,14 +700,14 @@
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
+            class="champ-tile ${vCount > 0 || uCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
             ${hasVerified || partialBuild ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
-              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
+              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : uCount > 0 ? `<span class="champ-video-dot champ-uncertain-dot">未肯定${uCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
               ${bestTier ? `<span class="champ-corner-tier corner-${bestTier}">${bestTier}</span>` : ""}
             </div>
             <span class="champ-cn">${escapeHtml(c.name)}</span>
