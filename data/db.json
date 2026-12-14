@@ -97,26 +97,20 @@
       "id": "tahmkench-ap-oneshot",
       "championId": "TahmKench",
       "category": "AP",
-      "tier": "OP",
+      "tier": null,
       "title": "萬血一口吞・心鋼轉AP巨舌核彈流",
       "archetype": "邪道全AP / 百分比秒吞",
       "patch": "26.24",
       "featured": false,
       "tags": [
+        "HUD核實",
         "AP貪啃奇",
         "萬血秒吞",
         "超遠巨舌",
         "YouTuber實戰"
       ],
-      "summoners": [
-        "SummonerSnowball",
-        "SummonerFlash"
-      ],
-      "skillPriority": [
-        "Q",
-        "W",
-        "E"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube",
         "creator": "蟲蟲小祥",
@@ -128,33 +122,15 @@
         "publishedAt": "2026-08-02"
       },
       "items": {
-        "starter": [
-          "3112",
-          "1001"
-        ],
-        "boots": "3020",
+        "starter": [],
+        "boots": "3111",
         "core": [
-          "3084",
+          "4645",
           "4633",
-          "3020",
-          "3089",
-          "3100",
-          "4645"
+          "3135",
+          "3111"
         ],
-        "situational": [
-          {
-            "id": "3135",
-            "note": "對面前排全出自然之力／凱尼克欺瞞者時補出40%法穿"
-          },
-          {
-            "id": "3115",
-            "note": "需要更快平A疊滿三層腥紅印記秒吞時替換巫妖"
-          },
-          {
-            "id": "3065",
-            "note": "敵方Poke極痛時強化Q回血與E灰盾轉化率"
-          }
-        ]
+        "situational": []
       },
       "augments": [
         {
@@ -186,13 +162,60 @@
           "evidence": "描述/影片OCR"
         }
       ],
-      "mechanics": "貪啃奇被動「品味獨到」讓普攻與 Q 同時附帶【額外生命值 + 高額 AP 係數】雙重魔法傷害，且 R「大快朵頤」每 100 AP 大幅提升最大生命百分比魔傷！先以雄心之鋼撐起體型（拉長 Q 距離）再轉峽谷製造者＋死帽＋影焰，後期一口直接吞死萬血科加斯與吸血鬼。",
-      "skillOrder": "主 Q 副 W，有 R 點 R（Q 隨體型加長且高 AP 係數一舌半血）",
+      "mechanics": "2026-12-14 re-verify：計分板本人行 @260s HUD 認到 4/6（黯影之炎／峽谷製造者／虛空之杖／水星之靴）。雄心之鋼 923 層可見但分數 0.658 未達門檻，唔計入 core；舊 core 嘅法師之靴／死亡之帽／巫妖之禍喺片入面搵唔到，已移除。未認到嘅格留空唔估。",
+      "skillOrder": "",
       "evidence": {
         "class": "A",
-        "stats": "AD110 / AP947 / 技能加速319 / HP4001/6714，KDA 9/17/23（@260s）",
+        "stats": "AP947 / HP4001/6714，KDA 9/17/23（@260s）",
         "gameplay": "AP貪啃奇萬血一口吞、逆風翻盤（標題/描述）",
-        "sourceNote": "計分板本人行 @260s 認到黯影之炎/峽谷製造者/虛空之杖/水星之靴；網站 core 未完全吻合，只作參考"
+        "sourceNote": "2026-12-14 re-verify：計分板本人行 @260s 認到黯影之炎0.879／峽谷製造者0.725／虛空之杖0.841／水星之靴0.821（4/6）；雄心之鋼0.658/m0.215未達門檻唔計入；法師之靴／死亡之帽／巫妖之禍 targeted search 搵唔到。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4645",
+        "4633",
+        "3135",
+        "3111"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row",
+        "timestampSec": 260,
+        "note": "2026-12-14 re-verify: scoreboard @260s right team row4, Tahm portrait, KDA 9/17/23 = player KDA; bottom AP947 HP4001/6714. 雄心之鋼 0.658/m0.215 sub-threshold, recorded null, never counted. Listed 法師之靴/死亡之帽/巫妖之禍 not found (actual boots 水星之靴; extra 虛空之杖).",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.282,
+            "note": "未辨認（暗格）"
+          },
+          {
+            "id": "4645",
+            "score": 0.879,
+            "margin": 0.418
+          },
+          {
+            "id": "4633",
+            "score": 0.725,
+            "margin": 0.288
+          },
+          {
+            "id": null,
+            "score": 0.658,
+            "margin": 0.215,
+            "note": "疑似雄心之鋼（923層可見），未達weak門檻（margin<0.25），唔計入"
+          },
+          {
+            "id": "3135",
+            "score": 0.841,
+            "margin": 0.368
+          },
+          {
+            "id": "3111",
+            "score": 0.821,
+            "margin": 0.477
+          }
+        ]
       }
     },
     {
@@ -260,33 +283,27 @@
       "evidence": {
         "class": "A",
         "gameplay": "出裝順序：暮夜與黎明→泰坦九頭蛇→峽谷製造者，之後轉肉裝（OCR）；見人就吞綁架、大招吞人觸發相位衝擊",
-        "sourceNote": "機制 reference：呢條係召喚峽谷攻略（相位衝擊符文），唔係海克斯大亂鬥；冇海克斯符文，core 只作參考"
+        "sourceNote": "2026-12-14 re-verify：召喚峽谷攻略（相位衝擊符文），唔係海克斯大亂鬥，HUD 0格達標。OCR文字：出裝順序暮夜與黎明→泰坦九頭蛇→峽谷製造者，之後轉肉裝（@50s）；納什之牙／輕靈之靴／振奮盔甲／無盡絕望搵唔到，泰坦九頭蛇係文字提及未列入core。保留作召喚峽谷參考，唔刪。"
       }
     },
     {
       "id": "volibear-statikk-ap-35as",
       "championId": "Volibear",
       "category": "AP",
-      "tier": "OP",
+      "tier": null,
       "title": "電刀電動力學・3.5攻速狂雷秒疊 AP 流",
       "archetype": "極限攻速全AP / 連鎖雷電",
       "patch": "26.24",
       "featured": false,
       "tags": [
+        "HUD核實",
         "AP弗力貝爾",
         "一刀滿被動",
         "3.5攻速",
         "Shorts/Reels爆紅"
       ],
-      "summoners": [
-        "SummonerSnowball",
-        "SummonerFlash"
-      ],
-      "skillPriority": [
-        "E",
-        "Q",
-        "W"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube / Shorts",
         "creator": "好狠的綠光",
@@ -298,42 +315,74 @@
         "publishedAt": "2026-11-23"
       },
       "items": {
-        "starter": [
-          "3112",
-          "1042"
-        ],
-        "boots": "3006",
+        "starter": [],
+        "boots": "",
         "core": [
           "3087",
           "3115",
-          "3006",
-          "4633",
-          "3100",
+          "4645",
+          "8010",
           "3089"
         ],
-        "situational": [
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-14 re-verify：底欄 HUD @340s 認到 5/6（史提克彈簧刀／納什之牙／黯影之炎weak／血書詛咒／死亡之帽），AP1844、攻速3.53。鞋疑似貪婪護脛 0.650 未達門檻，唔計入；舊 core 嘅狂戰士護脛／峽谷製造者／巫妖之禍搵唔到，已移除。",
+      "skillOrder": "",
+      "evidence": {
+        "class": "A",
+        "stats": "AP1844 / 攻速3.53，KDA 19/13/20（@340s）",
+        "gameplay": "電動力學AP狗熊、3.5攻速猛A（標題）；電刀＋納什（字幕OCR）",
+        "sourceNote": "2026-12-14 re-verify：底欄 @340s 認到史提克0.782／納什0.725／黯影0.681(weak)／血書0.771／死帽0.784（5/6，多幀投票 t304–348一致）；貪婪護脛0.650未達門檻唔計入；狂戰士護脛／峽谷製造者／巫妖之禍搵唔到。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3087",
+        "3115",
+        "4645",
+        "8010",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match-multi-frame",
+        "timestampSec": 340,
+        "note": "2026-12-14 re-verify: bottom HUD @340s, Volibear portrait; scoreboard left row5 KDA 19/13/20; AP1844/AS3.53. Multi-frame voting t304-348 same 5 slots; slot6 was 巨型魔棒 before t328, upgraded to 死亡之帽 late. Boots 貪婪護脛 0.650 fails, recorded null. Listed 狂戰士護脛/峽谷製造者/巫妖之禍 not found.",
+        "slots": [
           {
-            "id": "3146",
-            "note": "海克斯科技槍刃提供雙攻與全能吸血，電網清兵瞬間回滿血"
+            "id": "3087",
+            "score": 0.782,
+            "margin": 0.328
+          },
+          {
+            "id": null,
+            "score": 0.65,
+            "margin": 0.197,
+            "note": "疑似貪婪護脛，未達門檻，唔計入"
+          },
+          {
+            "id": "3115",
+            "score": 0.725,
+            "margin": 0.241
           },
           {
             "id": "4645",
-            "note": "敵方脆皮多時換黯影之炎，E+R 天降神雷直接暴擊收割"
+            "score": 0.681,
+            "margin": 0.265,
+            "note": "weak slot（>=0.65，margin>=0.25）"
           },
           {
-            "id": "3157",
-            "note": "進場被集火時開中婭沙漏等 E 技能巨額護盾落下"
+            "id": "8010",
+            "score": 0.771,
+            "margin": 0.247
+          },
+          {
+            "id": "3089",
+            "score": 0.784,
+            "margin": 0.362
           }
         ]
-      },
-      "augments": [],
-      "mechanics": "Reels 與 Shorts 最火紅的邪道 AP 狗熊核心彩蛋：首件出「史提克彈簧刀（電刀）」，開戰第一下平 A 觸發電刀連鎖閃電彈射多名敵人時，可瞬間疊滿弗力貝爾 5 層被動「狂雷漸起」！隨後納什＋死帽的高額 AP 同時轉化為超高攻速、連鎖雷電魔傷、E 技能破千護盾與 R 跳大核彈傷害。",
-      "skillOrder": "主 E 副 Q，有 R 點 R（E 高額 AP 護盾＋百分比魔傷）",
-      "evidence": {
-        "class": "A",
-        "stats": "AD125 / AP853 / 攻速2.49 / HP2343/3419（@320s）",
-        "gameplay": "電刀改版後新版電刀、納什之牙會給…（燒錄字幕 OCR）",
-        "sourceNote": "底欄 @320s 認到史提克彈簧刀0.748/黯影之炎0.710/巨型魔棒0.768，納什之牙 OCR 提及；網站 core/符文未完全吻合，只作參考"
       }
     },
     {
@@ -409,33 +458,27 @@
       "evidence": {
         "class": "A",
         "gameplay": "無限W標記+冷卻縮減、無限盾/血/咬（描述/章節）；商店見時光之杖，計劃蘭頓之兆+振奮盔甲（OCR）",
-        "sourceNote": "只有祕術拳擊有 OCR 證據；core 只作參考"
+        "sourceNote": "2026-12-14 re-verify：734×720低清，底欄HUD 0格達標，冇計分板。文字證據只有商店OCR時光之杖@18s、字幕計劃出蘭頓+振奮@109s（計劃唔係已擁有）、祕術拳擊OCR；listed core全部冇HUD證據，只作參考。"
       }
     },
     {
       "id": "thresh-statikk-oneshot-whip",
       "championId": "Thresh",
       "category": "AD",
-      "tier": "OP",
-      "title": "寧靜小貓咪 26.23 套路・電刀火砲一鞭入魂流",
+      "tier": null,
+      "title": "寧靜小貓咪 26.23 套路・電刀瑟雷西（HUD認到5/6）",
       "archetype": "暴擊電刀AD / 遠程一鞭秒殺",
       "patch": "26.23",
       "featured": false,
       "tags": [
+        "HUD核實",
         "寧靜的小貓咪",
         "電刀瑟雷西",
         "一鞭秒C位",
         "靈魂三倍疊"
       ],
-      "summoners": [
-        "SummonerFlash",
-        "SummonerSnowball"
-      ],
-      "skillPriority": [
-        "E",
-        "Q",
-        "W"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube",
         "creator": "寧靜的小貓咪",
@@ -444,45 +487,87 @@
         "videoId": "LuTBjFQgbcM",
         "videoTitle": "【海克斯大亂鬥】26.23套路分享丨電刀瑟雷西、破盾刀幻靈夜總會",
         "thumbnail": "https://i.ytimg.com/vi/LuTBjFQgbcM/hqdefault.jpg",
-        "publishedAt": "2026-11-26"
+        "publishedAt": "2026-11-26",
+        "segment": {
+          "start": 0,
+          "end": 28,
+          "label": "瑟雷西"
+        }
       },
       "items": {
-        "starter": [
-          "3177",
-          "1001"
-        ],
-        "boots": "3020",
+        "starter": [],
+        "boots": "3008",
         "core": [
+          "2051",
           "3087",
-          "3094",
-          "3020",
-          "3031",
-          "2523",
-          "4645"
+          "3008",
+          "6665",
+          "3035"
         ],
-        "situational": [
-          {
-            "id": "3146",
-            "note": "海克斯科技槍刃兼顧 AD 與 AP，完美契合瑟雷西 E 被動雙加成"
-          },
-          {
-            "id": "6695",
-            "note": "遇到護盾流陣容出巨蛇鋒牙（破盾刀）瞬間瓦解敵方白盾"
-          },
-          {
-            "id": "6676",
-            "note": "蒐集者配合一鞭暴擊直接觸發 5% 斬殺"
-          }
-        ]
+        "situational": []
       },
       "augments": [],
-      "mechanics": "源自【寧靜的小貓咪】26.23 實測分享：瑟雷西加強後被動靈魂掉落極快，E 技能「厄運鐘擺」蓄力紅鞭擁有極高靈魂層數魔傷＋高達 200% 總物攻加成！首出「史提克彈簧刀」補足清兵與瞬間電擊爆發，搭配衝擊火炮超遠射程＋海克斯光學 C44＋無盡暴擊，隔著兵線一鞭直接抽乾脆皮 80% 血量！",
-      "skillOrder": "主 E 副 Q，有 R 點 R（核心靠 E 被動紅鞭蓄力一擊）",
+      "mechanics": "2026-12-14 re-verify：合輯瑟雷西段（0:00–0:28）底欄 @10s 認到 5/6（保衛者號角／史提克彈簧刀／貪婪護脛／千變萬化之賈克修／最後耳語），pos1 未辨認留空。舊 core 嘅衝擊火炮／法師之靴／無盡之刃／C44／黯影之炎喺瑟雷西段搵唔到，已移除；第二段幻靈夜總會嘅裝備唔屬於瑟雷西。",
+      "skillOrder": "",
       "evidence": {
         "class": "A",
         "stats": "AD171 / AP270 / 攻速1.50 / 技能加速210 / HP3811，KDA 7/8/36（@24s）",
         "gameplay": "E被動傷害能被電刀觸發；推薦搭配吸血鞋、賈修（OCR/overlay）",
-        "sourceNote": "史提克彈簧刀 0.703 認到；符文未有證據，core 只作參考"
+        "sourceNote": "2026-12-14 re-verify：瑟雷西段0–28s底欄@10s認到號角0.805／史提克0.843／貪婪護脛0.810／賈修0.723／最後耳語0.764（5/6）；pos1未辨認留空。火炮／法師靴／無盡／C44／黯影唔係呢段嘅裝備。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2051",
+        "3087",
+        "3008",
+        "6665",
+        "3035"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match-segment",
+        "timestampSec": 10,
+        "note": "2026-12-14 re-verify: compilation segment 0:00-0:28 瑟雷西 only; bottom HUD @10s 5 accepted, pos1 unidentified. Second segment (幻靈夜總會) items NOT attributed to Thresh. Listed 衝擊火炮/法師之靴/無盡之刃/海克斯光學C44/黯影之炎 not in Thresh segment (actual boots 貪婪護脛).",
+        "slots": [
+          {
+            "id": "2051",
+            "score": 0.805,
+            "margin": 0.372,
+            "timestampSec": 10
+          },
+          {
+            "id": null,
+            "score": 0.674,
+            "margin": 0.071,
+            "timestampSec": 24,
+            "note": "pos1未辨認（top蒼穹神火，藍色圖示+「15」overlay，margin不足），留空唔估"
+          },
+          {
+            "id": "3087",
+            "score": 0.843,
+            "margin": 0.331,
+            "timestampSec": 10
+          },
+          {
+            "id": "3008",
+            "score": 0.81,
+            "margin": 0.253,
+            "timestampSec": 10
+          },
+          {
+            "id": "6665",
+            "score": 0.723,
+            "margin": 0.198,
+            "timestampSec": 10
+          },
+          {
+            "id": "3035",
+            "score": 0.764,
+            "margin": 0.317,
+            "timestampSec": 10
+          }
+        ]
       }
     },
     {
@@ -558,7 +643,7 @@
       "evidence": {
         "class": "B",
         "gameplay": "同時選到三個土司系列會觸發彩蛋（OCR）；影片文字：250大絕技能加速+50基礎技能加速",
-        "sourceNote": "機制 reference：片入面玩緊嘅係弗拉迪米爾，唔係李星；冇裝備證據，core 只作參考，唔好當李星出裝"
+        "sourceNote": "2026-12-14 re-verify：來源片gameplay主角係弗拉迪米爾（血之潮汐OCR+頭像），麵包三明治機制片，全片冇李星；listed裝備全部搵唔到。機制reference，core只作參考，唔好當李星出裝。"
       }
     },
     {
@@ -660,7 +745,12 @@
         "videoId": "9oTJye5XzBs",
         "videoTitle": "【海克斯大亂鬥】26.22套路分享丨三度傷害卡特、一轉就贏達瑞文、蜜蜂來襲克黎思妲",
         "thumbnail": "https://i.ytimg.com/vi/9oTJye5XzBs/hqdefault.jpg",
-        "publishedAt": "2026-11-07"
+        "publishedAt": "2026-11-07",
+        "segment": {
+          "start": 0,
+          "end": 19,
+          "label": "三度傷害卡特（玩家係納帝魯斯）"
+        }
       },
       "items": {
         "starter": [
@@ -705,7 +795,7 @@
       "evidence": {
         "class": "B",
         "gameplay": "合輯分段 0:00–0:19 三度傷害卡特（章節）",
-        "sourceNote": "只有符文證據（標題/章節）；裝備未核實，core 只作參考。原片 download 被 bot-check，待再 capture"
+        "sourceNote": "2026-12-14 re-verify：合輯卡特段0:00–0:19玩家其實係納帝魯斯（頭像+聊天確認），卡特蓮娜係另一位玩家；底欄係納帝魯斯坦裝，冇計分板，卡特裝備從未可讀。得三度傷害符文證據，core只作參考；日後capture要用計分板讀卡特嗰行。"
       }
     },
     {
@@ -740,7 +830,12 @@
         "videoId": "9oTJye5XzBs",
         "videoTitle": "【海克斯大亂鬥】26.22套路分享丨三度傷害卡特、一轉就贏達瑞文、蜜蜂來襲克黎思妲",
         "thumbnail": "https://i.ytimg.com/vi/9oTJye5XzBs/hqdefault.jpg",
-        "publishedAt": "2026-11-07"
+        "publishedAt": "2026-11-07",
+        "segment": {
+          "start": 31,
+          "end": 51,
+          "label": "一轉就贏達瑞文"
+        }
       },
       "items": {
         "starter": [
@@ -781,33 +876,27 @@
       "evidence": {
         "class": "B",
         "gameplay": "合輯分段 0:31–0:51 一轉就贏達瑞文（章節）",
-        "sourceNote": "只有符文證據（標題/章節）；裝備未核實，core 只作參考。原片 download 被 bot-check，待再 capture"
+        "sourceNote": "2026-12-14 re-verify：合輯達瑞文段0:31–0:51只有海克斯卡理論（一轉就贏等），gameplay底欄係齊勒斯唔係達瑞文，冇達瑞文HUD/計分板/商店畫面。無盡之刃只有字幕/overlay文字建議@40–44s，唔係已擁有裝備；其餘listed搵唔到。符文證據only，core只作參考。"
       }
     },
     {
       "id": "kalista-bees-hurricane",
       "championId": "Kalista",
       "category": "AD",
-      "tier": "T1",
+      "tier": null,
       "title": "寧靜小貓咪套路・蜜蜂來襲無限跳躍毒蜂流",
       "archetype": "高頻位移毒蜂海 / 半坦特效流",
       "patch": "26.23",
       "featured": false,
       "tags": [
+        "HUD核實",
         "寧靜的小貓咪",
         "蜜蜂來襲",
         "無限滑步",
         "魔武混傷"
       ],
-      "summoners": [
-        "SummonerFlash",
-        "SummonerHaste"
-      ],
-      "skillPriority": [
-        "E",
-        "Q",
-        "W"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube",
         "creator": "寧靜的小貓咪",
@@ -816,32 +905,21 @@
         "videoId": "9oTJye5XzBs",
         "videoTitle": "【海克斯大亂鬥】26.22套路分享丨三度傷害卡特、一轉就贏達瑞文、蜜蜂來襲克黎思妲",
         "thumbnail": "https://i.ytimg.com/vi/9oTJye5XzBs/hqdefault.jpg",
-        "publishedAt": "2026-11-07"
+        "publishedAt": "2026-11-07",
+        "segment": {
+          "start": 19,
+          "end": 31,
+          "label": "蜜蜂來襲克黎思妲"
+        }
       },
       "items": {
-        "starter": [
-          "3184",
-          "1001"
-        ],
-        "boots": "3006",
+        "starter": [],
+        "boots": "3008",
         "core": [
-          "3153",
-          "3006",
           "3124",
-          "3085",
-          "3091",
-          "6665"
+          "3008"
         ],
-        "situational": [
-          {
-            "id": "3748",
-            "note": "補出泰坦九頭蛇增加血量與颶風箭範圍濺射"
-          },
-          {
-            "id": "6673",
-            "note": "不朽盾弓防刺客秒殺，撐到拔矛斬殺線"
-          }
-        ]
+        "situational": []
       },
       "augments": [
         {
@@ -852,12 +930,67 @@
           "evidence": "標題/章節"
         }
       ],
-      "mechanics": "利用克黎思妲在大亂鬥的強化傷害係數，前三件殞落＋鬼索＋颶風箭拉滿群體插矛速度，後補智慧末刃與賈克修成為又肉又能跳的毒蜂戰神。",
-      "skillOrder": "主 E 副 Q，有 R 點 R",
+      "mechanics": "2026-12-14 re-verify：合輯克黎思妲段（0:19–0:31）底欄 @22s 認到鬼索的狂暴之刃＋貪婪護脛（2/6），當時得 lvl10 中期，其餘係起手／組件。殞落王者之劍 0.678 近門檻但未達標唔計入；舊 core 嘅狂戰士護脛（實際係貪婪）／颶風箭／智慧末刃／賈克修喺段入面搵唔到，已移除，完整 core 從未喺片出現。",
+      "skillOrder": "",
       "evidence": {
-        "class": "B",
-        "gameplay": "合輯分段 0:19–0:31 蜜蜂來襲克黎思妲（章節）",
-        "sourceNote": "只有符文證據（標題/章節）；裝備未核實，core 只作參考。原片 download 被 bot-check，待再 capture"
+        "class": "A",
+        "stats": "lvl10，KDA 9/4/8（@24s）",
+        "gameplay": "蜜蜂來襲克黎思妲（章節/標題）；OCR「小蜜蜂會附加4次命中」",
+        "sourceNote": "2026-12-14 re-verify認到2/6：鬼索0.803／貪婪護脛0.812@22s底欄；起手保衛者戰鎚同組件長劍／反曲弓／十字鎬認到但唔計core。殞落0.678/m0.140@26s未達門檻唔計入；狂戰士靴／颶風／智慧末刃／賈克修搵唔到，段尾lvl10未出齊。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3124",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match-segment",
+        "timestampSec": 22,
+        "note": "2026-12-14 re-verify: compilation segment 0:19-0:31, own bottom HUD @22s lvl10 mid-game, KDA 9/4/8 @24s. 鬼索的狂暴之刃 + actual boots 貪婪護脛 accepted = 2/6 core; starter/components recognised but not counted as core. 殞落王者之劍 near-miss 0.678/m0.140 @26s fails, not counted. Listed 狂戰士護脛 (actual 貪婪)/芮蘭颶風箭/智慧末刃/賈克修 not found; full core never shown in segment.",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.744,
+            "margin": 0.237,
+            "timestampSec": 22,
+            "note": "保衛者戰鎚起手裝（認到，起手唔計入core）"
+          },
+          {
+            "id": "3124",
+            "score": 0.803,
+            "margin": 0.319,
+            "timestampSec": 22
+          },
+          {
+            "id": "3008",
+            "score": 0.812,
+            "margin": 0.209,
+            "timestampSec": 22
+          },
+          {
+            "id": null,
+            "score": 0.868,
+            "margin": 0.227,
+            "timestampSec": 22,
+            "note": "長劍組件，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.795,
+            "margin": 0.408,
+            "timestampSec": 22,
+            "note": "反曲弓組件，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.843,
+            "margin": 0.327,
+            "timestampSec": 22,
+            "note": "十字鎬組件，唔計入core"
+          }
+        ]
       }
     },
     {
@@ -925,33 +1058,27 @@
       "evidence": {
         "class": "C",
         "gameplay": "海克斯大亂鬥模式教學：3/7/11/15級共4個海克斯、銀色/金色海克斯價值（OCR）",
-        "sourceNote": "機制 reference：來源係通用模式教學，冇雷茲出裝證據；core 只作參考"
+        "sourceNote": "2026-12-14 re-verify：通用海克斯大亂鬥模式教學，冇雷茲gameplay/出裝/計分板；裝備文字係通用例子，死亡之帽只出現喺任務海克斯描述入面。listed裝備全部冇雷茲證據，core只作模式參考。"
       }
     },
     {
       "id": "shen-illusion-no-damage",
       "championId": "Shen",
       "category": "坦克",
-      "tier": "OP",
+      "tier": null,
       "title": "寧靜小貓咪實戰・「常見幻覺慎沒傷害」心鋼巨九秒殺流",
       "archetype": "萬血百分比重擊 / 雙觸發坦戰",
       "patch": "26.24",
       "featured": false,
       "tags": [
+        "HUD核實",
         "寧靜的小貓咪",
         "慎沒有傷害",
         "心鋼巨九",
         "能坦能秒人"
       ],
-      "summoners": [
-        "SummonerSnowball",
-        "SummonerFlash"
-      ],
-      "skillPriority": [
-        "Q",
-        "E",
-        "W"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube",
         "creator": "寧靜的小貓咪",
@@ -963,29 +1090,15 @@
         "publishedAt": "2026-07-27"
       },
       "items": {
-        "starter": [
-          "2051",
-          "1001"
-        ],
-        "boots": "3111",
+        "starter": [],
+        "boots": "",
         "core": [
-          "3084",
           "3748",
-          "3111",
-          "2510",
-          "2501",
-          "2502"
+          "6333",
+          "1057",
+          "1029"
         ],
-        "situational": [
-          {
-            "id": "4633",
-            "note": "想走邪道 AP 大招萬盾＋Q 高額百分比魔傷時可將狂霸血甲換峽谷製造者"
-          },
-          {
-            "id": "6664",
-            "note": "對面 AP 多時出虛偽光彩清線兼高魔防"
-          }
-        ]
+        "situational": []
       },
       "augments": [
         {
@@ -1010,13 +1123,63 @@
           "evidence": "描述"
         }
       ],
-      "mechanics": "2026-12-14 重新審核：實際符文係重型打手／基本功夫／颱風（描述＋選擇畫面 OCR）。裝備只認到組件同雄心之鋼層數，core 未核實，只作參考；死亡之舞只喺縮圖，唔加做核實裝備。AP 0（@60s）。",
-      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "mechanics": "2026-12-14 re-verify：底欄 HUD @56s 認到 4/6（泰坦九頭蛇weak／死亡之舞／負極斗篷／布甲組件），仲有空格，局未出齊。雄心之鋼係 top-match 但分數未達門檻（層數遮圖示），唔計入；死亡之舞係 HUD 真認到，唔係淨係縮圖。舊 core 嘅水星之靴／暮夜／狂霸血甲／無盡絕望搵唔到，已移除。符文：重型打手／基本功夫／颱風。",
+      "skillOrder": "",
       "evidence": {
         "class": "A",
         "stats": "AD204 / AP0 / 護甲170 / 魔抗119 / 攻速1.34 / HP2570/4571（@60s OCR）",
-        "gameplay": "常見幻覺，慎沒有傷害（標題）；雄心之鋼 650 層（OCR）",
-        "sourceNote": "core 未有 HUD 證據，只作參考；死亡之舞只喺縮圖見到，template matching 未達門檻，唔當核實裝備"
+        "gameplay": "常見幻覺，慎沒有傷害（標題）；符文重型打手／基本功夫／颱風（描述＋OCR）；雄心之鋼層數580–684可見但未達認裝門檻",
+        "sourceNote": "2026-12-14 re-verify：底欄@56s認到泰坦0.655(weak)／死亡之舞0.824／負極斗篷0.769／布甲0.829（4/6，含組件+空格）；雄心0.594（best0.691/m0.130）未達門檻唔計入；水星靴／暮夜／狂霸／無盡絕望搵唔到。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3748",
+        "6333",
+        "1057",
+        "1029"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match-multi-frame",
+        "timestampSec": 56,
+        "note": "2026-12-14 re-verify: bottom HUD own row (Shen portrait, KDA 8/11/18), late inventory @56s 4 accepted incl. components 負極斗篷/布甲 and empty 6th slot. 雄心之鋼 top-match sub-threshold, recorded null. 死亡之舞 is HUD-verified (not thumbnail-only; prior audit layout missed it). Listed 水星之靴/暮夜與黎明/狂霸血甲/無盡絕望 not found. Augments 重型打手/基本功夫/颱風 (desc+OCR).",
+        "slots": [
+          {
+            "id": "3748",
+            "score": 0.655,
+            "margin": 0.33,
+            "timestampSec": 56,
+            "note": "weak slot；best 0.672/m0.368 @34s，8幀認到（margin約數）"
+          },
+          {
+            "id": null,
+            "score": 0.594,
+            "note": "疑似雄心之鋼 top-match未達門檻（best 0.691/m0.130 @8s；層數580–684遮住圖示），唔計入"
+          },
+          {
+            "id": "6333",
+            "score": 0.824,
+            "margin": 0.35,
+            "timestampSec": 56,
+            "note": "best 0.831 @50s，26幀認到（margin約數）"
+          },
+          {
+            "id": "1057",
+            "score": 0.769,
+            "timestampSec": 56
+          },
+          {
+            "id": "1029",
+            "score": 0.829,
+            "timestampSec": 56
+          },
+          {
+            "id": null,
+            "score": 0.45,
+            "note": "空格（top約0.45）；局未打完，未出齊"
+          }
+        ]
       }
     },
     {
@@ -1169,7 +1332,7 @@
         "class": "A",
         "stats": "物理攻擊 72→239→464（OCR @8/20/32s）；5000AD 未見",
         "gameplay": "燼被動總物攻加成 × 沉重王冠額外物攻加成乘算（OCR overlay）",
-        "sourceNote": "機制 reference：裝備只見蒐集者/多明尼克的問候 tooltip，core 未核實"
+        "sourceNote": "2026-12-14 re-verify（OCR文字證據，唔升級HUD partial）：@32s tooltip認到蒐集者、多明尼克的問候0.95，另有暴風之劍組件／保衛者戰鎚起手；AD464有顯示，5000AD冇顯示；底欄template 0格達標。海克斯光學C44／輕靈之靴／無盡之刃／衝擊火炮搵唔到owned證據，core只作機制reference。"
       }
     },
     {
@@ -1249,26 +1412,20 @@
       "id": "kaisa-ethereal-weapon-ap-sniper",
       "championId": "Kaisa",
       "category": "AP",
-      "tier": "OP",
+      "tier": null,
       "title": "幻影武器電漿瞬爆・零冷卻 W 超視距 AP 狙擊流",
       "archetype": "一砲滿電漿 / 超遠程無限Poke",
       "patch": "26.24",
       "featured": false,
       "tags": [
+        "HUD核實",
         "AP凱莎",
         "幻影武器",
         "一砲五層電漿",
         "Reels熱門"
       ],
-      "summoners": [
-        "SummonerFlash",
-        "SummonerHaste"
-      ],
-      "skillPriority": [
-        "W",
-        "Q",
-        "E"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube",
         "creator": "CN ARAM MAYHEM",
@@ -1280,29 +1437,14 @@
         "publishedAt": "2026-06-26"
       },
       "items": {
-        "starter": [
-          "3112",
-          "3070"
-        ],
+        "starter": [],
         "boots": "3020",
         "core": [
-          "3004",
-          "6655",
+          "2510",
           "3020",
-          "4645",
-          "4628",
-          "3089"
+          "4645"
         ],
-        "situational": [
-          {
-            "id": "3115",
-            "note": "需要同時進化 E 與更快補平 A 時出納什之牙"
-          },
-          {
-            "id": "3135",
-            "note": "敵方堆魔防時必補虛空之杖"
-          }
-        ]
+        "situational": []
       },
       "augments": [
         {
@@ -1313,39 +1455,90 @@
           "evidence": "標題"
         }
       ],
-      "mechanics": "魔劍正宗＋盧登回音在前期同時湊夠 100 AD 與 100 AP（秒進化 Q 與 W）！一旦拿到「幻影武器」，每發 W 都額外觸發被動電漿與魔切特效，敵人在視野外連吃兩發 W 就直接引爆電漿黑屏！",
-      "skillOrder": "主 W 副 Q，有 R 點 R",
+      "mechanics": "2026-12-14 re-verify（多幀）：計分板本人行 @650s 認到暮夜與黎明＋法師之靴，底欄 @890s 認到黯影之炎，共 3/6。魔劍正宗 top-match 0.624 未達門檻唔計入；舊 core 嘅盧登回音／視界專注／死亡之帽搵唔到，已移除。後段仲認到死墓之花／吸血鬼權杖（見來源備註），未入呢套 core。",
+      "skillOrder": "",
       "evidence": {
         "class": "A",
-        "stats": "AP348–375 / AD85–97 / 攻速0.91–0.96（畫面）",
-        "gameplay": "虚幻武器 AP卡莎（標題）；OCR 選擇畫面見溢流，係咪揀咗未確認",
-        "sourceNote": "底欄見暮夜與黎明（網站未列）；core 大部分未核實，只作參考"
+        "stats": "KDA 15/5/7（@650s計分板本人行）；後段 AP455 / AD103 / 攻速1.52（@930s）",
+        "gameplay": "虚幻武器 AP卡莎（標題）；OCR選擇畫面見溢流，係咪揀咗未確認",
+        "sourceNote": "2026-12-14 re-verify認到3/6：暮夜0.908@650計分板／法師之靴0.745@650／黯影0.806@890底欄。魔劍0.624未達門檻唔計入；盧登／視界／死帽搵唔到。後段實際裝備另有死墓之花0.764@930–940、吸血鬼權杖0.767@890（記錄在此，未入core）；@650組件巨型魔棒／增幅典籍同起手保衛者冰玉唔計core。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2510",
+        "3020",
+        "4645"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-own-row+bottom-hud-multi-frame",
+        "timestampSec": 650,
+        "note": "2026-12-14 re-verify multi-frame evidence slots (not one inventory frame): scoreboard @650s left row3 虛空之女 KDA 15/5/7 = player KDA, 暮夜與黎明 0.908 + 法師之靴 0.745 accepted; bottom 黯影之炎 0.806 @890s. Listed 魔劍正宗 sub-threshold (0.624), 盧登回音/視界專注/死亡之帽 not found. Later-frame accepted actuals 死墓之花 0.764 @930-940 and 吸血鬼權杖 0.767 @890 recorded in sourceNote, not in this core. Components/starter @650 not counted as core.",
+        "slots": [
+          {
+            "id": "2510",
+            "score": 0.908,
+            "margin": 0.551,
+            "timestampSec": 650,
+            "note": "計分板本人行slot1"
+          },
+          {
+            "id": "3020",
+            "score": 0.745,
+            "margin": 0.358,
+            "timestampSec": 650,
+            "note": "計分板本人行"
+          },
+          {
+            "id": "4645",
+            "score": 0.806,
+            "margin": 0.324,
+            "timestampSec": 890,
+            "note": "底欄 @700–940重複認到，best @890s"
+          },
+          {
+            "id": null,
+            "score": 0.624,
+            "margin": 0.254,
+            "timestampSec": 650,
+            "note": "疑似魔劍正宗 top-match未達weak門檻，唔計入"
+          },
+          {
+            "id": null,
+            "score": 0.905,
+            "margin": 0.345,
+            "timestampSec": 650,
+            "note": "巨型魔棒組件（計分板認到，組件唔計入core）"
+          },
+          {
+            "id": null,
+            "score": 0.881,
+            "margin": 0.226,
+            "timestampSec": 650,
+            "note": "保衛者冰玉起手裝（計分板認到，起手唔計入core）；同行另有增幅典籍0.813組件"
+          }
+        ]
       }
     },
     {
       "id": "jax-ap-lichbane-oneshot",
       "championId": "Jax",
       "category": "AP",
-      "tier": "T1",
-      "title": "無腦跳臉血條蒸發・巫妖死帽核彈 AP 武器大師",
-      "archetype": "跳斬秒殺全AP / 大招雙防怪獸",
+      "tier": null,
+      "title": "AP武器大師・殞落臨界納什死帽（HUD認到5/6）",
+      "archetype": "AP武器大師",
       "patch": "26.24",
       "featured": false,
       "tags": [
+        "HUD核實",
         "AP賈克斯",
         "跳臉蒸發",
         "R巨額AOE",
         "YouTuber邪道"
       ],
-      "summoners": [
-        "SummonerSnowball",
-        "SummonerFlash"
-      ],
-      "skillPriority": [
-        "W",
-        "E",
-        "Q"
-      ],
+      "summoners": [],
+      "skillPriority": [],
       "source": {
         "platform": "YouTube",
         "creator": "大乱斗录像厅",
@@ -1357,37 +1550,78 @@
         "publishedAt": "2026-10-14"
       },
       "items": {
-        "starter": [
-          "3112",
-          "1001"
-        ],
-        "boots": "3020",
+        "starter": [],
+        "boots": "",
         "core": [
-          "3100",
+          "123430",
+          "3302",
           "3115",
-          "3020",
-          "4645",
           "3089",
-          "3157"
+          "2510"
         ],
-        "situational": [
-          {
-            "id": "3146",
-            "note": "海克斯科技槍刃提供爆發減速與高額雙攻吸血"
-          },
-          {
-            "id": "4633",
-            "note": "敵方坦克較多時換峽谷製造者打持續真傷"
-          }
-        ]
+        "situational": []
       },
       "augments": [],
-      "mechanics": "賈克斯 W、E（最大生命百分比魔傷）、以及 R 主動揮擊與被動全部擁有超誇張 AP 係數！開 E 蓄力 -> Q 跳臉 -> W+R 揮擊觸發巫妖與影焰暴擊，範圍內脆皮 0.2 秒直接蒸發。",
-      "skillOrder": "主 W 副 E，有 R 點 R",
+      "mechanics": "2026-12-14 re-verify（多幀）：endgame 底欄 @1268–1280 認到殞落之祭／臨界點／納什之牙／死亡之帽，加 @600s 認到嘅暮夜與黎明，共 5/6；slot3 未辨認留空。舊 core 嘅巫妖之禍／黯影之炎／中婭沙漏 targeted search 搵唔到，已移除，唔好再叫巫妖流。",
+      "skillOrder": "",
       "evidence": {
-        "class": "C",
+        "class": "A",
+        "stats": "AP644 / 攻速1.68，KDA 57/20/8（@1280s計分板本人行）",
         "gameplay": "AP武器大師跳臉爆發（標題）",
-        "sourceNote": "來源待 capture：download 被 bot-check，裝備/符文未有證據，core 只作參考"
+        "sourceNote": "2026-12-14 re-verify多幀5/6：殞落0.814／臨界0.757／納什0.871@1272／死帽0.785（endgame）＋暮夜0.719@600；slot3未辨認（best0.443）留空。巫妖／黯影／中婭搵唔到；法師之靴唔啱，實際水星之靴0.613未達門檻且後期賣咗。"
+      },
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "123430",
+        "3302",
+        "3115",
+        "3089",
+        "2510"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match-multi-frame",
+        "timestampSec": 1268,
+        "note": "2026-12-14 re-verify multi-frame: endgame bottom @1268-1280 殞落之祭/臨界點/納什之牙/死亡之帽 (single frame 4/6, slot3 unidentified) + 暮夜與黎明 @600s shop frame = 5/6 multi-frame, NOT one frame. Scoreboard @1280 right row1 KDA 57/20/8 = player KDA; AP644/AS1.68. Listed 巫妖之禍/黯影之炎/中婭沙漏 not found; boots 水星之靴 0.613 fails @600 and sold by endgame.",
+        "slots": [
+          {
+            "id": "123430",
+            "score": 0.814,
+            "margin": 0.342,
+            "timestampSec": 1268
+          },
+          {
+            "id": "3302",
+            "score": 0.757,
+            "margin": 0.257,
+            "timestampSec": 1268
+          },
+          {
+            "id": null,
+            "score": 0.443,
+            "note": "slot3未辨認（灰色圖示+11層，冷卻變暗；best 0.229–0.443），留空唔估"
+          },
+          {
+            "id": "3115",
+            "score": 0.871,
+            "margin": 0.362,
+            "timestampSec": 1272
+          },
+          {
+            "id": "3089",
+            "score": 0.785,
+            "margin": 0.34,
+            "timestampSec": 1268
+          },
+          {
+            "id": "2510",
+            "score": 0.719,
+            "margin": 0.273,
+            "timestampSec": 600,
+            "note": "暮夜與黎明 @600s認到；endgame @1268–1280跌至0.665未達門檻，多幀證據計入"
+          }
+        ]
       }
     },
     {
@@ -1463,7 +1697,7 @@
       "evidence": {
         "class": "B",
         "gameplay": "終極革新冷卻結束後不重置嘅問題已修正；連用兩次大進75秒冷卻（描述/OCR）",
-        "sourceNote": "機制 reference：片入面冇墨菲特，冇裝備證據，core 只作參考，唔好當墨菲特出裝"
+        "sourceNote": "2026-12-14 re-verify：終極革新機制/改版片，冇墨菲特、冇裝備欄HUD；listed裝備全部搵唔到。機制reference，core只作參考。"
       }
     },
     {
@@ -2254,6 +2488,237 @@
       "evidence": {
         "class": "A",
         "gameplay": "開局三個彩色海克斯、鍛體四鍛四彩（標題）；OCR @300s 提及縮小引擎"
+      }
+    },
+    {
+      "id": "fiora-mystic-punch-hud",
+      "championId": "Fiora",
+      "category": "AD",
+      "tier": null,
+      "title": "祕術拳擊菲歐拉無限Q（HUD核實 6/6）",
+      "archetype": "祕術拳擊",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=FrfFu75jjfk",
+        "videoId": "FrfFu75jjfk",
+        "videoTitle": "祕術拳擊菲歐拉無限Q！直接1V4！【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/FrfFu75jjfk/hqdefault.jpg",
+        "publishedAt": "2026-11-28"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "126697",
+          "6333",
+          "3143",
+          "2517",
+          "3111",
+          "6665"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_MysticPunch",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題/描述/章節"
+        }
+      ],
+      "mechanics": "2026-12-14 re-verify：底欄 HUD @275s 6/6 全認到（傲慢／死亡之舞／蘭頓之兆weak／無盡飢渴／水星之靴／千變萬化之賈克修）。祕術拳擊令 Q 戳中後冷卻再縮短，無限 Q（標題/描述）；KDA 21/18/16。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6333",
+        "3143",
+        "2517",
+        "3111",
+        "6665"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 275,
+        "note": "2026-12-14 re-verify: bottom HUD own row @275s all 6 pass (Fiora portrait, chat 蟲蟲小祥（菲歐拉）, desc KDA 21/18/16); consistent @270/280/340s (蘭頓之兆 dark/cooldown @340). Augment 祕術拳擊 (title/desc/chapter 0:12).",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.855,
+            "margin": 0.358,
+            "timestampSec": 275
+          },
+          {
+            "id": "6333",
+            "score": 0.811,
+            "margin": 0.346,
+            "timestampSec": 275
+          },
+          {
+            "id": "3143",
+            "score": 0.691,
+            "margin": 0.283,
+            "timestampSec": 275,
+            "note": "weak slot（>=0.65，margin>=0.25）"
+          },
+          {
+            "id": "2517",
+            "score": 0.778,
+            "margin": 0.264,
+            "timestampSec": 275
+          },
+          {
+            "id": "3111",
+            "score": 0.797,
+            "margin": 0.45,
+            "timestampSec": 275
+          },
+          {
+            "id": "6665",
+            "score": 0.749,
+            "margin": 0.158,
+            "timestampSec": 275
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "stats": "KDA 21/18/16，對英雄傷害66,163（描述）",
+        "gameplay": "祕術拳擊菲歐拉無限Q、直接1V4（標題）；開局重骰出祕術拳擊（描述/章節0:12）",
+        "sourceNote": "2026-12-14 re-verify：底欄本人行@275s認到6/6（傲慢0.855／死亡之舞0.811／蘭頓0.691weak／無盡飢渴0.778／水星之靴0.797／賈克修0.749），@270/280/340一致。"
+      }
+    },
+    {
+      "id": "fiora-mystic-punch-dualwield-hud",
+      "championId": "Fiora",
+      "category": "AD",
+      "tier": null,
+      "title": "祕術衝拳+雙刀流+虛幻武器劍姬（HUD認到4/6）",
+      "archetype": "祕術拳擊",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=ENOKKlhl4cw",
+        "videoId": "ENOKKlhl4cw",
+        "videoTitle": "【 海鬥4.0爽局】祕術衝拳+雙刀流+虛幻武器劍姬！手動利刃华爾茲！0CD给对麵戳成刺猬!",
+        "thumbnail": "https://i.ytimg.com/vi/ENOKKlhl4cw/hqdefault.jpg",
+        "publishedAt": "2026-12-11"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6333",
+          "3036",
+          "2517"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_MysticPunch",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題（未OCR確認）"
+        },
+        {
+          "id": "ARAM_DualWield",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題（未OCR確認）"
+        },
+        {
+          "id": "ARAM_EtherealWeapon",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題（未OCR確認）"
+        }
+      ],
+      "mechanics": "2026-12-14 re-verify：底欄 HUD @900s 認到 4/6（傲慢／死亡之舞／多明尼克的問候／無盡飢渴），pos2／pos5 未辨認留空唔估。符文祕術拳擊／雙刀流／虛幻武器只係標題證據，未 OCR 確認。同 nzpSMNRHVbs 係同一局，呢度引較清嘅 ENOKKlhl4cw。",
+      "skillOrder": "",
+      "autoSynced": true,
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6333",
+        "3036",
+        "2517"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 900,
+        "note": "2026-12-14 re-verify: bottom HUD @900s 4 accepted; pos2/pos5 unidentified, do not fill. Augments 祕術拳擊/雙刀流/虛幻武器 from title only, not OCR-confirmed. Same game as nzpSMNRHVbs (clearer source cited here).",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.718,
+            "margin": 0.308,
+            "timestampSec": 900
+          },
+          {
+            "id": "6333",
+            "score": 0.837,
+            "margin": 0.408,
+            "timestampSec": 900
+          },
+          {
+            "id": null,
+            "score": 0.463,
+            "note": "pos2未辨認（暗格，best布甲0.463），留空唔估"
+          },
+          {
+            "id": "3036",
+            "score": 0.864,
+            "margin": 0.45,
+            "timestampSec": 900
+          },
+          {
+            "id": "2517",
+            "score": 0.793,
+            "margin": 0.322,
+            "timestampSec": 900
+          },
+          {
+            "id": null,
+            "score": 0.649,
+            "margin": 0.088,
+            "timestampSec": 900,
+            "note": "pos5疑似奪魄之鐮 margin不足唔計入（@600s pos3曾0.875，之後移位/賣咗）"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "stats": "同局 nzpSMNRHVbs 顯示 HP3006、KDA約45/13/1（同一局，較差畫質）",
+        "gameplay": "祕術衝拳+雙刀流+虛幻武器劍姬、手動利刃華爾茲（標題）",
+        "sourceNote": "2026-12-14 re-verify：底欄@900s認到傲慢0.718／死亡之舞0.837／多明尼克0.864／無盡飢渴0.793（4/6）；pos2未辨認、pos5疑似奪魄之鐮0.649/m0.088唔計入。符文只係標題證據。"
       }
     }
   ],
@@ -4002,7 +4467,8 @@
       "detectedAugmentIds": [
         "ArmoredImpact"
       ],
-      "isBuildCandidate": true
+      "isBuildCandidate": true,
+      "detectionNote": "2026-12-14 re-verify：玩家係達瑞斯（諾克薩斯之手）唔係菲歐拉，detectedChampionId偵測錯誤，唔好將佢嘅裝備當菲歐拉出裝（影片保留唔刪）"
     },
     {
       "videoId": "rPhOUuZ-LHM",
