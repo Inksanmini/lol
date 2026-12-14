@@ -164,7 +164,7 @@ async function resolveYouTubeChannel(input) {
       url: url.startsWith("http") ? url : `https://www.youtube.com/channel/${channelId}`,
       avatar,
       focus: "自動追蹤海克斯大亂鬥／英雄套路頻道",
-      autoImportBuilds: true
+      autoImportBuilds: false // text mentions never auto-create builds; HUD evidence required
     },
     entries: parsed.entries
   };
@@ -534,7 +534,10 @@ async function syncAllChannels(db, gamedata) {
   );
   // Videos rejected after HUD review (ambiguous / unverifiable builds)
   // are removed from the feed and never re-synced.
-  const rejectedVideoIds = new Set(db.rejectedVideoIds || []);
+  const tomb = db.tombstones || {};
+  const rejectedVideoIds = new Set([...(db.rejectedVideoIds || []), ...(tomb.videoIds || [])]);
+  const deletedChannelIds = new Set(tomb.channelIds || []);
+  const deletedChannelNames = new Set(tomb.channelNames || []);
   const feedById = new Map(
     (db.channelFeed || [])
       .filter((f) => !rejectedVideoIds.has(f.videoId))
@@ -543,6 +546,8 @@ async function syncAllChannels(db, gamedata) {
 
   for (const ch of db.channels) {
     if (ch.platform !== "youtube" || !ch.id) continue;
+    // Tombstone: user-deleted channels never come back via sync/seed.
+    if (deletedChannelIds.has(ch.id) || deletedChannelNames.has(ch.name)) continue;
     try {
       if (!ch.avatar && ch.url) {
         try {
@@ -591,67 +596,10 @@ async function syncAllChannels(db, gamedata) {
           championInTitle: parsed.championInTitle
         });
 
-        // STRICT ACCURACY GUARD: Only auto-create a build if the video text explicitly lists >= 3 real items.
-        // Never autofill generic preset items into db.builds (prevents mismatched/hallucinated builds like Renekton/Aatrox).
-        if (ch.autoImportBuilds && parsed.isBuildCandidate && parsed.champion && parsed.championInTitle && parsed.explicitItemsCount >= 3) {
-          const key = `${entry.videoId}::${parsed.champion.id}`;
-          if (!existingVideoChampKeys.has(key)) {
-            existingVideoChampKeys.add(key);
-            const cleanTitle = toTraditionalApprox(entry.title)
-              .replace(/【[^】]*】/g, "")
-              .replace(/#[^\s#]+/g, "")
-              .trim()
-              .slice(0, 34);
-
-            db.builds.push({
-              id: `auto-${parsed.champion.id.toLowerCase()}-${entry.videoId.toLowerCase()}`,
-              championId: parsed.champion.id,
-              category: parsed.explicitCategory || null,
-              tier: null,
-              title: cleanTitle || `${parsed.champion.name}・影片套路`,
-              archetype: "影片提及裝備（未核實完整出裝）",
-              completeness: parsed.completeness,
-              explicitItemIds: parsed.explicitItemIds,
-              itemEvidence: parsed.itemEvidence,
-              patch: gamedata.seasonPatch || "26.24",
-              featured: false,
-              autoSynced: true,
-              verifiedExplicitItems: true,
-              summoners: parsed.summoners || [],
-              skillPriority: parsed.skillPriority || [],
-              tags: [ch.name, entry.isShorts ? "Shorts自動同步" : "頻道自動同步"],
-              source: {
-                platform: entry.isShorts ? "YouTube Shorts" : "YouTube",
-                creator: ch.name,
-                creatorUrl: ch.url,
-                videoUrl: entry.videoUrl,
-                videoId: entry.videoId,
-                videoTitle: toTraditionalApprox(entry.title),
-                thumbnail: entry.thumbnail,
-                publishedAt: entry.publishedAt
-              },
-              items: {
-                starter: [],
-                boots: "",
-                // Explicitly mentioned items only; never pad to six.
-                core: parsed.explicitItemIds,
-                situational: []
-              },
-              augments: parsed.augments,
-              mechanics:
-                toTraditionalApprox(
-                  (entry.description || "")
-                    .split("\n")
-                    .filter((line) => line.trim() && !line.includes("http") && !line.includes("加入會員"))
-                    .slice(0, 3)
-                    .join(" ")
-                ).slice(0, 260) ||
-                `系統從追蹤頻道【${ch.name}】自動抓取更新之最新海克斯大亂鬥影片套路：${toTraditionalApprox(entry.title)}`,
-              skillOrder: ""
-            });
-            autoBuildsCreated++;
-          }
-        }
+        // NO auto-build creation: text mentions are not HUD evidence.
+        // New videos stay as feed references （未肯定估算） until a HUD/OCR
+        // batch verifies a build and it is added with hudEvidence +
+        // evidence fields per BUILD_RULES.md. autoImportBuilds is ignored.
       }
     } catch (err) {
       ch.lastSyncedAt = new Date().toISOString();

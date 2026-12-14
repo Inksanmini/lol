@@ -8,7 +8,7 @@
       "url": "https://www.youtube.com/@%E5%AF%A7%E9%9D%9C%E7%9A%84%E5%B0%8F%E8%B2%93%E5%92%AA",
       "avatar": "https://yt3.googleusercontent.com/sQ-m-Hou2U_DUSnWJJb1Qk0cuXXVW1EGH4Er25Kn3R3oAK1QrcxVA-yol5nDFms4_fCZB6vg=s176-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥套路實測・隱藏機制・版本暗改",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:51.680Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -21,7 +21,7 @@
       "url": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
       "avatar": "https://yt3.googleusercontent.com/wET546_6G31KncVUR9k4l47cXr5UetHupESSOW9xqdupEl5GmwnnPiKz6VxTth91N78WUi9nBXk=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM 海克斯大亂鬥邪道流派・AP貪啃奇實戰",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:51.823Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -34,7 +34,7 @@
       "url": "https://www.youtube.com/@%E5%A5%BD%E7%8B%A0%E7%9A%84%E7%BB%BF%E5%85%89",
       "avatar": "https://yt3.googleusercontent.com/Vv_acorqOOsJk9kdKolU3oEukOLzuZdn9bcixsOK6U6OJV7bqn9hEbhNeQFiVX4q_I4BwNw8_w=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 極限攻速與黑科技套路",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:52.010Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -47,7 +47,7 @@
       "url": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
       "avatar": "https://yt3.googleusercontent.com/kXQ25nlDnZmr0HjM77LbMQrCsSp6DvRLPt-Q0TzVvPFWihBDsOXhpmAT81_oXp0fvtMuJa8USA=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 每日高能爽局與符文聯動套路",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:52.229Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -60,7 +60,7 @@
       "url": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
       "avatar": "https://yt3.googleusercontent.com/u6D89fTvfcgshf0vXCguRIl2TtKZ8zRJUD-26GrspB96juy091ZqTQqTVwr3G96JysDTvKXFJbM=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 究極聯動與千層心鋼邪道流",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:52.410Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -73,7 +73,7 @@
       "url": "https://www.youtube.com/channel/UCvpw8eonFUI0ON-z25asr8Q",
       "avatar": "https://yt3.googleusercontent.com/pK15WUVrVu3MoXnt17NsDFayyOmNZIN3HQV8Xn2ygyGivH2k_E9Gxjly4K1S8OUiwYoPhTDV=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥穿甲暴擊與無限連招解壓套路",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:52.724Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -86,7 +86,7 @@
       "url": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
       "avatar": "https://yt3.googleusercontent.com/HoQawrPB-J_gY6Xe_arztjp6zM2twypKz-txzS-rMEljlIh4Xot7ra3AF3OCTXVGBnlsa8TGXg=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM: Mayhem Augment Synergies & Hidden Mechanics",
-      "autoImportBuilds": true,
+      "autoImportBuilds": false,
       "lastSyncedAt": "2026-12-14T03:00:52.918Z",
       "lastStatus": "ok",
       "videoCount": 15
@@ -101,7 +101,7 @@
       "title": "萬血一口吞・心鋼轉AP巨舌核彈流",
       "archetype": "邪道全AP / 百分比秒吞",
       "patch": "26.24",
-      "featured": true,
+      "featured": false,
       "tags": [
         "AP貪啃奇",
         "萬血秒吞",
@@ -271,7 +271,7 @@
       "title": "電刀電動力學・3.5攻速狂雷秒疊 AP 流",
       "archetype": "極限攻速全AP / 連鎖雷電",
       "patch": "26.24",
-      "featured": true,
+      "featured": false,
       "tags": [
         "AP弗力貝爾",
         "一刀滿被動",
@@ -420,7 +420,7 @@
       "title": "寧靜小貓咪 26.23 套路・電刀火砲一鞭入魂流",
       "archetype": "暴擊電刀AD / 遠程一鞭秒殺",
       "patch": "26.23",
-      "featured": true,
+      "featured": false,
       "tags": [
         "寧靜的小貓咪",
         "電刀瑟雷西",
@@ -493,7 +493,7 @@
       "title": "邪道救世護盾瞎・月石花劍 2秒三千盾保排流（麵包三明治機制參考）",
       "archetype": "極限護盾輔助 / 全隊鎖血",
       "patch": "26.24",
-      "featured": true,
+      "featured": false,
       "tags": [
         "邪道輔助李星",
         "無限W千盾",
@@ -636,7 +636,7 @@
       "title": "寧靜小貓咪 26.22 套路・三度傷害特效陀螺流",
       "archetype": "大招特效機關槍 / 魔武混傷",
       "patch": "26.23",
-      "featured": true,
+      "featured": false,
       "tags": [
         "寧靜的小貓咪",
         "三度傷害",
@@ -868,7 +868,7 @@
       "title": "寧靜小貓咪邪道・雙銀轉換破千AP萬血萬藍法坦（模式教學參考）",
       "archetype": "數值左腳踩右腳 / 法坦大魔王",
       "patch": "26.24",
-      "featured": true,
+      "featured": false,
       "tags": [
         "寧靜的小貓咪",
         "破千AP",
@@ -936,7 +936,7 @@
       "title": "寧靜小貓咪實戰・「常見幻覺慎沒傷害」心鋼巨九秒殺流",
       "archetype": "萬血百分比重擊 / 雙觸發坦戰",
       "patch": "26.24",
-      "featured": true,
+      "featured": false,
       "tags": [
         "寧靜的小貓咪",
         "慎沒有傷害",
@@ -1253,7 +1253,7 @@
       "title": "幻影武器電漿瞬爆・零冷卻 W 超視距 AP 狙擊流",
       "archetype": "一砲滿電漿 / 超遠程無限Poke",
       "patch": "26.24",
-      "featured": true,
+      "featured": false,
       "tags": [
         "AP凱莎",
         "幻影武器",
@@ -4626,7 +4626,17 @@
     "ytlGb4_rDqQ",
     "zC1dMAgmsv4",
     "zEPaYK-JdFQ",
-    "zgtaeLIIqNE",
     "zxUTwB3-cCI"
-  ]
+  ],
+  "tombstones": {
+    "channelNames": [
+      "Body Those Fools",
+      "亂鬥博士",
+      "不專業褪色者-阿青"
+    ],
+    "channelIds": [],
+    "buildIds": [],
+    "videoIds": [],
+    "note": "Deleted channels/builds/videos listed here must never be resurrected by seed re-add or RSS sync. rejectedVideoIds remains the video blocklist; verified build sources must not be in it (zgtaeLIIqNE removed 2026-12-14: it is the verified Lucian source)."
+  }
 }

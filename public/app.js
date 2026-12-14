@@ -389,6 +389,28 @@
     return `<span class="unverified-badge ${extraClass}" title="未Verified：仲未睇過 HUD，未能肯定 6 格裝備，只作 YouTube 參考">未Verified</span>`;
   }
 
+  // Wrong-source / mechanism-reference builds: kept for reference value
+  // (user decision), but prominently remarked — the source video does
+  // not evidence this champion's build.
+  const WRONG_SOURCE_BUILDS = {
+    "leesin-shield-enchanter-support": "機制 reference：來源片主角係弗拉迪米爾，唔係李星",
+    "jarvan-aery-flag-support": "來源待核實：來源片係 AP 狗熊，冇嘉文四世輔助證據",
+    "malphite-double-ult-ap-nuke": "機制 reference：來源片冇墨菲特",
+    "ryze-dual-silver-1000ap-tank": "機制 reference：來源係通用模式教學，冇雷茲出裝證據",
+    "tahmkench-phase-dusk-bees": "召喚峽谷參考：來源係召喚峽谷攻略，唔係海克斯大亂鬥"
+  };
+
+  function buildRemarkHtml(build) {
+    const wrong = WRONG_SOURCE_BUILDS[build.id];
+    if (wrong) {
+      return `<div class="estimate-box wrong-source-box"><div class="estimate-head"><span class="estimate-badge">${escapeHtml(wrong.split("：")[0])}</span><span>${escapeHtml(wrong)}；下面裝備／起手／情境裝／召喚師／技能序全部係未肯定估算，唔係影片確認實裝，請以原片為準。</span></div></div>`;
+    }
+    if (!isHudVerified(build) && !isPartialHud(build)) {
+      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">未肯定估算</span><span>呢套未經 HUD 核實：裝備／起手／情境裝／召喚師／技能序全部係估算參考，唔係影片確認實裝，請以原片為準。</span></div></div>`;
+    }
+    return "";
+  }
+
   function unidentifiedBadgeHtml(extraClass = "") {
     return `<span class="unidentified-badge ${extraClass}" title="無法辨認：已經睇過 HUD，但分類不到 6 格裝備，只作 YouTube 參考">無法辨認</span>`;
   }
@@ -533,10 +555,15 @@
   }
 
   function renderFeaturedStrip() {
-    const featured = [
-      ...state.builds.filter((b) => b.featured),
-      ...state.builds.filter((b) => !b.featured && b.autoSynced)
-    ].slice(0, 6);
+    const rank = (b) => (isHudVerified(b) ? 0 : isPartialHud(b) ? 1 : 2);
+    const featured = [...state.builds]
+      .sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+          String(b.source?.publishedAt || "").localeCompare(String(a.source?.publishedAt || ""))
+      )
+      .slice(0, 6);
 
     els.featuredStrip.innerHTML = featured
       .map((b) => {
@@ -676,7 +703,10 @@
      ========================================================================== */
 
   function buildSkillMatrixHtml(prio) {
-    const order = Array.isArray(prio) && prio.length === 3 ? prio : ["Q", "W", "E"];
+    if (!Array.isArray(prio) || prio.length !== 3 || !prio.every((k) => ["Q", "W", "E"].includes(k))) {
+      return ""; // 未有記錄: never invent a skill order
+    }
+    const order = prio;
     const [first, second, third] = order;
     // Standard ARAM level 1-15 allocation (start lvl 3 with Q/W/E, R at 6, 11)
     const lvlPick = {
@@ -1041,7 +1071,7 @@
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
               ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
               <span>${b.isTemplate ? "通用推薦" : `@${escapeHtml(b.source?.creator || "YouTuber")}`}</span>
-              ${buildBadgeHtml(b)}
+              ${WRONG_SOURCE_BUILDS[b.id] ? `<span class="estimate-badge">${escapeHtml(WRONG_SOURCE_BUILDS[b.id].split("：")[0])}</span>` : ""}
             </div>
             <div class="b-tab-title">${escapeHtml(b.title)}</div>
           </button>
@@ -1061,7 +1091,9 @@
       })
       .join("");
 
-    const prio = activeBuild.skillPriority && activeBuild.skillPriority.length === 3
+    const prio = Array.isArray(activeBuild.skillPriority) &&
+      activeBuild.skillPriority.length === 3 &&
+      activeBuild.skillPriority.every((k) => ["Q", "W", "E"].includes(k))
       ? activeBuild.skillPriority
       : []; // 未有記錄: never invent skill order
     const prioHtml = prio
@@ -1077,7 +1109,7 @@
         const aug = state.augMap.get(augRef.id) || {
           id: augRef.id,
           name: augRef.name || augRef.id,
-          rarity: "gold",
+          rarity: null, // 未收錄: never invent a rarity
           icon: "",
           description: ""
         };
@@ -1094,7 +1126,7 @@
             <div class="aug-row-main">
               <div class="aug-row-title">
                 <strong>${escapeHtml(aug.name)}</strong>
-                <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
+                <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "unknown")}">${escapeHtml(TIER_LABELS[aug.rarity] || "未收錄")}</span>
                 <span class="patch-pill">${escapeHtml(augRef.priority || "S 核心")}</span>
                 ${augRef.evidence ? `<span class="patch-pill">證據：${escapeHtml(augRef.evidence)}</span>` : ""}
               </div>
@@ -1248,6 +1280,8 @@
         </div>
       </div>
 
+      ${buildRemarkHtml(activeBuild)}
+
       <!-- Row 1: Hextech Augments Table + Summoner Spells & 1-15 Skill Matrix -->
       <div class="opgg-grid-2col">
         <div class="opgg-card">
@@ -1288,7 +1322,9 @@
 
               <div>
                 <div style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">
-                  ${escapeHtml(activeBuild.skillOrder || `主 ${prio[0]} 副 ${prio[1]}，有 R 點 R`)}
+                  ${prio.length === 3
+                    ? escapeHtml(activeBuild.skillOrder || `主 ${prio[0]} 副 ${prio[1]}，有 R 點 R`)
+                    : "技能點法未有記錄"}
                 </div>
                 ${buildSkillMatrixHtml(prio)}
               </div>

@@ -2944,3 +2944,8 @@ body {
 .estimate-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .estimate-item { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 52px; font-size: 0.62rem; color: var(--text-secondary); text-align: center; opacity: 0.85; }
 .estimate-item img { border-radius: 7px; filter: saturate(0.75); }
+
+/* Wrong-source / mechanism-reference remark (stronger than estimate) */
+.wrong-source-box { border-color: hsla(0, 85%, 60%, 0.65); background: hsla(0, 85%, 60%, 0.08); }
+.wrong-source-box .estimate-badge { color: hsl(0, 90%, 68%); border-color: hsla(0, 85%, 60%, 0.65); }
+.rarity-unknown { background: hsla(222, 18%, 45%, 0.35); color: hsl(222, 20%, 78%); }
