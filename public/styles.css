@@ -2777,7 +2777,7 @@ body {
 .patch-changes-note { color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
 .patch-changes-note a { color: hsl(41, 88%, 64%); }
 
-/* 已Verified / 未Verified — HUD recognition status */
+/* 已Verified / 未AI核實 — HUD recognition status */
 .verified-badge,
 .unverified-badge {
   display: inline-flex;
@@ -2799,9 +2799,10 @@ body {
 }
 
 .unverified-badge {
-  background: hsla(222, 18%, 45%, 0.35);
-  color: hsl(222, 20%, 78%);
-  border: 1px solid hsla(222, 20%, 65%, 0.35);
+  background: hsl(268, 75%, 52%);
+  color: #ffffff;
+  border: 1px solid hsl(268, 90%, 78%);
+  box-shadow: 0 1px 6px hsla(268, 80%, 40%, 0.55);
 }
 
 .tile-badges {

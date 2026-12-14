@@ -386,7 +386,7 @@
   }
 
   function unverifiedBadgeHtml(extraClass = "") {
-    return `<span class="unverified-badge ${extraClass}" title="未Verified：仲未睇過 HUD，未能肯定 6 格裝備，只作 YouTube 參考">未Verified</span>`;
+    return `<span class="unverified-badge ${extraClass}" title="未AI核實：仲未睇過 HUD，未能肯定 6 格裝備，只作 YouTube 參考">未AI核實</span>`;
   }
 
   // Wrong-source / mechanism-reference builds: kept for reference value
@@ -416,7 +416,7 @@
   }
 
   // Video HUD status: verified build > already watched but could not
-  // classify （無法辨認） > not watched yet （未Verified）.
+  // classify （無法辨認） > not watched yet （未AI核實）.
   function videoHudStatus(video) {
     const build = state.builds.find(
       (b) => b.source?.videoId && b.source.videoId === video.videoId
