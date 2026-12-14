@@ -13,6 +13,7 @@
   - **DC幫推薦**：6 格全部 **>= 0.80** 先有金色徽章。
 - 一條片講幾個英雄（合輯）要**按英雄分段**，每段一個候選。用 YouTube 章節分段（`scripts/video_segments.py` → `public/data/video-segments.json`）。
 - 入庫前確認玩家行／HUD 屬於邊個英雄。行身份未確認嘅候選，就算 6 格全認到都**唔入庫**（例：牙仙子 6/6 候選）。
+- **計分板出裝必須 cross-check 玩家行**：用英雄頭像 + KDA（同右上角玩家 KDA 對照）+ 底欄 HUD 三樣確認嗰行係本人，先可以標 Verified／DC幫推薦。唔可以揀分數最高嗰行就當本人——2026-12-14 審核發現吉茵珂絲（敵隊行）同煞蜜拉（隊友行）兩套「verified」都係睇錯行。合輯片仲要確認係邊一場／邊段。
 - 唔好靠旁白認裝備。抽樣轉錄證實：呢啲 channel 基本唔講裝備名，HUD 係主要證據。
 - **字幕 verify**：有字幕／自動字幕嘅片，用 `scripts/subtitle_check.py` 下載字幕，配對裝備／海克斯名（繁簡）同時間戳，做交叉核對——確認海克斯、核對 HUD 裝備、確認分段英雄。字幕提及只係輔助證據，唔可以單靠字幕砌一套出裝；同 HUD 衝突時以畫面為準並標記待查。
 
@@ -40,6 +41,7 @@
 - **底欄裝備格**：第二來源，多幀投票；單幀可能係 overlay／商店／其他玩家，多幀一致先可信。
 - **OCR**（`scripts/hud_ocr.py`）：讀畫面裝備／海克斯名做交叉核對，信心 **>= 0.7** 先保留。OCR 係輔助，唔取代圖示匹配。
 - 每套出裝保存 **每格分數**（`hudEvidence.slots`）。冇分數就冇得喺門檻改變時重新分類；改門檻應該重判已存結果，唔使重下載。
+- 影片有咩資訊就開一欄表示，即使唔齊：裝備／推薦符文（連效果解釋＋證據來源）／屬性數字／玩法重點／來源備註逐欄記錄（`evidence{class,stats,gameplay,sourceNote}`、符文 `evidence` 標籤）；冇證據嘅欄留空，唔作。冇裝備證據但有符文證據（B 類）要突出顯示符文欄。
 - 入庫記錄格式：`verifiedExplicitItems=true`、`explicitItemIds=core`、`completeness=full|partial`、`hudEvidence{method,timestampSec,slots}`；召喚師技能／技能點法／起始裝冇記錄就留空，`tier=null`。
 - 合輯分段出裝要記錄 `source.segment{start,end,label}`。
 

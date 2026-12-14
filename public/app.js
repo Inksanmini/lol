@@ -339,9 +339,11 @@
   function isDcRecommended(build) {
     const slots = build?.hudEvidence?.slots;
     return (
+      build?.verifiedExplicitItems === true &&
+      build?.completeness === "full" &&
       Array.isArray(slots) &&
       slots.length === 6 &&
-      slots.every((s) => typeof s.score === "number" && s.score >= 0.8)
+      slots.every((s) => s && s.id && typeof s.score === "number" && s.score >= 0.8)
     );
   }
 
@@ -1053,11 +1055,15 @@
       .map((augRef, idx) => {
         const aug = state.augMap.get(augRef.id) || {
           id: augRef.id,
-          name: augRef.id,
+          name: augRef.name || augRef.id,
           rarity: "gold",
           icon: "",
           description: ""
         };
+        const rawDesc = augRef.synergy || aug.description || "";
+        const effectDesc = rawDesc && !/^海克斯大亂鬥強化裝置（.*）$/.test(rawDesc.trim())
+          ? rawDesc
+          : "效果資料未有（數據庫只有名稱，唔作效果）";
         const rate = typeof augRef.rate === "number" ? augRef.rate : null;
         return `
           <div class="aug-row">
@@ -1069,8 +1075,9 @@
                 <strong>${escapeHtml(aug.name)}</strong>
                 <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
                 <span class="patch-pill">${escapeHtml(augRef.priority || "S 核心")}</span>
+                ${augRef.evidence ? `<span class="patch-pill">證據：${escapeHtml(augRef.evidence)}</span>` : ""}
               </div>
-              <div class="aug-row-desc">${escapeHtml(augRef.synergy || aug.description)}</div>
+              <div class="aug-row-desc">${escapeHtml(effectDesc)}</div>
             </div>
             ${rate === null ? "" : `<div class="aug-row-rate">
               <span class="rate-num">${rate}%</span>
@@ -1164,6 +1171,21 @@
     const resolvedSplash = resolveImgSrc(champ.splash);
     const rawSplash = normalizeRawImgUrl(champ.splash);
 
+    // Evidenced-info sections: any info the video actually shows gets its
+    // own field, even if incomplete. Empty fields are hidden, never invented.
+    const ev = activeBuild.evidence || {};
+    const evRows = [
+      ["屬性數字", ev.stats],
+      ["玩法重點", ev.gameplay],
+      ["來源備註", ev.sourceNote]
+    ].filter(([, v]) => v);
+    const evidenceHtml = evRows.length
+      ? `<div class="opgg-card"><div class="opgg-card-header"><h3><span>影片證據欄</span><span class="en-sub">Evidenced Info Only</span></h3></div><div class="opgg-card-body">${evRows.map(([k, v]) => `<p style="margin:0.35rem 0;"><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</p>`).join("")}</div></div>`
+      : "";
+    const augmentOnlyNote = ev.class === "B"
+      ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">呢套冇裝備證據，只有推薦符文證據；下面符文欄係主要參考，裝備表只作未核實參考。</p>`
+      : "";
+
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
@@ -1210,14 +1232,15 @@
         <div class="opgg-card">
           <div class="opgg-card-header">
             <h3>
-              <span>海克斯強化推薦</span>
-              <span class="en-sub">Recommended Augments</span>
+              <span>推薦符文</span>
+              <span class="en-sub">Recommended Augments（海克斯強化）</span>
             </h3>
             <span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)} 流派核心</span>
           </div>
           <div class="opgg-card-body">
+            ${augmentOnlyNote}
             <div class="aug-table-list">
-              ${augmentsRowsHtml}
+              ${augmentsRowsHtml || "<span>未有符文證據</span>"}
             </div>
           </div>
         </div>
@@ -1252,6 +1275,8 @@
           </div>
         </div>
       </div>
+
+      ${evidenceHtml}
 
       <!-- Row 2: Structured Item Build Progression Table -->
       <div class="opgg-card">

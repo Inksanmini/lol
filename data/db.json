@@ -123,7 +123,7 @@
         "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
         "videoUrl": "https://www.youtube.com/watch?v=KbiXxqh4b8c",
         "videoId": "KbiXxqh4b8c",
-        "videoTitle": "AP貪啃奇！萬血科蟲一口吞！遇到無限血池血鬼照樣逆風翻盤！【ARAM海克斯大亂鬥】",
+        "videoTitle": "AP貪啃奇！萬血科蟲一口吞！遇到無限血池血鬼照樣逆風翻盤！3.0【ARAM海克斯大亂鬥】",
         "thumbnail": "https://i.ytimg.com/vi/KbiXxqh4b8c/hqdefault.jpg",
         "publishedAt": "2026-08-02"
       },
@@ -158,39 +158,49 @@
       },
       "augments": [
         {
+          "id": "ARAM_Quest_WoogletsWitchcap",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述"
+        },
+        {
           "id": "ARAM_TankEngine",
-          "priority": "S+ 天胡",
-          "rate": 99,
-          "synergy": "參與擊殺持續疊加體型與最大生命！貪啃奇 Q「巨舌鞭笞」距離隨體型成正比增長，後期半張地圖一舌舔暈後排。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述"
         },
         {
-          "id": "ARAM_Quest_SteelYourHeart",
-          "priority": "S+ 必拿",
-          "rate": 97,
-          "synergy": "心鋼層數翻倍暴漲，搭配峽谷製造者「額外生命轉魔法攻擊」被動，同時擁有萬血坦度與破千 AP。"
+          "id": "ARAM_HeavyHitter",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述"
         },
         {
-          "id": "BEES",
-          "priority": "S 版本神級",
-          "rate": 94,
-          "synergy": "貼臉黏人與吞入腹中期間，身邊毒蜂瘋狂自動叮咬觸發峽谷製造者真傷增幅。"
-        },
-        {
-          "id": "ARAM_CourageoftheColossus",
-          "priority": "S 保命",
-          "rate": 91,
-          "synergy": "W 潛淵突襲擊飛或 Q 三層暈眩瞬間獲得數千點巨像護盾，補足全 AP 進場容錯率。"
+          "id": "ARAM_Eureka",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述/影片OCR"
         }
       ],
       "mechanics": "貪啃奇被動「品味獨到」讓普攻與 Q 同時附帶【額外生命值 + 高額 AP 係數】雙重魔法傷害，且 R「大快朵頤」每 100 AP 大幅提升最大生命百分比魔傷！先以雄心之鋼撐起體型（拉長 Q 距離）再轉峽谷製造者＋死帽＋影焰，後期一口直接吞死萬血科加斯與吸血鬼。",
-      "skillOrder": "主 Q 副 W，有 R 點 R（Q 隨體型加長且高 AP 係數一舌半血）"
+      "skillOrder": "主 Q 副 W，有 R 點 R（Q 隨體型加長且高 AP 係數一舌半血）",
+      "evidence": {
+        "class": "A",
+        "stats": "AD110 / AP947 / 技能加速319 / HP4001/6714，KDA 9/17/23（@260s）",
+        "gameplay": "AP貪啃奇萬血一口吞、逆風翻盤（標題/描述）",
+        "sourceNote": "計分板本人行 @260s 認到黯影之炎/峽谷製造者/虛空之杖/水星之靴；網站 core 未完全吻合，只作參考"
+      }
     },
     {
       "id": "tahmkench-phase-dusk-bees",
       "championId": "TahmKench",
       "category": "AP",
       "tier": "T1",
-      "title": "相位暮夜・北爛小蜜蜂光速秒吞流",
+      "title": "相位暮夜・北爛小蜜蜂光速秒吞流（召喚峽谷參考）",
       "archetype": "雙觸發攻速AP / 綁架流",
       "patch": "26.24",
       "featured": false,
@@ -206,18 +216,18 @@
       ],
       "skillPriority": [
         "Q",
-        "E",
-        "W"
+        "W",
+        "E"
       ],
       "source": {
         "platform": "YouTube",
-        "creator": "韓服黑科技 / 海克斯套路",
+        "creator": "LoL Dobby多比",
         "creatorUrl": "https://www.youtube.com/watch?v=1sBNepolH2U",
         "videoUrl": "https://www.youtube.com/watch?v=1sBNepolH2U",
         "videoId": "1sBNepolH2U",
         "videoTitle": "韓服貪啃奇黑科技新玩法：相位暮夜，光速秒吞！",
         "thumbnail": "https://i.ytimg.com/vi/1sBNepolH2U/hqdefault.jpg",
-        "publishedAt": "2026-10-27"
+        "publishedAt": "2026-01-22"
       },
       "items": {
         "starter": [
@@ -244,28 +254,14 @@
           }
         ]
       },
-      "augments": [
-        {
-          "id": "BEES",
-          "priority": "S+ 必拿",
-          "rate": 96,
-          "synergy": "「蜜蜂來襲！！！」持續釋放毒蜂減速並消耗對手，貼身纏鬥無解。"
-        },
-        {
-          "id": "GoldenSnowball",
-          "priority": "S 開戰",
-          "rate": 93,
-          "synergy": "神聖雪球極短CD遠距飛臉，落地平A觸發「暮夜與黎明」雙重打擊瞬間疊滿3層印記秒吞。"
-        },
-        {
-          "id": "ARAM_EtherealWeapon",
-          "priority": "S+ 質變",
-          "rate": 98,
-          "synergy": "幻影武器讓 Q 遠程舔中直接額外施加一次普攻命中特效，Q+A 瞬間滿層吞人！"
-        }
-      ],
+      "augments": [],
       "mechanics": "S16 新裝備「暮夜與黎明」搭配納什之牙與「幻影武器」，解決了傳統 AP 貪啃奇需要慢慢 A 滿三層才能吞人的痛點。雪球飛臉 Q+A 瞬間滿層秒吞，開啟加速直接把對面 C 位綁架進我方人群！",
-      "skillOrder": "主 Q 副 E，有 R 點 R"
+      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "evidence": {
+        "class": "A",
+        "gameplay": "出裝順序：暮夜與黎明→泰坦九頭蛇→峽谷製造者，之後轉肉裝（OCR）；見人就吞綁架、大招吞人觸發相位衝擊",
+        "sourceNote": "機制 reference：呢條係召喚峽谷攻略（相位衝擊符文），唔係海克斯大亂鬥；冇海克斯符文，core 只作參考"
+      }
     },
     {
       "id": "volibear-statikk-ap-35as",
@@ -330,28 +326,15 @@
           }
         ]
       },
-      "augments": [
-        {
-          "id": "ARAM_DualWield",
-          "priority": "S+ 稜鏡",
-          "rate": 99,
-          "synergy": "雙刀流突破攻速上限並附帶第二發特效攻擊，配合被動 AP 攻速加成輕鬆飆上 3.5 攻速狂電全場！"
-        },
-        {
-          "id": "ARAM_Marksmage",
-          "priority": "S+ 核心",
-          "rate": 97,
-          "synergy": "射手法師讓每下普攻額外附加高額 AP 傷害，與弗力貝爾被動閃電、納什形成三重 AP 普攻特效。"
-        },
-        {
-          "id": "ChainLightning",
-          "priority": "S 連鎖電網",
-          "rate": 95,
-          "synergy": "連鎖閃電＋電刀＋被動狂雷漸起三重電網齊發，前排挨揍後排直接被電到融化！"
-        }
-      ],
+      "augments": [],
       "mechanics": "Reels 與 Shorts 最火紅的邪道 AP 狗熊核心彩蛋：首件出「史提克彈簧刀（電刀）」，開戰第一下平 A 觸發電刀連鎖閃電彈射多名敵人時，可瞬間疊滿弗力貝爾 5 層被動「狂雷漸起」！隨後納什＋死帽的高額 AP 同時轉化為超高攻速、連鎖雷電魔傷、E 技能破千護盾與 R 跳大核彈傷害。",
-      "skillOrder": "主 E 副 Q，有 R 點 R（E 高額 AP 護盾＋百分比魔傷）"
+      "skillOrder": "主 E 副 Q，有 R 點 R（E 高額 AP 護盾＋百分比魔傷）",
+      "evidence": {
+        "class": "A",
+        "stats": "AD125 / AP853 / 攻速2.49 / HP2343/3419（@320s）",
+        "gameplay": "電刀改版後新版電刀、納什之牙會給…（燒錄字幕 OCR）",
+        "sourceNote": "底欄 @320s 認到史提克彈簧刀0.748/黯影之炎0.710/巨型魔棒0.768，納什之牙 OCR 提及；網站 core/符文未完全吻合，只作參考"
+      }
     },
     {
       "id": "volibear-infinite-shield-ap-bruiser",
@@ -379,7 +362,7 @@
       ],
       "source": {
         "platform": "YouTube",
-        "creator": "海克斯套路精選",
+        "creator": "防御塔质检员",
         "creatorUrl": "https://www.youtube.com/watch?v=s_3ZTwRwTBY",
         "videoUrl": "https://www.youtube.com/watch?v=s_3ZTwRwTBY",
         "videoId": "s_3ZTwRwTBY",
@@ -415,25 +398,19 @@
       "augments": [
         {
           "id": "ARAM_MysticPunch",
-          "priority": "S+ 天胡",
-          "rate": 99,
-          "synergy": "祕術拳擊讓每次普攻大幅縮減所有基礎技能冷卻，Q 暈眩、W 撕咬回血、E 雷盾幾乎零冷卻！"
-        },
-        {
-          "id": "BreadSandwich",
-          "priority": "S+ 彩蛋",
-          "rate": 95,
-          "synergy": "湊齊麵包彩蛋或高技能急速強化，2 秒一個 E 技能千血護盾。"
-        },
-        {
-          "id": "ARAM_CourageoftheColossus",
-          "priority": "S 雙盾",
-          "rate": 93,
-          "synergy": "Q 拍暈觸發巨像護盾＋E 裂天雷盾＋振奮盔甲 25% 增幅，血條全程白色。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片OCR"
         }
       ],
       "mechanics": "當隊伍缺乏坦克前排時選這套！峽谷製造者與納什撐起核心 AP 與全能吸血，振奮盔甲同時放大 W 已損生命回血、E 技能 80% AP 加成護盾與無盡絕望吸血，站在五人中央無限拍暈撕咬。",
-      "skillOrder": "主 W 副 E，有 R 點 R"
+      "skillOrder": "主 W 副 E，有 R 點 R",
+      "evidence": {
+        "class": "A",
+        "gameplay": "無限W標記+冷卻縮減、無限盾/血/咬（描述/章節）；商店見時光之杖，計劃蘭頓之兆+振奮盔甲（OCR）",
+        "sourceNote": "只有祕術拳擊有 OCR 證據；core 只作參考"
+      }
     },
     {
       "id": "thresh-statikk-oneshot-whip",
@@ -498,35 +475,22 @@
           }
         ]
       },
-      "augments": [
-        {
-          "id": "ARAM_StackosaurusRex",
-          "priority": "S+ 天胡",
-          "rate": 99,
-          "synergy": "堆層暴龍讓撿取靈魂獲得的雙防、AP 與 E 被動魔傷額外暴增 75%！大亂鬥一次掉 3 顆靈魂，中後期輕鬆破兩百魂！"
-        },
-        {
-          "id": "ARAM_Marksmage",
-          "priority": "S 核心",
-          "rate": 94,
-          "synergy": "靈魂免費提供數百點 AP，射手法師將免費 AP 再轉化為普攻額外傷害。"
-        },
-        {
-          "id": "WeaponOfDestiny",
-          "priority": "S 強勢開局",
-          "rate": 92,
-          "synergy": "首件電刀或破盾刀綁定命定武器，前期清兵與一鞭爆發力直接拉滿。"
-        }
-      ],
+      "augments": [],
       "mechanics": "源自【寧靜的小貓咪】26.23 實測分享：瑟雷西加強後被動靈魂掉落極快，E 技能「厄運鐘擺」蓄力紅鞭擁有極高靈魂層數魔傷＋高達 200% 總物攻加成！首出「史提克彈簧刀」補足清兵與瞬間電擊爆發，搭配衝擊火炮超遠射程＋海克斯光學 C44＋無盡暴擊，隔著兵線一鞭直接抽乾脆皮 80% 血量！",
-      "skillOrder": "主 E 副 Q，有 R 點 R（核心靠 E 被動紅鞭蓄力一擊）"
+      "skillOrder": "主 E 副 Q，有 R 點 R（核心靠 E 被動紅鞭蓄力一擊）",
+      "evidence": {
+        "class": "A",
+        "stats": "AD171 / AP270 / 攻速1.50 / 技能加速210 / HP3811，KDA 7/8/36（@24s）",
+        "gameplay": "E被動傷害能被電刀觸發；推薦搭配吸血鞋、賈修（OCR/overlay）",
+        "sourceNote": "史提克彈簧刀 0.703 認到；符文未有證據，core 只作參考"
+      }
     },
     {
       "id": "leesin-shield-enchanter-support",
       "championId": "LeeSin",
       "category": "輔助",
       "tier": "OP",
-      "title": "邪道救世護盾瞎・月石花劍 2秒三千盾保排流",
+      "title": "邪道救世護盾瞎・月石花劍 2秒三千盾保排流（麵包三明治機制參考）",
       "archetype": "極限護盾輔助 / 全隊鎖血",
       "patch": "26.24",
       "featured": true,
@@ -547,13 +511,13 @@
       ],
       "source": {
         "platform": "YouTube / Reels",
-        "creator": "海克斯邪道精選",
+        "creator": "寧靜的小貓咪",
         "creatorUrl": "https://www.youtube.com/results?search_query=%E6%B5%B7%E5%85%8B%E6%96%AF%E5%A4%A7%E4%BA%82%E9%AC%A5+%E8%AD%B7%E7%9B%BE%E6%9D%8E%E6%98%9F",
         "videoUrl": "https://www.youtube.com/watch?v=5sP3ZAEGk4A",
         "videoId": "5sP3ZAEGk4A",
-        "videoTitle": "海克斯大亂鬥邪道保護流：無限W護盾李星＋麵包急速，隊友血條全白根本殺不死！",
+        "videoTitle": "麵包三明治！250大招技能急速，50基礎技能急速",
         "thumbnail": "https://i.ytimg.com/vi/5sP3ZAEGk4A/hqdefault.jpg",
-        "publishedAt": "2026-10-18"
+        "publishedAt": "2025-11-25"
       },
       "items": {
         "starter": [
@@ -582,33 +546,27 @@
       },
       "augments": [
         {
-          "id": "ARAM_BacktoBasics",
-          "priority": "S+ 核心神技",
-          "rate": 99,
-          "synergy": "基本功夫直接提供巨額護盾強度增幅與 60+ 技能加速！李星 W 摸隊友本身返還一半冷卻，實現 1.5 秒套一次全隊連鎖巨盾！"
-        },
-        {
           "id": "BreadSandwich",
-          "priority": "S+ 零冷卻",
-          "rate": 96,
-          "synergy": "超高技能急速下 W 飛隊友幾乎無冷卻，搭配月之石連鎖彈射兩人同時拿巨盾。"
-        },
-        {
-          "id": "ARAM_PhenomenalEvil",
-          "priority": "S 疊AP",
-          "rate": 90,
-          "synergy": "E 拍地板蹭傷害疊高 AP，讓 W 80% AP 加成護盾越來越厚。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題/影片OCR"
         }
       ],
       "mechanics": "海克斯大亂鬥最讓對手崩潰的「邪道輔助」玩法！李星在大亂鬥享有專屬【護盾量 Buff 係數】，且 W「鐵璧金身」擁有高達 80% AP 加成並在衝向友軍時返還 50% 冷卻！出齊月之石再生裝置＋破曉綻放之劍（花劍）＋流水／魔器，每 1.5 秒就能給主 C 套上兩千點以上白盾並附加全隊攻速與魔攻，刺客切進來連皮都刮不破！",
-      "skillOrder": "主 W 副 E，有 R 點 R（R 留著把切後排的刺客踢走保排）"
+      "skillOrder": "主 W 副 E，有 R 點 R（R 留著把切後排的刺客踢走保排）",
+      "evidence": {
+        "class": "B",
+        "gameplay": "同時選到三個土司系列會觸發彩蛋（OCR）；影片文字：250大絕技能加速+50基礎技能加速",
+        "sourceNote": "機制 reference：片入面玩緊嘅係弗拉迪米爾，唔係李星；冇裝備證據，core 只作參考，唔好當李星出裝"
+      }
     },
     {
       "id": "jarvan-aery-flag-support",
       "championId": "JarvanIV",
       "category": "輔助",
       "tier": "T1",
-      "title": "無限插旗全隊狂暴・希利亞魔器邪道輔助皇子",
+      "title": "無限插旗全隊狂暴・希利亞魔器邪道輔助皇子（來源待核實）",
       "archetype": "全隊攻速增益 / 自動觸發奶盾",
       "patch": "26.24",
       "featured": false,
@@ -629,13 +587,13 @@
       ],
       "source": {
         "platform": "YouTube",
-        "creator": "大亂鬥錄像廳",
+        "creator": "好狠的綠光",
         "creatorUrl": "https://www.youtube.com/results?search_query=%E6%B5%B7%E5%85%8B%E6%96%AF%E5%A4%A7%E4%BA%82%E9%AC%A5+%E6%8F%92%E7%A7%A7%E6%B5%81AP%E7%9A%87%E5%AD%90",
         "videoUrl": "https://www.youtube.com/watch?v=NY_4NCSf0NM",
         "videoId": "NY_4NCSf0NM",
-        "videoTitle": "【海克斯大亂鬥4.0】插秧流AP輔助皇子！手速多快就能插多快，全隊滿攻速！",
+        "videoTitle": "電動力學AP狗熊毀了海鬥！！3.5攻速猛A！！一發平A打滿5層被動",
         "thumbnail": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/JarvanIV_0.jpg",
-        "publishedAt": "2026-11-20"
+        "publishedAt": "2026-11-23"
       },
       "items": {
         "starter": [
@@ -662,22 +620,13 @@
           }
         ]
       },
-      "augments": [
-        {
-          "id": "BreadSandwich",
-          "priority": "S+ 插秧核心",
-          "rate": 98,
-          "synergy": "超高技能急速讓場上同時插滿 3~4 根德瑪西亞軍旗，全隊常駐巨額攻速、熾灼魔器與流水之杖！"
-        },
-        {
-          "id": "ARAM_PhenomenalEvil",
-          "priority": "S 遠程砸旗",
-          "rate": 92,
-          "synergy": "E 軍旗擁有 80% AP 高係數且極難閃躲，瘋狂蹭助攻與疊 AP。"
-        }
-      ],
+      "augments": [],
       "mechanics": "嘉文四世 E「德瑪西亞軍旗」具有 80% AP 爆發魔傷並為範圍內所有隊友提供高額攻速光環，可持續觸發軟輔神器（熾灼魔器、流水之杖、希利亞的迴響）！滿地插旗既能遠程無傷消耗，又能讓自家 ADC 攻速直接起飛。",
-      "skillOrder": "主 E 副 W，有 R 點 R"
+      "skillOrder": "主 E 副 W，有 R 點 R",
+      "evidence": {
+        "class": "C",
+        "sourceNote": "來源待核實：呢條片實際係 AP 狗熊，冇嘉文四世證據；core/符文只作參考，唔好當已核實出裝"
+      }
     },
     {
       "id": "katarina-third-times-the-harm",
@@ -745,25 +694,19 @@
       "augments": [
         {
           "id": "ThirdTimesTheHarm",
-          "priority": "S+ 套路靈魂",
-          "rate": 99,
-          "synergy": "卡特大招 2.5 秒內傾瀉數十次飛刀並施加命中特效，完美高頻觸發「三度傷害」雙倍特效與爆發！"
-        },
-        {
-          "id": "ARAM_SpinToWin",
-          "priority": "S 疊乘增傷",
-          "rate": 95,
-          "synergy": "一轉就贏直接增幅卡特撿匕首旋轉與大招旋轉的總傷害與技能加速。"
-        },
-        {
-          "id": "ARAM_UltimateRevolution",
-          "priority": "S 雙大清場",
-          "rate": 93,
-          "synergy": "終極革新進場轉完第一個大招可立即無縫開第二次大招。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題/章節"
         }
       ],
       "mechanics": "【寧靜的小貓咪】26.22 精選套路：利用卡特蓮娜撿匕首與大招皆可觸發命中特效（On-Hit）的機制，結合 4.0 稜鏡海克斯「三度傷害」，以殞落＋納什＋科技槍＋泰坦九頭蛇打出物理、魔法、百分比生命三重混傷，連全坦前排都扛不住一輪旋轉！",
-      "skillOrder": "主 Q 副 E，有 R 點 R"
+      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "evidence": {
+        "class": "B",
+        "gameplay": "合輯分段 0:00–0:19 三度傷害卡特（章節）",
+        "sourceNote": "只有符文證據（標題/章節）；裝備未核實，core 只作參考。原片 download 被 bot-check，待再 capture"
+      }
     },
     {
       "id": "draven-spin-to-win-lethality",
@@ -827,25 +770,19 @@
       "augments": [
         {
           "id": "ARAM_SpinToWin",
-          "priority": "S+ 機制彩蛋",
-          "rate": 98,
-          "synergy": "達瑞文 Q「旋轉飛斧」與 R 都被系統判定為旋轉類技能！白銀海克斯直接白嫖巨額飛斧增傷！"
-        },
-        {
-          "id": "WeaponOfDestiny",
-          "priority": "S 雪球核心",
-          "rate": 94,
-          "synergy": "命定武器配合達瑞文被動賞金，前期拿到人頭後第一刀直接砍殘滿血法師。"
-        },
-        {
-          "id": "ARAM_HighRoller",
-          "priority": "A 經濟輾壓",
-          "rate": 89,
-          "synergy": "土豪賭客加速神裝成型，10 分鐘六神裝堵泉水。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題/章節"
         }
       ],
       "mechanics": "海克斯大亂鬥隱藏技能Tag彩蛋：達瑞文的 Q 名為「旋轉飛斧（Spinning Axe）」，完美吃到「一轉就贏（Spin To Win）」的旋轉技能傷害加成！搭配火砲＋無盡＋蒐集者，遠距離一發飛斧直接觸發蒐集者斬殺。",
-      "skillOrder": "主 Q 副 W，有 R 點 R"
+      "skillOrder": "主 Q 副 W，有 R 點 R",
+      "evidence": {
+        "class": "B",
+        "gameplay": "合輯分段 0:31–0:51 一轉就贏達瑞文（章節）",
+        "sourceNote": "只有符文證據（標題/章節）；裝備未核實，core 只作參考。原片 download 被 bot-check，待再 capture"
+      }
     },
     {
       "id": "kalista-bees-hurricane",
@@ -909,26 +846,26 @@
       "augments": [
         {
           "id": "BEES",
-          "priority": "S+ 核心必拿",
-          "rate": 97,
-          "synergy": "透過被動不斷跳躍拉扯在中近距離，持續釋放蜜蜂群追蹤敵人。"
-        },
-        {
-          "id": "ARAM_DualWield",
-          "priority": "S+ 雙倍插矛",
-          "rate": 98,
-          "synergy": "雙刀流讓長矛層數以雙倍速度堆疊，幾秒內插滿二十根矛一鍵 E 拔死前排。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題/章節"
         }
       ],
       "mechanics": "利用克黎思妲在大亂鬥的強化傷害係數，前三件殞落＋鬼索＋颶風箭拉滿群體插矛速度，後補智慧末刃與賈克修成為又肉又能跳的毒蜂戰神。",
-      "skillOrder": "主 E 副 Q，有 R 點 R"
+      "skillOrder": "主 E 副 Q，有 R 點 R",
+      "evidence": {
+        "class": "B",
+        "gameplay": "合輯分段 0:19–0:31 蜜蜂來襲克黎思妲（章節）",
+        "sourceNote": "只有符文證據（標題/章節）；裝備未核實，core 只作參考。原片 download 被 bot-check，待再 capture"
+      }
     },
     {
       "id": "ryze-dual-silver-1000ap-tank",
       "championId": "Ryze",
       "category": "AP",
       "tier": "OP",
-      "title": "寧靜小貓咪邪道・雙銀轉換破千AP萬血萬藍法坦",
+      "title": "寧靜小貓咪邪道・雙銀轉換破千AP萬血萬藍法坦（模式教學參考）",
       "archetype": "數值左腳踩右腳 / 法坦大魔王",
       "patch": "26.24",
       "featured": true,
@@ -982,28 +919,14 @@
           }
         ]
       },
-      "augments": [
-        {
-          "id": "ARAM_MindtoMatter",
-          "priority": "S+ 核心白銀1",
-          "rate": 99,
-          "synergy": "「因心成體」將高達 6000+ 的最大魔力直接按比例增加為數千點額外最大生命值！"
-        },
-        {
-          "id": "ARAM_ADAPt",
-          "priority": "S+ 核心白銀2",
-          "rate": 98,
-          "synergy": "「靈活轉換」將魔切巨額 AD 轉為 AP，配合雷茲被動與大天使形成左腳踩右腳無限數值循環！"
-        },
-        {
-          "id": "ARAM_PhenomenalEvil",
-          "priority": "S 錦上添花",
-          "rate": 92,
-          "synergy": "雷茲 EQ 機關槍超高頻率疊加極度邪惡，輕鬆再拿 200+ AP。"
-        }
-      ],
+      "augments": [],
       "mechanics": "海克斯大亂鬥最具代表性的「雙白銀勝過雙稜鏡」數學套路！雷茲被動使 AP 提升百分比最大魔力，大天使與因心成體又把巨額魔力分別轉回 AP 與生命值，最後峽谷製造者再把額外生命轉回 AP——四件套成形即達成 1000+ AP、7000+ 血量！",
-      "skillOrder": "主 Q 副 E，有 R 點 R"
+      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "evidence": {
+        "class": "C",
+        "gameplay": "海克斯大亂鬥模式教學：3/7/11/15級共4個海克斯、銀色/金色海克斯價值（OCR）",
+        "sourceNote": "機制 reference：來源係通用模式教學，冇雷茲出裝證據；core 只作參考"
+      }
     },
     {
       "id": "shen-illusion-no-damage",
@@ -1066,26 +989,35 @@
       },
       "augments": [
         {
-          "id": "ARAM_Quest_SteelYourHeart",
-          "priority": "S+ 核心必拿",
-          "rate": 99,
-          "synergy": "心鋼層數翻倍同時餵養「泰坦九頭蛇」與「狂霸血甲」的生命轉物攻被動。"
+          "id": "ARAM_HeavyHitter",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述"
         },
         {
-          "id": "ARAM_EtherealWeapon",
-          "priority": "S 爆發關鍵",
-          "rate": 94,
-          "synergy": "E 影襲嘲諷衝過敵人瞬間自動觸發心之鋼＋巨九特效！"
+          "id": "ARAM_BacktoBasics",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述/影片OCR"
         },
         {
-          "id": "ARAM_CourageoftheColossus",
-          "priority": "S 無傷換血",
-          "rate": 95,
-          "synergy": "E 嘲諷多人觸發巨像勇氣＋被動劍陣護盾，進場零掉血砍翻後排。"
+          "id": "ARAM_Typhoon",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "描述"
         }
       ],
-      "mechanics": "千萬別被「坦克沒傷害」的幻覺騙了！慎拉劍穿過敵人後的強化 Q 三刀擁有極高最大生命百分比魔傷，搭配雄心之鋼＋泰坦九頭蛇主動重置普攻＋暮夜與黎明，E 閃嘲諷瞬間三刀秒殺滿血射手。",
-      "skillOrder": "主 Q 副 E，有 R 點 R"
+      "mechanics": "2026-12-14 重新審核：實際符文係重型打手／基本功夫／颱風（描述＋選擇畫面 OCR）。裝備只認到組件同雄心之鋼層數，core 未核實，只作參考；死亡之舞只喺縮圖，唔加做核實裝備。AP 0（@60s）。",
+      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "evidence": {
+        "class": "A",
+        "stats": "AD204 / AP0 / 護甲170 / 魔抗119 / 攻速1.34 / HP2570/4571（@60s OCR）",
+        "gameplay": "常見幻覺，慎沒有傷害（標題）；雄心之鋼 650 層（OCR）",
+        "sourceNote": "core 未有 HUD 證據，只作參考；死亡之舞只喺縮圖見到，template matching 未達門檻，唔當核實裝備"
+      }
     },
     {
       "id": "lucian-double-tap-kraken",
@@ -1149,19 +1081,19 @@
       "augments": [
         {
           "id": "ARAM_DoubleTap",
-          "priority": "S+ 天胡首選",
-          "rate": 99,
-          "synergy": "雙重命中與路西恩被動雙槍疊加，每次施放技能後平 A 直接瞬間打出海妖三環爆發並瘋狂縮減 E 冷卻！"
-        },
-        {
-          "id": "ARAM_BacktoBasics",
-          "priority": "S 滑步神技",
-          "rate": 93,
-          "synergy": "基本功夫換取全基礎技能巨額增傷與 60+ 急速，無限滑步連招。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題"
         }
       ],
       "mechanics": "前期拿到「雙重命中」或「雙刀流」時千萬別猶豫，第一件直衝海妖殺手！路西恩被動第二槍與海克斯額外命中全部計算海妖層數，搭配那歐閃刃實現零冷卻無限 E 滑步。",
-      "skillOrder": "主 Q 副 E，有 R 點 R"
+      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "evidence": {
+        "class": "B",
+        "stats": "AD447 / AP52 / 攻速1.85 / 暴擊100% / HP2742，KDA 46/13/21（@200s）",
+        "sourceNote": "只有符文證據（標題）；裝備 HUD 0 格達門檻，core 只作參考"
+      }
     },
     {
       "id": "jhin-multiplier-5000ad-c44",
@@ -1224,20 +1156,21 @@
       },
       "augments": [
         {
-          "id": "WeaponOfDestiny",
-          "priority": "S+ 核心必拿",
-          "rate": 97,
-          "synergy": "命定武器成長屬性與燼被動「低語」百分比總物攻呈乘算放大，後期面板物攻輕鬆破千！"
-        },
-        {
-          "id": "ARAM_HighRoller",
-          "priority": "S 疊暴擊攻速",
-          "rate": 92,
-          "synergy": "額外暴擊率與攻速全部透過燼被動轉化為巨額乘算 AD 與暴擊跑速。"
+          "id": "HeavyIsTheCrown",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "效果資料未有（數據庫只有名稱）；影片 OCR tooltip：參與擊殺疊層、額外物攻/魔攻/攻速 +5%/層、跑速降低",
+          "evidence": "影片OCR/標題"
         }
       ],
       "mechanics": "【寧靜的小貓咪】數據拆解：燼的被動「低語」與百分比物攻類海克斯採【乘算】疊加！搭配 S16 遠距神器「海克斯光學 C44」與衝擊火炮增加射程，第四槍暴擊直接遠距離一槍蒸發滿血後排。",
-      "skillOrder": "主 Q 副 W，有 R 點 R"
+      "skillOrder": "主 Q 副 W，有 R 點 R",
+      "evidence": {
+        "class": "A",
+        "stats": "物理攻擊 72→239→464（OCR @8/20/32s）；5000AD 未見",
+        "gameplay": "燼被動總物攻加成 × 沉重王冠額外物攻加成乘算（OCR overlay）",
+        "sourceNote": "機制 reference：裝備只見蒐集者/多明尼克的問候 tooltip，core 未核實"
+      }
     },
     {
       "id": "samira-back-to-basics-ranged",
@@ -1271,7 +1204,7 @@
         "videoId": "21smHih3gxs",
         "videoTitle": "【海克斯大亂鬥】為什麼有人煞蜜拉基本功遠程普攻有加成，但有人說沒有？",
         "thumbnail": "https://i.ytimg.com/vi/21smHih3gxs/hqdefault.jpg",
-        "publishedAt": "2026-10-05"
+        "publishedAt": "2026-10-03"
       },
       "items": {
         "starter": [
@@ -1297,19 +1230,20 @@
       "augments": [
         {
           "id": "ARAM_BacktoBasics",
-          "priority": "S+ 邪道核心",
-          "rate": 98,
-          "synergy": "封印大招換來高達 35%~50% 基礎技能增傷與巨額急速！不用冒險進場轉大被控死，遠程 1 秒 1 發暴擊 Q 一槍破千！"
-        },
-        {
-          "id": "WeaponOfDestiny",
-          "priority": "S 穿甲暴擊",
-          "rate": 93,
-          "synergy": "首件蒐集者綁定命定武器，遠程 Q 暴擊直接觸發斬殺。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題/影片OCR"
         }
       ],
       "mechanics": "反其道而行拿「基本功夫」，把煞蜜拉當成超短 CD 穿甲暴擊狙擊手來玩！遠程 Q 可暴擊、可吸血且享全額基本功夫技能增傷，安全在後排一槍一槍點爆對手。",
-      "skillOrder": "主 Q 副 E（基本功夫流無需依賴 R）"
+      "skillOrder": "主 Q 副 E（基本功夫流無需依賴 R）",
+      "evidence": {
+        "class": "B",
+        "stats": "面板攻擊 74–77 / HP1581（OCR）",
+        "gameplay": "遠程普攻要先觸發近戰普攻，後續一次遠程才吃到基本功夫加成（OCR）",
+        "sourceNote": "機制 reference：冇裝備證據，core 只作參考"
+      }
     },
     {
       "id": "kaisa-ethereal-weapon-ap-sniper",
@@ -1337,11 +1271,11 @@
       ],
       "source": {
         "platform": "YouTube",
-        "creator": "海克斯邪道錄像廳",
+        "creator": "CN ARAM MAYHEM",
         "creatorUrl": "https://www.youtube.com/watch?v=h5v0qQ51pIw",
         "videoUrl": "https://www.youtube.com/watch?v=h5v0qQ51pIw",
         "videoId": "h5v0qQ51pIw",
-        "videoTitle": "【海克斯大亂鬥】幻影武器AP凱莎，一發W直接引爆五層電漿！",
+        "videoTitle": "虚幻武器 AP卡莎",
         "thumbnail": "https://i.ytimg.com/vi/h5v0qQ51pIw/hqdefault.jpg",
         "publishedAt": "2026-06-26"
       },
@@ -1373,25 +1307,20 @@
       "augments": [
         {
           "id": "ARAM_EtherealWeapon",
-          "priority": "S+ 質變必拿",
-          "rate": 99,
-          "synergy": "進化後 W 命中疊 3 層電漿＋幻影武器額外附加 1 層＝單發 W 直接 4 層！連吃兩發瞬間引爆電漿！"
-        },
-        {
-          "id": "ARAM_InfernalConduit",
-          "priority": "S+ 零冷卻",
-          "rate": 96,
-          "synergy": "進化 W 返還 75% 冷卻搭配煉獄使者灼燒減 CD，1 秒 1 發超遠飛彈！"
-        },
-        {
-          "id": "ARAM_PhenomenalEvil",
-          "priority": "S 免費疊AP",
-          "rate": 92,
-          "synergy": "遠距離無限 W 命中快速疊高極度邪惡 AP。"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題"
         }
       ],
       "mechanics": "魔劍正宗＋盧登回音在前期同時湊夠 100 AD 與 100 AP（秒進化 Q 與 W）！一旦拿到「幻影武器」，每發 W 都額外觸發被動電漿與魔切特效，敵人在視野外連吃兩發 W 就直接引爆電漿黑屏！",
-      "skillOrder": "主 W 副 Q，有 R 點 R"
+      "skillOrder": "主 W 副 Q，有 R 點 R",
+      "evidence": {
+        "class": "A",
+        "stats": "AP348–375 / AD85–97 / 攻速0.91–0.96（畫面）",
+        "gameplay": "虚幻武器 AP卡莎（標題）；OCR 選擇畫面見溢流，係咪揀咗未確認",
+        "sourceNote": "底欄見暮夜與黎明（網站未列）；core 大部分未核實，只作參考"
+      }
     },
     {
       "id": "jax-ap-lichbane-oneshot",
@@ -1419,11 +1348,11 @@
       ],
       "source": {
         "platform": "YouTube",
-        "creator": "海克斯套路精選",
+        "creator": "大乱斗录像厅",
         "creatorUrl": "https://www.youtube.com/watch?v=73ygzxEtvPs",
         "videoUrl": "https://www.youtube.com/watch?v=73ygzxEtvPs",
         "videoId": "73ygzxEtvPs",
-        "videoTitle": "【海克斯大亂鬥】AP武器大師！無腦跳臉，血條當場蒸發！",
+        "videoTitle": "AP武器大师！无脑跳脸，血条当场蒸发！",
         "thumbnail": "https://i.ytimg.com/vi/73ygzxEtvPs/hqdefault.jpg",
         "publishedAt": "2026-10-14"
       },
@@ -1452,29 +1381,21 @@
           }
         ]
       },
-      "augments": [
-        {
-          "id": "ARAM_EtherealWeapon",
-          "priority": "S+ 核心秒殺",
-          "rate": 98,
-          "synergy": "開 W 後用 Q 跳斬或 E 震暈瞬間自動觸發巫妖之禍＋W＋大招被動三段 AP 核彈！"
-        },
-        {
-          "id": "ARAM_Marksmage",
-          "priority": "S 普攻質變",
-          "rate": 94,
-          "synergy": "800+ AP 加持下每刀普攻都像大招被動一樣痛。"
-        }
-      ],
+      "augments": [],
       "mechanics": "賈克斯 W、E（最大生命百分比魔傷）、以及 R 主動揮擊與被動全部擁有超誇張 AP 係數！開 E 蓄力 -> Q 跳臉 -> W+R 揮擊觸發巫妖與影焰暴擊，範圍內脆皮 0.2 秒直接蒸發。",
-      "skillOrder": "主 W 副 E，有 R 點 R"
+      "skillOrder": "主 W 副 E，有 R 點 R",
+      "evidence": {
+        "class": "C",
+        "gameplay": "AP武器大師跳臉爆發（標題）",
+        "sourceNote": "來源待 capture：download 被 bot-check，裝備/符文未有證據，core 只作參考"
+      }
     },
     {
       "id": "malphite-double-ult-ap-nuke",
       "championId": "Malphite",
       "category": "AP",
       "tier": "OP",
-      "title": "雙大招毀天滅地・終極革新核彈 AP 車頭流",
+      "title": "雙大招毀天滅地・終極革新核彈 AP 車頭流（終極革新機制參考）",
       "archetype": "一秒雙R範圍清場 / 脆皮噩夢",
       "patch": "26.24",
       "featured": false,
@@ -1499,7 +1420,7 @@
         "creatorUrl": "https://www.youtube.com/@%E5%AF%A7%E9%9D%9C%E7%9A%84%E5%B0%8F%E8%B2%93%E5%92%AA",
         "videoUrl": "https://www.youtube.com/watch?v=a8Gqukwqsyg",
         "videoId": "a8Gqukwqsyg",
-        "videoTitle": "【海克斯大亂鬥】「終極革新」最新機制補充，雙大招玩法2026丨26.22",
+        "videoTitle": "【海克斯大亂鬥】「終極革新」最新機制補充，雙大招玩法2026丨26.22(2)",
         "thumbnail": "https://i.ytimg.com/vi/a8Gqukwqsyg/hqdefault.jpg",
         "publishedAt": "2026-11-17"
       },
@@ -1531,25 +1452,19 @@
       "augments": [
         {
           "id": "ARAM_UltimateRevolution",
-          "priority": "S+ 快樂天花板",
-          "rate": 99,
-          "synergy": "第一發 R 撞飛後排，對手交閃瞬間再撞第二發 R！26.22 修復冷卻重置後每波團雙大清場！"
-        },
-        {
-          "id": "WeaponOfDestiny",
-          "priority": "S 極致法穿",
-          "rate": 94,
-          "synergy": "首件黯影之炎或盧登綁定命定武器，固定法穿疊滿等同真實傷害。"
-        },
-        {
-          "id": "ArmoredImpact",
-          "priority": "S 備選轉坦",
-          "rate": 93,
-          "synergy": "若抽到「裝甲衝擊」可直接改出冰心＋反甲＋蘭頓轉坦克流，被動翻倍護甲轉核彈衝擊傷！"
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "每回合可以在施放大絕後重置其冷卻時間一次（OCR：75秒冷卻，陣亡復活可再開大）",
+          "evidence": "標題/描述/影片OCR"
         }
       ],
       "mechanics": "海克斯大亂鬥最無腦快樂的車頭玩法！利用「終極革新」雙大招機制，搭配盧登＋影焰＋雷霆風暴，第一撞破女妖／逼閃現，0.5 秒後第二撞直接五殺收尾。",
-      "skillOrder": "主 Q 副 E，有 R 點 R"
+      "skillOrder": "主 Q 副 E，有 R 點 R",
+      "evidence": {
+        "class": "B",
+        "gameplay": "終極革新冷卻結束後不重置嘅問題已修正；連用兩次大進75秒冷卻（描述/OCR）",
+        "sourceNote": "機制 reference：片入面冇墨菲特，冇裝備證據，core 只作參考，唔好當墨菲特出裝"
+      }
     },
     {
       "id": "lucian-bursting-teeth-hud",
@@ -1568,7 +1483,7 @@
       "skillPriority": [],
       "source": {
         "platform": "YouTube",
-        "creator": "亂鬥博士",
+        "creator": "CN ARAM Mayhem",
         "creatorUrl": "https://www.youtube.com/channel/UCN73J1rslg6VqvcjPePvoLA",
         "videoUrl": "https://www.youtube.com/watch?v=zgtaeLIIqNE",
         "videoId": "zgtaeLIIqNE",
@@ -1592,9 +1507,10 @@
       "augments": [
         {
           "id": "BurstingTeeth",
-          "priority": "影片提及",
+          "priority": "影片證據",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "標題"
         }
       ],
       "mechanics": "6 件裝由影片 16:35 計分板 HUD 圖示 template matching 核實（每件信心 0.87-0.90），唔係由標題推測。召喚師技能、技能點法、起始裝未有記錄。",
@@ -1639,6 +1555,12 @@
             "score": 0.87
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "stats": "AD482 / 攻速1.42 / 暴擊100% / HP3214（@960s）",
+        "gameplay": "63%輸出佔比，牙仙＋易損手鐲（標題）",
+        "sourceNote": "本人行 KDA 45/9/17 已確認，6/6 核實"
       }
     },
     {
@@ -1684,25 +1606,29 @@
           "id": "ARAM_TapDancer",
           "priority": "影片提及",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "描述/章節/影片OCR"
         },
         {
           "id": "ARAM_ImTheJuggernaut",
           "priority": "影片提及",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "描述/章節/影片OCR"
         },
         {
           "id": "ARAM_Flashy",
           "priority": "影片提及",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "描述/章節/影片OCR"
         },
         {
           "id": "ShrinkEngine",
           "priority": "影片提及",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "描述/章節/影片OCR"
         }
       ],
       "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.68-0.87，振奮盔甲 0.684 為最低但大幅高於第二名）。海克斯由影片說明確認：輕舞飛揚、泰坦的決意、閃光俠、縮小引擎。召喚師技能、技能點法、起始裝未有記錄。",
@@ -1748,6 +1674,12 @@
             "score": 0.855
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "stats": "輕舞飛揚1,503層 / 結算跑速11,318 / 泰坦的決意36層 / 對英雄傷害252,575（描述）",
+        "gameplay": "茂凱W上車、100%韌性、普攻距離拉長（描述/章節）",
+        "sourceNote": "結算行（KDA 37/7/50）+描述證據；fresh template 3/6 達門檻，其餘 tooltip/遮擋"
       }
     },
     {
@@ -1755,7 +1687,7 @@
       "championId": "Samira",
       "category": "AD",
       "tier": null,
-      "title": "暴擊煞蜜拉",
+      "title": "暴擊煞蜜拉（部分核實 5/6）",
       "archetype": "AD暴擊",
       "patch": "26.24",
       "featured": false,
@@ -1777,61 +1709,88 @@
       },
       "items": {
         "starter": [],
-        "boots": "3006",
+        "boots": "3111",
         "core": [
-          "1043",
-          "1053",
-          "3006",
-          "3032",
+          "3111",
           "3036",
+          "6333",
+          "3072",
           "3031"
         ],
         "situational": []
       },
-      "augments": [],
-      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.798-0.927）。召喚師技能、技能點法、起始裝未有記錄。",
+      "augments": [
+        {
+          "id": "GoH_PentakillAug_Q",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "章節"
+        },
+        {
+          "id": "ARAM_FromBeginningToEnd",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片OCR"
+        },
+        {
+          "id": "ARAM_InfernalConduit",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "mechanics": "2026-12-14 重新審核：之前顯示嘅 6 件係隊友嗰行，已換返本人行（KDA 29/13/20）@585s 認到 5/6；一格疑似蒐集者（0.617）未達門檻，唔計入。第四場符文：重金屬、自始至終、煉獄使者。屬性 @585s：AD563、攻速1.16、暴擊100%、跑速448、HP4174。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
       "explicitItemIds": [
-        "1043",
-        "1053",
-        "3006",
-        "3032",
+        "3111",
         "3036",
+        "6333",
+        "3072",
         "3031"
       ],
-      "completeness": "full",
+      "completeness": "partial",
       "hudEvidence": {
-        "method": "scoreboard-template-match",
-        "timestampSec": 590,
-        "note": "6/6 slots accepted; player row matched title champion Samira",
+        "method": "scoreboard-template-match-own-row",
+        "timestampSec": 585,
+        "note": "2026-12-14 re-audit: previous 6 items were teammate row2 (7/7/22). Own row1 KDA 29/13/20 = player KDA @585s. 蒐集者 slot 0.617/margin0.361 below accept bar (likely transformed/fated icon) — left missing, labelled unconfirmed in evidence, never counted.",
         "slots": [
           {
-            "id": "1043",
-            "score": 0.886
+            "id": "3111",
+            "score": 0.878
           },
           {
-            "id": "1053",
-            "score": 0.874
-          },
-          {
-            "id": "3006",
-            "score": 0.927
-          },
-          {
-            "id": "3032",
-            "score": 0.798
+            "id": null,
+            "score": 0.617,
+            "note": "疑似蒐集者，未達門檻"
           },
           {
             "id": "3036",
-            "score": 0.81
+            "score": 0.914
+          },
+          {
+            "id": "6333",
+            "score": 0.803
+          },
+          {
+            "id": "3072",
+            "score": 0.87
           },
           {
             "id": "3031",
-            "score": 0.824
+            "score": 0.836
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "stats": "AD563 / 攻速1.16 / 暴擊100% / 跑速448 / HP4174（@585s 畫面）",
+        "gameplay": "四場合輯、三次五連殺；右下角顯示當下海克斯（描述）",
+        "sourceNote": "本人行已用 KDA 29/13/20 同聊天確認；舊 core 係隊友行"
       }
     },
     {
@@ -1839,7 +1798,7 @@
       "championId": "Jinx",
       "category": "攻速",
       "tier": null,
-      "title": "命定武器輕舞飛揚・吉茵珂絲",
+      "title": "命定武器輕舞飛揚・吉茵珂絲（部分核實 5/6）",
       "archetype": "AD暴擊攻速",
       "patch": "26.24",
       "featured": false,
@@ -1861,76 +1820,90 @@
       },
       "items": {
         "starter": [],
-        "boots": "3008",
+        "boots": "3111",
         "core": [
-          "3008",
-          "6699",
-          "3508",
-          "3095",
-          "3036",
-          "3031"
+          "3031",
+          "3139",
+          "3143",
+          "3085",
+          "3111"
         ],
         "situational": []
       },
       "augments": [
         {
           "id": "WeaponOfDestiny",
-          "priority": "影片提及",
+          "priority": "影片證據",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "標題/描述"
         },
         {
           "id": "ARAM_TapDancer",
-          "priority": "影片提及",
+          "priority": "影片證據",
           "rate": null,
-          "synergy": ""
+          "synergy": "",
+          "evidence": "標題/描述"
+        },
+        {
+          "id": "Typhoon",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "效果資料未有（augments 數據庫未收錄颶風）",
+          "evidence": "描述/章節",
+          "name": "颶風"
         }
       ],
-      "mechanics": "6 件裝由影片計分板 HUD 圖示 template matching 核實（信心 0.812-0.926，全部 >=80%）。海克斯：命定武器、輕舞飛揚。召喚師技能、技能點法、起始裝未有記錄。 命定武器：第一件傳說裝備電流旋風劍（裝備格順序第一件非鞋傳說），擊殺會永久成長。",
+      "mechanics": "2026-12-14 重新審核：之前顯示嘅 6 件係敵隊嗰行，已換返本人行（KDA 14/12/17）@455s 認到 5/6。命定槽圖示變形認唔到，描述話命定綁殞落王者之劍，只作文字證據，唔當核實裝備。DC幫推薦同命定 highlight 已移除。屬性 @455s：AD365、攻速1.96、暴擊50%、跑速388、HP3366。玩法：對面三個幻物大師，殘血拉打（描述）。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
       "explicitItemIds": [
-        "3008",
-        "6699",
-        "3508",
-        "3095",
-        "3036",
-        "3031"
+        "3031",
+        "3139",
+        "3143",
+        "3085",
+        "3111"
       ],
-      "completeness": "full",
+      "completeness": "partial",
       "hudEvidence": {
-        "method": "scoreboard-template-match",
-        "timestampSec": 618,
-        "note": "6/6 slots all >=0.80; row matched title champion Jinx",
+        "method": "scoreboard-template-match-own-row",
+        "timestampSec": 455,
+        "note": "2026-12-14 re-audit: previous 6 items were enemy row. Own row (right team row7, KDA 14/12/17 = player KDA) @455s; slot2 命定-transformed icon unrecognized 0.221, description says 命定綁殞落 (description evidence only, not template-confirmed) — left missing, never guessed. 蘭頓之兆 0.696 exception-accept (margin 0.312).",
         "slots": [
           {
-            "id": "3008",
-            "score": 0.845
-          },
-          {
-            "id": "6699",
-            "score": 0.926
-          },
-          {
-            "id": "3508",
-            "score": 0.912
-          },
-          {
-            "id": "3095",
-            "score": 0.856
-          },
-          {
-            "id": "3036",
-            "score": 0.813
-          },
-          {
             "id": "3031",
-            "score": 0.812
+            "score": 0.825
+          },
+          {
+            "id": null,
+            "score": 0.221,
+            "note": "命定槽未辨認"
+          },
+          {
+            "id": "3139",
+            "score": 0.755
+          },
+          {
+            "id": "3143",
+            "score": 0.696
+          },
+          {
+            "id": "3085",
+            "score": 0.874
+          },
+          {
+            "id": "3111",
+            "score": 0.85
           }
         ]
       },
-      "destinyItemId": "6699"
+      "evidence": {
+        "class": "A",
+        "stats": "AD365 / 攻速1.96 / 暴擊50% / 跑速388 / HP3366（@455s 畫面）",
+        "gameplay": "對面三個幻物大師，殘血拉打（描述）；章節 @152s 命定殞落＋輕舞、@169s KDA卡牌選颶風",
+        "sourceNote": "本人行已用 KDA 14/12/17 同聊天確認；舊 core 係敵隊行"
+      }
     },
     {
       "id": "riven-partial3-hud",
@@ -2007,6 +1980,11 @@
             "score": 0.478
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "gameplay": "銳雯軍團、無限EW暈全場（標題）",
+        "sourceNote": "底欄 3/6；fresh capture 被 403，待再 capture"
       }
     },
     {
@@ -2084,6 +2062,11 @@
             "score": 0.516
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "gameplay": "插秧流皇子、滿地旗幟（標題）；OCR overlay「無限旗子」",
+        "sourceNote": "底欄 3/6 已再確認"
       }
     },
     {
@@ -2091,7 +2074,7 @@
       "championId": "Smolder",
       "category": "AD",
       "tier": null,
-      "title": "史矛德（部分核實 3/6）",
+      "title": "史矛德（部分核實 4/6）",
       "archetype": "",
       "patch": "26.24",
       "featured": false,
@@ -2112,20 +2095,37 @@
       },
       "items": {
         "starter": [],
-        "boots": "",
+        "boots": "3008",
         "core": [
+          "3008",
           "1038",
           "3177",
           "6696"
         ],
         "situational": []
       },
-      "augments": [],
+      "augments": [
+        {
+          "id": "ARAM_Multishot",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片OCR/標題"
+        },
+        {
+          "id": "BurstingTeeth",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "標題"
+        }
+      ],
       "mechanics": "底欄 HUD 核實到 3/6 格：暴風之劍、保衛者之刃、公理弧刃（信心 0.741-0.806）。其餘格未能辨認，唔估。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
       "explicitItemIds": [
+        "3008",
         "1038",
         "3177",
         "6696"
@@ -2133,34 +2133,38 @@
       "completeness": "partial",
       "hudEvidence": {
         "method": "bottom-hud-template-match",
-        "timestampSec": 437,
-        "note": "bottom HUD 3/6 slots accepted >=0.70; other slots unrecognised, not guessed",
+        "timestampSec": 420,
+        "note": "2026-12-14 re-audit @360-420s recovered 貪婪護脛 0.783-0.788; remaining slots weak (精進之矛 ~0.44-0.49), 無盡之刃 @480s shifted layout unconfirmed — not counted.",
         "slots": [
           {
-            "id": null,
-            "score": 0.677
+            "id": "3008",
+            "score": 0.788
           },
           {
             "id": "1038",
-            "score": 0.741
-          },
-          {
-            "id": null,
-            "score": 0.519
-          },
-          {
-            "id": "3177",
-            "score": 0.806
-          },
-          {
-            "id": "6696",
             "score": 0.757
           },
           {
+            "id": "3177",
+            "score": 0.83
+          },
+          {
+            "id": "6696",
+            "score": 0.766
+          },
+          {
             "id": null,
-            "score": 0.554
+            "score": null
+          },
+          {
+            "id": null,
+            "score": null
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "gameplay": "多重射擊+牙仙子，一個 W 四個（標題）"
       }
     },
     {
@@ -2197,7 +2201,15 @@
         ],
         "situational": []
       },
-      "augments": [],
+      "augments": [
+        {
+          "id": "ShrinkEngine",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片OCR"
+        }
+      ],
       "mechanics": "底欄 HUD 核實到 3/6 格：水星之靴、布甲、布甲（信心 0.705-0.896）。其餘格未能辨認，唔估。",
       "skillOrder": "",
       "autoSynced": true,
@@ -2238,6 +2250,10 @@
             "score": 0.885
           }
         ]
+      },
+      "evidence": {
+        "class": "A",
+        "gameplay": "開局三個彩色海克斯、鍛體四鍛四彩（標題）；OCR @300s 提及縮小引擎"
       }
     }
   ],
