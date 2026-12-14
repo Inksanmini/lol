@@ -334,26 +334,6 @@
     return champ ? getChampionCategories(champ) : [];
   }
 
-  // DC幫推薦: only high-precision HUD builds, where every one of the
-  // 6 item slots matched at >=80%. No hudEvidence = no badge.
-  function isDcRecommended(build) {
-    const slots = build?.hudEvidence?.slots;
-    return (
-      build?.verifiedExplicitItems === true &&
-      build?.completeness === "full" &&
-      Array.isArray(slots) &&
-      slots.length === 6 &&
-      slots.every((s) => s && s.id && typeof s.score === "number" && s.score >= 0.8)
-    );
-  }
-
-  function championHasDcRecommended(champId) {
-    return getSavedBuildsForChampion(champId).some(isDcRecommended);
-  }
-
-  function dcBadgeHtml(extraClass = "") {
-    return `<span class="dc-recommend-badge ${extraClass}" title="DC幫推薦：6格裝備 HUD 精準度全部 ≥80%">DC幫推薦</span>`;
-  }
 
   // 已Verified: HUD batch successfully recognised all 6 item slots
   // (70% rule) and the build was recorded with hudEvidence. This is
@@ -668,17 +648,16 @@
         const vCount = buildsCountByChamp.get(c.id) || 0;
         const bestTier = getChampionBestTier(c.id);
         const isSelected = c.id === state.selectedChampionId;
-        const hasDc = championHasDcRecommended(c.id);
         const hasVerified = championHasHudVerified(c.id);
         const partialBuild = championPartialBuild(c.id);
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasDc ? "has-dc" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
+            class="champ-tile ${vCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
             title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
           >
-            ${hasDc || hasVerified || partialBuild ? `<span class="tile-badges">${hasDc ? dcBadgeHtml() : ""}${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}</span>` : ""}
+            ${hasVerified || partialBuild ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml() : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
               ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
@@ -1016,7 +995,6 @@
           >
             <div class="b-tab-meta">
               ${buildBadgeHtml(b, "dc-badge-inline")}
-              ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
               ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
               <span>${b.isTemplate ? "通用推薦" : `@${escapeHtml(b.source?.creator || "YouTuber")}`}</span>
@@ -1189,7 +1167,7 @@
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
-        <span class="header-badges">${isDcRecommended(activeBuild) ? dcBadgeHtml("dc-badge-header") : ""}${buildBadgeHtml(activeBuild, "dc-badge-header")}</span>
+        <span class="header-badges">${buildBadgeHtml(activeBuild, "dc-badge-header")}</span>
         <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
         <div class="opgg-header-overlay"></div>
         <div class="opgg-header-body">
@@ -1436,7 +1414,7 @@
               <div class="tl-champ-cell">
                 ${renderImg(champ.avatar, champ.name, 'loading="lazy" width="36" height="36"')}
                 <div>
-                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${buildBadgeHtml(b, "dc-badge-inline")} ${isDcRecommended(b) ? dcBadgeHtml("dc-badge-inline") : ""}</div>
+                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${buildBadgeHtml(b, "dc-badge-inline")}</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(champ.nameEn || champ.id)}</div>
                 </div>
               </div>
