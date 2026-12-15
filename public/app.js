@@ -1924,6 +1924,7 @@
      ========================================================================== */
 
   function populateImportChampSelect() {
+    if (!els.importChampSelect) return;
     const sorted = [...state.champions].sort((a, b) => (a.nameEn || a.id).localeCompare(b.nameEn || b.id));
     els.importChampSelect.innerHTML = sorted
       .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)} (${escapeHtml(getChampionPrimaryCategory(c))})</option>`)
@@ -1931,33 +1932,14 @@
   }
 
   function openImportModal(prefillChampId = null, prefillUrl = null) {
-    els.importUrlInput.value = prefillUrl || "";
-    els.importNotesInput.value = "";
-    const cid = prefillChampId || state.selectedChampionId || "TahmKench";
-    els.importChampSelect.value = cid;
-    const champ = state.champMap.get(cid);
-    els.importCategorySelect.value = champ?.primaryCategory || "AP";
-    els.importCreatorInput.value = "";
-    els.importTitleInput.value = champ ? `${champ.name} 邪道娛樂套路` : "";
-    els.importArchetypeInput.value = "YouTuber / Reels 邪道流派";
-    els.importMechanicsInput.value = "";
-
-    state.draft.sourceMeta = null;
-    state.draft.starter = [];
-    state.draft.core = [];
-    state.draft.augments = [];
-
-    renderDraftSelectedItems();
-    renderDraftItemPicker();
-    renderDraftSelectedAugments();
-    renderDraftAugmentPicker();
-
+    // 用戶投稿 modal (replaces old import form): prefill champion/url only.
+    const urlEl = document.getElementById("submit-url");
+    const champEl = document.getElementById("submit-champion");
+    if (urlEl) urlEl.value = prefillUrl || "";
+    const champ = state.champMap.get(prefillChampId || state.selectedChampionId);
+    if (champEl) champEl.value = champ ? `${champ.name} ${champ.nameEn || ""}`.trim() : "";
     els.modalImport.classList.remove("hidden");
-    if (prefillUrl) {
-      handleParseUrl();
-    } else {
-      els.importUrlInput.focus();
-    }
+    if (urlEl) urlEl.focus();
   }
 
   function renderDraftSelectedItems() {
@@ -2720,12 +2702,12 @@
     els.btnOpenImport.addEventListener("click", () => openImportModal(state.selectedChampionId));
     els.btnCloseImport.addEventListener("click", () => els.modalImport.classList.add("hidden"));
     els.btnCancelImport.addEventListener("click", () => els.modalImport.classList.add("hidden"));
-    els.btnParseUrl.addEventListener("click", handleParseUrl);
-    els.btnSaveBuild.addEventListener("click", handleSaveBuild);
-    els.importItemSearch.addEventListener("input", renderDraftItemPicker);
-    els.importAugmentSearch.addEventListener("input", renderDraftAugmentPicker);
+    els.btnParseUrl?.addEventListener("click", handleParseUrl);
+    els.btnSaveBuild?.addEventListener("click", handleSaveBuild);
+    els.importItemSearch?.addEventListener("input", renderDraftItemPicker);
+    els.importAugmentSearch?.addEventListener("input", renderDraftAugmentPicker);
 
-    els.importItemPicker.addEventListener("click", (e) => {
+    els.importItemPicker?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add-draft-item]");
       if (!btn) return;
       const iid = btn.getAttribute("data-add-draft-item");
@@ -2735,14 +2717,14 @@
       renderDraftSelectedItems();
     });
 
-    els.importSelectedItems.addEventListener("click", (e) => {
+    els.importSelectedItems?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-remove-draft-item]");
       if (!btn) return;
       state.draft.core = state.draft.core.filter((x) => x !== btn.getAttribute("data-remove-draft-item"));
       renderDraftSelectedItems();
     });
 
-    els.importAugmentPicker.addEventListener("click", (e) => {
+    els.importAugmentPicker?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add-draft-aug]");
       if (!btn) return;
       const aid = btn.getAttribute("data-add-draft-aug");
@@ -2758,7 +2740,7 @@
       renderDraftSelectedAugments();
     });
 
-    els.importSelectedAugments.addEventListener("click", (e) => {
+    els.importSelectedAugments?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-remove-draft-aug]");
       if (!btn) return;
       state.draft.augments = state.draft.augments.filter((x) => x.id !== btn.getAttribute("data-remove-draft-aug"));
