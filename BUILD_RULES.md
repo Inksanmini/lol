@@ -129,3 +129,9 @@
 - **排序全站統一**：已Verified（>=4/6，格數多先）置頂 > 部分Verified（1–3/6）> 未AI核實／未肯定排最後（次選）> 無記錄。適用英雄牆、build tabs、tier list、featured、feed、filter 結果、分類卡樣本。
 - **overlay 出裝表證據**：數據教學片嘅大圖示 overlay 出裝表可作證據，template matching 門檻同 HUD 一樣（>=0.70、margin>=0.15），但證據標籤必須寫明「overlay 出裝表」，唔可以扮實戰 HUD；出裝係作者推薦配置。
 - **追蹤頻道新增泡泡老兔**（UCs3uyp_kFapuagJkM7jCfTA，數據流教學、overlay 出裝表），現共 8 個頻道。
+
+## 8. 用戶投稿 (Submissions)
+
+- 網站投稿表單（貼 YouTube/Shorts/IG Reels link，英雄/備註可選）產生預填 GitHub Issue（template `build-submission.yml`，label「投稿待核實」）；冇 GitHub 帳號可 copy 文字去 Discord 投稿。
+- 只接受 youtube.com / youtu.be / instagram.com，其他 host 前端拒絕。
+- 投稿入待核實隊列，唔即時上網站：跟返本手冊 AI 核實（HUD/overlay 證據、門檻、玩家行 cross-check），站長批准先 merge 上 live。假出裝、錯英雄、模糊來源唔入，issue 標明原因後關閉。

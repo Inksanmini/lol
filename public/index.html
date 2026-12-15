@@ -74,7 +74,7 @@
           <span>追蹤頻道 (<span id="channels-count">10</span>)</span>
         </button>
         <button id="btn-open-import" class="btn btn-primary btn-sm" type="button">
-          <span>+ 貼連結匯入出裝</span>
+          <span>+ 投稿出裝</span>
         </button>
       </div>
     </div>
@@ -259,110 +259,26 @@
     <div id="feed-grid" class="feed-grid"></div>
   </section>
 
-  <!-- Modal 1: Import Build from YouTube / Shorts / IG Reels Link -->
+  <!-- Modal 1: 用戶投稿（取代舊匯入區） -->
   <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="modal-import-title">從 YouTube / Shorts / IG Reels 匯入非主流出裝</h3>
+        <h3 id="modal-import-title">用戶投稿：YouTube / Shorts / IG Reels 非主流出裝</h3>
         <button id="btn-close-import" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
       </div>
       <div class="modal-body">
-        <div class="form-field">
-          <label for="import-url-input">影片連結（支援 YouTube、YouTube Shorts、IG Reels、TikTok）</label>
-          <div class="url-parse-bar">
-            <input
-              id="import-url-input"
-              class="input-control"
-              type="url"
-              placeholder="貼上網址，例如 https://www.youtube.com/watch?v=... 或 https://www.instagram.com/reel/..."
-            />
-            <button id="btn-parse-url" class="btn btn-primary" type="button">智慧解析連結</button>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="import-notes-input">補充文字／Reels 貼文簡介（選填，貼上裝備或海克斯關鍵字可提高自動識別準確度）</label>
-          <textarea
-            id="import-notes-input"
-            class="textarea-control"
-            rows="2"
-            placeholder="例如：AP貪啃奇 Tahm Kench 心之鋼 峽谷製造者 帽子 巫妖 蜜蜂來襲 坦克引擎..."
-          ></textarea>
-        </div>
-
-        <div class="form-row-3">
-          <div class="form-field">
-            <label for="import-champ-select">對應英雄（中文 / English）</label>
-            <select id="import-champ-select" class="select-control"></select>
-          </div>
-          <div class="form-field">
-            <label for="import-category-select">出裝流派</label>
-            <select id="import-category-select" class="select-control">
-              <option value="AP">AP（法術／邪道核彈）</option>
-              <option value="AD">AD（物理／穿甲暴擊）</option>
-              <option value="攻速">攻速（特效／連打疊層）</option>
-              <option value="坦克">坦克（心鋼／反傷巨獸）</option>
-              <option value="輔助">輔助（護盾／增益控制）</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="import-creator-input">創作者／頻道名稱</label>
-            <input id="import-creator-input" class="input-control" type="text" placeholder="例如：寧靜的小貓咪 / Reels" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="import-title-input">套路流派名稱</label>
-            <input id="import-title-input" class="input-control" type="text" placeholder="例如：萬血一口吞・心鋼轉AP巨舌流" />
-          </div>
-          <div class="form-field">
-            <label for="import-archetype-input">副標題／玩法定位</label>
-            <input id="import-archetype-input" class="input-control" type="text" placeholder="例如：邪道全AP / 百分比秒殺" />
-          </div>
-        </div>
-
-        <!-- Visual Core Item Builder -->
-        <div class="form-field">
-          <label>核心六神裝順序（點擊下方裝備加入，點擊已選裝備可移除）</label>
-          <div id="import-selected-items" class="selected-tokens"></div>
-          <input
-            id="import-item-search"
-            class="input-control"
-            type="text"
-            placeholder="搜尋裝備名稱或俗稱（如：電刀、心鋼、死帽、影焰、C44、月石、花劍）..."
-            style="margin-top: 0.35rem;"
-          />
-          <div id="import-item-picker" class="picker-results"></div>
-        </div>
-
-        <!-- Visual Hextech Augment Builder -->
-        <div class="form-field">
-          <label>核心海克斯強化搭配（最多 4 個，支援搜尋如：小蜜蜂、命定武器、雙刀流、基本功）</label>
-          <div id="import-selected-augments" class="selected-tokens"></div>
-          <input
-            id="import-augment-search"
-            class="input-control"
-            type="text"
-            placeholder="搜尋海克斯強化名稱..."
-            style="margin-top: 0.35rem;"
-          />
-          <div id="import-augment-picker" class="picker-results"></div>
-        </div>
-
-        <div class="form-field">
-          <label for="import-mechanics-input">核心機制／彩蛋與玩法說明</label>
-          <textarea
-            id="import-mechanics-input"
-            class="textarea-control"
-            rows="3"
-            placeholder="說明這套非主流出裝的觸發機制、出裝順序細節與連招重點..."
-          ></textarea>
+        <p class="submit-note">投稿會入「待核實隊列」，唔會即時出現喺網站。AI 逐格核實 + 站長批准先上 live，假出裝唔入。冇 GitHub 帳號可以用 copy 去 Discord 投稿。</p>
+        <div class="submit-form">
+          <input id="submit-url" type="url" inputmode="url" placeholder="貼影片 link（youtube.com / youtu.be / instagram.com）" autocomplete="off">
+          <input id="submit-champion" type="text" placeholder="英雄（可選，例：賽勒斯 Sylas）" autocomplete="off">
+          <input id="submit-note" type="text" placeholder="備註（可選，例：3:20 嗰套）" autocomplete="off">
+          <p id="submit-msg" class="submit-msg" role="status"></p>
         </div>
       </div>
       <div class="modal-footer">
         <button id="btn-cancel-import" class="btn btn-subtle" type="button">取消</button>
-        <button id="btn-save-build" class="btn btn-primary" type="button">儲存並發佈至出裝庫</button>
+        <button id="submit-copy" type="button" class="btn btn-subtle">Copy 去 Discord 投稿</button>
+        <button id="submit-github" type="button" class="btn btn-primary">用 GitHub 投稿 ↗</button>
       </div>
     </div>
   </div>

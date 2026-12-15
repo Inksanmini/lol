@@ -1924,6 +1924,7 @@
      ========================================================================== */
 
   function populateImportChampSelect() {
+    if (!els.importChampSelect) return;
     const sorted = [...state.champions].sort((a, b) => (a.nameEn || a.id).localeCompare(b.nameEn || b.id));
     els.importChampSelect.innerHTML = sorted
       .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)} (${escapeHtml(getChampionPrimaryCategory(c))})</option>`)
@@ -1931,33 +1932,14 @@
   }
 
   function openImportModal(prefillChampId = null, prefillUrl = null) {
-    els.importUrlInput.value = prefillUrl || "";
-    els.importNotesInput.value = "";
-    const cid = prefillChampId || state.selectedChampionId || "TahmKench";
-    els.importChampSelect.value = cid;
-    const champ = state.champMap.get(cid);
-    els.importCategorySelect.value = champ?.primaryCategory || "AP";
-    els.importCreatorInput.value = "";
-    els.importTitleInput.value = champ ? `${champ.name} 邪道娛樂套路` : "";
-    els.importArchetypeInput.value = "YouTuber / Reels 邪道流派";
-    els.importMechanicsInput.value = "";
-
-    state.draft.sourceMeta = null;
-    state.draft.starter = [];
-    state.draft.core = [];
-    state.draft.augments = [];
-
-    renderDraftSelectedItems();
-    renderDraftItemPicker();
-    renderDraftSelectedAugments();
-    renderDraftAugmentPicker();
-
+    // 用戶投稿 modal (replaces old import form): prefill champion/url only.
+    const urlEl = document.getElementById("submit-url");
+    const champEl = document.getElementById("submit-champion");
+    if (urlEl) urlEl.value = prefillUrl || "";
+    const champ = state.champMap.get(prefillChampId || state.selectedChampionId);
+    if (champEl) champEl.value = champ ? `${champ.name} ${champ.nameEn || ""}`.trim() : "";
     els.modalImport.classList.remove("hidden");
-    if (prefillUrl) {
-      handleParseUrl();
-    } else {
-      els.importUrlInput.focus();
-    }
+    if (urlEl) urlEl.focus();
   }
 
   function renderDraftSelectedItems() {
@@ -2720,12 +2702,12 @@
     els.btnOpenImport.addEventListener("click", () => openImportModal(state.selectedChampionId));
     els.btnCloseImport.addEventListener("click", () => els.modalImport.classList.add("hidden"));
     els.btnCancelImport.addEventListener("click", () => els.modalImport.classList.add("hidden"));
-    els.btnParseUrl.addEventListener("click", handleParseUrl);
-    els.btnSaveBuild.addEventListener("click", handleSaveBuild);
-    els.importItemSearch.addEventListener("input", renderDraftItemPicker);
-    els.importAugmentSearch.addEventListener("input", renderDraftAugmentPicker);
+    els.btnParseUrl?.addEventListener("click", handleParseUrl);
+    els.btnSaveBuild?.addEventListener("click", handleSaveBuild);
+    els.importItemSearch?.addEventListener("input", renderDraftItemPicker);
+    els.importAugmentSearch?.addEventListener("input", renderDraftAugmentPicker);
 
-    els.importItemPicker.addEventListener("click", (e) => {
+    els.importItemPicker?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add-draft-item]");
       if (!btn) return;
       const iid = btn.getAttribute("data-add-draft-item");
@@ -2735,14 +2717,14 @@
       renderDraftSelectedItems();
     });
 
-    els.importSelectedItems.addEventListener("click", (e) => {
+    els.importSelectedItems?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-remove-draft-item]");
       if (!btn) return;
       state.draft.core = state.draft.core.filter((x) => x !== btn.getAttribute("data-remove-draft-item"));
       renderDraftSelectedItems();
     });
 
-    els.importAugmentPicker.addEventListener("click", (e) => {
+    els.importAugmentPicker?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add-draft-aug]");
       if (!btn) return;
       const aid = btn.getAttribute("data-add-draft-aug");
@@ -2758,7 +2740,7 @@
       renderDraftSelectedAugments();
     });
 
-    els.importSelectedAugments.addEventListener("click", (e) => {
+    els.importSelectedAugments?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-remove-draft-aug]");
       if (!btn) return;
       state.draft.augments = state.draft.augments.filter((x) => x.id !== btn.getAttribute("data-remove-draft-aug"));
@@ -3024,5 +3006,57 @@
     }, 30 * 60 * 1000);
   }
 
+  // User submission: static site, no backend. Prefilled GitHub Issue
+  // (label 投稿待核實) or copy text for Discord. AI verification +
+  // owner approval before anything goes live.
+  function initSubmission() {
+    const urlEl = document.getElementById("submit-url");
+    if (!urlEl) return;
+    const champEl = document.getElementById("submit-champion");
+    const noteEl = document.getElementById("submit-note");
+    const msgEl = document.getElementById("submit-msg");
+    const ALLOWED = ["youtube.com", "youtu.be", "instagram.com"];
+    function validate() {
+      const raw = urlEl.value.trim();
+      if (!raw) { msgEl.textContent = "請先貼影片 link。"; return null; }
+      let u;
+      try { u = new URL(raw); } catch (_) { msgEl.textContent = "Link 格式唔啱，請貼完整網址。"; return null; }
+      const host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+      if (!ALLOWED.includes(host)) {
+        msgEl.textContent = "只接受 YouTube / Shorts / IG Reels link（youtube.com、youtu.be、instagram.com）。";
+        return null;
+      }
+      msgEl.textContent = "";
+      return { url: u.toString(), champion: champEl.value.trim(), note: noteEl.value.trim() };
+    }
+    document.getElementById("submit-github").addEventListener("click", () => {
+      const v = validate(); if (!v) return;
+      const title = `[投稿待核實] ${v.champion || "出裝投稿"} ${v.url}`;
+      const body = [
+        "## 影片 link", v.url, "",
+        "## 英雄", v.champion || "（未填）", "",
+        "## 備註", v.note || "（未填）", "",
+        "---", "投稿入待核實隊列，AI 核實 + 站長批准先上 live。",
+      ].join("\n");
+      const issue = "https://github.com/Inksanmini/lol/issues/new?template=build-submission.yml"
+        + "&labels=" + encodeURIComponent("投稿待核實")
+        + "&title=" + encodeURIComponent(title)
+        + "&body=" + encodeURIComponent(body);
+      window.open(issue, "_blank", "noopener");
+      msgEl.textContent = "已開 GitHub 投稿頁，登入後撳 Submit 就入隊列。";
+    });
+    document.getElementById("submit-copy").addEventListener("click", async () => {
+      const v = validate(); if (!v) return;
+      const text = `[HEXTEC 投稿待核實]\n影片：${v.url}\n英雄：${v.champion || "（未填）"}\n備註：${v.note || "（未填）"}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        msgEl.textContent = "已 copy，貼去 Discord 就得。";
+      } catch (_) {
+        msgEl.textContent = text;
+      }
+    });
+  }
+
   init();
+  initSubmission();
 })();

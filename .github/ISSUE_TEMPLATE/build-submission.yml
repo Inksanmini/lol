@@ -1,0 +1,27 @@
+name: 投稿出裝（待核實）
+description: 貼 YouTube / Shorts / IG Reels link，入待核實隊列
+title: "[投稿待核實] "
+labels: ["投稿待核實"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        投稿入待核實隊列，唔會即時上網站。AI 逐格核實 + 站長批准先上 live，假出裝唔入。
+  - type: input
+    id: video-url
+    attributes:
+      label: 影片 link
+      description: YouTube / Shorts / IG Reels
+      placeholder: https://www.youtube.com/watch?v=...
+    validations:
+      required: true
+  - type: input
+    id: champion
+    attributes:
+      label: 英雄（可選）
+      placeholder: 例：賽勒斯 Sylas
+  - type: textarea
+    id: note
+    attributes:
+      label: 備註（可選）
+      placeholder: 例：邊段時間、邊套出裝
