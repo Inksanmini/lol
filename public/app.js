@@ -3024,5 +3024,57 @@
     }, 30 * 60 * 1000);
   }
 
+  // User submission: static site, no backend. Prefilled GitHub Issue
+  // (label 投稿待核實) or copy text for Discord. AI verification +
+  // owner approval before anything goes live.
+  function initSubmission() {
+    const urlEl = document.getElementById("submit-url");
+    if (!urlEl) return;
+    const champEl = document.getElementById("submit-champion");
+    const noteEl = document.getElementById("submit-note");
+    const msgEl = document.getElementById("submit-msg");
+    const ALLOWED = ["youtube.com", "youtu.be", "instagram.com"];
+    function validate() {
+      const raw = urlEl.value.trim();
+      if (!raw) { msgEl.textContent = "請先貼影片 link。"; return null; }
+      let u;
+      try { u = new URL(raw); } catch (_) { msgEl.textContent = "Link 格式唔啱，請貼完整網址。"; return null; }
+      const host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+      if (!ALLOWED.includes(host)) {
+        msgEl.textContent = "只接受 YouTube / Shorts / IG Reels link（youtube.com、youtu.be、instagram.com）。";
+        return null;
+      }
+      msgEl.textContent = "";
+      return { url: u.toString(), champion: champEl.value.trim(), note: noteEl.value.trim() };
+    }
+    document.getElementById("submit-github").addEventListener("click", () => {
+      const v = validate(); if (!v) return;
+      const title = `[投稿待核實] ${v.champion || "出裝投稿"} ${v.url}`;
+      const body = [
+        "## 影片 link", v.url, "",
+        "## 英雄", v.champion || "（未填）", "",
+        "## 備註", v.note || "（未填）", "",
+        "---", "投稿入待核實隊列，AI 核實 + 站長批准先上 live。",
+      ].join("\n");
+      const issue = "https://github.com/Inksanmini/lol/issues/new?template=build-submission.yml"
+        + "&labels=" + encodeURIComponent("投稿待核實")
+        + "&title=" + encodeURIComponent(title)
+        + "&body=" + encodeURIComponent(body);
+      window.open(issue, "_blank", "noopener");
+      msgEl.textContent = "已開 GitHub 投稿頁，登入後撳 Submit 就入隊列。";
+    });
+    document.getElementById("submit-copy").addEventListener("click", async () => {
+      const v = validate(); if (!v) return;
+      const text = `[HEXTEC 投稿待核實]\n影片：${v.url}\n英雄：${v.champion || "（未填）"}\n備註：${v.note || "（未填）"}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        msgEl.textContent = "已 copy，貼去 Discord 就得。";
+      } catch (_) {
+        msgEl.textContent = text;
+      }
+    });
+  }
+
   init();
+  initSubmission();
 })();

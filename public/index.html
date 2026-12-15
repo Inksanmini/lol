@@ -120,6 +120,24 @@
     </details>
   </section>
 
+  <!-- 用戶投稿 -->
+  <section class="howto-wrap" aria-label="投稿非主流出裝">
+    <details class="howto-box submit-box">
+      <summary>投稿出裝：貼 YouTube / Shorts / IG Reels link</summary>
+      <p class="submit-note">投稿會入「待核實隊列」，唔會即時出現喺網站。AI 逐格核實 + 站長批准先上 live，假出裝唔入。冇 GitHub 帳號可以用下面 copy 去 Discord 投稿。</p>
+      <div class="submit-form">
+        <input id="submit-url" type="url" inputmode="url" placeholder="貼影片 link（youtube.com / youtu.be / instagram.com）" autocomplete="off">
+        <input id="submit-champion" type="text" placeholder="英雄（可選，例：賽勒斯 Sylas）" autocomplete="off">
+        <input id="submit-note" type="text" placeholder="備註（可選，例：3:20 嗰套）" autocomplete="off">
+        <div class="submit-actions">
+          <button id="submit-github" type="button" class="btn btn-primary btn-sm">用 GitHub 投稿 ↗</button>
+          <button id="submit-copy" type="button" class="btn btn-sm">Copy 去 Discord 投稿</button>
+        </div>
+        <p id="submit-msg" class="submit-msg" role="status"></p>
+      </div>
+    </details>
+  </section>
+
   <!-- 6大類 overview -->
   <section id="allocation-overview" class="allocation-wrap" aria-label="戰士 法師 刺客 射手 坦克 輔助 六大類概覽">
     <div id="allocation-cards" class="allocation-grid"></div>

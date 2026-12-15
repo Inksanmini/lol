@@ -2958,3 +2958,8 @@ body {
 .howto-box{border:1px solid var(--border,#333);border-radius:10px;padding:.55rem .9rem;font-size:.82rem}
 .howto-box summary{cursor:pointer;font-weight:700}
 .howto-box ul{margin:.5rem 0 .2rem;padding-left:1.1rem;line-height:1.9}
+.submit-note{margin:.5rem 0;line-height:1.6}
+.submit-form{display:flex;flex-direction:column;gap:.45rem;margin:.4rem 0 .6rem}
+.submit-form input{padding:.55rem .7rem;border:1px solid var(--border,#333);border-radius:8px;background:transparent;color:inherit;font-size:.9rem;width:100%;box-sizing:border-box}
+.submit-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.submit-msg{margin:0;font-size:.82rem;min-height:1em}
