@@ -273,29 +273,37 @@
   <!-- 主流區：外部數據主流，唔係本站非主流核實出裝 -->
   <section id="view-mainstream" class="feed-view hidden" aria-label="主流區">
     <div class="feed-header-bar"><div>
-      <h2>主流區（真實數據 · 唔係AI）</h2>
-      <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--text-secondary);">真實數據主流（唔係AI砌裝）：Hexdata Patch 16.24 · 2026-12-15 實戰統計，全部 235 個海克斯都放晒（勝率唔過50%都放），每海克斯 3 套通用出裝連範本英雄、場次、勝率；18 個未有真實數據出裝嘅排最後標明，唔估。命定武器主流喺「海克斯強化推薦」版入面。本站非主流已核實出裝喺英雄頁，兩邊分開標明，唔好撈亂。</p>
+      <h2>主流區（真實數據）</h2>
+      <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--text-secondary);">真實數據主流：Hexdata Patch 16.24 · 2026-12-15 實戰統計，全部 235 個海克斯都放晒（勝率唔過50%都放），每海克斯 3 套通用出裝連範本英雄、場次、勝率；18 個未有真實數據出裝嘅排最後標明，唔估。命定武器主流喺「海克斯強化推薦」版入面。本站非主流已核實出裝喺英雄頁，兩邊分開標明，唔好撈亂。</p>
     </div></div>
     <div class="ms-searchbar">
-      <div class="ms-searchbox">
-        <span class="ms-search-icon" aria-hidden="true">⌕</span>
-        <input id="mainstream-search" type="search" placeholder="搜海克斯 / 英雄 / 裝備…" autocomplete="off">
-        <button id="mainstream-clear" type="button" class="ms-clear hidden" aria-label="清除搜尋">×</button>
+      <div class="sidebar-title-row">
+        <h2>主流區搜尋 <span class="en-sub">Mainstream</span></h2>
+        <span id="mainstream-count" class="champ-counter">235 / 235 海克斯</span>
       </div>
-      <div class="ms-chips" id="mainstream-rarity" role="group" aria-label="稀有度">
-        <button type="button" class="ms-chip active" data-rarity="">全部</button>
-        <button type="button" class="ms-chip" data-rarity="prismatic">稜彩</button>
-        <button type="button" class="ms-chip" data-rarity="gold">黃金</button>
-        <button type="button" class="ms-chip" data-rarity="silver">白銀</button>
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="mainstream-search" class="search-input" type="text" placeholder="輸入海克斯 / English / 英雄 / 裝備..." autocomplete="off">
+        <button id="mainstream-clear" type="button" class="search-clear" aria-label="清除搜尋">✕</button>
       </div>
-      <label class="ms-sort">排序
-        <select id="mainstream-sort">
-          <option value="score">評分</option>
-          <option value="winrate">勝率</option>
-          <option value="samples">樣本</option>
-        </select>
-      </label>
-      <span id="mainstream-count" class="ms-count"></span>
+      <div class="ms-filter-row">
+        <div class="opgg-role-bar ms-rarity-bar" id="mainstream-rarity" role="group" aria-label="稀有度">
+          <button type="button" class="opgg-role-btn active" data-rarity="">全部</button>
+          <button type="button" class="opgg-role-btn" data-rarity="prismatic">稜彩</button>
+          <button type="button" class="opgg-role-btn" data-rarity="gold">黃金</button>
+          <button type="button" class="opgg-role-btn" data-rarity="silver">白銀</button>
+        </div>
+        <label class="ms-sort">排序
+          <select id="mainstream-sort" class="ms-sort-select">
+            <option value="score">評分</option>
+            <option value="winrate">勝率</option>
+            <option value="samples">樣本</option>
+          </select>
+        </label>
+      </div>
     </div>
     <div id="mainstream-grid" class="aug-dir-grid"></div>
   </section>

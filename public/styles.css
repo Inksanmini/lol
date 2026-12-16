@@ -3011,3 +3011,15 @@ body {
 .mainstream-not-ai{font-size:.72rem;font-weight:800;color:#0b0e13;background:var(--gold-accent,#c8aa6e);border-radius:999px;padding:.18rem .6rem;white-space:nowrap}
 .mainstream-below-block{padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .mainstream-below-block:last-of-type{border-bottom:none}
+/* 主流區搜尋列 */
+/* 主流區搜尋：跟英雄尋找同一套 style（search-box / role-bar / counter） */
+.ms-searchbar{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;gap:.55rem;margin:.8rem 0;padding:.8rem .85rem .65rem;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);box-shadow:var(--shadow-card)}
+.ms-searchbar .sidebar-title-row h2{margin:0;font-size:.94rem;font-weight:800}
+.ms-filter-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.ms-rarity-bar{grid-template-columns:repeat(4,1fr);flex:1 1 280px}
+.ms-sort{display:flex;align-items:center;gap:.4rem;font-size:.77rem;font-weight:700;color:var(--text-secondary)}
+.ms-sort-select{background:var(--bg-page);border:1px solid var(--border-strong);border-radius:var(--radius-xs);padding:.36rem .5rem;font-size:.8rem;color:var(--text-primary)}
+.ms-mark{background:var(--gold-soft);color:var(--gold-accent);border-radius:3px;padding:0 .1em}
+.ms-empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted)}
+.ms-more{grid-column:1/-1;text-align:center;padding:1rem}
+@media(max-width:640px){.ms-searchbar{top:0}.ms-rarity-bar{flex-basis:100%}}
