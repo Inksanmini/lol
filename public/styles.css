@@ -2293,6 +2293,7 @@ a:hover {
   opacity: 1;
 }
 
+.champ-realdata-dot { color: var(--accent-teal, #2dd4bf); }
 .champ-norecord-dot {
   position: absolute;
   bottom: 2px;
