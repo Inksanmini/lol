@@ -400,8 +400,9 @@
     const n = recognizedSlotCount(build);
     const kind = evidenceSourceKind(build);
     const prefix = kind === "overlay" ? "overlay出裝表" : kind === "screenshot" ? "截圖" : "HUD";
+    const cls = kind === "overlay" ? "overlay-badge" : "partial-badge";
     const label = kind === "overlay" ? `overlay部分 ${n}/6` : `部分Verified ${n}/6`;
-    return `<span class="partial-badge ${extraClass}" title="${prefix} 認到 ${n}/6 格裝備，未齊，未認到嘅格留空唔估">${label}</span>`;
+    return `<span class="${cls} ${extraClass}" title="${prefix} 認到 ${n}/6 格裝備，未齊，未認到嘅格留空唔估">${label}</span>`;
   }
 
   function buildBadgeHtml(build, extraClass = "") {
@@ -421,7 +422,7 @@
         n >= 6
           ? "overlay 出裝表證據（非實戰 HUD）：作者推薦配置 6/6 格"
           : `overlay 出裝表證據（非實戰 HUD）：認到 ${n}/6 格，未認到嘅格留空唔估`;
-      return `<span class="verified-badge ${extraClass}" title="${title}">${label}</span>`;
+      return `<span class="overlay-badge ${extraClass}" title="${title}">${label}</span>`;
     }
     const prefix = kind === "screenshot" ? "截圖計分板" : "HUD";
     const label = n >= 6 ? `✓ 已Verified 6/6` : `已Verified ${n}/6`;

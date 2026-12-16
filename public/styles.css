@@ -2969,3 +2969,20 @@ body {
 .fated-table{width:100%;border-collapse:collapse;font-size:.92rem}
 .fated-table th,.fated-table td{padding:.45rem .6rem;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top}
 .fated-src{font-size:.85rem;opacity:.85}
+
+
+/* Distinct visual badge for Overlay Build Table evidence (non-HUD) */
+.overlay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.35;
+  background: hsla(194, 86%, 54%, 0.16);
+  color: hsl(194, 92%, 70%);
+  border: 1px solid hsla(194, 86%, 54%, 0.42);
+  white-space: nowrap;
+}

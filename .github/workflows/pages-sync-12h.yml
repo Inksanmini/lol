@@ -33,7 +33,9 @@ jobs:
           node-version: "22"
 
       - name: Sync latest YouTube channel videos & export static data
-        run: node scripts/sync_static.js
+        run: |
+          node scripts/sync_static.js
+          node scripts/verify_builds.js
 
       - name: Commit updated channel feed & auto-imported builds
         run: |
