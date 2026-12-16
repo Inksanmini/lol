@@ -4107,39 +4107,39 @@
         "slots": [
           {
             "id": "6653",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.834,
+            "margin": 0.565,
+            "timestampSec": 735
           },
           {
             "id": "3135",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.803,
+            "margin": 0.398,
+            "timestampSec": 735
           },
           {
             "id": "4645",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.872,
+            "margin": 0.541,
+            "timestampSec": 735
           },
           {
             "id": "3089",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.664,
+            "margin": 0.372,
+            "timestampSec": 735
           },
           {
             "id": "4646",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.823,
+            "margin": 0.449,
+            "timestampSec": 735
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 735,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           }
         ]
       },
@@ -4207,39 +4207,39 @@
         "slots": [
           {
             "id": "126697",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.903,
+            "margin": 0.461,
+            "timestampSec": 735
           },
           {
             "id": "6676",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.827,
+            "margin": 0.489,
+            "timestampSec": 735
           },
           {
             "id": "3036",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.766,
+            "margin": 0.402,
+            "timestampSec": 735
           },
           {
             "id": "6699",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.703,
+            "margin": 0.267,
+            "timestampSec": 735
           },
           {
             "id": "6698",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.848,
+            "margin": 0.559,
+            "timestampSec": 735
           },
           {
             "id": "3031",
-            "score": null,
-            "timestampSec": 735,
-            "note": "overlay認到>=0.70，逐格分數見認裝報告"
+            "score": 0.765,
+            "margin": 0.549,
+            "timestampSec": 735
           }
         ]
       },
