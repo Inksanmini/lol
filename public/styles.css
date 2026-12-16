@@ -2963,3 +2963,9 @@ body {
 .submit-form input{padding:.55rem .7rem;border:1px solid var(--border,#333);border-radius:8px;background:transparent;color:inherit;font-size:.9rem;width:100%;box-sizing:border-box}
 .submit-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .submit-msg{margin:0;font-size:.82rem;min-height:1em}
+.fated-wrap{max-width:1400px;margin:0 auto;padding:0 1rem}
+.fated-note{margin:.6rem 0;line-height:1.6}
+.fated-table-wrap{overflow-x:auto}
+.fated-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.fated-table th,.fated-table td{padding:.45rem .6rem;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top}
+.fated-src{font-size:.85rem;opacity:.85}
