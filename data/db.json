@@ -3650,32 +3650,38 @@
         "slots": [
           {
             "id": "3084",
-            "score": 0.933,
+            "score": 0.937,
+            "margin": 0.453,
             "timestampSec": 5
           },
           {
             "id": "3083",
-            "score": 0.937,
+            "score": 0.92,
+            "margin": 0.47,
             "timestampSec": 5
           },
           {
             "id": "2510",
-            "score": 0.915,
+            "score": 0.926,
+            "margin": 0.615,
             "timestampSec": 5
           },
           {
             "id": "4633",
-            "score": 0.944,
+            "score": 0.937,
+            "margin": 0.558,
             "timestampSec": 5
           },
           {
             "id": "3135",
-            "score": 0.957,
+            "score": 0.947,
+            "margin": 0.567,
             "timestampSec": 5
           },
           {
             "id": "3089",
-            "score": 0.951,
+            "score": 0.942,
+            "margin": 0.676,
             "timestampSec": 5
           }
         ]
@@ -3740,35 +3746,39 @@
         "slots": [
           {
             "id": "3084",
-            "score": 0.932,
+            "score": 0.936,
+            "margin": 0.451,
             "timestampSec": 5
           },
           {
             "id": "3083",
-            "score": 0.937,
+            "score": 0.92,
+            "margin": 0.471,
             "timestampSec": 5
           },
           {
             "id": "2502",
-            "score": 0.943,
+            "score": 0.925,
+            "margin": 0.525,
             "timestampSec": 5
           },
           {
             "id": "2510",
-            "score": 0.913,
+            "score": 0.925,
+            "margin": 0.615,
             "timestampSec": 5
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 5,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 5,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           }
         ]
       },
@@ -3832,35 +3842,39 @@
         "slots": [
           {
             "id": "3078",
-            "score": 0.98,
+            "score": 0.956,
+            "margin": 0.583,
             "timestampSec": 5
           },
           {
             "id": "6694",
-            "score": 0.981,
+            "score": 0.953,
+            "margin": 0.704,
             "timestampSec": 5
           },
           {
             "id": "3161",
-            "score": 0.984,
+            "score": 0.96,
+            "margin": 0.528,
             "timestampSec": 5
           },
           {
             "id": "2517",
-            "score": 0.976,
+            "score": 0.948,
+            "margin": 0.518,
             "timestampSec": 5
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 5,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 5,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           }
         ]
       },
@@ -3925,34 +3939,38 @@
           {
             "id": "3100",
             "score": 0.962,
+            "margin": 0.411,
             "timestampSec": 5
           },
           {
             "id": "3137",
             "score": 0.938,
+            "margin": 0.662,
             "timestampSec": 5
           },
           {
             "id": "4628",
-            "score": 0.874,
+            "score": 0.863,
+            "margin": 0.595,
             "timestampSec": 5
           },
           {
             "id": "3089",
-            "score": 0.934,
+            "score": 0.919,
+            "margin": 0.634,
             "timestampSec": 5
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 5,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 5,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           }
         ]
       },
