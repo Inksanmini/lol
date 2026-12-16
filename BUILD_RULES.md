@@ -137,3 +137,4 @@
 - 網站投稿表單（貼 YouTube/Shorts/IG Reels link，英雄/備註可選）產生預填 GitHub Issue（template `build-submission.yml`，label「投稿待核實」）；冇 GitHub 帳號可 copy 文字去 Discord 投稿。
 - 只接受 youtube.com / youtu.be / instagram.com，其他 host 前端拒絕。
 - 投稿入待核實隊列，唔即時上網站：跟返本手冊 AI 核實（HUD/overlay 證據、門檻、玩家行 cross-check），站長批准先 merge 上 live。假出裝、錯英雄、模糊來源唔入，issue 標明原因後關閉。
+- 出裝加玩法 description 寫入 `mechanics`（證據句 + 點玩，字幕優先，冇字幕用標題/裝備/海克斯，唔估機制）；每次更新出裝內容要 set `updatedAt`（YYYY-MM-DD），UI 喺機制解析欄顯示「更新：日期」。
