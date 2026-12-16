@@ -6,6 +6,14 @@
 > **自動守門（CI Gatekeeper）**：每次開 PR 去 `main`，GitHub Actions（`.github/workflows/pr-verify.yml`）都會自動執行語法檢查、`scripts/test_extract.js` 同 `node scripts/verify_builds.js --base origin/main`。**PR 內新增或修改嘅任何出裝必須符合嚴格門檻（每格有真實 `score`、`margin`，6 格結構完整，且 `bootstrap.json` 同步）**，唔達標會自動紅燈擋住。用 Muse 做小型更新請直接複製 `MUSE_PROMPTS.md` 範本。
 
 
+## Muse 防中伏心法（用戶 2026-12-16）
+
+用 Muse 嘅 3 個防中伏心法：
+
+1. **每次限 1–2 套裝**：唔好一次叫 Muse 掃 20 套，佢 context 一長就會開始偷懶寫 `score: null` 或漏空格。（適用於手動／小型任務，包括 legacy strict 清債每次 1–2 套；已批准嘅 YouTube 自動認裝每輪最多 8 條、分 2＋2＋2＋2 逐批認，同一精神。）
+2. **用腳本捉蟲代替口頭叮囑**：永遠喺 Prompt 尾加一句「必須跑 `node scripts/verify_builds.js --strict` 並貼出結果」。（`MUSE_PROMPTS.md` 範本已包含，照抄範本就得。）
+3. **只准開 PR，唔准直推 main**：PR 介面一眼就睇到 git diff 有冇 `score: null` 或亂加 6 格。（任何情況都唔直推 main；已批准嘅兩個自動流程都係先開 PR 再自動 merge，見第 5 節。）
+
 ## 0. 點樣睇呢個站（先睇呢節，唔好睇錯）
 
 俾任何人／AI 讀數據之前：**徽章先係真相，裝備圖示唔係。** 見到 6 格裝備唔代表核實咗。
@@ -14,16 +22,15 @@
 
 | 徽章 | 顏色 | 意思 | 裝備可信度 |
 |---|---|---|---|
-| ✓ 已Verified | 綠 | AI 用 1080p HUD 認齊 6 格，達門檻，玩家行已 cross-check | ✅ 可以信，係影片實裝 |
-| 部分Verified n/6 | 青 | AI 認到 n 格，其餘留空 | ✅ 顯示嗰 n 格可以信；空格係未認到，唔係冇裝 |
-| 未AI核實 | 紫（實心） | **未經 AI 核實**：curated／參考出裝，6 格係估算 | ⚠️ **唔好當實裝**，只作參考，以原片為準 |
+| 已Verified n/6（6/6 顯示 ✓ 已Verified 6/6） | 綠 | AI 用 1080p HUD／overlay 認到 n>=4 格達門檻，玩家行已 cross-check；n 永遠係真認到格數，未認到嘅格留空 | ✅ 顯示嗰 n 格可以信，係影片實裝；空格係未認到，唔係冇裝 |
+| 部分Verified n/6 | 青 | AI 認到 1–3 格，其餘留空 | ✅ 顯示嗰 n 格可以信；空格係未認到，唔係冇裝 |
+| 未AI核實 | 紫（實心） | **未經 AI 核實**：curated／參考出裝；估算／模板裝備唔顯示（hide），只顯示 AI 由該影片認到嘅資訊 | ⚠️ **唔好當實裝**，只作參考，以原片為準 |
 | 無法辨認 | 橙 | AI 睇過 HUD 但分類唔到 | ❌ 冇出裝結論，唔好估 |
-| 未肯定估算（橙虛線框） | 橙 | 未肯定出裝影片嘅 6 格估算（同英雄現有出裝或類型模板） | ⚠️ 純估算，唔係影片確認 |
 | 機制 reference／來源待核實／召喚峽谷參考（紅框） | 紅 | 來源片唔係呢個英雄嘅大亂鬥出裝（錯來源／機制片／SR 攻略） | ❌ 唔好當呢個英雄出裝；保留只作機制參考，唔刪 |
 
 ### 最常見睇錯（全部發生過，唔好重犯）
 
-1. **見到完整 6 格就以為 verified** — 18 套 curated 都係完整 6 格但未AI核實。先睇徽章，後睇裝備。
+1. **見到完整 6 格就以為 verified** — curated／未AI核實出裝都可以係完整 6 格。先睇徽章，後睇裝備。
 2. **計分板揀分數最高嗰行** — 吉茵珂絲（敵隊行）、煞蜜拉（隊友行）、鏡爪（錯行）都係咁錯。必須用頭像＋KDA＋底欄確認係本人行。
 3. **縮圖有裝備圖示就當實裝** — 慎縮圖有死亡之舞，但片入面核實唔到。縮圖／標題只係線索，唔係證據。
 4. **合輯片當一條片一套裝** — 一條片可以有 2–4 個英雄，要按章節分段，逐段確認英雄同玩家行。
@@ -39,11 +46,11 @@
 - [ ] 來源片係咪真係呢個英雄、呢個模式（大亂鬥唔係召喚峽谷）？
 - [ ] 合輯片有冇分段？`source.segment` 記錄咗未？
 - [ ] 符文有冇證據標籤（OCR／描述／標題／章節）？效果解釋係咪數據庫原文，唔係自己作？
-- [ ] 改完有冇開 PR 等用戶批准先 merge？（每個 PR 獨立批准）
+- [ ] 改完有冇開 PR？一般 PR 要等用戶批准嗰個 PR 先 merge（每個 PR 獨立批准）；只有第 5 節兩個自動流程（YouTube 自動認裝、用戶投稿自動核實）有用戶長期批准可自動 merge。
 
 ### 一句總結
 
-**綠／青 = AI 核實過，可以信；紫 = 未AI核實，估算參考；橙 = 睇過但唔肯定；紅 = 來源有問題。** 有懷疑就返去睇原片 HUD，唔好估。
+**綠（>=4/6）／青（1–3/6）= AI 核實過，顯示嗰啲格可以信；紫 = 未AI核實，參考用，估算裝備唔顯示；橙 = 睇過但唔肯定；紅 = 來源有問題。** 有懷疑就返去睇原片 HUD，唔好估。
 
 ## 1. 證據規則 (Evidence)
 
@@ -76,7 +83,7 @@
 - 列表排序：**已Verified（>=4/6）> 部分Verified（1–3/6）> 未AI核實**，同級再按認到格數／影片日期（新到舊）。英雄格、build tabs、header、tier list、featured、影片徽章全部跟同一規則。
 - 冇計分板或者出裝唔齊，唔等於要刪片；可以留喺 feed 做參考，唔入出裝庫。
 - 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。刪除記錄入 `db.tombstones{channelNames,channelIds,buildIds,videoIds}`，seed re-add 同 RSS sync 都唔可以復活已刪頻道／出裝／影片。
-- 未AI核實 出裝頁必須有「未肯定估算」remark（裝備／起手／情境裝／召喚師／技能序全部估算）；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
+- 未AI核實 出裝頁必須有「未AI核實／參考」remark；估算／模板裝備（類型估算等未經 AI 認圖嘅裝備）一律唔顯示（hide），只顯示 AI 由該影片認到嘅資訊；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
 - `rejectedVideoIds` 唔可以包含 verified 出裝嘅來源片（2026-12-14 移除 `zgtaeLIIqNE`：佢係 verified 路西恩來源，之前同時喺 blocklist 係矛盾）。
 - 符文未收錄入數據庫（例：吉茵珂絲「颶風」`Typhoon`，唔係「颱風」`ARAM_Typhoon`，唔可以亂 map）要顯示「未收錄／效果資料未有」，唔可以作稀有度。
 
@@ -99,11 +106,15 @@
 - 平行下載會被限流：由 **2 workers** 起步，失敗率低先加，失敗急升就減返。
 - 同一時間只跑一組 batch worker，結果按 videoId 去重。重疊程序會產生重複行，要清。
 - 環境注意：呢部機 venv 入面 yt-dlp 同 certifi 一齊用會出 self-signed certificate 錯誤；移除 certifi 用系統證書先正常。重裝 certifi 前要再驗證。
+- 自動流程批次上限（用戶 2026-12-16 定）：YouTube 自動認裝每 6 小時一輪，每輪最多 8 條片，分 2＋2＋2＋2 四批逐批認（main 頻道防御塔质检员優先）；用戶投稿自動核實每小時一輪，每輪最多 3 個投稿。超出上限嘅排隊下一輪，唔漏。
 - 主動報告進度，唔好等用戶問：已檢查條數、新 verified／partial、邊度塞住同原因、每條片用幾耐、token／每週限額百分比。
 
 ## 5. 發布 (Publishing)
 
 - 每個改動先開 PR 俾用戶睇，**用戶批准嗰個 PR 先 merge**。上一個 PR 嘅批准唔自動延伸到下一個。
+- **兩個自動流程例外（用戶長期批准，2026-12-16 確認）**：(a) YouTube 自動認裝（`hextec-youtube-auto`）：每 6 小時 check 9 個追蹤頻道，每輪最多 8 條、分 2＋2＋2＋2 逐批認，認到 >=4/6（已Verified）或 1–3/6（部分Verified）自動開 PR merge 上 live，0/6 標無法辨認唔入庫；(b) 用戶投稿自動核實（`hextec-submission-auto`）：每小時 check 投稿隊列，每輪最多 3 個，認到 >=4/6 或 1–3/6 自動 merge 上 live，認唔到／錯來源就喺 issue 留言講明原因、唔入庫。除呢兩個流程外，所有 PR 仍然要用戶逐個批准先 merge。
+- 上述兩個自動流程已獲用戶明確批准：可 checkout／執行本 repo code（fetch 最新 main、新 worktree、跑 `verify_builds.js --strict` 同 sync script、push branch、開 PR、自動 merge、驗證 live），唔使每輪再問。
+- **防舊版覆蓋（stale-base guard）**：整合必須以整合當刻最新 `origin/main` 為 base，唔可以用舊 snapshot；merge 前對照出裝總數，PR 只可以加出裝（或標 hud-checked），唔可以令總數減少或跌走已有出裝記錄。認裝期間 main 有推進就 rebase／重新套用到最新 main 再 verify。（2026-12-16 教訓：舊 base PR 覆蓋咗 7 套出裝，77→70，後由 PR #69 還原。）
 - Yield 低要講明數字同瓶頸，提出方法改進俾用戶揀。唔好為咗數字好睇降低門檻或者補假裝——信任冇咗就冇。
 - 提升 yield 先改善認裝（高解像、多幀投票、OCR），後先考慮門檻。
 - 新方法先用細樣本（已知答案）測試，報告 yield 同每條片時間，先至跑成個 queue。
@@ -112,8 +123,8 @@
 
 - 門檻：0.70（差距 0.15）；一格例外 0.65（差距 0.25）
 - 計分板幀：平均 >= 0.72；OCR 信心 >= 0.7
-- 下載：1080p，每 2 秒一幀；>600 秒 deferred
-- Channel（7 個）：寧靜的小貓咪、蟲蟲小祥、好狠的綠光、大亂鬥錄像廳、海鬥爽局錄像、不死斬劍聖、Hextech Lab
+- 下載：1080p，每 2 秒一幀；長片照分析（用戶 2026-12-13「包括長片」，冇 >600 秒 deferred 限制）
+- Channel（9 個）：防御塔质检员 @FYTZJY（main 分析頻道，優先）、寧靜的小貓咪、蟲蟲小祥、好狠的綠光、大亂鬥錄像廳、海鬥爽局錄像、不死斬劍聖、Hextech Lab、泡泡老兔
 - 工具：`scripts/hud_extract.py`（計分板＋底欄）、`scripts/hud_ocr.py`、`scripts/video_segments.py`、`scripts/hud_checked.py`、`scripts/subtitle_check.py`
 
 ## 7. Sync 安全 (Sync safety)
@@ -130,14 +141,14 @@
 
 - **排序全站統一**：已Verified（>=4/6，格數多先）置頂 > 部分Verified（1–3/6）> 未AI核實／未肯定排最後（次選）> 無記錄。適用英雄牆、build tabs、tier list、featured、feed、filter 結果、分類卡樣本。
 - **overlay 出裝表證據**：數據教學片嘅大圖示 overlay 出裝表可作證據，template matching 門檻同 HUD 一樣（>=0.70、margin>=0.15），但證據標籤必須寫明「overlay 出裝表」，唔可以扮實戰 HUD；出裝係作者推薦配置。
-- **追蹤頻道新增泡泡老兔**（UCs3uyp_kFapuagJkM7jCfTA，數據流教學、overlay 出裝表），現共 8 個頻道。
+- **追蹤頻道新增泡泡老兔**（UCs3uyp_kFapuagJkM7jCfTA，數據流教學、overlay 出裝表）。其後再加防御塔质检员，現共 9 個頻道（見下）。
 - **主分析頻道：防御塔质检员 @FYTZJY**（UCZUcBH8A0cEhHGPfr3ZWnlA，用戶 2026-12-16 指定，豌豆射手），海克斯大亂鬥 Shorts 黑科技套路；認裝隊列優先處理呢個頻道新片，6 小時 YouTube 自動檢查包含佢並以佢為先。現共 9 個追蹤頻道。
 
-## 8. 用戶投稿 (Submissions)
+## 9. 用戶投稿 (Submissions)
 
 - 網站投稿表單（貼 YouTube/Shorts/IG Reels link，英雄/備註可選）產生預填 GitHub Issue（template `build-submission.yml`，label「投稿待核實」）；冇 GitHub 帳號可 copy 文字去 Discord 投稿。
 - 只接受 youtube.com / youtu.be / instagram.com，其他 host 前端拒絕。
-- 投稿入待核實隊列，唔即時上網站：跟返本手冊 AI 核實（HUD/overlay 證據、門檻、玩家行 cross-check），站長批准先 merge 上 live。假出裝、錯英雄、模糊來源唔入，issue 標明原因後關閉。
+- 投稿入待核實隊列，唔即時上網站：跟返本手冊 AI 核實（HUD/overlay 證據、門檻、玩家行 cross-check）。投稿自動核實屬第 5 節長期批准例外：每小時一輪、每輪最多 3 個，認到 >=4/6 或 1–3/6 自動 merge 上 live 並喺 issue 回覆結果；假出裝、錯英雄、模糊來源／認唔到唔入，issue 留言標明原因後關閉。
 - 出裝加玩法 description 寫入 `mechanics`（證據句 + 點玩，字幕優先，冇字幕用標題/裝備/海克斯，唔估機制）；每次更新出裝內容要 set `updatedAt`（YYYY-MM-DD），UI 喺機制解析欄顯示「更新：日期」。
 
 - **主流區 vs 本站 build 界線（2026-12-16 用戶規則）**：真實數據／唔洗認圖只適用主流區（外部數據，標來源）；本站本身 build 一定跟本手冊 rule 做（HUD/overlay 認圖、score/margin、唔估、未認到留空）。
