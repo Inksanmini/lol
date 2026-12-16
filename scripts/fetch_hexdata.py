@@ -65,9 +65,12 @@ def main():
         })
         print(f"{len(augments)} {name} {score}", flush=True)
     augments.sort(key=lambda a: -(a["score"] or 0))
-    enrich_common_builds({"augments": augments})
+    holder = {"augments": augments}
+    enrich_common_builds(holder)
+    enrich_champion_sets(holder)
     data = {"source": "Hexdata", "sourceUrl": BASE + "/augments", "patch": patch,
-            "dataDate": date, "fetchedAt": time.strftime("%Y-%m-%d"), "augments": augments}
+            "dataDate": date, "fetchedAt": time.strftime("%Y-%m-%d"), "augments": augments,
+            "championSets": holder.get("championSets", {})}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote {len(augments)} augments patch={patch} date={date} -> {OUT}")
@@ -144,9 +147,91 @@ def enrich_common_builds(data):
 def enrich_only():
     data = json.load(open(OUT, encoding="utf-8"))
     data = enrich_common_builds(data)
+    data = enrich_champion_sets(data)
     data["fetchedAt"] = time.strftime("%Y-%m-%d")
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
+
+
+# --- 每英雄真實數據 2-3 套 ---
+# For every champion: top augments where the hero is in Hexdata adapted-hero
+# table (HexScore known), items = that hero's own real most-played items for
+# the augment (hero-augment-items). Supplement from hero entries by
+# games/winrate if <3. Min 3 core items per set, never invented.
+def enrich_champion_sets(data):
+    boot_path = os.path.join(os.path.dirname(__file__), "..", "public", "data", "bootstrap.json")
+    boot = json.load(open(boot_path, encoding="utf-8"))
+    raw_items = boot["items"].values() if isinstance(boot["items"], dict) else boot["items"]
+    items = {str(i["id"]): i for i in raw_items}
+    aug_by_id = {a["hexdataId"]: a for a in data["augments"]}
+    # heroKey -> [(hexScore, samples, winrate, augment)]
+    adapted = {}
+    for aug in data["augments"]:
+        for h in aug.get("topHeroes", []):
+            adapted.setdefault(h["heroKey"], []).append((h, aug))
+    from collections import Counter
+    dist = Counter(); sets = {}
+    for champ in boot["champions"]:
+        key = champ["id"].lower()
+        raw = fetch(f"/data/hero-augment-items/{champ['key']}.json")
+        try:
+            entries = {a["augmentId"]: a for a in json.loads(raw).get("augments", [])}
+        except Exception:
+            entries = {}
+        def build_set(aug, entry, hex_score, samples, winrate):
+            games = entry.get("games") or 0
+            if not games: return None
+            usable = []
+            for it in entry.get("items", []):
+                meta = items.get(str(it["itemId"]))
+                if not meta: continue
+                tags = meta.get("tags") or []
+                if "Consumable" in tags or "Trinket" in tags: continue
+                usable.append((it, meta))
+            boots = [x for x in usable if "Boots" in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 600]
+            core_pool = [x for x in usable if "Boots" not in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 2000]
+            core_pool.sort(key=lambda x: -x[0]["games"]); core = core_pool[:5]
+            if len(core) < 3: return None
+            core.sort(key=lambda x: x[0].get("averageIndex", 99))
+            def fmt(x):
+                it, meta = x
+                return {"itemId": str(it["itemId"]), "name": meta["name"], "games": it["games"],
+                        "pickRate": round(100 * it["games"] / games, 1),
+                        "winrate": round(100 * it["wins"] / it["games"], 1) if it["games"] else None}
+            out = {"augmentHexdataId": aug["hexdataId"], "augmentNameZh": aug["nameZh"],
+                   "augmentUrl": aug["url"], "hexScore": hex_score, "samples": samples or games,
+                   "games": games, "winrate": winrate if winrate is not None else round(100 * entry["wins"] / games, 1),
+                   "items": [fmt(x) for x in core]}
+            if boots: out["boots"] = fmt(max(boots, key=lambda x: x[0]["games"]))
+            return out
+        chosen, used = [], set()
+        cand = sorted(adapted.get(key, []),
+                      key=lambda ha: (0 if (ha[0].get("samples") or 0) >= 5000 else 1, -(ha[0].get("hexScore") or 0)))
+        for h, aug in cand:
+            if len(chosen) >= 3: break
+            entry = entries.get(str(aug["hexdataId"]))
+            if not entry: continue
+            b = build_set(aug, entry, h.get("hexScore"), h.get("samples"), h.get("winrate"))
+            if b: chosen.append(b); used.add(aug["hexdataId"])
+        if len(chosen) < 3:  # supplement: own entries, games>=5000 by winrate, then games
+            extra = []
+            for aid, entry in entries.items():
+                aug = aug_by_id.get(int(aid)) if aid.isdigit() else None
+                if not aug or aug["hexdataId"] in used or not entry.get("games"): continue
+                extra.append((aug, entry))
+            extra.sort(key=lambda ae: (0 if ae[1]["games"] >= 5000 else 1,
+                                       -(ae[1]["wins"] / ae[1]["games"]) if ae[1]["games"] >= 5000 else -ae[1]["games"]))
+            for aug, entry in extra:
+                if len(chosen) >= 3: break
+                b = build_set(aug, entry, None, entry["games"], None)
+                if b: chosen.append(b); used.add(aug["hexdataId"])
+        dist[len(chosen)] += 1
+        if chosen: sets[key] = chosen
+        print(f"championSets {champ['id']} {len(chosen)}", flush=True)
+    data["championSets"] = sets
+    print(f"championSets distribution 3/2/1/0: {dist[3]}/{dist[2]}/{dist[1]}/{dist[0]} total {sum(dist.values())}")
+    return data
 
 if __name__ == "__main__":
     enrich_only() if "--enrich-only" in sys.argv else main()
