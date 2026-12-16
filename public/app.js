@@ -77,7 +77,8 @@
     tierListRoleFilter: "ALL",
     feedChannelFilter: "ALL", // 'ALL' | 'BUILDS_ONLY' | channelId
     augSearchQuery: "",
-    augRarityFilter: "ALL", // 'ALL' | 'prismatic' | 'gold' | 'silver'
+    augRarityFilter: "ALL",
+    hexdata: null, // external Hexdata augment stats // 'ALL' | 'prismatic' | 'gold' | 'silver'
 
     selectedChampionId: "TahmKench",
     selectedBuildId: null,
@@ -100,6 +101,9 @@
 
     tabBuilds: document.getElementById("tab-mode-builds"),
     tabAugments: document.getElementById("tab-mode-augments"),
+    tabMainstream: document.getElementById("tab-mode-mainstream"),
+    viewMainstream: document.getElementById("view-mainstream"),
+    mainstreamGrid: document.getElementById("mainstream-grid"),
     tabTierlist: document.getElementById("tab-mode-tierlist"),
     tabFeed: document.getElementById("tab-mode-feed"),
     badgeAugmentsCount: document.getElementById("badge-augments-count"),
@@ -600,6 +604,9 @@
 
     renderAll();
     populateImportChampSelect();
+    if (!state.hexdata) {
+      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderMainstreamView();} }).catch(()=>{});
+    }
   }
 
   function renderAll() {
@@ -1753,6 +1760,31 @@
      Augment-to-Champion Recommendation Page (海克斯強化查英雄 — 零推測資料)
      ========================================================================== */
 
+
+  // Hexdata simplified item names -> our item names (traditional)
+  const HEX_ITEM_ZH = {"亡者的板甲":"死者肩甲","公理圆弧":"公理弧刃","兰德里的折磨":"黎安卓的折磨","冰脉护手":"冰脈護手","凛冬之临":"凜冬之臨","原生质护带":"原質馭帶","基克的聚合":"吉克聚合","多米尼克领主的致意":"多明尼克的問候","大天使之杖":"大天使之杖","女妖面纱":"女妖面紗","巫妖之祸":"巫妖之禍","幽梦之灵":"妖夢鬼刀","放血者的诅咒":"放血者詛咒","无尽之刃":"無盡之刃","无穷饥渴":"無盡飢渴","无终恨意":"無終恨意","时光之杖":"時光之杖","明朗之靴":"愛歐尼亞之靴","暴食胫甲":"貪婪護脛","末日寒冬":"末日寒冬","歌之权冠":"歌謠之冠","死亡之舞":"死亡之舞","毁坏仪式":"毀壞儀式","沃格勒特的巫师帽":"烏莉特巫師帽","流水法杖":"流水法杖","深渊面具":"深淵面具","灭世者的死亡之帽":"死亡之帽","炽天使之拥":"熾天使之擁","炽热香炉":"熾熱香爐","狂妄":"傲慢","狂徒铠甲":"狂徒鎧甲","狂战士胫甲":"狂戰士護脛","班德尔音管":"班德爾笛子","电震涡流剑":"電流旋風劍","界弓":"界弓","破舰者":"破艦者","终极九头蛇":"終極九頭蛇","花晓之剑":"花曉之劍","虚空献祭":"虛空獻祭","裂隙制造者":"峽谷製造者","败魔":"敗魔","赛瑞尔达的怨恨":"賽瑞達的怨恨","轻灵之靴":"輕靈之靴","金铲铲":"黃金鍋鏟","霸王血铠":"狂霸血甲","骑士之誓":"騎士誓願","魔切":"魔宗","黄昏与黎明":"黃昏與黎明","黎明核心":"破曉之核","黯炎火炬":"黑焰火炬"};
+  function hexItemByZh(zh){ const name=HEX_ITEM_ZH[zh]||zh; return Object.values(state.items).find(i=>i.name===name)||null; }
+  // 通用出裝: core items appearing in >=2 sources (Hexdata hero hints + own DB builds)
+  function commonBuildFor(bucket){
+    const counts=new Map();
+    const add=(it,src)=>{ if(!it) return; const c=counts.get(it.id)||{it,n:0,srcs:new Set()}; if(!c.srcs.has(src)){c.srcs.add(src);c.n++;} counts.set(it.id,c); };
+    for(const h of bucket.hex?.topHeroes||[]) for(const zh of h.itemHints||[]) add(hexItemByZh(zh),"hex:"+h.heroKey);
+    for(const r of bucket.recs) if(r.build) for(const id of r.build.items?.core||[]) add(state.items[id],"build:"+r.build.id);
+    const sorted=[...counts.values()].sort((a,b)=>b.n-a.n);
+    return {core:sorted.filter(x=>x.n>=2).slice(0,6), situational:sorted.filter(x=>x.n===1).slice(0,4)};
+  }
+  function commonBuildHtml(bucket){
+    const {core,situational}=commonBuildFor(bucket);
+    if(!core.length) return `<div class="aug-common"><div class="aug-best-label">通用出裝（全英雄）</div><div class="aug-no-build">未有足夠數據歸納通用出裝（核心件未喺 ≥2 個來源重複出現），唔估。</div></div>`;
+    const chip=x=>`<span class="aug-build-item" title="${escapeHtml(x.it.name)}（${x.n} 個來源）">${renderImg(x.it.icon,x.it.name,'loading="lazy" width="40" height="40"')}<small>${escapeHtml(x.it.name)} ×${x.n}</small></span>`;
+    return `<div class="aug-common"><div class="aug-best-label">通用出裝（全英雄）· 通用核心</div><div class="aug-build-items">${core.map(chip).join("")}</div>${situational.length?`<div class="aug-best-note">情境補件：${situational.map(x=>escapeHtml(x.it.name)).join("、")}</div>`:""}<div class="aug-best-note">歸納自 Hexdata 適配英雄出裝提示＋本站配對出裝，×N = 出現來源數。</div></div>`;
+  }
+  function hexHeroesHtml(bucket){
+    const heroes=bucket.hex?.topHeroes||[]; if(!heroes.length) return "";
+    const rows=heroes.map(h=>{ const c=[...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey);
+      return `<button type="button" class="aug-champ-row" ${c?`data-jump-champ="${escapeHtml(c.id)}"`:""}>${c?renderImg(c.avatar,c.name,'loading="lazy" width="34" height="34"'):""}<div class="aug-champ-info"><div class="aug-champ-name"><span>${escapeHtml(c?c.name:h.nameZh)}</span><span class="patch-pill" style="margin-left:auto;">HexScore ${h.hexScore}</span></div><div class="aug-champ-note">搭配勝率 ${h.winrate}% · 樣本 ${h.samples.toLocaleString()}${h.itemHints?` · 優先：${h.itemHints.map(z=>escapeHtml(hexItemByZh(z)?.name||z)).join("、")}`:""}</div></div></button>`;}).join("");
+    return `<div class="aug-dir-champs"><div class="aug-others-label">推薦英雄（外部數據：Hexdata）</div>${rows}</div>`;
+  }
   function buildAugmentIndex() {
     const byAug = new Map();
     const ensure = (augId) => {
@@ -1821,16 +1853,17 @@
       });
       bucket.best = bucket.recs.find((r) => r.build) || null;
     }
-    const rarityRank = { prismatic: 0, gold: 1, silver: 2 };
+    // External Hexdata layer: all 235 augments, matched by numId
+    if (state.hexdata) {
+      const byNum = new Map(state.augments.map(a => [a.numId, a]));
+      for (const hex of state.hexdata.augments) {
+        const aug = byNum.get(hex.hexdataId); if (!aug) continue;
+        const bucket = ensure(aug.id); if (bucket) bucket.hex = hex;
+      }
+    }
     return Array.from(byAug.values())
-      .filter((x) => x.recs.length > 0)
-      .sort((a, b) => {
-        const ra = a.best ? hudRank(a.best.build) : 3;
-        const rb = b.best ? hudRank(b.best.build) : 3;
-        if (ra !== rb) return ra - rb;
-        if (b.recs.length !== a.recs.length) return b.recs.length - a.recs.length;
-        return (rarityRank[a.aug.rarity] ?? 9) - (rarityRank[b.aug.rarity] ?? 9);
-      });
+      .filter((x) => x.recs.length > 0 || x.hex)
+      .sort((a, b) => (b.hex?.score ?? -1) - (a.hex?.score ?? -1));
   }
 
   function renderAugmentsView() {
@@ -1841,10 +1874,10 @@
     }
 
     const q = (state.augSearchQuery || "").trim().toLowerCase();
-    const filtered = allGroups.filter(({ aug, recs }) => {
+    const filtered = allGroups.filter(({ aug, recs, hex }) => {
       if (state.augRarityFilter !== "ALL" && (aug.rarity || "gold") !== state.augRarityFilter) return false;
       if (!q) return true;
-      if (aug.name.toLowerCase().includes(q) || (aug.description || "").toLowerCase().includes(q)) return true;
+      if (aug.name.toLowerCase().includes(q) || (hex && hex.nameZh.includes(q)) || (aug.description || "").toLowerCase().includes(q)) return true;
       return recs.some(
         (r) =>
           r.champ.name.toLowerCase().includes(q) ||
@@ -1877,7 +1910,7 @@
     };
 
     els.augmentsDirGrid.innerHTML = filtered
-      .map(({ aug, recs, best }) => {
+      .map(({ aug, recs, best, hex }) => {
         const others = recs.filter((r) => r !== best);
         const bestHtml = best
           ? `
@@ -1919,18 +1952,42 @@
                   <strong>${escapeHtml(aug.name)}</strong>
                   <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
                   <span class="patch-pill">${best ? "有整套出裝" : "未有已核實出裝"}</span>
+                  ${hex ? `<span class="patch-pill">Hexdata 評分 ${hex.score} · 勝率 ${hex.winrate}%</span>` : ""}
                 </div>
                 <div class="aug-dir-desc">${escapeHtml(aug.description || "")}</div>
               </div>
             </div>
+            ${commonBuildHtml({aug, recs, best, hex})}
             ${bestHtml}
+            ${hexHeroesHtml({aug, recs, best, hex})}
             ${othersHtml}
+            ${hex ? `<div class="aug-best-note">外部數據：<a href="${escapeHtml(hex.url)}" target="_blank" rel="noopener noreferrer">Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")} ↗</a>（評分/勝率/推薦英雄）</div>` : ""}
           </article>
         `;
       })
       .join("");
   }
 
+
+  function renderMainstreamView(){
+    if(!els.mainstreamGrid) return;
+    if(!state.hexdata){ els.mainstreamGrid.innerHTML="<div>載入外部數據中…</div>"; return; }
+    const groups=buildAugmentIndex().filter(g=>g.hex).slice(0,30);
+    els.mainstreamGrid.innerHTML=groups.map(g=>`
+      <article class="aug-dir-card">
+        <div class="aug-dir-head"><div class="aug-dir-icon">${g.aug.icon?renderImg(g.aug.icon,g.aug.name,'loading="lazy" width="36" height="36"'):"✦"}</div>
+        <div style="min-width:0;flex:1;"><div class="aug-dir-title"><strong>${escapeHtml(g.aug.name)}</strong>
+        <span class="patch-pill">Hexdata ${g.hex.score} · 勝率 ${g.hex.winrate}%</span></div>
+        <div class="aug-dir-desc">${escapeHtml(g.aug.description||"")}</div></div></div>
+        ${commonBuildHtml(g)}
+        <div class="aug-best-note">推薦英雄：${(g.hex.topHeroes||[]).slice(0,5).map(h=>escapeHtml(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||h.nameZh)).join("、")}</div>
+        <button type="button" class="btn btn-sm btn-primary" data-goto-aug="${escapeHtml(g.aug.name)}">睇完整海克斯卡 →</button>
+      </article>`).join("");
+    els.mainstreamGrid.querySelectorAll("[data-goto-aug]").forEach(b=>b.addEventListener("click",()=>{
+      state.augSearchQuery=b.dataset.gotoAug; if(els.augViewSearch) els.augViewSearch.value=b.dataset.gotoAug;
+      switchView("augments"); renderAugmentsView();
+    }));
+  }
   /* ==========================================================================
      Global Bilingual Instant Search Autocomplete Dropdown
      ========================================================================== */
@@ -2481,6 +2538,7 @@
     state.activeView = mode;
     els.tabBuilds.classList.toggle("active", mode === "builds");
     if (els.tabAugments) els.tabAugments.classList.toggle("active", mode === "augments");
+    if (els.tabMainstream) els.tabMainstream.classList.toggle("active", mode === "mainstream");
     els.tabTierlist.classList.toggle("active", mode === "tierlist");
     els.tabFeed.classList.toggle("active", mode === "feed");
 
@@ -2490,6 +2548,8 @@
     els.buildStage.classList.toggle("hidden", mode !== "builds");
     els.tierlistStage.classList.toggle("hidden", mode !== "tierlist");
     if (els.viewAugments) els.viewAugments.classList.toggle("hidden", mode !== "augments");
+    if (els.viewMainstream) els.viewMainstream.classList.toggle("hidden", mode !== "mainstream");
+    if (mode === "mainstream") renderMainstreamView();
     els.viewFeed.classList.toggle("hidden", mode !== "feed");
   }
 
@@ -2501,6 +2561,7 @@
     els.brandHomeBtn.addEventListener("click", () => switchView("tierlist"));
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
     if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
+    if (els.tabMainstream) els.tabMainstream.addEventListener("click", () => switchView("mainstream"));
     els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
     els.tabFeed.addEventListener("click", () => switchView("feed"));
 
