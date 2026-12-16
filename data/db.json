@@ -9,8 +9,8 @@
       "avatar": "https://yt3.googleusercontent.com/sQ-m-Hou2U_DUSnWJJb1Qk0cuXXVW1EGH4Er25Kn3R3oAK1QrcxVA-yol5nDFms4_fCZB6vg=s176-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥套路實測・隱藏機制・版本暗改",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:44.760Z",
-      "lastStatus": "error: HTTP 503",
+      "lastSyncedAt": "2026-12-16T05:12:19.622Z",
+      "lastStatus": "ok",
       "videoCount": 15
     },
     {
@@ -22,8 +22,8 @@
       "avatar": "https://yt3.googleusercontent.com/wET546_6G31KncVUR9k4l47cXr5UetHupESSOW9xqdupEl5GmwnnPiKz6VxTth91N78WUi9nBXk=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM 海克斯大亂鬥邪道流派・AP貪啃奇實戰",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:45.650Z",
-      "lastStatus": "error: HTTP 503",
+      "lastSyncedAt": "2026-12-16T05:12:19.876Z",
+      "lastStatus": "ok",
       "videoCount": 15
     },
     {
@@ -35,7 +35,7 @@
       "avatar": "https://yt3.googleusercontent.com/Vv_acorqOOsJk9kdKolU3oEukOLzuZdn9bcixsOK6U6OJV7bqn9hEbhNeQFiVX4q_I4BwNw8_w=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 極限攻速與黑科技套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:45.832Z",
+      "lastSyncedAt": "2026-12-16T05:12:20.079Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -48,7 +48,7 @@
       "avatar": "https://yt3.googleusercontent.com/kXQ25nlDnZmr0HjM77LbMQrCsSp6DvRLPt-Q0TzVvPFWihBDsOXhpmAT81_oXp0fvtMuJa8USA=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 每日高能爽局與符文聯動套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:46.435Z",
+      "lastSyncedAt": "2026-12-16T05:12:20.278Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -61,8 +61,8 @@
       "avatar": "https://yt3.googleusercontent.com/u6D89fTvfcgshf0vXCguRIl2TtKZ8zRJUD-26GrspB96juy091ZqTQqTVwr3G96JysDTvKXFJbM=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 究極聯動與千層心鋼邪道流",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:46.678Z",
-      "lastStatus": "error: HTTP 503",
+      "lastSyncedAt": "2026-12-16T05:12:20.422Z",
+      "lastStatus": "ok",
       "videoCount": 15
     },
     {
@@ -74,8 +74,8 @@
       "avatar": "https://yt3.googleusercontent.com/pK15WUVrVu3MoXnt17NsDFayyOmNZIN3HQV8Xn2ygyGivH2k_E9Gxjly4K1S8OUiwYoPhTDV=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥穿甲暴擊與無限連招解壓套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:46.856Z",
-      "lastStatus": "error: HTTP 503",
+      "lastSyncedAt": "2026-12-16T05:12:20.627Z",
+      "lastStatus": "ok",
       "videoCount": 15
     },
     {
@@ -87,8 +87,8 @@
       "avatar": "https://yt3.googleusercontent.com/HoQawrPB-J_gY6Xe_arztjp6zM2twypKz-txzS-rMEljlIh4Xot7ra3AF3OCTXVGBnlsa8TGXg=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM: Mayhem Augment Synergies & Hidden Mechanics",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:47.259Z",
-      "lastStatus": "error: HTTP 503",
+      "lastSyncedAt": "2026-12-16T05:12:20.781Z",
+      "lastStatus": "ok",
       "videoCount": 15
     },
     {
@@ -100,7 +100,7 @@
       "avatar": "https://yt3.googleusercontent.com/PwNMfFYklMosn07T8gOy9ZGopjRgx1yOSaG2C3UFh1KvkM2uxptELAaVvv-J58T1p1zkXSpwCw=s900-c-k-c0x00ffffff-no-rj",
       "focus": "數據流教學・overlay 出裝表・裝備數據分析",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:33:47.701Z",
+      "lastSyncedAt": "2026-12-16T05:12:20.966Z",
       "lastStatus": "ok",
       "videoCount": 15
     }
@@ -5963,7 +5963,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：爆發最高全技能，黯影之炎+帽子+虛空之杖，R開團後EQW一套灌滿；血池留嚟躲關鍵技能，唔好用嚟趕路。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6022,7 +6022,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "vladimir-dps-overlay",
@@ -6063,7 +6064,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：DPS最高QE流，巫妖+死墓之花減CD，靠Q同E不停轉技能打持續傷害；貼身拉扯，血池保命，愈打愈痛。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6122,7 +6123,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "vladimir-bruiser-overlay",
@@ -6163,7 +6165,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：公式法戰副T，峽谷製造者+深淵面具+中婭，半肉入場吸傷害；R中多人再開金身拖時間，俾隊友收割。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6222,7 +6224,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "smolder-crit-overlay",
@@ -6260,7 +6263,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 3/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。末段多替代件",
+      "mechanics": "overlay 出裝表認到 3/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。末段多替代件 點玩：暴擊流核心三件（奪魄之鐮+無盡+致死宣告），其餘情境補；疊Q層數到後期，靠Q暴擊同大招收割，前期唔好硬拼。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6316,7 +6319,8 @@
       "evidence": {
         "items": "overlay出裝表 3/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "smolder-lethality-overlay",
@@ -9752,7 +9756,7 @@
       "championInTitle": true
     }
   ],
-  "lastGlobalSyncAt": "2026-12-16T05:33:47.762Z",
+  "lastGlobalSyncAt": "2026-12-16T05:12:21.015Z",
   "rejectedVideoIds": [
     "-Y6ZNnBlkrk",
     "12hRNY587BI",
