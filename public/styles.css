@@ -1180,6 +1180,17 @@ a:hover {
   min-width: 0;
 }
 
+/* Text-only rows (real-data augment fallback: no icon / no rate column)
+   must span the full card width, not fall into the 42px icon column. */
+.aug-row > .aug-row-main:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Icon + main rows without a rate column: drop the empty 88px track. */
+.aug-row:has(> .aug-row-icon):not(:has(> .aug-row-rate)) {
+  grid-template-columns: 42px minmax(0, 1fr);
+}
+
 .aug-row-title {
   display: flex;
   align-items: center;
