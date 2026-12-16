@@ -101,9 +101,6 @@
 
     tabBuilds: document.getElementById("tab-mode-builds"),
     tabAugments: document.getElementById("tab-mode-augments"),
-    tabMainstream: document.getElementById("tab-mode-mainstream"),
-    viewMainstream: document.getElementById("view-mainstream"),
-    mainstreamGrid: document.getElementById("mainstream-grid"),
     mainstreamSearch: document.getElementById("mainstream-search"),
     mainstreamRarity: document.getElementById("mainstream-rarity"),
     mainstreamClear: document.getElementById("mainstream-clear"),
@@ -134,8 +131,6 @@
     viewFeed: document.getElementById("view-feed"),
     buildStage: document.getElementById("build-stage"),
     tierlistStage: document.getElementById("tierlist-stage"),
-    augViewSearch: document.getElementById("aug-view-search"),
-    augRarityPills: document.getElementById("aug-rarity-pills"),
     augmentsDirGrid: document.getElementById("augments-dir-grid"),
 
     champCountText: document.getElementById("champ-count-text"),
@@ -610,7 +605,7 @@
     renderAll();
     populateImportChampSelect();
     if (!state.hexdata) {
-      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderMainstreamView(); renderBuildStage();} }).catch(()=>{});
+      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderBuildStage();} }).catch(()=>{});
     }
   }
 
@@ -1098,6 +1093,8 @@
 
         ${explicitAugsHtml}
 
+        ${championRealDataHtml(champ)}
+
         ${
           explicitAugEntries.length === 0
             ? `
@@ -1520,6 +1517,8 @@
 
       ${mainstreamBelowAiHtml(champ, activeBuild)}
 
+      ${championRealDataHtml(champ)}
+
       ${renderUncertainVideoRefsHtml(
         getUncertainVideoRefs(
           champ,
@@ -1805,6 +1804,26 @@
       <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係外部主流實戰統計。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
     </div>`;
   }
+
+  // 每英雄真實數據 2-3 套：Hexdata 適配海克斯 (HexScore) + 該英雄自己實戰最常出裝備。
+  // 所有英雄都有 (173/173)，search 邊個都唔會空白。AI 出裝行先，呢度喺機制解析之下。
+  function championRealDataHtml(champ){
+    if(!state.hexdata) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
+    const sets=(state.hexdata.championSets||{})[champ.id.toLowerCase()]||[];
+    if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估。</div></div></div>`;
+    const augByNum=new Map([...state.augMap.values()].map(a=>[a.numId,a]));
+    const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
+    const rows=sets.map((b,i)=>{const aug=augByNum.get(b.augmentHexdataId);return `<div class="mainstream-below-block">
+      <div class="aug-best-note"><strong>真實數據 ${i+1} · ${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong>${b.hexScore?` · HexScore ${b.hexScore}`:""} · ${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}% · <a href="${escapeHtml(b.augmentUrl)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div>
+      <div class="aug-build-items">${b.items.map(chip).join("")}${b.boots?chip(b.boots):""}</div></div>`;}).join("");
+    const only=sets.length<3?`<div class="aug-best-note">只有${sets.length}套真實數據（其餘海克斯樣本/件數不足，唔估）。</div>`:"";
+    return `<div class="opgg-card mainstream-below-ai">
+      <div class="opgg-card-header"><h3><span>${escapeHtml(champ.name)} 真實數據出裝 ×${sets.length}</span><span class="en-sub">Real Data Builds</span></h3>
+      <span class="mainstream-not-ai">真實數據</span></div>
+      <div class="opgg-card-body">${rows}${only}
+      <div class="aug-best-note">按 HexScore 揀 ${escapeHtml(champ.name)} 最夾海克斯，裝備係該英雄抽呢個海克斯時實戰最常出嘅大件（順序按平均出裝次序）。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+    </div>`;
+  }
   function commonBuildHtml(bucket){
     const builds=(bucket.hex?.commonBuilds||(bucket.hex?.commonBuild?[bucket.hex.commonBuild]:[])).filter(b=>b.items?.length>=3);
     if(!builds.length)
@@ -1908,23 +1927,35 @@
       els.badgeAugmentsCount.textContent = `${allGroups.length}`;
     }
 
-    const q = (state.augSearchQuery || "").trim().toLowerCase();
-    const filtered = allGroups.filter(({ aug, recs, hex }) => {
-      if (state.augRarityFilter !== "ALL" && (aug.rarity || "gold") !== state.augRarityFilter) return false;
+    // 主流區合併入嚟：全部235、搜海克斯/英雄/裝備、稀有度、排序、lazy顯示
+    const q = (state.mainstreamQuery || "").trim().toLowerCase();
+    const rarity = state.mainstreamRarity || "";
+    const sortKey = state.mainstreamSort || "score";
+    const hasBuild = g => (g.hex?.commonBuilds?.some(b => b.items?.length >= 3));
+    const heroNames = g => (g.hex?.topHeroes || []).map(h => h.nameZh + " " + (([...state.champMap.values()].find(x => x.id.toLowerCase() === h.heroKey) || {}).name || "")).join(" ");
+    const itemNames = g => (g.hex?.commonBuilds || []).flatMap(b => b.items.map(i => i.name)).join(" ");
+    let filtered = allGroups.filter(g => {
+      if (rarity && (g.aug.rarity || "gold") !== rarity) return false;
       if (!q) return true;
-      if (aug.name.toLowerCase().includes(q) || (hex && hex.nameZh.includes(q)) || (aug.description || "").toLowerCase().includes(q)) return true;
-      return recs.some(
-        (r) =>
-          r.champ.name.toLowerCase().includes(q) ||
-          (r.champ.nameEn || "").toLowerCase().includes(q) ||
-          (r.note || "").toLowerCase().includes(q)
-      );
+      return [g.aug.name, g.hex?.nameZh || "", g.aug.description || "", heroNames(g), itemNames(g),
+        ...g.recs.map(r => r.champ.name + " " + (r.champ.nameEn || "") + " " + (r.note || ""))]
+        .join(" ").toLowerCase().includes(q);
     });
+    filtered.sort((a, b) => {
+      const ha = hasBuild(a) ? 0 : 1, hb = hasBuild(b) ? 0 : 1;
+      if (ha !== hb) return ha - hb;
+      return (b.hex?.[sortKey] ?? -1) - (a.hex?.[sortKey] ?? -1);
+    });
+    const total = filtered.length;
+    const shown = Math.min(state.mainstreamShown || 30, total);
+    if (els.mainstreamCount) els.mainstreamCount.textContent = total ? `${shown} / ${total} 海克斯` : "";
+    if (els.mainstreamClear) els.mainstreamClear.classList.toggle("visible", !!q);
+    filtered = filtered.slice(0, shown);
 
     if (filtered.length === 0) {
       els.augmentsDirGrid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          找不到符合「${escapeHtml(q)}」的海克斯強化推薦
+          搵唔到符合「${escapeHtml(q)}」嘅海克斯，試下其他關鍵字或者清除搜尋。
         </div>
       `;
       return;
@@ -2000,53 +2031,11 @@
           </article>
         `;
       })
-      .join("");
+      .join("") + (shown < total ? `<div style="grid-column:1/-1;text-align:center;padding:1rem;"><button type="button" class="btn btn-primary" id="aug-load-more">載入更多（${shown} / ${total}）</button></div>` : "");
+    const moreBtn = document.getElementById("aug-load-more");
+    if (moreBtn) moreBtn.addEventListener("click", () => { state.mainstreamShown = (state.mainstreamShown || 30) + 30; renderAugmentsView(); });
   }
 
-
-  function renderMainstreamView(){
-    if(!els.mainstreamGrid) return;
-    if(!state.hexdata){ els.mainstreamGrid.innerHTML="<div>載入外部數據中…</div>"; return; }
-    const q=(state.mainstreamQuery||"").trim().toLowerCase();
-    const rarity=state.mainstreamRarity||"";
-    const sortKey=state.mainstreamSort||"score";
-    const hasBuild=g=>(g.hex?.commonBuilds?.some(b=>b.items?.length>=3));
-    const heroNames=g=>(g.hex?.topHeroes||[]).map(h=>h.nameZh+" "+(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||"")).join(" ");
-    const itemNames=g=>(g.hex?.commonBuilds||[]).flatMap(b=>b.items.map(i=>i.name)).join(" ");
-    let groups=buildAugmentIndex().filter(g=>g.hex);
-    if(rarity) groups=groups.filter(g=>(g.aug.rarity||"gold")===rarity);
-    if(q) groups=groups.filter(g=>[g.aug.name,g.hex.nameZh,g.aug.description||"",heroNames(g),itemNames(g)].join(" ").toLowerCase().includes(q));
-    groups.sort((a,b)=>{
-      const ha=hasBuild(a)?0:1, hb=hasBuild(b)?0:1;
-      if(ha!==hb) return ha-hb;
-      return (b.hex[sortKey]??-1)-(a.hex[sortKey]??-1);
-    });
-    const total=groups.length;
-    const shown=Math.min(state.mainstreamShown||30,total);
-    if(els.mainstreamCount) els.mainstreamCount.textContent=total?`${shown} / ${total} 海克斯`:"";
-    if(els.mainstreamClear) els.mainstreamClear.classList.toggle("visible",!!q);
-    const hl=t=>{ const s=escapeHtml(t||""); if(!q) return s;
-      const i=s.toLowerCase().indexOf(escapeHtml(q).toLowerCase());
-      return i<0?s:s.slice(0,i)+"<mark class=\"ms-mark\">"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length); };
-    if(!total){
-      els.mainstreamGrid.innerHTML=`<div class="ms-empty">搵唔到符合「${escapeHtml(q)}」嘅海克斯，試下其他關鍵字或者清除搜尋。</div>`;
-      return;
-    }
-    els.mainstreamGrid.innerHTML=groups.slice(0,shown).map(g=>`
-      <article class="aug-dir-card">
-        <div class="aug-dir-head"><div class="aug-dir-icon">${g.aug.icon?renderImg(g.aug.icon,g.aug.name,'loading="lazy" width="36" height="36"'):"✦"}</div>
-        <div style="min-width:0;flex:1;"><div class="aug-dir-title"><strong>${escapeHtml(g.aug.name)}</strong>
-        <span class="patch-pill">Hexdata ${g.hex.score} · 勝率 ${g.hex.winrate}%</span></div>
-        <div class="aug-dir-desc">${escapeHtml(g.aug.description||"")}</div></div></div>
-        ${commonBuildHtml(g)}
-        <div class="aug-best-note">推薦英雄：${(g.hex.topHeroes||[]).slice(0,5).map(h=>escapeHtml(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||h.nameZh)).join("、")}</div>
-        <button type="button" class="btn btn-sm btn-primary" data-goto-aug="${escapeHtml(g.aug.name)}">睇完整海克斯卡 →</button>
-      </article>`).join("");
-    els.mainstreamGrid.querySelectorAll("[data-goto-aug]").forEach(b=>b.addEventListener("click",()=>{
-      state.augSearchQuery=b.dataset.gotoAug; if(els.augViewSearch) els.augViewSearch.value=b.dataset.gotoAug;
-      switchView("augments"); renderAugmentsView();
-    }));
-  }
   /* ==========================================================================
      Global Bilingual Instant Search Autocomplete Dropdown
      ========================================================================== */
@@ -2597,7 +2586,6 @@
     state.activeView = mode;
     els.tabBuilds.classList.toggle("active", mode === "builds");
     if (els.tabAugments) els.tabAugments.classList.toggle("active", mode === "augments");
-    if (els.tabMainstream) els.tabMainstream.classList.toggle("active", mode === "mainstream");
     els.tabTierlist.classList.toggle("active", mode === "tierlist");
     els.tabFeed.classList.toggle("active", mode === "feed");
 
@@ -2607,8 +2595,6 @@
     els.buildStage.classList.toggle("hidden", mode !== "builds");
     els.tierlistStage.classList.toggle("hidden", mode !== "tierlist");
     if (els.viewAugments) els.viewAugments.classList.toggle("hidden", mode !== "augments");
-    if (els.viewMainstream) els.viewMainstream.classList.toggle("hidden", mode !== "mainstream");
-    if (mode === "mainstream") renderMainstreamView();
     els.viewFeed.classList.toggle("hidden", mode !== "feed");
   }
 
@@ -2620,8 +2606,7 @@
     els.brandHomeBtn.addEventListener("click", () => switchView("tierlist"));
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
     if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
-    if (els.tabMainstream) els.tabMainstream.addEventListener("click", () => switchView("mainstream"));
-    const msReset=()=>{ state.mainstreamShown=30; renderMainstreamView(); };
+    const msReset=()=>{ state.mainstreamShown=30; renderAugmentsView(); };
     if (els.mainstreamSearch) els.mainstreamSearch.addEventListener("input", () => { state.mainstreamQuery = els.mainstreamSearch.value; msReset(); });
     if (els.mainstreamRarity) els.mainstreamRarity.querySelectorAll("[data-rarity]").forEach(chip=>chip.addEventListener("click",()=>{
       state.mainstreamRarity=chip.dataset.rarity;
@@ -2633,21 +2618,6 @@
     els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
     els.tabFeed.addEventListener("click", () => switchView("feed"));
 
-    if (els.augViewSearch) {
-      els.augViewSearch.addEventListener("input", () => {
-        state.augSearchQuery = els.augViewSearch.value;
-        renderAugmentsView();
-      });
-    }
-    if (els.augRarityPills) {
-      els.augRarityPills.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-aug-rarity]");
-        if (!btn) return;
-        state.augRarityFilter = btn.getAttribute("data-aug-rarity") || "ALL";
-        els.augRarityPills.querySelectorAll("[data-aug-rarity]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderAugmentsView();
-      });
-    }
 
     if (els.feedChannelsStrip) {
       els.feedChannelsStrip.addEventListener("click", (e) => {
