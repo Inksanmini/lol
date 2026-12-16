@@ -8408,6 +8408,1237 @@
         "sourceNote": "2026-12-16 AI認裝：底欄HUD認到4格核心（好戰者鎧甲一格例外/峽谷製造者/水星之靴/無盡絕望），第2格候選雄心之鋼0.616疊層遮擋未達門檻留空唔估；第6格巨型魔棒0.919係組件，認到但唔計入core。符文无尽大杀四方+科学狂人有tooltip+聊天證據（DB名無盡屠滅/瘋狂科學家）；鋼化你心聊天記錄屬隊友奧恩，唔歸加里歐；扇巴掌只係overlay/標題，唔入庫。"
       },
       "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "galio-deathcap-segA-hud",
+      "championId": "Galio",
+      "category": "坦克",
+      "tier": null,
+      "title": "死亡之帽AP巨像・加里歐（合輯段A）",
+      "archetype": "死亡之帽AP巨像・加里歐（合輯段A）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=g1RRAyd_SfQ",
+        "videoId": "g1RRAyd_SfQ",
+        "videoTitle": "海斗巨像加里奥，吞噬灵魂配泰坦叠满减伤，2000法强瞬秒满血铁男！#英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/g1RRAyd_SfQ/hqdefault.jpg",
+        "publishedAt": "2026-12-16",
+        "segment": {
+          "start": 0,
+          "end": 138,
+          "label": "加里歐段A"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3089",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：合輯段A（t=0-138s）底欄HUD認到2/6（死亡之帽/貪婪護脛），雄心之鋼候選0.561、保衛者冰玉候選0.670、峽谷製造者候選0.691未達門檻留空唔估；第6格班德爾玻璃之鏡0.847係組件唔計core。英雄由底欄頭像+技能確認。吞噬灵魂+泰坦只係標題證據，唔入庫。 點玩：AP巨像，死亡之帽堆法強、貪婪護脛加速；只核實2格核心，其餘留空，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3089",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 104,
+        "note": "2026-12-16 AI認裝（YouTube自動）：合輯段A（t=0-138s）底欄HUD認到2/6（死亡之帽/貪婪護脛），雄心之鋼候選0.561、保衛者冰玉候選0.670、峽谷製造者候選0.691未達門檻留空唔估；第6格班德爾玻璃之鏡0.847係組件唔計core。英雄由底欄頭像+技能確認。吞噬灵魂+泰坦只係標題證據，唔入庫。",
+        "slots": [
+          {
+            "id": "3089",
+            "score": 0.825,
+            "margin": 0.366,
+            "timestampSec": 88
+          },
+          {
+            "id": null,
+            "score": 0.561,
+            "margin": 0.102,
+            "timestampSec": 108,
+            "note": "候選3084雄心之鋼疊層遮擋，未達門檻留空"
+          },
+          {
+            "id": "3008",
+            "score": 0.755,
+            "margin": 0.198,
+            "timestampSec": 104
+          },
+          {
+            "id": null,
+            "score": 0.67,
+            "margin": 0.156,
+            "timestampSec": 86,
+            "note": "候選3112保衛者冰玉未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.691,
+            "margin": 0.222,
+            "timestampSec": 118,
+            "note": "候選4633峽谷製造者未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.847,
+            "margin": 0.262,
+            "timestampSec": 92,
+            "note": "4642班德爾玻璃之鏡組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：合輯段A（t=0-138s）底欄HUD認到2/6（死亡之帽/貪婪護脛），雄心之鋼候選0.561、保衛者冰玉候選0.670、峽谷製造者候選0.691未達門檻留空唔估；第6格班德爾玻璃之鏡0.847係組件唔計core。英雄由底欄頭像+技能確認。吞噬灵魂+泰坦只係標題證據，唔入庫。",
+        "stats": "",
+        "gameplay": "AP巨像（合輯段A）",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：合輯段A（t=0-138s）底欄HUD認到2/6（死亡之帽/貪婪護脛），雄心之鋼候選0.561、保衛者冰玉候選0.670、峽谷製造者候選0.691未達門檻留空唔估；第6格班德爾玻璃之鏡0.847係組件唔計core。英雄由底欄頭像+技能確認。吞噬灵魂+泰坦只係標題證據，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "galio-mandate-segB-hud",
+      "championId": "Galio",
+      "category": "坦克",
+      "tier": null,
+      "title": "帝王命令減傷巨像・加里歐（合輯段B）",
+      "archetype": "帝王命令減傷巨像・加里歐（合輯段B）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=g1RRAyd_SfQ",
+        "videoId": "g1RRAyd_SfQ",
+        "videoTitle": "海斗巨像加里奥，吞噬灵魂配泰坦叠满减伤，2000法强瞬秒满血铁男！#英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/g1RRAyd_SfQ/hqdefault.jpg",
+        "publishedAt": "2026-12-16",
+        "segment": {
+          "start": 140,
+          "end": 441,
+          "label": "加里歐段B"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3008",
+          "4005"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：合輯段B（t=140-441s）底欄HUD認到2/6核心（貪婪護脛/帝王命令例外格），雄心之鋼候選0.610疊層遮擋、破曉之核候選0.672 margin不足、峽谷製造者候選0.677未達門檻留空唔估；第6格巨型魔棒0.916係組件唔計core。計分板t=190s本人行加里歐KDA 4/4/15同底欄cross-check。吞噬灵魂+泰坦只係標題證據；卡牌畫面見小丑学院/史莱姆时间等選項，實際pick未確認，唔入庫。 點玩：標題主打吞噬灵魂配泰坦疊減傷、後期法強瞬秒；HUD只核實貪婪護脛+帝王命令兩格核心，唔好當六神裝抄。字幕提W蓄力盡量長、要出心之鋼（候選未達門檻）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3008",
+        "4005"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 398,
+        "note": "2026-12-16 AI認裝（YouTube自動）：合輯段B（t=140-441s）底欄HUD認到2/6核心（貪婪護脛/帝王命令例外格），雄心之鋼候選0.610疊層遮擋、破曉之核候選0.672 margin不足、峽谷製造者候選0.677未達門檻留空唔估；第6格巨型魔棒0.916係組件唔計core。計分板t=190s本人行加里歐KDA 4/4/15同底欄cross-check。吞噬灵魂+泰坦只係標題證據；卡牌畫面見小丑学院/史莱姆时间等選項，實際pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.61,
+            "margin": 0.159,
+            "timestampSec": 386,
+            "note": "候選3084雄心之鋼疊層遮擋，未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.672,
+            "margin": 0.073,
+            "timestampSec": 374,
+            "note": "候選6621破曉之核margin不足，留空"
+          },
+          {
+            "id": "3008",
+            "score": 0.739,
+            "margin": 0.214,
+            "timestampSec": 398
+          },
+          {
+            "id": null,
+            "score": 0.677,
+            "margin": 0.209,
+            "timestampSec": 406,
+            "note": "候選4633峽谷製造者未達門檻留空"
+          },
+          {
+            "id": "4005",
+            "score": 0.675,
+            "margin": 0.343,
+            "timestampSec": 372,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          },
+          {
+            "id": null,
+            "score": 0.916,
+            "margin": 0.35,
+            "timestampSec": 422,
+            "note": "1058巨型魔棒組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：合輯段B（t=140-441s）底欄HUD認到2/6核心（貪婪護脛/帝王命令例外格），雄心之鋼候選0.610疊層遮擋、破曉之核候選0.672 margin不足、峽谷製造者候選0.677未達門檻留空唔估；第6格巨型魔棒0.916係組件唔計core。計分板t=190s本人行加里歐KDA 4/4/15同底欄cross-check。吞噬灵魂+泰坦只係標題證據；卡牌畫面見小丑学院/史莱姆时间等選項，實際pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "減傷巨像（合輯段B）",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：合輯段B（t=140-441s）底欄HUD認到2/6核心（貪婪護脛/帝王命令例外格），雄心之鋼候選0.610疊層遮擋、破曉之核候選0.672 margin不足、峽谷製造者候選0.677未達門檻留空唔估；第6格巨型魔棒0.916係組件唔計core。計分板t=190s本人行加里歐KDA 4/4/15同底欄cross-check。吞噬灵魂+泰坦只係標題證據；卡牌畫面見小丑学院/史莱姆时间等選項，實際pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "smolder-bigshot-vuln-hud",
+      "championId": "Smolder",
+      "category": "AD",
+      "tier": null,
+      "title": "大腕易損暴擊Q・史矛德",
+      "archetype": "大腕易損暴擊Q・史矛德",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=8th9JY9Hh3k",
+        "videoId": "8th9JY9Hh3k",
+        "videoTitle": "海鬥小火龍不能被珠光暴擊怎么办，大腕儿配易损破局打肉，后期一Q直接融化全场 #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/8th9JY9Hh3k/hqdefault.jpg",
+        "publishedAt": "2026-12-15"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3508",
+          "3008",
+          "3032",
+          "3031",
+          "3094",
+          "3161"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（奪魄之鐮/貪婪護脛/雲陶狂箭/無盡之刃0.701 borderline/衝擊火炮/精進之矛），計分板t=140s本人行史矛德cross-check。海克斯卡牌見大腕（t=200s）/易損（t=280s）選項，實際pick未捕捉且無DB exact名，唔入庫。 點玩：大腕（攻速轉暴傷）配易損（裝備/持續傷害可暴擊）解決Q不能被珠光暴擊、打肉問題；六格實裝全核實，Q疊層、W/E加傷害。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3508",
+        "3008",
+        "3032",
+        "3031",
+        "3094",
+        "3161"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 312,
+        "note": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（奪魄之鐮/貪婪護脛/雲陶狂箭/無盡之刃0.701 borderline/衝擊火炮/精進之矛），計分板t=140s本人行史矛德cross-check。海克斯卡牌見大腕（t=200s）/易損（t=280s）選項，實際pick未捕捉且無DB exact名，唔入庫。",
+        "slots": [
+          {
+            "id": "3508",
+            "score": 0.831,
+            "margin": 0.246,
+            "timestampSec": 296
+          },
+          {
+            "id": "3008",
+            "score": 0.774,
+            "margin": 0.186,
+            "timestampSec": 310
+          },
+          {
+            "id": "3032",
+            "score": 0.78,
+            "margin": 0.308,
+            "timestampSec": 312
+          },
+          {
+            "id": "3031",
+            "score": 0.701,
+            "margin": 0.244,
+            "timestampSec": 312,
+            "note": "borderline，啱啱過0.70"
+          },
+          {
+            "id": "3094",
+            "score": 0.862,
+            "margin": 0.282,
+            "timestampSec": 300
+          },
+          {
+            "id": "3161",
+            "score": 0.834,
+            "margin": 0.35,
+            "timestampSec": 314
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（奪魄之鐮/貪婪護脛/雲陶狂箭/無盡之刃0.701 borderline/衝擊火炮/精進之矛），計分板t=140s本人行史矛德cross-check。海克斯卡牌見大腕（t=200s）/易損（t=280s）選項，實際pick未捕捉且無DB exact名，唔入庫。",
+        "stats": "",
+        "gameplay": "大腕+易損（卡牌選項，pick未確認）",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（奪魄之鐮/貪婪護脛/雲陶狂箭/無盡之刃0.701 borderline/衝擊火炮/精進之矛），計分板t=140s本人行史矛德cross-check。海克斯卡牌見大腕（t=200s）/易損（t=280s）選項，實際pick未捕捉且無DB exact名，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "nasus-qstack-hud",
+      "championId": "Nasus",
+      "category": "AD",
+      "tier": null,
+      "title": "千層Q一棒一個・納瑟斯",
+      "archetype": "千層Q一棒一個・納瑟斯",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "Q疊層"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=257ww_LzuWc",
+        "videoId": "257ww_LzuWc",
+        "videoTitle": "【海克斯大乱斗4.0】8分钟叠到1000层！一棒一个！狗头Q一下叠一堆！",
+        "thumbnail": "https://i.ytimg.com/vi/257ww_LzuWc/hqdefault.jpg",
+        "publishedAt": "2026-12-16"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6696",
+          "3078",
+          "3008",
+          "2517",
+          "6333",
+          "3036"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（公理弧刃/三相之力/貪婪護脛/無盡飢渴/死亡之舞/多明尼克的問候），計分板t=600s本人行納瑟斯KDA 36/5/2同右上cross-check，Q疊層1704@t=640s。保衛者之刃起始裝後期換走唔計。海克斯只見三揀一卡牌，實際pick未確認，唔入庫。 點玩：8分鐘疊1000層Q、一棒一個；公理弧刃+三相之力+無盡飢渴+死亡之舞又打又坦，多明尼克的問候打坦，六格全核實。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6696",
+        "3078",
+        "3008",
+        "2517",
+        "6333",
+        "3036"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 662,
+        "note": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（公理弧刃/三相之力/貪婪護脛/無盡飢渴/死亡之舞/多明尼克的問候），計分板t=600s本人行納瑟斯KDA 36/5/2同右上cross-check，Q疊層1704@t=640s。保衛者之刃起始裝後期換走唔計。海克斯只見三揀一卡牌，實際pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "6696",
+            "score": 0.864,
+            "margin": 0.358,
+            "timestampSec": 618
+          },
+          {
+            "id": "3078",
+            "score": 0.88,
+            "margin": 0.532,
+            "timestampSec": 656
+          },
+          {
+            "id": "3008",
+            "score": 0.759,
+            "margin": 0.199,
+            "timestampSec": 662
+          },
+          {
+            "id": "2517",
+            "score": 0.799,
+            "margin": 0.282,
+            "timestampSec": 656
+          },
+          {
+            "id": "6333",
+            "score": 0.877,
+            "margin": 0.416,
+            "timestampSec": 638
+          },
+          {
+            "id": "3036",
+            "score": 0.869,
+            "margin": 0.413,
+            "timestampSec": 630
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（公理弧刃/三相之力/貪婪護脛/無盡飢渴/死亡之舞/多明尼克的問候），計分板t=600s本人行納瑟斯KDA 36/5/2同右上cross-check，Q疊層1704@t=640s。保衛者之刃起始裝後期換走唔計。海克斯只見三揀一卡牌，實際pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "Q疊層",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（公理弧刃/三相之力/貪婪護脛/無盡飢渴/死亡之舞/多明尼克的問候），計分板t=600s本人行納瑟斯KDA 36/5/2同右上cross-check，Q疊層1704@t=640s。保衛者之刃起始裝後期換走唔計。海克斯只見三揀一卡牌，實際pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "samira-g1-deathdance-hud",
+      "championId": "Samira",
+      "category": "AD",
+      "tier": null,
+      "title": "屹立不退死亡之舞・煞蜜拉（六場合輯第1場）",
+      "archetype": "屹立不退死亡之舞・煞蜜拉（六場合輯第1場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "六場合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=w3kVUIkkYmk",
+        "videoId": "w3kVUIkkYmk",
+        "videoTitle": "煞蜜拉一開大就開始收割！六場連殺精華一次看【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/w3kVUIkkYmk/hqdefault.jpg",
+        "publishedAt": "2026-12-15",
+        "segment": {
+          "start": 10,
+          "end": 60,
+          "label": "煞蜜拉第1場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3033",
+          "6333"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "StillHere",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=8s+overlay t=40s"
+        },
+        {
+          "id": "ARAM_DrawYourSword",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=8s+overlay t=40s"
+        },
+        {
+          "id": "ARAM_ItsKillingTime",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=8s+overlay t=40s"
+        }
+      ],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：六場合輯第1場（t=10-60s）底欄HUD認到2/6（致死宣告/死亡之舞），蒐集者候選0.645、無盡之刃候選0.647未達門檻留空唔估；底欄頭像+技能確認煞蜜拉（本段無計分板畫面）。符文屹立不退/拔劍吧/殺戮時間有卡牌+overlay證據。 點玩：第1場屹立不退+拔劍吧+殺戮時間，一開大收割；只核實致死宣告+死亡之舞，唔好撈埋其他場次出裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3033",
+        "6333"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 50,
+        "note": "2026-12-16 AI認裝（YouTube自動）：六場合輯第1場（t=10-60s）底欄HUD認到2/6（致死宣告/死亡之舞），蒐集者候選0.645、無盡之刃候選0.647未達門檻留空唔估；底欄頭像+技能確認煞蜜拉（本段無計分板畫面）。符文屹立不退/拔劍吧/殺戮時間有卡牌+overlay證據。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.645,
+            "margin": 0.236,
+            "timestampSec": 40,
+            "note": "候選6676蒐集者未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.647,
+            "margin": 0.227,
+            "timestampSec": 40,
+            "note": "候選3031無盡之刃未達門檻留空"
+          },
+          {
+            "id": "3033",
+            "score": 0.719,
+            "margin": 0.33,
+            "timestampSec": 48
+          },
+          {
+            "id": "6333",
+            "score": 0.829,
+            "margin": 0.343,
+            "timestampSec": 50
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "note": "未認到／空格"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "note": "未認到／空格"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：六場合輯第1場（t=10-60s）底欄HUD認到2/6（致死宣告/死亡之舞），蒐集者候選0.645、無盡之刃候選0.647未達門檻留空唔估；底欄頭像+技能確認煞蜜拉（本段無計分板畫面）。符文屹立不退/拔劍吧/殺戮時間有卡牌+overlay證據。",
+        "stats": "",
+        "gameplay": "屹立不退+拔劍吧+殺戮時間",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：六場合輯第1場（t=10-60s）底欄HUD認到2/6（致死宣告/死亡之舞），蒐集者候選0.645、無盡之刃候選0.647未達門檻留空唔估；底欄頭像+技能確認煞蜜拉（本段無計分板畫面）。符文屹立不退/拔劍吧/殺戮時間有卡牌+overlay證據。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "samira-g4-serpent-hud",
+      "championId": "Samira",
+      "category": "AD",
+      "tier": null,
+      "title": "劍舞之心巨蛇鋒牙・煞蜜拉（六場合輯第4場）",
+      "archetype": "劍舞之心巨蛇鋒牙・煞蜜拉（六場合輯第4場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "六場合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=w3kVUIkkYmk",
+        "videoId": "w3kVUIkkYmk",
+        "videoTitle": "煞蜜拉一開大就開始收割！六場連殺精華一次看【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/w3kVUIkkYmk/hqdefault.jpg",
+        "publishedAt": "2026-12-15",
+        "segment": {
+          "start": 140,
+          "end": 172,
+          "label": "煞蜜拉第4場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6695"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_BladeWaltz",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=138s+overlay t=170s"
+        },
+        {
+          "id": "ARAM_DiveBomber",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=138s+overlay t=170s"
+        }
+      ],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：六場合輯第4場（t=140-172s）底欄HUD認到1/6（巨蛇鋒牙），蒐集者候選0.646未達門檻留空，其餘死刑宣告/十字鎬/靈巧披風係組件唔計core；底欄頭像+技能確認煞蜜拉。符文劍舞之心/自爆炸彈客有卡牌+overlay證據。 點玩：第4場劍舞之心+自爆炸彈客；只核實巨蛇鋒牙一格核心，唔好當完整出裝抄，唔好撈埋其他場次。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6695"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 166,
+        "note": "2026-12-16 AI認裝（YouTube自動）：六場合輯第4場（t=140-172s）底欄HUD認到1/6（巨蛇鋒牙），蒐集者候選0.646未達門檻留空，其餘死刑宣告/十字鎬/靈巧披風係組件唔計core；底欄頭像+技能確認煞蜜拉。符文劍舞之心/自爆炸彈客有卡牌+overlay證據。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.646,
+            "margin": 0.221,
+            "timestampSec": 166,
+            "note": "候選6676蒐集者未達門檻留空"
+          },
+          {
+            "id": "6695",
+            "score": 0.719,
+            "margin": 0.295,
+            "timestampSec": 166
+          },
+          {
+            "id": null,
+            "score": 0.812,
+            "margin": null,
+            "timestampSec": 166,
+            "note": "3123死刑宣告組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.869,
+            "margin": null,
+            "timestampSec": 166,
+            "note": "1037十字鎬組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.858,
+            "margin": null,
+            "timestampSec": 166,
+            "note": "1018靈巧披風組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "note": "未認到／空格"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：六場合輯第4場（t=140-172s）底欄HUD認到1/6（巨蛇鋒牙），蒐集者候選0.646未達門檻留空，其餘死刑宣告/十字鎬/靈巧披風係組件唔計core；底欄頭像+技能確認煞蜜拉。符文劍舞之心/自爆炸彈客有卡牌+overlay證據。",
+        "stats": "",
+        "gameplay": "劍舞之心+自爆炸彈客",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：六場合輯第4場（t=140-172s）底欄HUD認到1/6（巨蛇鋒牙），蒐集者候選0.646未達門檻留空，其餘死刑宣告/十字鎬/靈巧披風係組件唔計core；底欄頭像+技能確認煞蜜拉。符文劍舞之心/自爆炸彈客有卡牌+overlay證據。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "samira-g5-teeth-hud",
+      "championId": "Samira",
+      "category": "AD",
+      "tier": null,
+      "title": "牙仙大鬧一場・煞蜜拉（六場合輯第5場）",
+      "archetype": "牙仙大鬧一場・煞蜜拉（六場合輯第5場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "六場合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=w3kVUIkkYmk",
+        "videoId": "w3kVUIkkYmk",
+        "videoTitle": "煞蜜拉一開大就開始收割！六場連殺精華一次看【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/w3kVUIkkYmk/hqdefault.jpg",
+        "publishedAt": "2026-12-15",
+        "segment": {
+          "start": 178,
+          "end": 258,
+          "label": "煞蜜拉第5場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3033"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "BurstingTeeth",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=174s+overlay"
+        },
+        {
+          "id": "StillHere",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=174s+overlay"
+        },
+        {
+          "id": "GetJinxed",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=174s+overlay"
+        },
+        {
+          "id": "Salvation",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=174s+overlay"
+        }
+      ],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：六場合輯第5場（t=178-258s）底欄HUD認到1/6（致死宣告），蒐集者候選0.642、無盡之刃候選0.640未達門檻留空，其餘正午箭筒/十字鎬/鞋子係組件唔計core；底欄頭像+技能確認煞蜜拉。符文牙仙/屹立不退/大鬧一場/救贖有卡牌+overlay證據。 點玩：第5場牙仙+屹立不退+大鬧一場+救贖；只核實致死宣告一格核心，唔好當完整出裝抄，唔好撈埋其他場次。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 258,
+        "note": "2026-12-16 AI認裝（YouTube自動）：六場合輯第5場（t=178-258s）底欄HUD認到1/6（致死宣告），蒐集者候選0.642、無盡之刃候選0.640未達門檻留空，其餘正午箭筒/十字鎬/鞋子係組件唔計core；底欄頭像+技能確認煞蜜拉。符文牙仙/屹立不退/大鬧一場/救贖有卡牌+overlay證據。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.642,
+            "margin": 0.223,
+            "timestampSec": 246,
+            "note": "候選6676蒐集者未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.64,
+            "margin": 0.202,
+            "timestampSec": 256,
+            "note": "候選3031無盡之刃未達門檻留空"
+          },
+          {
+            "id": "3033",
+            "score": 0.718,
+            "margin": 0.341,
+            "timestampSec": 258
+          },
+          {
+            "id": null,
+            "score": 0.72,
+            "margin": null,
+            "timestampSec": 258,
+            "note": "6670正午箭筒組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.87,
+            "margin": null,
+            "timestampSec": 258,
+            "note": "1037十字鎬組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.801,
+            "margin": null,
+            "timestampSec": 258,
+            "note": "1001鞋子組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：六場合輯第5場（t=178-258s）底欄HUD認到1/6（致死宣告），蒐集者候選0.642、無盡之刃候選0.640未達門檻留空，其餘正午箭筒/十字鎬/鞋子係組件唔計core；底欄頭像+技能確認煞蜜拉。符文牙仙/屹立不退/大鬧一場/救贖有卡牌+overlay證據。",
+        "stats": "",
+        "gameplay": "牙仙+大鬧一場",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：六場合輯第5場（t=178-258s）底欄HUD認到1/6（致死宣告），蒐集者候選0.642、無盡之刃候選0.640未達門檻留空，其餘正午箭筒/十字鎬/鞋子係組件唔計core；底欄頭像+技能確認煞蜜拉。符文牙仙/屹立不退/大鬧一場/救贖有卡牌+overlay證據。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "samira-g6-hubris-hud",
+      "championId": "Samira",
+      "category": "AD",
+      "tier": null,
+      "title": "傲慢拔劍收割・煞蜜拉（六場合輯第6場）",
+      "archetype": "傲慢拔劍收割・煞蜜拉（六場合輯第6場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "六場合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=w3kVUIkkYmk",
+        "videoId": "w3kVUIkkYmk",
+        "videoTitle": "煞蜜拉一開大就開始收割！六場連殺精華一次看【ARAM海克斯大亂鬥4.0】",
+        "thumbnail": "https://i.ytimg.com/vi/w3kVUIkkYmk/hqdefault.jpg",
+        "publishedAt": "2026-12-15",
+        "segment": {
+          "start": 264,
+          "end": 344,
+          "label": "煞蜜拉第6場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6676",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_DrawYourSword",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=260s+overlay"
+        },
+        {
+          "id": "ARAM_Flashy",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=260s+overlay"
+        },
+        {
+          "id": "BigShot",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡牌t=260s+overlay"
+        }
+      ],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：六場合輯第6場（t=264-344s）結算畫面本人行（蟲蟲小祥/煞蜜拉24/7/13 S+）認到3/6核心（傲慢/蒐集者/無盡之刃），正午箭筒/長劍x2係組件唔計core。符文拔劍吧/閃光俠/狂暴一擊有卡牌+overlay證據。 點玩：第6場拔劍吧+閃光俠+狂暴一擊，一開大收割；結算核實傲慢+蒐集者+無盡之刃三格核心，唔好撈埋其他場次出裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6676",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud+postgame-template-match",
+        "timestampSec": 350,
+        "note": "2026-12-16 AI認裝（YouTube自動）：六場合輯第6場（t=264-344s）結算畫面本人行（蟲蟲小祥/煞蜜拉24/7/13 S+）認到3/6核心（傲慢/蒐集者/無盡之刃），正午箭筒/長劍x2係組件唔計core。符文拔劍吧/閃光俠/狂暴一擊有卡牌+overlay證據。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.864,
+            "margin": 0.353,
+            "timestampSec": 350
+          },
+          {
+            "id": "6676",
+            "score": 0.723,
+            "margin": 0.348,
+            "timestampSec": 350
+          },
+          {
+            "id": "3031",
+            "score": 0.751,
+            "margin": 0.363,
+            "timestampSec": 350
+          },
+          {
+            "id": null,
+            "score": 0.744,
+            "margin": null,
+            "timestampSec": 350,
+            "note": "6670正午箭筒組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.918,
+            "margin": null,
+            "timestampSec": 350,
+            "note": "1036長劍組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.922,
+            "margin": null,
+            "timestampSec": 350,
+            "note": "1036長劍組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：六場合輯第6場（t=264-344s）結算畫面本人行（蟲蟲小祥/煞蜜拉24/7/13 S+）認到3/6核心（傲慢/蒐集者/無盡之刃），正午箭筒/長劍x2係組件唔計core。符文拔劍吧/閃光俠/狂暴一擊有卡牌+overlay證據。",
+        "stats": "",
+        "gameplay": "拔劍吧+閃光俠+狂暴一擊",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：六場合輯第6場（t=264-344s）結算畫面本人行（蟲蟲小祥/煞蜜拉24/7/13 S+）認到3/6核心（傲慢/蒐集者/無盡之刃），正午箭筒/長劍x2係組件唔計core。符文拔劍吧/閃光俠/狂暴一擊有卡牌+overlay證據。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "drmundo-titan-giant-hud",
+      "championId": "DrMundo",
+      "category": "坦克",
+      "tier": null,
+      "title": "泰坦巨人蒙天帝・蒙多醫生",
+      "archetype": "泰坦巨人蒙天帝・蒙多醫生",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=eKj-g-lM0yU",
+        "videoId": "eKj-g-lM0yU",
+        "videoTitle": "【 海鬥4.0爽局】鋼化你心+尖端+泰坦堅決蒙多！快請如來佛祖真正的蒙天帝只能看見一隻腳了!1萬攻擊力一斧頭一個!",
+        "thumbnail": "https://i.ytimg.com/vi/eKj-g-lM0yU/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6664",
+          "3083"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到2/6（虛偽光彩/好戰者鎧甲例外格），雄心之鋼候選0.601俾4410疊層遮擋、峽谷製造者0.693/無盡絕望0.697/千變萬化之賈克修0.673未達門檻留空唔估；計分板t=480s本人行蒙多KDA 14/9/4 cross-check。鋼化你心+尖端+泰坦堅決只係標題證據，卡牌pick未確認，唔入庫。 點玩：標題主打鋼化你心+尖端+泰坦堅決變巨人（血量11652@t=1200s）；只核實虛偽光彩+好戰者鎧甲兩格，唔好當六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6664",
+        "3083"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1256,
+        "note": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到2/6（虛偽光彩/好戰者鎧甲例外格），雄心之鋼候選0.601俾4410疊層遮擋、峽谷製造者0.693/無盡絕望0.697/千變萬化之賈克修0.673未達門檻留空唔估；計分板t=480s本人行蒙多KDA 14/9/4 cross-check。鋼化你心+尖端+泰坦堅決只係標題證據，卡牌pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "6664",
+            "score": 0.713,
+            "margin": 0.406,
+            "timestampSec": 1250
+          },
+          {
+            "id": null,
+            "score": 0.601,
+            "margin": 0.15,
+            "timestampSec": 1250,
+            "note": "候選3084雄心之鋼疊層4410遮擋，未達門檻留空"
+          },
+          {
+            "id": "3083",
+            "score": 0.68,
+            "margin": 0.266,
+            "timestampSec": 1256,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          },
+          {
+            "id": null,
+            "score": 0.693,
+            "margin": 0.176,
+            "timestampSec": 1382,
+            "note": "候選4633峽谷製造者未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.697,
+            "margin": 0.246,
+            "timestampSec": 1378,
+            "note": "候選2502無盡絕望未達門檻留空"
+          },
+          {
+            "id": null,
+            "score": 0.673,
+            "margin": 0.107,
+            "timestampSec": 1376,
+            "note": "候選6665千變萬化之賈克修margin不足，留空"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到2/6（虛偽光彩/好戰者鎧甲例外格），雄心之鋼候選0.601俾4410疊層遮擋、峽谷製造者0.693/無盡絕望0.697/千變萬化之賈克修0.673未達門檻留空唔估；計分板t=480s本人行蒙多KDA 14/9/4 cross-check。鋼化你心+尖端+泰坦堅決只係標題證據，卡牌pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "泰坦巨人（標題證據）",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到2/6（虛偽光彩/好戰者鎧甲例外格），雄心之鋼候選0.601俾4410疊層遮擋、峽谷製造者0.693/無盡絕望0.697/千變萬化之賈克修0.673未達門檻留空唔估；計分板t=480s本人行蒙多KDA 14/9/4 cross-check。鋼化你心+尖端+泰坦堅決只係標題證據，卡牌pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "yone-arcane-blade-hud",
+      "championId": "Yone",
+      "category": "AD",
+      "tier": null,
+      "title": "祕術衝拳無限吹風・犽凝",
+      "archetype": "祕術衝拳無限吹風・犽凝",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "64殺"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=N4RPHBKyL2E",
+        "videoId": "N4RPHBKyL2E",
+        "videoTitle": "【 海鬥4.0爽局】祕術衝拳+鼓聲爆起永恩！0CD無限吹風！8分鐘在泉水砍到泉水門口！直接化身海鬥陳浩南！豪取64個人頭！",
+        "thumbnail": "https://i.ytimg.com/vi/N4RPHBKyL2E/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2517",
+          "126697",
+          "123430",
+          "3032",
+          "3031",
+          "6333"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡飢渴/傲慢/殞落之祭/雲陶狂箭/無盡之刃/死亡之舞），計分板t=940s本人行犽凝KDA 62/8/3同右上cross-check，最終64/9/3。海克斯只見三揀一卡牌（秘术冲拳卡面t=700s），實際pick未確認；鼓聲爆起只有標題證據，唔入庫。 點玩：祕術衝拳攻擊特效縮減技能冷卻（卡面證據）配標題鼓聲爆起，0CD無限吹風；六格暴擊吸血裝全核實，64個人頭。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2517",
+        "126697",
+        "123430",
+        "3032",
+        "3031",
+        "6333"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 996,
+        "note": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡飢渴/傲慢/殞落之祭/雲陶狂箭/無盡之刃/死亡之舞），計分板t=940s本人行犽凝KDA 62/8/3同右上cross-check，最終64/9/3。海克斯只見三揀一卡牌（秘术冲拳卡面t=700s），實際pick未確認；鼓聲爆起只有標題證據，唔入庫。",
+        "slots": [
+          {
+            "id": "2517",
+            "score": 0.797,
+            "margin": 0.306,
+            "timestampSec": 808
+          },
+          {
+            "id": "126697",
+            "score": 0.863,
+            "margin": 0.42,
+            "timestampSec": 850
+          },
+          {
+            "id": "123430",
+            "score": 0.876,
+            "margin": 0.439,
+            "timestampSec": 996
+          },
+          {
+            "id": "3032",
+            "score": 0.778,
+            "margin": 0.374,
+            "timestampSec": 868
+          },
+          {
+            "id": "3031",
+            "score": 0.794,
+            "margin": 0.45,
+            "timestampSec": 968
+          },
+          {
+            "id": "6333",
+            "score": 0.853,
+            "margin": 0.416,
+            "timestampSec": 840
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡飢渴/傲慢/殞落之祭/雲陶狂箭/無盡之刃/死亡之舞），計分板t=940s本人行犽凝KDA 62/8/3同右上cross-check，最終64/9/3。海克斯只見三揀一卡牌（秘术冲拳卡面t=700s），實際pick未確認；鼓聲爆起只有標題證據，唔入庫。",
+        "stats": "",
+        "gameplay": "祕術衝拳無限吹風",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡飢渴/傲慢/殞落之祭/雲陶狂箭/無盡之刃/死亡之舞），計分板t=940s本人行犽凝KDA 62/8/3同右上cross-check，最終64/9/3。海克斯只見三揀一卡牌（秘术冲拳卡面t=700s），實際pick未確認；鼓聲爆起只有標題證據，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "tahmkench-heartsteel-ap-hud",
+      "championId": "TahmKench",
+      "category": "坦克",
+      "tier": null,
+      "title": "牙仙子一Q斬殺・貪啃奇",
+      "archetype": "牙仙子一Q斬殺・貪啃奇",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AP坦克"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=bk5YwXbc3ss",
+        "videoId": "bk5YwXbc3ss",
+        "videoTitle": "【海克斯大乱斗4.0】開席了！牙仙子塔姆，舔到就是一Q斬殺！",
+        "thumbnail": "https://i.ytimg.com/vi/bk5YwXbc3ss/hqdefault.jpg",
+        "publishedAt": "2026-12-13"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "3083",
+          "4633",
+          "3089",
+          "4645",
+          "2510"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（雄心之鋼/好戰者鎧甲/峽谷製造者/死亡之帽/黯影之炎/暮夜與黎明），計分板t=1000s本人行貪啃奇KDA 44/10/7同右上cross-check，最終48/10/7。雄心之鋼分數係t=166s乾淨圖示真分數（同一格連續到結尾，疊層1198@t=1040s遮擋後期圖示）。牙仙子只有標題證據，海克斯卡牌pick未確認，唔入庫。 點玩：標題主打牙仙子舔到一Q斬殺；雄心之鋼+好戰者鎧甲堆血，峽谷製造者+死亡之帽+黯影之炎+暮夜與黎明堆AP（HP7489/AP614@t=1040s），六格全核實。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "3083",
+        "4633",
+        "3089",
+        "4645",
+        "2510"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1008,
+        "note": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（雄心之鋼/好戰者鎧甲/峽谷製造者/死亡之帽/黯影之炎/暮夜與黎明），計分板t=1000s本人行貪啃奇KDA 44/10/7同右上cross-check，最終48/10/7。雄心之鋼分數係t=166s乾淨圖示真分數（同一格連續到結尾，疊層1198@t=1040s遮擋後期圖示）。牙仙子只有標題證據，海克斯卡牌pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "3084",
+            "score": 0.84,
+            "margin": 0.307,
+            "timestampSec": 166,
+            "note": "早期乾淨圖示分數；同一格連續到結尾，後期疊層1198遮擋"
+          },
+          {
+            "id": "3083",
+            "score": 0.859,
+            "margin": 0.443,
+            "timestampSec": 810
+          },
+          {
+            "id": "4633",
+            "score": 0.802,
+            "margin": 0.334,
+            "timestampSec": 810
+          },
+          {
+            "id": "3089",
+            "score": 0.847,
+            "margin": 0.414,
+            "timestampSec": 816
+          },
+          {
+            "id": "4645",
+            "score": 0.847,
+            "margin": 0.376,
+            "timestampSec": 1008
+          },
+          {
+            "id": "2510",
+            "score": 0.836,
+            "margin": 0.427,
+            "timestampSec": 828
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（雄心之鋼/好戰者鎧甲/峽谷製造者/死亡之帽/黯影之炎/暮夜與黎明），計分板t=1000s本人行貪啃奇KDA 44/10/7同右上cross-check，最終48/10/7。雄心之鋼分數係t=166s乾淨圖示真分數（同一格連續到結尾，疊層1198@t=1040s遮擋後期圖示）。牙仙子只有標題證據，海克斯卡牌pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "AP坦克一Q斬殺",
+        "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（雄心之鋼/好戰者鎧甲/峽谷製造者/死亡之帽/黯影之炎/暮夜與黎明），計分板t=1000s本人行貪啃奇KDA 44/10/7同右上cross-check，最終48/10/7。雄心之鋼分數係t=166s乾淨圖示真分數（同一格連續到結尾，疊層1198@t=1040s遮擋後期圖示）。牙仙子只有標題證據，海克斯卡牌pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-16"
     }
   ],
   "channelFeed": [
