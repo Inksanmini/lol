@@ -5940,7 +5940,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：爆發最高全技能，黯影之炎+帽子+虛空之杖，R開團後EQW一套灌滿；血池留嚟躲關鍵技能，唔好用嚟趕路。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5999,7 +5999,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "vladimir-dps-overlay",
@@ -6040,7 +6041,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：DPS最高QE流，巫妖+死墓之花減CD，靠Q同E不停轉技能打持續傷害；貼身拉扯，血池保命，愈打愈痛。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6099,7 +6100,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "vladimir-bruiser-overlay",
@@ -6140,7 +6142,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：公式法戰副T，峽谷製造者+深淵面具+中婭，半肉入場吸傷害；R中多人再開金身拖時間，俾隊友收割。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6199,7 +6201,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "smolder-crit-overlay",
@@ -6237,7 +6240,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 3/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。末段多替代件",
+      "mechanics": "overlay 出裝表認到 3/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。末段多替代件 點玩：暴擊流核心三件（奪魄之鐮+無盡+致死宣告），其餘情境補；疊Q層數到後期，靠Q暴擊同大招收割，前期唔好硬拼。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -6293,7 +6296,8 @@
       "evidence": {
         "items": "overlay出裝表 3/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "smolder-lethality-overlay",
