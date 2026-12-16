@@ -90,6 +90,9 @@
             <span>海克斯強化推薦 (Augments)</span>
             <span id="badge-augments-count" class="subnav-badge">0</span>
           </button>
+          <button id="tab-mode-mainstream" class="subnav-tab" type="button">
+            <span>主流區 (Mainstream)</span>
+          </button>
           <button id="tab-mode-tierlist" class="subnav-tab" type="button">
             <span>套路排行總覽 (Tier List)</span>
             <span id="badge-builds-count" class="subnav-badge">0</span>
@@ -221,7 +224,7 @@
       <div>
         <h2>海克斯強化推薦</h2>
         <p style="margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-          抽中邊個海克斯，就照下面整套出：每張卡係本站已核實／影片明確提及、整體夾呢個海克斯嘅完整出裝（已Verified 優先）。未有已核實出裝嘅海克斯唔估、唔砌假裝。
+          海克斯 → 通用出裝（全英雄）→ 本站示範出裝 → 推薦英雄。評分/勝率/推薦英雄係外部數據 Hexdata（Patch 16.24 · 2026-12-15，有連結）；通用出裝由 Hexdata 提示＋本站配對出裝歸納；示範出裝係本站已核實／影片明確提及（非主流）。未有數據唔估、唔砌假裝。
         </p>
       </div>
       <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -266,6 +269,15 @@
     <div id="augments-dir-grid" class="aug-dir-grid"></div>
   </section>
 
+
+  <!-- 主流區：外部數據主流，唔係本站非主流核實出裝 -->
+  <section id="view-mainstream" class="feed-view hidden" aria-label="主流區">
+    <div class="feed-header-bar"><div>
+      <h2>主流區</h2>
+      <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--text-secondary);">主流（外部數據 Hexdata Patch 16.24 · 2026-12-15）Top 30 海克斯：通用出裝（全英雄）＋推薦英雄。命定武器主流喺「海克斯強化推薦」版入面。本站非主流已核實出裝喺英雄頁，兩邊分開標明，唔好撈亂。</p>
+    </div></div>
+    <div id="mainstream-grid" class="aug-dir-grid"></div>
+  </section>
   <!-- Secondary View: Live Synced YouTuber / Shorts / Reels Feed -->
   <section id="view-feed" class="feed-view hidden" aria-label="追蹤頻道最新海克斯大亂鬥影片動態">
     <div class="feed-header-bar">
