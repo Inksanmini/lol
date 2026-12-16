@@ -2986,3 +2986,22 @@ body {
   border: 1px solid hsla(194, 86%, 54%, 0.42);
   white-space: nowrap;
 }
+
+/* 海克斯強化推薦：抽中就照出整套 */
+.aug-best-build{border-top:1px solid var(--border-subtle);padding-top:.65rem;display:flex;flex-direction:column;gap:.55rem}
+.aug-best-label{font-size:.78rem;font-weight:800;color:var(--gold-accent,#c8aa6e);display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.aug-best-main{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:var(--bg-page);border:1px solid var(--border-strong);border-radius:var(--radius-xs);padding:.5rem .6rem;cursor:pointer}
+.aug-best-main:hover{border-color:var(--opgg-blue)}
+.aug-best-main img{width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.aug-best-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.aug-best-info strong{font-size:.86rem;color:var(--text-primary)}
+.aug-best-info small{font-size:.72rem;color:var(--text-muted)}
+.aug-best-go{font-size:.74rem;font-weight:800;color:var(--opgg-blue);white-space:nowrap}
+.aug-build-items{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem}
+.aug-build-item{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.aug-build-item img{width:40px;height:40px;border-radius:6px}
+.aug-build-item small{font-size:.62rem;color:var(--text-secondary);line-height:1.15}
+.aug-build-empty{width:40px;height:40px;border:1px dashed var(--border-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+.aug-best-note{font-size:.74rem;color:var(--text-secondary);line-height:1.45}
+.aug-no-build{font-size:.78rem;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:.65rem}
+.aug-others-label{font-size:.72rem;font-weight:800;color:var(--text-muted)}
