@@ -87,7 +87,7 @@
             <span>英雄分析與出裝 (Build)</span>
           </button>
           <button id="tab-mode-augments" class="subnav-tab" type="button">
-            <span>海克斯強化查英雄 (Augments)</span>
+            <span>海克斯強化推薦 (Augments)</span>
             <span id="badge-augments-count" class="subnav-badge">0</span>
           </button>
           <button id="tab-mode-tierlist" class="subnav-tab" type="button">
@@ -121,29 +121,6 @@
   </section>
 
 
-  <!-- 命定武器主流 -->
-  <section class="fated-wrap" aria-label="命定武器主流">
-    <details class="howto-box fated-box" open>
-      <summary>命定武器主流 ⚔ 第一件點揀？邊啲英雄最夾？</summary>
-      <p class="fated-note">黃金階增幅：第一件傳說裝鎖定做命定武器，參與擊殺（敵人死前 3 秒內有造成傷害）就永久成長，唔可以賣。揀增幅前唔好急住合過渡大件；先買散件＋鞋，確認拎到先合主流第一件。下面係外部數據主流（有來源標明），唔係本站 AI 核實出裝；本站證據另外列。</p>
-      <div class="fated-table-wrap"><table class="fated-table">
-        <thead><tr><th>定位</th><th>主流第一件（命定）</th><th>點解</th></tr></thead>
-        <tbody>
-          <tr><td>AP 爆發法師</td><td>黯影之炎</td><td>脆皮多首選，每次參與擊殺 +魔攻 +固定魔穿</td></tr>
-          <tr><td>AP 破魔防／純魔攻</td><td>虛空之杖／死亡之帽</td><td>對面撐魔防用虛空；死帽單屬性成長最集中</td></tr>
-          <tr><td>暴擊射手／打坦 ADC</td><td>多明尼克的問候／無盡之刃</td><td>三輸出屬性食滿成長</td></tr>
-          <tr><td>AD 爆發／刺客</td><td>巨蛇鋒牙</td><td>物攻＋致命，唔俾技能加速稀釋；對面護盾多更抵</td></tr>
-          <tr><td>前排坦克</td><td>千變萬化之賈克修／雄心之鋼</td><td>賈克修雙防＋生命最穩；雄心每次直接 +75 生命</td></tr>
-          <tr><td>軟輔／護盾治療</td><td>破曉之核／歌謠之冠</td><td>魔攻＋治盾強度成長</td></tr>
-          <tr><td>戰士／重裝鬥士</td><td>泰坦九頭蛇／無盡飢渴</td><td>物攻＋生命／全能吸血，兩屬性集中成長</td></tr>
-          <tr><td>慎選</td><td>傲慢／死墓之花</td><td>詞條多＋技能加速稀釋成長，除非極缺加速</td></tr>
-        </tbody>
-      </table></div>
-      <p class="fated-note"><strong>最夾英雄（外部數據）：</strong>26.24 S 級，圖奇、克黎思妲、葵恩、貝蕾亞、葛雷夫、夜曲、庫奇、塔隆最強（射手佔多數）；另一快照勝率前列：易大師、凱爾、菲歐拉、關、扎亨。數據會隨版本變，唔好當本站核實。</p>
-      <p class="fated-note"><strong>本站證據：</strong>吉茵珂絲命定武器套（已Verified 5/6，命定格未辨認留空唔估）；頻道片標題證據：命定＋牙仙子女槍、命定＋牙仙子劍聖、命定 AP 諾手（未入庫核實，喺英雄頁未肯定影片睇原片）。未有證據嘅英雄／命定裝唔估。</p>
-      <p class="fated-src">來源：<a href="https://aramgg.com/zh-TW/blog/weapon-of-destiny-first-item-guide" target="_blank" rel="noopener noreferrer">aramgg 命定武器第一件梯度榜（26.23）</a> · <a href="https://lazyelo.com/aram-mayhem/augments/weapon-of-destiny" target="_blank" rel="noopener noreferrer">LazyElo Weapon of Destiny（26.24）</a> · <a href="https://weaponofdestinygame.wiki/champions/best-champions" target="_blank" rel="noopener noreferrer">勝率快照整理（26.23）</a></p>
-    </details>
-  </section>
 
   <!-- 6大類 overview -->
   <section id="allocation-overview" class="allocation-wrap" aria-label="戰士 法師 刺客 射手 坦克 輔助 六大類概覽">
@@ -238,13 +215,13 @@
     <section id="tierlist-stage" class="opgg-main-stage hidden" aria-label="HEX.GG 套路排行總覽"></section>
   </main>
 
-  <!-- Augment-to-Champion Recommendation View (海克斯強化推薦 → 推薦英雄) -->
-  <section id="view-augments" class="feed-view hidden" aria-label="海克斯強化推薦對應英雄一覽">
+  <!-- 海克斯強化推薦：抽中就照出（命定武器主流併入） -->
+  <section id="view-augments" class="feed-view hidden" aria-label="海克斯強化推薦">
     <div class="feed-header-bar">
       <div>
-        <h2>海克斯強化推薦 → 推薦英雄一覽（僅顯示已核實／影片明確提及組合）</h2>
+        <h2>海克斯強化推薦</h2>
         <p style="margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-          選角或局內彈出 3 選 1 海克斯強化時，直接搜尋強化名稱即可反查最契合的已驗證英雄與原片，絕不混入推測錯裝。
+          抽中邊個海克斯，就照下面整套出：每張卡係本站已核實／影片明確提及、整體夾呢個海克斯嘅完整出裝（已Verified 優先）。未有已核實出裝嘅海克斯唔估、唔砌假裝。
         </p>
       </div>
       <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
@@ -252,7 +229,7 @@
           id="aug-view-search"
           class="input-control"
           type="text"
-          placeholder="搜尋海克斯名稱或英雄（例：蜜蜂、大法師、幻影武器、貪啃奇）..."
+          placeholder="搜尋海克斯名稱（例：蜜蜂、幻影武器、牙仙）..."
           style="width: 300px;"
         />
         <div id="aug-rarity-pills" class="tier-filter-pills">
@@ -263,6 +240,29 @@
         </div>
       </div>
     </div>
+<!-- 命定武器主流 -->
+  <section class="fated-wrap" aria-label="命定武器主流">
+    <details class="howto-box fated-box" open>
+      <summary>命定武器主流 ⚔ 第一件點揀？邊啲英雄最夾？</summary>
+      <p class="fated-note">黃金階增幅：第一件傳說裝鎖定做命定武器，參與擊殺（敵人死前 3 秒內有造成傷害）就永久成長，唔可以賣。揀增幅前唔好急住合過渡大件；先買散件＋鞋，確認拎到先合主流第一件。下面係外部數據主流（有來源標明），唔係本站 AI 核實出裝；本站證據另外列。</p>
+      <div class="fated-table-wrap"><table class="fated-table">
+        <thead><tr><th>定位</th><th>主流第一件（命定）</th><th>點解</th></tr></thead>
+        <tbody>
+          <tr><td>AP 爆發法師</td><td>黯影之炎</td><td>脆皮多首選，每次參與擊殺 +魔攻 +固定魔穿</td></tr>
+          <tr><td>AP 破魔防／純魔攻</td><td>虛空之杖／死亡之帽</td><td>對面撐魔防用虛空；死帽單屬性成長最集中</td></tr>
+          <tr><td>暴擊射手／打坦 ADC</td><td>多明尼克的問候／無盡之刃</td><td>三輸出屬性食滿成長</td></tr>
+          <tr><td>AD 爆發／刺客</td><td>巨蛇鋒牙</td><td>物攻＋致命，唔俾技能加速稀釋；對面護盾多更抵</td></tr>
+          <tr><td>前排坦克</td><td>千變萬化之賈克修／雄心之鋼</td><td>賈克修雙防＋生命最穩；雄心每次直接 +75 生命</td></tr>
+          <tr><td>軟輔／護盾治療</td><td>破曉之核／歌謠之冠</td><td>魔攻＋治盾強度成長</td></tr>
+          <tr><td>戰士／重裝鬥士</td><td>泰坦九頭蛇／無盡飢渴</td><td>物攻＋生命／全能吸血，兩屬性集中成長</td></tr>
+          <tr><td>慎選</td><td>傲慢／死墓之花</td><td>詞條多＋技能加速稀釋成長，除非極缺加速</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fated-note"><strong>最夾英雄（外部數據）：</strong>26.24 S 級，圖奇、克黎思妲、葵恩、貝蕾亞、葛雷夫、夜曲、庫奇、塔隆最強（射手佔多數）；另一快照勝率前列：易大師、凱爾、菲歐拉、關、扎亨。數據會隨版本變，唔好當本站核實。</p>
+      <p class="fated-note"><strong>本站證據：</strong>吉茵珂絲命定武器套（已Verified 5/6，命定格未辨認留空唔估）；頻道片標題證據：命定＋牙仙子女槍、命定＋牙仙子劍聖、命定 AP 諾手（未入庫核實，喺英雄頁未肯定影片睇原片）。未有證據嘅英雄／命定裝唔估。</p>
+      <p class="fated-src">來源：<a href="https://aramgg.com/zh-TW/blog/weapon-of-destiny-first-item-guide" target="_blank" rel="noopener noreferrer">aramgg 命定武器第一件梯度榜（26.23）</a> · <a href="https://lazyelo.com/aram-mayhem/augments/weapon-of-destiny" target="_blank" rel="noopener noreferrer">LazyElo Weapon of Destiny（26.24）</a> · <a href="https://weaponofdestinygame.wiki/champions/best-champions" target="_blank" rel="noopener noreferrer">勝率快照整理（26.23）</a></p>
+    </details>
+  </section>
     <div id="augments-dir-grid" class="aug-dir-grid"></div>
   </section>
 

@@ -1776,6 +1776,7 @@
         bucket.seenKeys.add(k);
         bucket.recs.push({
           champ,
+          build: b,
           buildId: b.id,
           category: b.category || null,
           badge: ar.priority || "已驗證套路",
@@ -1797,6 +1798,7 @@
         if (dup) continue;
         bucket.recs.push({
           champ,
+          build: null,
           buildId: null,
           category: v.detectedCategory || null,
           badge: `@${v.channelName} 實戰片`,
@@ -1806,10 +1808,26 @@
       }
     }
 
+    // 抽中就照出：每張卡置頂整體最夾嘅完整出裝。
+    // 排序只用證據強度：已Verified(>=4/6) > 部分Verified(1-3/6) > 未AI核實 > 只影片提及。
+    const recRank = (r) => (r.build ? hudRank(r.build) : 3);
+    for (const bucket of byAug.values()) {
+      bucket.recs.sort((a, b) => {
+        if (recRank(a) !== recRank(b)) return recRank(a) - recRank(b);
+        const na = a.build ? recognizedSlotCount(a.build) : 0;
+        const nb = b.build ? recognizedSlotCount(b.build) : 0;
+        if (nb !== na) return nb - na;
+        return (b.build?.items?.core?.length || 0) - (a.build?.items?.core?.length || 0);
+      });
+      bucket.best = bucket.recs.find((r) => r.build) || null;
+    }
     const rarityRank = { prismatic: 0, gold: 1, silver: 2 };
     return Array.from(byAug.values())
       .filter((x) => x.recs.length > 0)
       .sort((a, b) => {
+        const ra = a.best ? hudRank(a.best.build) : 3;
+        const rb = b.best ? hudRank(b.best.build) : 3;
+        if (ra !== rb) return ra - rb;
         if (b.recs.length !== a.recs.length) return b.recs.length - a.recs.length;
         return (rarityRank[a.aug.rarity] ?? 9) - (rarityRank[b.aug.rarity] ?? 9);
       });
@@ -1838,54 +1856,75 @@
     if (filtered.length === 0) {
       els.augmentsDirGrid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          找不到符合「${escapeHtml(q)}」的已驗證海克斯強化或推薦英雄
+          找不到符合「${escapeHtml(q)}」的海克斯強化推薦
         </div>
       `;
       return;
     }
 
+    const itemIconsHtml = (build) => {
+      const core = build.items?.core || [];
+      const slots = [];
+      for (let i = 0; i < 6; i++) {
+        const it = core[i] ? state.items[core[i]] : null;
+        slots.push(
+          it
+            ? `<span class="aug-build-item" title="${escapeHtml(it.name)}">${renderImg(it.icon, it.name, 'loading="lazy" width="40" height="40"')}<small>${escapeHtml(it.name)}</small></span>`
+            : `<span class="aug-build-item is-empty" title="未認到，留空唔估"><span class="aug-build-empty">？</span><small>未認到</small></span>`
+        );
+      }
+      return slots.join("");
+    };
+
     els.augmentsDirGrid.innerHTML = filtered
-      .map(({ aug, recs }) => {
-        const champsHtml = recs
-          .map(
-            (r) => `
-              <button
-                type="button"
-                class="aug-champ-row"
-                data-jump-champ="${escapeHtml(r.champ.id)}"
-                ${r.buildId ? `data-jump-build="${escapeHtml(r.buildId)}"` : ""}
-              >
+      .map(({ aug, recs, best }) => {
+        const others = recs.filter((r) => r !== best);
+        const bestHtml = best
+          ? `
+            <div class="aug-best-build">
+              <div class="aug-best-label">${isHudVerified(best.build) || isPartialHud(best.build) ? "抽中就照出 · 整套出裝" : "整套出裝（未AI核實，只作參考）"} ${buildBadgeHtml(best.build)}</div>
+              <button type="button" class="aug-best-main" data-jump-champ="${escapeHtml(best.champ.id)}" data-jump-build="${escapeHtml(best.build.id)}">
+                ${renderImg(best.champ.avatar, best.champ.name, 'loading="lazy" width="40" height="40"')}
+                <span class="aug-best-info">
+                  <strong>${escapeHtml(best.build.title)}</strong>
+                  <small>示範英雄：${escapeHtml(best.champ.name)} ${escapeHtml(best.champ.nameEn || "")}${best.category ? ` · ${escapeHtml(best.category)}` : ""}${best.build.updatedAt ? ` · 更新 ${escapeHtml(best.build.updatedAt)}` : ""}</small>
+                </span>
+                <span class="aug-best-go">睇全套 →</span>
+              </button>
+              <div class="aug-build-items">${itemIconsHtml(best.build)}</div>
+              ${best.note && best.note !== best.build.title ? `<div class="aug-best-note">${escapeHtml(best.note)}</div>` : ""}
+            </div>`
+          : `<div class="aug-no-build">未有已核實出裝 — 只有影片提及，唔估裝備，撳下面原片自己睇。</div>`;
+        const othersHtml = others.length
+          ? `<div class="aug-dir-champs"><div class="aug-others-label">其他夾呢個海克斯嘅出裝／影片</div>${others
+              .map(
+                (r) => `
+              <button type="button" class="aug-champ-row" data-jump-champ="${escapeHtml(r.champ.id)}" ${r.buildId ? `data-jump-build="${escapeHtml(r.buildId)}"` : ""}>
                 ${renderImg(r.champ.avatar, r.champ.name, 'loading="lazy" width="34" height="34"')}
                 <div class="aug-champ-info">
-                  <div class="aug-champ-name">
-                    <span>${escapeHtml(r.champ.name)}</span>
-                    <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">${escapeHtml(r.champ.nameEn || "")}</span>
-                    ${r.category ? `<span class="cat-pill cat-${escapeHtml(r.category)}" style="font-size:0.64rem;padding:0 5px;">${escapeHtml(r.category)}</span>` : ""}
-                    <span class="patch-pill" style="margin-left:auto;">${escapeHtml(r.badge)}</span>
-                  </div>
-                  <div class="aug-champ-note">${escapeHtml(r.note)}</div>
+                  <div class="aug-champ-name"><span>${escapeHtml(r.build ? r.build.title : r.note)}</span>
+                    <span class="patch-pill" style="margin-left:auto;">${r.build ? escapeHtml(r.badge) : escapeHtml(r.badge)}</span></div>
+                  <div class="aug-champ-note">${escapeHtml(r.champ.name)}${r.build ? ` · ${(r.build.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ")}` : " · 只影片提及，未入庫核實"}</div>
                 </div>
-              </button>
-            `
-          )
-          .join("");
-
+              </button>`
+              )
+              .join("")}</div>`
+          : "";
         return `
           <article class="aug-dir-card">
             <div class="aug-dir-head">
-              <div class="aug-dir-icon">
-                ${aug.icon ? renderImg(aug.icon, aug.name, 'loading="lazy" width="36" height="36"') : "✦"}
-              </div>
+              <div class="aug-dir-icon">${aug.icon ? renderImg(aug.icon, aug.name, 'loading="lazy" width="36" height="36"') : "✦"}</div>
               <div style="min-width: 0; flex: 1;">
                 <div class="aug-dir-title">
                   <strong>${escapeHtml(aug.name)}</strong>
                   <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
-                  <span class="patch-pill">${recs.length} 位推薦英雄</span>
+                  <span class="patch-pill">${best ? "有整套出裝" : "未有已核實出裝"}</span>
                 </div>
                 <div class="aug-dir-desc">${escapeHtml(aug.description || "")}</div>
               </div>
             </div>
-            <div class="aug-dir-champs">${champsHtml}</div>
+            ${bestHtml}
+            ${othersHtml}
           </article>
         `;
       })
