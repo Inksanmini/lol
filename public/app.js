@@ -1472,6 +1472,7 @@
           <div class="mechanics-video-grid">
             <div>
               <p class="mechanics-copy">${escapeHtml(activeBuild.mechanics)}</p>
+              ${activeBuild.updatedAt ? `<div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.4rem;">更新：${escapeHtml(activeBuild.updatedAt)}</div>` : ""}
               <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
                 ${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}
               </div>
