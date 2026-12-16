@@ -1799,9 +1799,9 @@
     if(!blocks.length) return "";
     return `<div class="opgg-card mainstream-below-ai">
       <div class="opgg-card-header"><h3><span>主流數據配對</span><span class="en-sub">Mainstream Real Data</span></h3>
-      <span class="mainstream-not-ai">真實數據 · 唔係AI分析</span></div>
+      <span class="mainstream-not-ai">真實數據</span></div>
       <div class="opgg-card-body">${blocks.join("")}
-      <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係外部主流實戰統計，唔係AI分析、唔係本站認證。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+      <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係外部主流實戰統計。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
     </div>`;
   }
   function commonBuildHtml(bucket){
