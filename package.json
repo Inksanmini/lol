@@ -8,6 +8,7 @@
     "dev": "node server.js",
     "sync-gamedata": "python3 scripts/fetch_gamedata.py",
     "sync-channels": "node scripts/sync_static.js",
+    "verify-builds": "node scripts/verify_builds.js",
     "build-google-sites": "node scripts/sync_static.js && node scripts/build_google_sites_html.js"
   },
   "dependencies": {

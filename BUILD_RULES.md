@@ -3,6 +3,8 @@
 呢份文件係 HEXTEC 所有出裝數據嘅入庫規則。任何人／AI 更新資料庫之前都要跟。
 原則一句講晒：**只出畫面真係顯示嘅嘢，永遠唔估、唔生成。**
 
+> **自動守門（CI Gatekeeper）**：每次開 PR 去 `main`，GitHub Actions（`.github/workflows/pr-verify.yml`）都會自動執行語法檢查、`scripts/test_extract.js` 同 `node scripts/verify_builds.js --base origin/main`。**PR 內新增或修改嘅任何出裝必須符合嚴格門檻（每格有真實 `score`、`margin`，6 格結構完整，且 `bootstrap.json` 同步）**，唔達標會自動紅燈擋住。用 Muse 做小型更新請直接複製 `MUSE_PROMPTS.md` 範本。
+
 
 ## 0. 點樣睇呢個站（先睇呢節，唔好睇錯）
 
