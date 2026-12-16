@@ -3006,20 +3006,8 @@ body {
 .aug-no-build{font-size:.78rem;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:.65rem}
 .aug-others-label{font-size:.72rem;font-weight:800;color:var(--text-muted)}
 
-/* 主流區搜尋列 */
-.ms-searchbar{position:sticky;top:0;z-index:20;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.8rem 0;padding:.7rem;background:var(--bg-subnav);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.ms-searchbox{position:relative;flex:1 1 260px;display:flex;align-items:center}
-.ms-search-icon{position:absolute;left:.8rem;font-size:1.3rem;color:var(--gold-accent);pointer-events:none}
-.ms-searchbox input{width:100%;padding:.85rem 2.6rem .85rem 2.6rem;font-size:1.05rem;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-card);color:inherit;outline:none}
-.ms-searchbox input:focus{border-color:var(--gold-accent);box-shadow:0 0 0 3px var(--gold-soft)}
-.ms-clear{position:absolute;right:.45rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--border-strong);background:var(--surface-elevated);color:inherit;font-size:1.15rem;line-height:1;cursor:pointer}
-.ms-chips{display:flex;gap:.4rem;flex-wrap:wrap}
-.ms-chip{padding:.55rem .95rem;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-card);color:inherit;cursor:pointer;font-size:.92rem}
-.ms-chip.active{background:var(--gold-accent);color:#1a1405;border-color:var(--gold-accent);font-weight:700}
-.ms-sort{display:flex;align-items:center;gap:.4rem;font-size:.92rem}
-.ms-sort select{padding:.55rem;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-card);color:inherit}
-.ms-count{font-size:.88rem;color:var(--text-secondary,#aaa)}
-.ms-mark{background:var(--gold-soft);color:var(--gold-accent);border-radius:3px;padding:0 .1em}
-.ms-empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-secondary,#aaa)}
-.ms-more{grid-column:1/-1;text-align:center;padding:1rem}
-@media(max-width:640px){.ms-searchbox{flex-basis:100%}.ms-searchbar{top:0}}
+/* Mainstream real-data block below AI build (not AI analysis) */
+.mainstream-below-ai{border:1px dashed rgba(200,170,110,.55);background:rgba(200,170,110,.05)}
+.mainstream-not-ai{font-size:.72rem;font-weight:800;color:#0b0e13;background:var(--gold-accent,#c8aa6e);border-radius:999px;padding:.18rem .6rem;white-space:nowrap}
+.mainstream-below-block{padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.mainstream-below-block:last-of-type{border-bottom:none}

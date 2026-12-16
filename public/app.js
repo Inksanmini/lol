@@ -107,7 +107,6 @@
     mainstreamSearch: document.getElementById("mainstream-search"),
     mainstreamRarity: document.getElementById("mainstream-rarity"),
     mainstreamClear: document.getElementById("mainstream-clear"),
-    mainstreamSort: document.getElementById("mainstream-sort"),
     mainstreamCount: document.getElementById("mainstream-count"),
     tabTierlist: document.getElementById("tab-mode-tierlist"),
     tabFeed: document.getElementById("tab-mode-feed"),
@@ -610,7 +609,7 @@
     renderAll();
     populateImportChampSelect();
     if (!state.hexdata) {
-      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderMainstreamView();} }).catch(()=>{});
+      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderMainstreamView(); renderBuildStage();} }).catch(()=>{});
     }
   }
 
@@ -1518,6 +1517,8 @@
         </div>
       </div>
 
+      ${mainstreamBelowAiHtml(champ, activeBuild)}
+
       ${renderUncertainVideoRefsHtml(
         getUncertainVideoRefs(
           champ,
@@ -1772,6 +1773,37 @@
   // 通用出裝（真實數據主流，唔係AI）：Hexdata hero-augment-items 實戰逐件統計，
   // 範本英雄 = 樣本充足適配英雄中 HexScore 最高者，裝備 = 嗰個英雄抽呢個海克斯時
   // 真實最常出嘅大件（連場次/出場率/勝率），唔跨英雄溝、唔AI砌。最少3件先顯示。
+
+  // Build頁：AI核實出裝下面嘅主流配對（真實數據，唔係AI分析）。
+  // 條件：呢套build嘅海克斯喺Hexdata有通用出裝(>=3件)；適配英雄包唔包呢個英雄都顯示，
+  // 包就標明配對英雄嘅樣本/勝率/HexScore，唔包就標範本英雄。冇match就乜都唔show。
+  function mainstreamBelowAiHtml(champ, build){
+    if(!state.hexdata || !build) return "";
+    const hexByNum=new Map(state.hexdata.augments.map(h=>[h.hexdataId,h]));
+    const blocks=[];
+    for(const ar of build.augments||[]){
+      const aug=state.augMap.get(ar.id); if(!aug) continue;
+      const hex=hexByNum.get(aug.numId); if(!hex) continue;
+      const builds=(hex.commonBuilds||(hex.commonBuild?[hex.commonBuild]:[])).filter(b=>b.items?.length>=3);
+      if(!builds.length) continue;
+      const heroKey=champ.id.toLowerCase();
+      const matchedHero=(hex.topHeroes||[]).find(h=>h.heroKey===heroKey);
+      const cb=builds.find(b=>b.heroKey===heroKey)||builds[0];
+      const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
+      blocks.push(`<div class="mainstream-below-block">
+        <div class="aug-best-note"><strong>${escapeHtml(aug.name)}</strong> · Hexdata評分 ${hex.score} · 勝率 ${hex.winrate}%${matchedHero?` · <strong>配對英雄：${escapeHtml(champ.name)}</strong> 樣本 ${matchedHero.samples.toLocaleString()} · 搭配勝率 ${matchedHero.winrate}% · HexScore ${matchedHero.hexScore}`:` · 範本英雄：${escapeHtml(cb.heroName)}`}</div>
+        <div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div>
+        <div class="aug-best-note">範本：${escapeHtml(cb.heroName)} · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""} · <a href="${escapeHtml(hex.url)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div>
+      </div>`);
+    }
+    if(!blocks.length) return "";
+    return `<div class="opgg-card mainstream-below-ai">
+      <div class="opgg-card-header"><h3><span>主流數據配對</span><span class="en-sub">Mainstream Real Data</span></h3>
+      <span class="mainstream-not-ai">真實數據 · 唔係AI分析</span></div>
+      <div class="opgg-card-body">${blocks.join("")}
+      <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係外部主流實戰統計，唔係AI分析、唔係本站認證。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+    </div>`;
+  }
   function commonBuildHtml(bucket){
     const builds=(bucket.hex?.commonBuilds||(bucket.hex?.commonBuild?[bucket.hex.commonBuild]:[])).filter(b=>b.items?.length>=3);
     if(!builds.length)
@@ -1974,57 +2006,21 @@
   function renderMainstreamView(){
     if(!els.mainstreamGrid) return;
     if(!state.hexdata){ els.mainstreamGrid.innerHTML="<div>載入外部數據中…</div>"; return; }
-    const q=(state.mainstreamQuery||"").trim().toLowerCase();
-    const rarity=state.mainstreamRarity||"";
-    const sortKey=state.mainstreamSort||"score";
-    const hasBuild=g=>(g.hex?.commonBuilds?.some(b=>b.items?.length>=3));
-    const heroNames=g=>(g.hex?.topHeroes||[]).map(h=>h.nameZh+" "+(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||"")).join(" ");
-    const itemNames=g=>(g.hex?.commonBuilds||[]).flatMap(b=>b.items.map(i=>i.name)).join(" ");
-    let groups=buildAugmentIndex().filter(g=>g.hex);
-    if(rarity) groups=groups.filter(g=>(g.aug.rarity||"gold")===rarity);
-    if(q) groups=groups.filter(g=>[g.aug.name,g.hex.nameZh,g.aug.description||"",heroNames(g),itemNames(g)].join(" ").toLowerCase().includes(q));
-    groups.sort((a,b)=>{
-      const ha=hasBuild(a)?0:1, hb=hasBuild(b)?0:1;
-      if(ha!==hb) return ha-hb;
-      return (b.hex[sortKey]??-1)-(a.hex[sortKey]??-1);
-    });
-    const total=groups.length;
-    const shown=Math.min(state.mainstreamShown||30,total);
-    if(els.mainstreamCount) els.mainstreamCount.textContent=total?`顯示 ${shown} / ${total} 個海克斯`:"";
-    if(els.mainstreamClear) els.mainstreamClear.classList.toggle("hidden",!q);
-    const hl=t=>{ const s=escapeHtml(t||""); if(!q) return s;
-      const i=s.toLowerCase().indexOf(escapeHtml(q).toLowerCase());
-      return i<0?s:s.slice(0,i)+"<mark class=\"ms-mark\">"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length); };
-    if(!total){
-      els.mainstreamGrid.innerHTML=`<div class="ms-empty">搵唔到符合「${escapeHtml(q)}」嘅海克斯，試下其他關鍵字或者清除搜尋。</div>`;
-      return;
-    }
-    els.mainstreamGrid.innerHTML=groups.slice(0,shown).map(g=>`
+    const groups=buildAugmentIndex().filter(g=>(g.hex?.commonBuilds?.length||g.hex?.commonBuild?.items?.length>=3)).slice(0,30);
+    els.mainstreamGrid.innerHTML=groups.map(g=>`
       <article class="aug-dir-card">
         <div class="aug-dir-head"><div class="aug-dir-icon">${g.aug.icon?renderImg(g.aug.icon,g.aug.name,'loading="lazy" width="36" height="36"'):"✦"}</div>
-        <div style="min-width:0;flex:1;"><div class="aug-dir-title"><strong>${hl(g.aug.name)}</strong>
-        <span class="aug-rarity-pill rarity-${escapeHtml(g.aug.rarity||"gold")}">${escapeHtml(TIER_LABELS[g.aug.rarity]||"黃金")}</span>
-        <span class="patch-pill">Hexdata ${g.hex.score} · 勝率 ${g.hex.winrate}% · 樣本 ${(g.hex.samples||0).toLocaleString()}</span>
-        ${hasBuild(g)?"":'<span class="patch-pill">未有真實數據出裝</span>'}</div>
-        <div class="aug-dir-desc">${hl(g.aug.description||"")}</div></div></div>
+        <div style="min-width:0;flex:1;"><div class="aug-dir-title"><strong>${escapeHtml(g.aug.name)}</strong>
+        <span class="patch-pill">Hexdata ${g.hex.score} · 勝率 ${g.hex.winrate}%</span></div>
+        <div class="aug-dir-desc">${escapeHtml(g.aug.description||"")}</div></div></div>
         ${commonBuildHtml(g)}
-        <div class="aug-best-note">推薦英雄：${(g.hex.topHeroes||[]).slice(0,5).map(h=>hl(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||h.nameZh)).join("、")}</div>
+        <div class="aug-best-note">推薦英雄：${(g.hex.topHeroes||[]).slice(0,5).map(h=>escapeHtml(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||h.nameZh)).join("、")}</div>
         <button type="button" class="btn btn-sm btn-primary" data-goto-aug="${escapeHtml(g.aug.name)}">睇完整海克斯卡 →</button>
-      </article>`).join("")
-      +(shown<total?`<div class="ms-more"><button type="button" class="btn btn-primary" id="mainstream-more">載入更多（仲有 ${total-shown} 個）</button><div id="mainstream-sentinel"></div></div>`:"");
+      </article>`).join("");
     els.mainstreamGrid.querySelectorAll("[data-goto-aug]").forEach(b=>b.addEventListener("click",()=>{
       state.augSearchQuery=b.dataset.gotoAug; if(els.augViewSearch) els.augViewSearch.value=b.dataset.gotoAug;
       switchView("augments"); renderAugmentsView();
     }));
-    const more=els.mainstreamGrid.querySelector("#mainstream-more");
-    const loadMore=()=>{ state.mainstreamShown=(state.mainstreamShown||30)+30; renderMainstreamView(); };
-    if(more) more.addEventListener("click",loadMore);
-    const sentinel=els.mainstreamGrid.querySelector("#mainstream-sentinel");
-    if(sentinel && "IntersectionObserver" in window){
-      if(state._msObserver) state._msObserver.disconnect();
-      state._msObserver=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) loadMore(); },{rootMargin:"600px"});
-      state._msObserver.observe(sentinel);
-    }
   }
   /* ==========================================================================
      Global Bilingual Instant Search Autocomplete Dropdown
@@ -2600,15 +2596,9 @@
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
     if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
     if (els.tabMainstream) els.tabMainstream.addEventListener("click", () => switchView("mainstream"));
-    const msReset=()=>{ state.mainstreamShown=30; renderMainstreamView(); };
-    if (els.mainstreamSearch) els.mainstreamSearch.addEventListener("input", () => { state.mainstreamQuery = els.mainstreamSearch.value; msReset(); });
-    if (els.mainstreamRarity) els.mainstreamRarity.querySelectorAll("[data-rarity]").forEach(chip=>chip.addEventListener("click",()=>{
-      state.mainstreamRarity=chip.dataset.rarity;
-      els.mainstreamRarity.querySelectorAll("[data-rarity]").forEach(c=>c.classList.toggle("active",c===chip));
-      msReset();
-    }));
-    if (els.mainstreamSort) els.mainstreamSort.addEventListener("change", () => { state.mainstreamSort = els.mainstreamSort.value; msReset(); });
-    if (els.mainstreamClear) els.mainstreamClear.addEventListener("click", () => { state.mainstreamQuery=""; if(els.mainstreamSearch){els.mainstreamSearch.value=""; els.mainstreamSearch.focus();} msReset(); });
+    if (els.mainstreamSearch) els.mainstreamSearch.addEventListener("input", () => { state.mainstreamQuery = els.mainstreamSearch.value; renderMainstreamView(); });
+    if (els.mainstreamRarity) els.mainstreamRarity.addEventListener("change", () => { state.mainstreamRarity = els.mainstreamRarity.value; renderMainstreamView(); });
+    if (els.mainstreamClear) els.mainstreamClear.addEventListener("click", () => { state.mainstreamQuery=""; state.mainstreamRarity=""; if(els.mainstreamSearch) els.mainstreamSearch.value=""; if(els.mainstreamRarity) els.mainstreamRarity.value=""; renderMainstreamView(); });
     els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
     els.tabFeed.addEventListener("click", () => switchView("feed"));
 
