@@ -78,6 +78,16 @@ const INITIAL_CHANNELS = [
     avatar: "",
     focus: "數據流教學・overlay 出裝表・裝備數據分析",
     autoImportBuilds: false
+  },
+  {
+    id: "UCZUcBH8A0cEhHGPfr3ZWnlA",
+    name: "防御塔质检员",
+    handle: "@FYTZJY",
+    platform: "youtube",
+    url: "https://www.youtube.com/@FYTZJY",
+    avatar: "",
+    focus: "海克斯大亂鬥黑科技套路・Shorts（主分析頻道）",
+    autoImportBuilds: false
   }
 ];
 
