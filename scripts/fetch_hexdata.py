@@ -65,11 +65,90 @@ def main():
         })
         print(f"{len(augments)} {name} {score}", flush=True)
     augments.sort(key=lambda a: -(a["score"] or 0))
+    enrich_common_builds({"augments": augments})
     data = {"source": "Hexdata", "sourceUrl": BASE + "/augments", "patch": patch,
             "dataDate": date, "fetchedAt": time.strftime("%Y-%m-%d"), "augments": augments}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote {len(augments)} augments patch={patch} date={date} -> {OUT}")
 
+
+# --- 真實數據通用範本 (not AI-derived) ---
+# Source: Hexdata hero-augment-items (same public data the Hexdata site loads
+# per hero page): per hero+augment, each item's games/wins/average build index
+# from real ARAM Mayhem matches. Template = highest-sample adapted hero's
+# actual most-played items. No mixing across heroes, no invented items.
+def enrich_common_builds(data):
+    boot_path = os.path.join(os.path.dirname(__file__), "..", "public", "data", "bootstrap.json")
+    boot = json.load(open(boot_path, encoding="utf-8"))
+    raw_items = boot["items"].values() if isinstance(boot["items"], dict) else boot["items"]
+    items = {str(i["id"]): i for i in raw_items}
+    champ_by_key = {c["id"].lower(): c for c in boot["champions"]}
+    hero_cache = {}
+    def hero_augments(hero_num):
+        if hero_num not in hero_cache:
+            raw = fetch(f"/data/hero-augment-items/{hero_num}.json")
+            try:
+                hero_cache[hero_num] = {a["augmentId"]: a for a in json.loads(raw).get("augments", [])}
+            except Exception:
+                hero_cache[hero_num] = {}
+        return hero_cache[hero_num]
+    covered = 0
+    for aug in data["augments"]:
+        aug.pop("commonBuild", None)
+        heroes = [h for h in aug.get("topHeroes", []) if h.get("samples")]
+        if not heroes:
+            continue
+        # template hero: best HexScore among heroes with >=5000 samples, else most samples
+        pool = [h for h in heroes if h["samples"] >= 5000] or heroes
+        hero = max(pool, key=lambda h: h["hexScore"]) if len(pool) > 1 and pool is not heroes else max(heroes, key=lambda h: h["samples"])
+        champ = champ_by_key.get(hero["heroKey"])
+        if not champ:
+            continue
+        entry = hero_augments(champ["key"]).get(str(aug["hexdataId"]))
+        if not entry or not entry.get("games"):
+            continue
+        games = entry["games"]
+        usable = []
+        for it in entry.get("items", []):
+            meta = items.get(str(it["itemId"]))
+            if not meta:
+                continue
+            tags = meta.get("tags") or []
+            if "Consumable" in tags or "Trinket" in tags:
+                continue
+            usable.append((it, meta))
+        boots = [x for x in usable if "Boots" in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 600]
+        core_pool = [x for x in usable if "Boots" not in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 2000]
+        core_pool.sort(key=lambda x: -x[0]["games"])
+        core = core_pool[:5]
+        if len(core) < 3:  # user rule: minimum 3 items, else not a mainstream build
+            continue
+        core.sort(key=lambda x: x[0].get("averageIndex", 99))
+        def fmt(x):
+            it, meta = x
+            return {"itemId": str(it["itemId"]), "name": meta["name"],
+                    "games": it["games"], "pickRate": round(100 * it["games"] / games, 1),
+                    "winrate": round(100 * it["wins"] / it["games"], 1) if it["games"] else None}
+        build = {
+            "source": "Hexdata hero-augment-items (real match item stats)",
+            "heroKey": hero["heroKey"], "heroName": champ["name"],
+            "games": games, "winrate": round(100 * entry["wins"] / games, 1),
+            "items": [fmt(x) for x in core],
+        }
+        if boots:
+            build["boots"] = fmt(max(boots, key=lambda x: x[0]["games"]))
+        aug["commonBuild"] = build
+        covered += 1
+    print(f"commonBuild coverage: {covered}/{len(data['augments'])}")
+    return data
+
+def enrich_only():
+    data = json.load(open(OUT, encoding="utf-8"))
+    data = enrich_common_builds(data)
+    data["fetchedAt"] = time.strftime("%Y-%m-%d")
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
 if __name__ == "__main__":
-    main()
+    enrich_only() if "--enrich-only" in sys.argv else main()
