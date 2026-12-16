@@ -2008,28 +2008,40 @@
         "slots": [
           {
             "id": "3111",
-            "score": 0.878
+            "score": 0.878,
+            "margin": 0.559,
+            "timestampSec": 586
           },
           {
             "id": null,
-            "score": 0.617,
-            "note": "疑似蒐集者，未達門檻"
+            "score": 0.614,
+            "margin": 0.354,
+            "timestampSec": 586,
+            "note": "6676 低於0.65門檻，留空"
           },
           {
             "id": "3036",
-            "score": 0.914
+            "score": 0.912,
+            "margin": 0.473,
+            "timestampSec": 586
           },
           {
             "id": "6333",
-            "score": 0.803
+            "score": 0.804,
+            "margin": 0.35,
+            "timestampSec": 586
           },
           {
             "id": "3072",
-            "score": 0.87
+            "score": 0.872,
+            "margin": 0.393,
+            "timestampSec": 586
           },
           {
             "id": "3031",
-            "score": 0.836
+            "score": 0.836,
+            "margin": 0.51,
+            "timestampSec": 586
           }
         ]
       },
@@ -2120,28 +2132,40 @@
         "slots": [
           {
             "id": "3031",
-            "score": 0.825
+            "score": 0.809,
+            "margin": 0.473,
+            "timestampSec": 456
           },
           {
             "id": null,
-            "score": 0.221,
-            "note": "命定槽未辨認"
+            "score": 0.235,
+            "margin": 0.021,
+            "timestampSec": 456,
+            "note": "未達門檻留空"
           },
           {
             "id": "3139",
-            "score": 0.755
+            "score": 0.753,
+            "margin": 0.351,
+            "timestampSec": 456
           },
           {
             "id": "3143",
-            "score": 0.696
+            "score": 0.683,
+            "margin": 0.307,
+            "timestampSec": 456
           },
           {
             "id": "3085",
-            "score": 0.874
+            "score": 0.85,
+            "margin": 0.417,
+            "timestampSec": 456
           },
           {
             "id": "3111",
-            "score": 0.85
+            "score": 0.8,
+            "margin": 0.456,
+            "timestampSec": 456
           }
         ]
       },
@@ -2204,27 +2228,36 @@
         "slots": [
           {
             "id": null,
-            "score": 0.69
+            "score": 0.69,
+            "margin": 0.163,
+            "note": "2517 低於0.70且margin<0.25，留空"
           },
           {
             "id": "126697",
-            "score": 0.76
+            "score": 0.76,
+            "margin": 0.292
           },
           {
             "id": null,
-            "score": 0.499
+            "score": 0.499,
+            "margin": 0.003,
+            "note": "未達門檻留空"
           },
           {
             "id": "3161",
-            "score": 0.74
+            "score": 0.74,
+            "margin": 0.277
           },
           {
             "id": "2019",
-            "score": 0.721
+            "score": 0.721,
+            "margin": 0.151
           },
           {
             "id": null,
-            "score": 0.478
+            "score": 0.478,
+            "margin": 0.043,
+            "note": "未達門檻留空"
           }
         ]
       },
@@ -2286,27 +2319,36 @@
         "slots": [
           {
             "id": "4633",
-            "score": 0.729
+            "score": 0.729,
+            "margin": 0.202
           },
           {
             "id": null,
-            "score": 0.576
+            "score": 0.576,
+            "margin": 0.17,
+            "note": "未達門檻留空"
           },
           {
             "id": null,
-            "score": 0.44
+            "score": 0.44,
+            "margin": 0.003,
+            "note": "未達門檻留空"
           },
           {
             "id": "3083",
-            "score": 0.745
+            "score": 0.745,
+            "margin": 0.245
           },
           {
             "id": "3803",
-            "score": 0.829
+            "score": 0.829,
+            "margin": 0.227
           },
           {
             "id": null,
-            "score": 0.516
+            "score": 0.516,
+            "margin": 0.058,
+            "note": "未達門檻留空"
           }
         ]
       },
