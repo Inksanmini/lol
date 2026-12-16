@@ -5148,7 +5148,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 4/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 4/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：實戰公式流，黑焰火炬+黎安卓持續燒，瑞萊減速留人，黑魔禁書壓回血；靠技能命中疊灼燒打團戰消耗，唔好企太前俾人開。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5205,7 +5205,8 @@
       "evidence": {
         "items": "overlay出裝表 4/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "belveth-damage-overlay",
@@ -5246,7 +5247,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 6/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：傷害最高配置，無盡+多明尼克+蒐集者暴擊穿甲，殞落+鬼索補攻速同真傷；開大後貼身斬前排，靠擊殺刷新入場收割，怕硬控集火。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5305,7 +5306,8 @@
       "evidence": {
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "belveth-kraken-overlay",
@@ -5345,7 +5347,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：海妖首發，靠攻速觸發海妖真傷，鬼索疊層後 DPS 拉滿；打坦同站樁目標最強，入場時機要等對面交控。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5403,7 +5405,8 @@
       "evidence": {
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "belveth-bruiser-overlay",
@@ -5443,7 +5446,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：半肉戰士，殞落+臨界點+賈克修+狂霸血甲，邊打邊回血；專打坦克前排，唔好第一時間衝後排，靠持續作戰磨贏。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5501,7 +5504,8 @@
       "evidence": {
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
-      }
+      },
+      "updatedAt": "2026-12-16"
     },
     {
       "id": "veigar-normal-overlay",
