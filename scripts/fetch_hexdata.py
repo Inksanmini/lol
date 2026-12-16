@@ -93,53 +93,51 @@ def enrich_common_builds(data):
             except Exception:
                 hero_cache[hero_num] = {}
         return hero_cache[hero_num]
-    covered = 0
+    from collections import Counter
+    dist = Counter()
     for aug in data["augments"]:
-        aug.pop("commonBuild", None)
+        aug.pop("commonBuild", None); aug.pop("commonBuilds", None)
         heroes = [h for h in aug.get("topHeroes", []) if h.get("samples")]
-        if not heroes:
-            continue
-        # template hero: best HexScore among heroes with >=5000 samples, else most samples
-        pool = [h for h in heroes if h["samples"] >= 5000] or heroes
-        hero = max(pool, key=lambda h: h["hexScore"]) if len(pool) > 1 and pool is not heroes else max(heroes, key=lambda h: h["samples"])
-        champ = champ_by_key.get(hero["heroKey"])
-        if not champ:
-            continue
-        entry = hero_augments(champ["key"]).get(str(aug["hexdataId"]))
-        if not entry or not entry.get("games"):
-            continue
-        games = entry["games"]
-        usable = []
-        for it in entry.get("items", []):
-            meta = items.get(str(it["itemId"]))
-            if not meta:
-                continue
-            tags = meta.get("tags") or []
-            if "Consumable" in tags or "Trinket" in tags:
-                continue
-            usable.append((it, meta))
-        boots = [x for x in usable if "Boots" in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 600]
-        core_pool = [x for x in usable if "Boots" not in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 2000]
-        core_pool.sort(key=lambda x: -x[0]["games"])
-        core = core_pool[:5]
-        if len(core) < 3:  # user rule: minimum 3 items, else not a mainstream build
-            continue
-        core.sort(key=lambda x: x[0].get("averageIndex", 99))
-        def fmt(x):
-            it, meta = x
-            return {"itemId": str(it["itemId"]), "name": meta["name"],
-                    "games": it["games"], "pickRate": round(100 * it["games"] / games, 1),
-                    "winrate": round(100 * it["wins"] / it["games"], 1) if it["games"] else None}
-        build = {
-            "source": "Hexdata hero-augment-items (real match item stats)",
-            "heroKey": hero["heroKey"], "heroName": champ["name"],
-            "games": games, "winrate": round(100 * entry["wins"] / games, 1),
-            "items": [fmt(x) for x in core],
-        }
-        if boots:
-            build["boots"] = fmt(max(boots, key=lambda x: x[0]["games"]))
-        aug["commonBuild"] = build
-        covered += 1
+        # rank: sample>=5000 by HexScore desc first, then rest by samples desc
+        ranked = sorted([h for h in heroes if h["samples"] >= 5000], key=lambda h: -h["hexScore"]) + \
+                 sorted([h for h in heroes if h["samples"] < 5000], key=lambda h: -h["samples"])
+        builds = []
+        for hero in ranked:
+            if len(builds) >= 3: break
+            champ = champ_by_key.get(hero["heroKey"])
+            if not champ: continue
+            entry = hero_augments(champ["key"]).get(str(aug["hexdataId"]))
+            if not entry or not entry.get("games"): continue
+            games = entry["games"]; usable = []
+            for it in entry.get("items", []):
+                meta = items.get(str(it["itemId"]))
+                if not meta: continue
+                tags = meta.get("tags") or []
+                if "Consumable" in tags or "Trinket" in tags: continue
+                usable.append((it, meta))
+            boots = [x for x in usable if "Boots" in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 600]
+            core_pool = [x for x in usable if "Boots" not in (x[1].get("tags") or []) and x[1].get("gold", 0) >= 2000]
+            core_pool.sort(key=lambda x: -x[0]["games"]); core = core_pool[:5]
+            if len(core) < 3: continue
+            core.sort(key=lambda x: x[0].get("averageIndex", 99))
+            def fmt(x, games=games):
+                it, meta = x
+                return {"itemId": str(it["itemId"]), "name": meta["name"],
+                        "games": it["games"], "pickRate": round(100 * it["games"] / games, 1),
+                        "winrate": round(100 * it["wins"] / it["games"], 1) if it["games"] else None}
+            build = {"source": "Hexdata hero-augment-items (real match item stats)",
+                     "heroKey": hero["heroKey"], "heroName": champ["name"],
+                     "hexScore": hero.get("hexScore"), "samples": hero["samples"],
+                     "games": games, "winrate": round(100 * entry["wins"] / games, 1),
+                     "items": [fmt(x) for x in core]}
+            if boots: build["boots"] = fmt(max(boots, key=lambda x: x[0]["games"]))
+            builds.append(build)
+        dist[len(builds)] += 1
+        if builds:
+            aug["commonBuilds"] = builds
+            aug["commonBuild"] = builds[0]  # back-compat
+    covered = sum(v for k, v in dist.items() if k)
+    print(f"commonBuilds distribution 3/2/1/0: {dist[3]}/{dist[2]}/{dist[1]}/{dist[0]}")
     print(f"commonBuild coverage: {covered}/{len(data['augments'])}")
     return data
 
