@@ -9,7 +9,7 @@
       "avatar": "https://yt3.googleusercontent.com/sQ-m-Hou2U_DUSnWJJb1Qk0cuXXVW1EGH4Er25Kn3R3oAK1QrcxVA-yol5nDFms4_fCZB6vg=s176-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥套路實測・隱藏機制・版本暗改",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:50.452Z",
+      "lastSyncedAt": "2026-12-16T05:10:56.059Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -22,7 +22,7 @@
       "avatar": "https://yt3.googleusercontent.com/wET546_6G31KncVUR9k4l47cXr5UetHupESSOW9xqdupEl5GmwnnPiKz6VxTth91N78WUi9nBXk=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM 海克斯大亂鬥邪道流派・AP貪啃奇實戰",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:50.689Z",
+      "lastSyncedAt": "2026-12-16T05:10:56.342Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -35,7 +35,7 @@
       "avatar": "https://yt3.googleusercontent.com/Vv_acorqOOsJk9kdKolU3oEukOLzuZdn9bcixsOK6U6OJV7bqn9hEbhNeQFiVX4q_I4BwNw8_w=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 極限攻速與黑科技套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:51.400Z",
+      "lastSyncedAt": "2026-12-16T05:10:56.576Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -48,7 +48,7 @@
       "avatar": "https://yt3.googleusercontent.com/kXQ25nlDnZmr0HjM77LbMQrCsSp6DvRLPt-Q0TzVvPFWihBDsOXhpmAT81_oXp0fvtMuJa8USA=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 每日高能爽局與符文聯動套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:51.634Z",
+      "lastSyncedAt": "2026-12-16T05:10:56.883Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -61,7 +61,7 @@
       "avatar": "https://yt3.googleusercontent.com/u6D89fTvfcgshf0vXCguRIl2TtKZ8zRJUD-26GrspB96juy091ZqTQqTVwr3G96JysDTvKXFJbM=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 究極聯動與千層心鋼邪道流",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:52.468Z",
+      "lastSyncedAt": "2026-12-16T05:10:57.033Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -74,7 +74,7 @@
       "avatar": "https://yt3.googleusercontent.com/pK15WUVrVu3MoXnt17NsDFayyOmNZIN3HQV8Xn2ygyGivH2k_E9Gxjly4K1S8OUiwYoPhTDV=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥穿甲暴擊與無限連招解壓套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:52.673Z",
+      "lastSyncedAt": "2026-12-16T05:10:57.276Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -87,7 +87,7 @@
       "avatar": "https://yt3.googleusercontent.com/HoQawrPB-J_gY6Xe_arztjp6zM2twypKz-txzS-rMEljlIh4Xot7ra3AF3OCTXVGBnlsa8TGXg=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM: Mayhem Augment Synergies & Hidden Mechanics",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:53.285Z",
+      "lastSyncedAt": "2026-12-16T05:10:57.479Z",
       "lastStatus": "ok",
       "videoCount": 15
     },
@@ -100,7 +100,7 @@
       "avatar": "https://yt3.googleusercontent.com/PwNMfFYklMosn07T8gOy9ZGopjRgx1yOSaG2C3UFh1KvkM2uxptELAaVvv-J58T1p1zkXSpwCw=s900-c-k-c0x00ffffff-no-rj",
       "focus": "數據流教學・overlay 出裝表・裝備數據分析",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2026-12-16T05:08:53.596Z",
+      "lastSyncedAt": "2026-12-16T05:10:57.820Z",
       "lastStatus": "ok",
       "videoCount": 15
     }
@@ -3242,34 +3242,39 @@
         "slots": [
           {
             "id": "3032",
-            "score": 0.983,
+            "score": 0.972,
+            "margin": 0.655,
             "timestampSec": 8
           },
           {
             "id": "3302",
-            "score": 0.977,
+            "score": 0.967,
+            "margin": 0.687,
             "timestampSec": 8
           },
           {
             "id": "3073",
-            "score": 0.968,
+            "score": 0.953,
+            "margin": 0.694,
             "timestampSec": 8
           },
           {
             "id": "2501",
-            "score": 0.963,
+            "score": 0.939,
+            "margin": 0.587,
             "timestampSec": 8
           },
           {
             "id": "2512",
-            "score": 0.969,
+            "score": 0.957,
+            "margin": 0.708,
             "timestampSec": 8
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 8,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           }
         ]
       },
@@ -3337,32 +3342,38 @@
         "slots": [
           {
             "id": "6672",
-            "score": 0.956,
+            "score": 0.927,
+            "margin": 0.716,
             "timestampSec": 8
           },
           {
             "id": "3153",
-            "score": 0.963,
+            "score": 0.943,
+            "margin": 0.66,
             "timestampSec": 8
           },
           {
             "id": "3302",
-            "score": 0.974,
+            "score": 0.964,
+            "margin": 0.683,
             "timestampSec": 8
           },
           {
             "id": "3124",
-            "score": 0.975,
+            "score": 0.963,
+            "margin": 0.509,
             "timestampSec": 8
           },
           {
             "id": "6631",
-            "score": 0.968,
+            "score": 0.969,
+            "margin": 0.568,
             "timestampSec": 8
           },
           {
             "id": "2501",
-            "score": 0.968,
+            "score": 0.957,
+            "margin": 0.605,
             "timestampSec": 8
           }
         ]
@@ -3432,31 +3443,37 @@
           {
             "id": "3032",
             "score": 0.967,
+            "margin": 0.648,
             "timestampSec": 8
           },
           {
             "id": "3031",
-            "score": 0.968,
+            "score": 0.949,
+            "margin": 0.696,
             "timestampSec": 8
           },
           {
             "id": "2512",
-            "score": 0.962,
+            "score": 0.947,
+            "margin": 0.698,
             "timestampSec": 8
           },
           {
             "id": "3302",
-            "score": 0.98,
+            "score": 0.963,
+            "margin": 0.68,
             "timestampSec": 8
           },
           {
             "id": "2501",
-            "score": 0.967,
+            "score": 0.943,
+            "margin": 0.589,
             "timestampSec": 8
           },
           {
             "id": "3073",
-            "score": 0.975,
+            "score": 0.959,
+            "margin": 0.693,
             "timestampSec": 8
           }
         ]
@@ -3533,32 +3550,38 @@
         "slots": [
           {
             "id": "3084",
-            "score": 0.937,
+            "score": 0.943,
+            "margin": 0.447,
             "timestampSec": 5
           },
           {
             "id": "3083",
-            "score": 0.927,
+            "score": 0.922,
+            "margin": 0.465,
             "timestampSec": 5
           },
           {
             "id": "4633",
-            "score": 0.943,
+            "score": 0.921,
+            "margin": 0.535,
             "timestampSec": 5
           },
           {
             "id": "4645",
-            "score": 0.919,
+            "score": 0.928,
+            "margin": 0.576,
             "timestampSec": 5
           },
           {
             "id": "3135",
-            "score": 0.949,
+            "score": 0.942,
+            "margin": 0.551,
             "timestampSec": 5
           },
           {
             "id": "3089",
-            "score": 0.948,
+            "score": 0.94,
+            "margin": 0.668,
             "timestampSec": 5
           }
         ]
@@ -5545,7 +5568,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：正常法師爆發，盧登+帽子+黯影之炎，E框住就一套秒脆皮；疊Q層數係本錢，前期穩住，後期見人就秒。",
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5603,8 +5626,7 @@
       "evidence": {
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
-      },
-      "updatedAt": "2026-12-16"
+      }
     },
     {
       "id": "veigar-jeweled-overlay",
@@ -5644,7 +5666,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：珠光流（配合珠光護手海克斯），技能可以暴擊，尾件無盡放大暴擊傷害；E中之後全技能轟落去，爆發上限最高但好食海克斯。",
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5702,8 +5724,7 @@
       "evidence": {
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
-      },
-      "updatedAt": "2026-12-16"
+      }
     },
     {
       "id": "veigar-adap-overlay",
@@ -5743,7 +5764,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。 點玩：物轉法，槍刃提供物攻轉法強同吸血，適合拎到相關海克斯先玩；打法同正常爆發一樣，E框住一套，槍刃主動補傷害同留人。",
+      "mechanics": "overlay 出裝表認到 5/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5801,8 +5822,7 @@
       "evidence": {
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
-      },
-      "updatedAt": "2026-12-16"
+      }
     },
     {
       "id": "jhin-antitank-overlay",
@@ -5841,7 +5861,7 @@
         "situational": []
       },
       "augments": [],
-      "mechanics": "overlay 出裝表認到 4/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。基礎無盡+多明尼克 點玩：打丟子（坦克）穿甲技能流，傲慢+公理弧刃減CD，多明尼克+無盡打前排；靠W定身同第四槍收頭，唔好貪普攻企位。",
+      "mechanics": "overlay 出裝表認到 4/6（分數0.72-0.99），作者推薦配置，唔係實戰 HUD。基礎無盡+多明尼克",
       "skillOrder": "",
       "autoSynced": true,
       "verifiedExplicitItems": true,
@@ -5898,8 +5918,7 @@
       "evidence": {
         "items": "overlay出裝表 4/6",
         "augments": "未有證據"
-      },
-      "updatedAt": "2026-12-16"
+      }
     },
     {
       "id": "vladimir-burst-overlay",
@@ -9729,7 +9748,7 @@
       "championInTitle": true
     }
   ],
-  "lastGlobalSyncAt": "2026-12-16T05:08:53.758Z",
+  "lastGlobalSyncAt": "2026-12-16T05:10:57.874Z",
   "rejectedVideoIds": [
     "-Y6ZNnBlkrk",
     "12hRNY587BI",
