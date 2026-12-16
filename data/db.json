@@ -3242,34 +3242,39 @@
         "slots": [
           {
             "id": "3032",
-            "score": 0.983,
+            "score": 0.972,
+            "margin": 0.655,
             "timestampSec": 8
           },
           {
             "id": "3302",
-            "score": 0.977,
+            "score": 0.967,
+            "margin": 0.687,
             "timestampSec": 8
           },
           {
             "id": "3073",
-            "score": 0.968,
+            "score": 0.953,
+            "margin": 0.694,
             "timestampSec": 8
           },
           {
             "id": "2501",
-            "score": 0.963,
+            "score": 0.939,
+            "margin": 0.587,
             "timestampSec": 8
           },
           {
             "id": "2512",
-            "score": 0.969,
+            "score": 0.957,
+            "margin": 0.708,
             "timestampSec": 8
           },
           {
             "id": null,
             "score": null,
-            "timestampSec": 8,
-            "note": "未認到（留空唔估）"
+            "margin": null,
+            "note": "未認到"
           }
         ]
       },
@@ -3337,32 +3342,38 @@
         "slots": [
           {
             "id": "6672",
-            "score": 0.956,
+            "score": 0.927,
+            "margin": 0.716,
             "timestampSec": 8
           },
           {
             "id": "3153",
-            "score": 0.963,
+            "score": 0.943,
+            "margin": 0.66,
             "timestampSec": 8
           },
           {
             "id": "3302",
-            "score": 0.974,
+            "score": 0.964,
+            "margin": 0.683,
             "timestampSec": 8
           },
           {
             "id": "3124",
-            "score": 0.975,
+            "score": 0.963,
+            "margin": 0.509,
             "timestampSec": 8
           },
           {
             "id": "6631",
-            "score": 0.968,
+            "score": 0.969,
+            "margin": 0.568,
             "timestampSec": 8
           },
           {
             "id": "2501",
-            "score": 0.968,
+            "score": 0.957,
+            "margin": 0.605,
             "timestampSec": 8
           }
         ]
@@ -3432,31 +3443,37 @@
           {
             "id": "3032",
             "score": 0.967,
+            "margin": 0.648,
             "timestampSec": 8
           },
           {
             "id": "3031",
-            "score": 0.968,
+            "score": 0.949,
+            "margin": 0.696,
             "timestampSec": 8
           },
           {
             "id": "2512",
-            "score": 0.962,
+            "score": 0.947,
+            "margin": 0.698,
             "timestampSec": 8
           },
           {
             "id": "3302",
-            "score": 0.98,
+            "score": 0.963,
+            "margin": 0.68,
             "timestampSec": 8
           },
           {
             "id": "2501",
-            "score": 0.967,
+            "score": 0.943,
+            "margin": 0.589,
             "timestampSec": 8
           },
           {
             "id": "3073",
-            "score": 0.975,
+            "score": 0.959,
+            "margin": 0.693,
             "timestampSec": 8
           }
         ]
@@ -3533,32 +3550,38 @@
         "slots": [
           {
             "id": "3084",
-            "score": 0.937,
+            "score": 0.943,
+            "margin": 0.447,
             "timestampSec": 5
           },
           {
             "id": "3083",
-            "score": 0.927,
+            "score": 0.922,
+            "margin": 0.465,
             "timestampSec": 5
           },
           {
             "id": "4633",
-            "score": 0.943,
+            "score": 0.921,
+            "margin": 0.535,
             "timestampSec": 5
           },
           {
             "id": "4645",
-            "score": 0.919,
+            "score": 0.928,
+            "margin": 0.576,
             "timestampSec": 5
           },
           {
             "id": "3135",
-            "score": 0.949,
+            "score": 0.942,
+            "margin": 0.551,
             "timestampSec": 5
           },
           {
             "id": "3089",
-            "score": 0.948,
+            "score": 0.94,
+            "margin": 0.668,
             "timestampSec": 5
           }
         ]
