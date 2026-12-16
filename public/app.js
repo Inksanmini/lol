@@ -389,9 +389,19 @@
     return n >= 1 && n <= 3;
   }
 
+  function evidenceSourceKind(build) {
+    const method = String(build?.hudEvidence?.method || "").toLowerCase();
+    if (method.includes("overlay")) return "overlay";
+    if (method.includes("screenshot")) return "screenshot";
+    return "hud";
+  }
+
   function partialBadgeHtml(build, extraClass = "") {
     const n = recognizedSlotCount(build);
-    return `<span class="partial-badge ${extraClass}" title="部分Verified：HUD 認到 ${n}/6 格裝備，未齊，未認到嘅格唔估">部分Verified ${n}/6</span>`;
+    const kind = evidenceSourceKind(build);
+    const prefix = kind === "overlay" ? "overlay出裝表" : kind === "screenshot" ? "截圖" : "HUD";
+    const label = kind === "overlay" ? `overlay部分 ${n}/6` : `部分Verified ${n}/6`;
+    return `<span class="partial-badge ${extraClass}" title="${prefix} 認到 ${n}/6 格裝備，未齊，未認到嘅格留空唔估">${label}</span>`;
   }
 
   function buildBadgeHtml(build, extraClass = "") {
@@ -404,11 +414,21 @@
 
   function verifiedBadgeHtml(extraClass = "", build = null) {
     const n = build ? recognizedSlotCount(build) : 6;
-    const label = n >= 6 ? "✓ 已Verified 6/6" : `已Verified ${n}/6`;
+    const kind = build ? evidenceSourceKind(build) : "hud";
+    if (kind === "overlay") {
+      const label = n >= 6 ? "✓ overlay出裝表 6/6" : `overlay出裝表 ${n}/6`;
+      const title =
+        n >= 6
+          ? "overlay 出裝表證據（非實戰 HUD）：作者推薦配置 6/6 格"
+          : `overlay 出裝表證據（非實戰 HUD）：認到 ${n}/6 格，未認到嘅格留空唔估`;
+      return `<span class="verified-badge ${extraClass}" title="${title}">${label}</span>`;
+    }
+    const prefix = kind === "screenshot" ? "截圖計分板" : "HUD";
+    const label = n >= 6 ? `✓ 已Verified 6/6` : `已Verified ${n}/6`;
     const title =
       n >= 6
-        ? "已Verified：HUD 成功認到 6/6 格裝備"
-        : `已Verified：HUD 認到 ${n}/6 格裝備（≥4 格），未認到嘅格留空唔估，唔係 6/6`;
+        ? `已Verified：${prefix} 成功認到 6/6 格裝備`
+        : `已Verified：${prefix} 認到 ${n}/6 格裝備（≥4 格），未認到嘅格留空唔估，唔係 6/6`;
     return `<span class="verified-badge ${extraClass}" title="${title}">${label}</span>`;
   }
 
