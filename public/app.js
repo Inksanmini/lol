@@ -1764,20 +1764,15 @@
   // Hexdata simplified item names -> our item names (traditional)
   const HEX_ITEM_ZH = {"亡者的板甲":"死者肩甲","公理圆弧":"公理弧刃","兰德里的折磨":"黎安卓的折磨","冰脉护手":"冰脈護手","凛冬之临":"凜冬之臨","原生质护带":"原質馭帶","基克的聚合":"吉克聚合","多米尼克领主的致意":"多明尼克的問候","大天使之杖":"大天使之杖","女妖面纱":"女妖面紗","巫妖之祸":"巫妖之禍","幽梦之灵":"妖夢鬼刀","放血者的诅咒":"放血者詛咒","无尽之刃":"無盡之刃","无穷饥渴":"無盡飢渴","无终恨意":"無終恨意","时光之杖":"時光之杖","明朗之靴":"愛歐尼亞之靴","暴食胫甲":"貪婪護脛","末日寒冬":"末日寒冬","歌之权冠":"歌謠之冠","死亡之舞":"死亡之舞","毁坏仪式":"毀壞儀式","沃格勒特的巫师帽":"烏莉特巫師帽","流水法杖":"流水法杖","深渊面具":"深淵面具","灭世者的死亡之帽":"死亡之帽","炽天使之拥":"熾天使之擁","炽热香炉":"熾熱香爐","狂妄":"傲慢","狂徒铠甲":"狂徒鎧甲","狂战士胫甲":"狂戰士護脛","班德尔音管":"班德爾笛子","电震涡流剑":"電流旋風劍","界弓":"界弓","破舰者":"破艦者","终极九头蛇":"終極九頭蛇","花晓之剑":"花曉之劍","虚空献祭":"虛空獻祭","裂隙制造者":"峽谷製造者","败魔":"敗魔","赛瑞尔达的怨恨":"賽瑞達的怨恨","轻灵之靴":"輕靈之靴","金铲铲":"黃金鍋鏟","霸王血铠":"狂霸血甲","骑士之誓":"騎士誓願","魔切":"魔宗","黄昏与黎明":"黃昏與黎明","黎明核心":"破曉之核","黯炎火炬":"黑焰火炬"};
   function hexItemByZh(zh){ const name=HEX_ITEM_ZH[zh]||zh; return Object.values(state.items).find(i=>i.name===name)||null; }
-  // 通用出裝: core items appearing in >=2 sources (Hexdata hero hints + own DB builds)
-  function commonBuildFor(bucket){
-    const counts=new Map();
-    const add=(it,src)=>{ if(!it) return; const c=counts.get(it.id)||{it,n:0,srcs:new Set()}; if(!c.srcs.has(src)){c.srcs.add(src);c.n++;} counts.set(it.id,c); };
-    for(const h of bucket.hex?.topHeroes||[]) for(const zh of h.itemHints||[]) add(hexItemByZh(zh),"hex:"+h.heroKey);
-    for(const r of bucket.recs) if(r.build) for(const id of r.build.items?.core||[]) add(state.items[id],"build:"+r.build.id);
-    const sorted=[...counts.values()].sort((a,b)=>b.n-a.n);
-    return {core:sorted.filter(x=>x.n>=2).slice(0,6), situational:sorted.filter(x=>x.n===1).slice(0,4)};
-  }
+  // 通用出裝（真實數據主流，唔係AI）：Hexdata hero-augment-items 實戰逐件統計，
+  // 範本英雄 = 樣本充足適配英雄中 HexScore 最高者，裝備 = 嗰個英雄抽呢個海克斯時
+  // 真實最常出嘅大件（連場次/出場率/勝率），唔跨英雄溝、唔AI砌。最少3件先顯示。
   function commonBuildHtml(bucket){
-    const {core,situational}=commonBuildFor(bucket);
-    if(!core.length) return `<div class="aug-common"><div class="aug-best-label">通用出裝（全英雄）</div><div class="aug-no-build">未有足夠數據歸納通用出裝（核心件未喺 ≥2 個來源重複出現），唔估。</div></div>`;
-    const chip=x=>`<span class="aug-build-item" title="${escapeHtml(x.it.name)}（${x.n} 個來源）">${renderImg(x.it.icon,x.it.name,'loading="lazy" width="40" height="40"')}<small>${escapeHtml(x.it.name)} ×${x.n}</small></span>`;
-    return `<div class="aug-common"><div class="aug-best-label">通用出裝（全英雄）· 通用核心</div><div class="aug-build-items">${core.map(chip).join("")}</div>${situational.length?`<div class="aug-best-note">情境補件：${situational.map(x=>escapeHtml(x.it.name)).join("、")}</div>`:""}<div class="aug-best-note">歸納自 Hexdata 適配英雄出裝提示＋本站配對出裝，×N = 出現來源數。</div></div>`;
+    const cb=bucket.hex?.commonBuild;
+    if(!cb || !cb.items || cb.items.length<3)
+      return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流）</div><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估、唔AI砌。</div></div>`;
+    const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
+    return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流 · 唔係AI）· 範本：${escapeHtml(cb.heroName)}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div><div class="aug-best-note">${escapeHtml(cb.heroName)}抽呢個海克斯 ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}% · 裝備按真實出場率排，順序按平均出裝次序。來源：Hexdata 實戰數據 Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
   }
   function hexHeroesHtml(bucket){
     const heroes=bucket.hex?.topHeroes||[]; if(!heroes.length) return "";
@@ -1972,7 +1967,7 @@
   function renderMainstreamView(){
     if(!els.mainstreamGrid) return;
     if(!state.hexdata){ els.mainstreamGrid.innerHTML="<div>載入外部數據中…</div>"; return; }
-    const groups=buildAugmentIndex().filter(g=>g.hex).slice(0,30);
+    const groups=buildAugmentIndex().filter(g=>g.hex?.commonBuild?.items?.length>=3).slice(0,30);
     els.mainstreamGrid.innerHTML=groups.map(g=>`
       <article class="aug-dir-card">
         <div class="aug-dir-head"><div class="aug-dir-icon">${g.aug.icon?renderImg(g.aug.icon,g.aug.name,'loading="lazy" width="36" height="36"'):"✦"}</div>
