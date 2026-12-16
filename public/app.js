@@ -104,6 +104,10 @@
     tabMainstream: document.getElementById("tab-mode-mainstream"),
     viewMainstream: document.getElementById("view-mainstream"),
     mainstreamGrid: document.getElementById("mainstream-grid"),
+    mainstreamSearch: document.getElementById("mainstream-search"),
+    mainstreamRarity: document.getElementById("mainstream-rarity"),
+    mainstreamClear: document.getElementById("mainstream-clear"),
+    mainstreamCount: document.getElementById("mainstream-count"),
     tabTierlist: document.getElementById("tab-mode-tierlist"),
     tabFeed: document.getElementById("tab-mode-feed"),
     badgeAugmentsCount: document.getElementById("badge-augments-count"),
@@ -1768,11 +1772,13 @@
   // 範本英雄 = 樣本充足適配英雄中 HexScore 最高者，裝備 = 嗰個英雄抽呢個海克斯時
   // 真實最常出嘅大件（連場次/出場率/勝率），唔跨英雄溝、唔AI砌。最少3件先顯示。
   function commonBuildHtml(bucket){
-    const cb=bucket.hex?.commonBuild;
-    if(!cb || !cb.items || cb.items.length<3)
+    const builds=(bucket.hex?.commonBuilds||(bucket.hex?.commonBuild?[bucket.hex.commonBuild]:[])).filter(b=>b.items?.length>=3);
+    if(!builds.length)
       return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流）</div><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估、唔AI砌。</div></div>`;
     const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
-    return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流 · 唔係AI）· 範本：${escapeHtml(cb.heroName)}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div><div class="aug-best-note">${escapeHtml(cb.heroName)}抽呢個海克斯 ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}% · 裝備按真實出場率排，順序按平均出裝次序。來源：Hexdata 實戰數據 Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
+    const rows=builds.map((cb,i)=>`<div class="aug-common-build"><div class="aug-best-note"><strong>通用出 ${i+1} · 範本：${escapeHtml(cb.heroName)}</strong> · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div></div>`).join("");
+    const only=builds.length<3?`<div class="aug-best-note">只有${builds.length}套真實數據（其餘範本樣本/件數不足，唔估）。</div>`:"";
+    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（真實數據主流 · 唔係AI）</div>${rows}${only}<div class="aug-best-note">裝備按真實出場率揀，順序按平均出裝次序。來源：Hexdata 實戰數據 Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
   }
   function hexHeroesHtml(bucket){
     const heroes=bucket.hex?.topHeroes||[]; if(!heroes.length) return "";
@@ -1967,7 +1973,7 @@
   function renderMainstreamView(){
     if(!els.mainstreamGrid) return;
     if(!state.hexdata){ els.mainstreamGrid.innerHTML="<div>載入外部數據中…</div>"; return; }
-    const groups=buildAugmentIndex().filter(g=>g.hex?.commonBuild?.items?.length>=3).slice(0,30);
+    const groups=buildAugmentIndex().filter(g=>(g.hex?.commonBuilds?.length||g.hex?.commonBuild?.items?.length>=3)).slice(0,30);
     els.mainstreamGrid.innerHTML=groups.map(g=>`
       <article class="aug-dir-card">
         <div class="aug-dir-head"><div class="aug-dir-icon">${g.aug.icon?renderImg(g.aug.icon,g.aug.name,'loading="lazy" width="36" height="36"'):"✦"}</div>
@@ -2557,6 +2563,9 @@
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
     if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
     if (els.tabMainstream) els.tabMainstream.addEventListener("click", () => switchView("mainstream"));
+    if (els.mainstreamSearch) els.mainstreamSearch.addEventListener("input", () => { state.mainstreamQuery = els.mainstreamSearch.value; renderMainstreamView(); });
+    if (els.mainstreamRarity) els.mainstreamRarity.addEventListener("change", () => { state.mainstreamRarity = els.mainstreamRarity.value; renderMainstreamView(); });
+    if (els.mainstreamClear) els.mainstreamClear.addEventListener("click", () => { state.mainstreamQuery=""; state.mainstreamRarity=""; if(els.mainstreamSearch) els.mainstreamSearch.value=""; if(els.mainstreamRarity) els.mainstreamRarity.value=""; renderMainstreamView(); });
     els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
     els.tabFeed.addEventListener("click", () => switchView("feed"));
 
