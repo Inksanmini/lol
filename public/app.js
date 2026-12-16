@@ -605,7 +605,7 @@
     renderAll();
     populateImportChampSelect();
     if (!state.hexdata) {
-      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderBuildStage();} }).catch(()=>{});
+      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderBuildStage(); renderChampionGrid();} }).catch(()=>{});
     }
   }
 
@@ -773,17 +773,18 @@
         const hasVerified = Boolean(verifiedBuild);
         const partialBuild = championPartialBuild(c.id);
         const showUnverified = !hasVerified && !partialBuild && (vCount > 0 || uCount > 0);
+        const rdCount = realDataSetsFor(c.id).length;
         return `
           <button
             type="button"
-            class="champ-tile ${vCount > 0 || uCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""} ${showUnverified ? "has-unverified" : ""}"
+            class="champ-tile ${vCount > 0 || uCount > 0 || rdCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""} ${showUnverified ? "has-unverified" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
-            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : "未有記錄"}）"
+            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : rdCount > 0 ? `${rdCount} 套真實數據` : "真實數據載入中"}）"
           >
             ${hasVerified || partialBuild || showUnverified ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml("", verifiedBuild) : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}${showUnverified ? unverifiedBadgeHtml() : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
               ${renderImg(c.avatar, `${c.name} ${c.nameEn}`, 'loading="lazy" width="52" height="52"')}
-              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : uCount > 0 ? `<span class="champ-video-dot champ-uncertain-dot">未肯定${uCount}片</span>` : `<span class="champ-norecord-dot">未有記錄</span>`}
+              ${vCount > 0 ? `<span class="champ-video-dot">${vCount}片</span>` : uCount > 0 ? `<span class="champ-video-dot champ-uncertain-dot">未肯定${uCount}片</span>` : `<span class="champ-norecord-dot champ-realdata-dot">${rdCount > 0 ? `真實數據${rdCount}套` : "真實數據"}</span>`}
               ${bestTier ? `<span class="champ-corner-tier corner-${bestTier}">${bestTier}</span>` : ""}
             </div>
             <span class="champ-cn">${escapeHtml(c.name)}</span>
@@ -1068,7 +1069,7 @@
               <div class="opgg-champ-profile">
                 <div class="opgg-portrait-box">
                   ${renderImg(champ.avatar, `${champ.name} ${champ.nameEn}`, 'width="64" height="64"')}
-                  <span class="opgg-portrait-tier opgg-tier-NONE">${explicitAugEntries.length > 0 ? "僅海克斯" : "未有記錄"}</span>
+                  <span class="opgg-portrait-tier opgg-tier-NONE">${explicitAugEntries.length > 0 ? "僅海克斯" : "真實數據"}</span>
                 </div>
                 <div class="opgg-title-block">
                   <h2>
@@ -1099,8 +1100,8 @@
           explicitAugEntries.length === 0
             ? `
               <div class="no-record-card">
-                <span class="no-record-badge">未有已驗證出裝記錄 · No Verified Build Yet</span>
-                <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有已核實的六神裝出裝表</h3>
+                <span class="no-record-badge">真實數據出裝見上 · Real Data Builds Above</span>
+                <h3>「${escapeHtml(champ.name)}（${escapeHtml(champ.nameEn || champ.id)}）」暫時未有已核實出裝，上方真實數據出裝可參考</h3>
                 <p>
                   為確保資料 100% 準確不誤導，系統不會胡亂推測裝備或 AD/AP 定位。${
                     relatedVideos.length > 0
@@ -1373,7 +1374,7 @@
           <div class="opgg-card-body">
             ${augmentOnlyNote}
             <div class="aug-table-list">
-              ${augmentsRowsHtml || "<span>未有符文證據</span>"}
+              ${augmentsRowsHtml || realDataAugmentsHtml(champ)}
             </div>
           </div>
         </div>
@@ -1390,11 +1391,11 @@
               <div class="summoners-row">
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">推薦召喚師技能</div>
-                  <div class="sum-icons">${sumIconsHtml || "<span>未有記錄</span>"}</div>
+                  <div class="sum-icons">${sumIconsHtml || "<span>真實數據冇召喚師技能，唔估</span>"}</div>
                 </div>
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; text-align: right;">主副點優先級</div>
-                  <div class="skill-prio-badges">${prioHtml || "<span>未有記錄</span>"}</div>
+                  <div class="skill-prio-badges">${prioHtml || "<span>真實數據冇技能點法，唔估</span>"}</div>
                 </div>
               </div>
 
@@ -1402,7 +1403,7 @@
                 <div style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">
                   ${prio.length === 3
                     ? escapeHtml(activeBuild.skillOrder || `主 ${prio[0]} 副 ${prio[1]}，有 R 點 R`)
-                    : "技能點法未有記錄"}
+                    : `技能點法真實數據冇呢項，唔估；出裝見下方真實數據 ×${realDataSetsFor(champ.id).length || 3}`}
                 </div>
                 ${buildSkillMatrixHtml(prio)}
               </div>
@@ -1807,6 +1808,16 @@
 
   // 每英雄真實數據 2-3 套：Hexdata 適配海克斯 (HexScore) + 該英雄自己實戰最常出裝備。
   // 所有英雄都有 (173/173)，search 邊個都唔會空白。AI 出裝行先，呢度喺機制解析之下。
+  function realDataSetsFor(champId){ return (state.hexdata?.championSets||{})[String(champId).toLowerCase()]||[]; }
+  // 本站未有符文證據時：用 Hexdata 真實數據推薦符文（標明真實數據，唔當本站證據）
+  function realDataAugmentsHtml(champ){
+    if(!state.hexdata) return `<span>真實數據載入中…</span>`;
+    const sets=realDataSetsFor(champ.id);
+    if(!sets.length) return `<span>未有真實數據符文，唔估</span>`;
+    const augByNum=new Map([...state.augMap.values()].map(a=>[a.numId,a]));
+    const rows=sets.map(b=>{const aug=augByNum.get(b.augmentHexdataId);return `<div class="aug-row"><div class="aug-row-main"><div class="aug-row-title"><strong>${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong><span class="patch-pill">真實數據</span></div><div class="aug-row-desc">${b.hexScore?`HexScore ${b.hexScore} · `:""}${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}% · <a href="${escapeHtml(b.augmentUrl)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div></div></div>`;}).join("");
+    return `<div class="aug-best-note">本站未有符文證據，下面係 ${escapeHtml(champ.name)} 真實數據最夾海克斯（Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}）：</div>${rows}`;
+  }
   function championRealDataHtml(champ){
     if(!state.hexdata) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
     const sets=(state.hexdata.championSets||{})[champ.id.toLowerCase()]||[];
@@ -3000,7 +3011,7 @@
       chips.push(`
         <button type="button" class="lcu-bench-chip ${state.selectedChampionId === myChamp.id ? "active" : ""}" data-lcu-champ="${escapeHtml(myChamp.id)}">
           ${renderImg(myChamp.avatar, myChamp.name, 'width="24" height="24"')}
-          <span>我方選角：${escapeHtml(myChamp.name)} (${cnt > 0 ? `${cnt}套` : "未有記錄"})</span>
+          <span>我方選角：${escapeHtml(myChamp.name)} (${cnt > 0 ? `${cnt}套` : `真實數據${realDataSetsFor(myChamp.id).length || 3}套`})</span>
         </button>
       `);
     }
@@ -3009,7 +3020,7 @@
       chips.push(`
         <button type="button" class="lcu-bench-chip ${state.selectedChampionId === bc.id ? "active" : ""}" data-lcu-champ="${escapeHtml(bc.id)}">
           ${renderImg(bc.avatar, bc.name, 'width="24" height="24"')}
-          <span>備戰席：${escapeHtml(bc.name)} (${cnt > 0 ? `${cnt}套` : "未有記錄"})</span>
+          <span>備戰席：${escapeHtml(bc.name)} (${cnt > 0 ? `${cnt}套` : `真實數據${realDataSetsFor(bc.id).length || 3}套`})</span>
         </button>
       `);
     }
@@ -3048,7 +3059,7 @@
         if (state.lcu.enabled) {
           selectChampion(myChamp.id);
           const cnt = getSavedBuildsForChampion(myChamp.id).length;
-          showToast(`LoL 選角同步：已自動切換至 ${myChamp.name} (${myChamp.nameEn})${cnt === 0 ? "（未有記錄）" : ""}`);
+          showToast(`LoL 選角同步：已自動切換至 ${myChamp.name} (${myChamp.nameEn})${cnt === 0 ? "（真實數據出裝）" : ""}`);
         }
       } else if (!myChamp) {
         state.lcu.lastChampId = null;
