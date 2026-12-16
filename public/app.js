@@ -1990,8 +1990,8 @@
     });
     const total=groups.length;
     const shown=Math.min(state.mainstreamShown||30,total);
-    if(els.mainstreamCount) els.mainstreamCount.textContent=total?`顯示 ${shown} / ${total} 個海克斯`:"";
-    if(els.mainstreamClear) els.mainstreamClear.classList.toggle("hidden",!q);
+    if(els.mainstreamCount) els.mainstreamCount.textContent=total?`${shown} / ${total} 海克斯`:"";
+    if(els.mainstreamClear) els.mainstreamClear.classList.toggle("visible",!!q);
     const hl=t=>{ const s=escapeHtml(t||""); if(!q) return s;
       const i=s.toLowerCase().indexOf(escapeHtml(q).toLowerCase());
       return i<0?s:s.slice(0,i)+"<mark class=\"ms-mark\">"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length); };
