@@ -107,6 +107,7 @@
     mainstreamSearch: document.getElementById("mainstream-search"),
     mainstreamRarity: document.getElementById("mainstream-rarity"),
     mainstreamClear: document.getElementById("mainstream-clear"),
+    mainstreamSort: document.getElementById("mainstream-sort"),
     mainstreamCount: document.getElementById("mainstream-count"),
     tabTierlist: document.getElementById("tab-mode-tierlist"),
     tabFeed: document.getElementById("tab-mode-feed"),
@@ -1973,21 +1974,57 @@
   function renderMainstreamView(){
     if(!els.mainstreamGrid) return;
     if(!state.hexdata){ els.mainstreamGrid.innerHTML="<div>載入外部數據中…</div>"; return; }
-    const groups=buildAugmentIndex().filter(g=>(g.hex?.commonBuilds?.length||g.hex?.commonBuild?.items?.length>=3)).slice(0,30);
-    els.mainstreamGrid.innerHTML=groups.map(g=>`
+    const q=(state.mainstreamQuery||"").trim().toLowerCase();
+    const rarity=state.mainstreamRarity||"";
+    const sortKey=state.mainstreamSort||"score";
+    const hasBuild=g=>(g.hex?.commonBuilds?.some(b=>b.items?.length>=3));
+    const heroNames=g=>(g.hex?.topHeroes||[]).map(h=>h.nameZh+" "+(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||"")).join(" ");
+    const itemNames=g=>(g.hex?.commonBuilds||[]).flatMap(b=>b.items.map(i=>i.name)).join(" ");
+    let groups=buildAugmentIndex().filter(g=>g.hex);
+    if(rarity) groups=groups.filter(g=>(g.aug.rarity||"gold")===rarity);
+    if(q) groups=groups.filter(g=>[g.aug.name,g.hex.nameZh,g.aug.description||"",heroNames(g),itemNames(g)].join(" ").toLowerCase().includes(q));
+    groups.sort((a,b)=>{
+      const ha=hasBuild(a)?0:1, hb=hasBuild(b)?0:1;
+      if(ha!==hb) return ha-hb;
+      return (b.hex[sortKey]??-1)-(a.hex[sortKey]??-1);
+    });
+    const total=groups.length;
+    const shown=Math.min(state.mainstreamShown||30,total);
+    if(els.mainstreamCount) els.mainstreamCount.textContent=total?`顯示 ${shown} / ${total} 個海克斯`:"";
+    if(els.mainstreamClear) els.mainstreamClear.classList.toggle("hidden",!q);
+    const hl=t=>{ const s=escapeHtml(t||""); if(!q) return s;
+      const i=s.toLowerCase().indexOf(escapeHtml(q).toLowerCase());
+      return i<0?s:s.slice(0,i)+"<mark class=\"ms-mark\">"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length); };
+    if(!total){
+      els.mainstreamGrid.innerHTML=`<div class="ms-empty">搵唔到符合「${escapeHtml(q)}」嘅海克斯，試下其他關鍵字或者清除搜尋。</div>`;
+      return;
+    }
+    els.mainstreamGrid.innerHTML=groups.slice(0,shown).map(g=>`
       <article class="aug-dir-card">
         <div class="aug-dir-head"><div class="aug-dir-icon">${g.aug.icon?renderImg(g.aug.icon,g.aug.name,'loading="lazy" width="36" height="36"'):"✦"}</div>
-        <div style="min-width:0;flex:1;"><div class="aug-dir-title"><strong>${escapeHtml(g.aug.name)}</strong>
-        <span class="patch-pill">Hexdata ${g.hex.score} · 勝率 ${g.hex.winrate}%</span></div>
-        <div class="aug-dir-desc">${escapeHtml(g.aug.description||"")}</div></div></div>
+        <div style="min-width:0;flex:1;"><div class="aug-dir-title"><strong>${hl(g.aug.name)}</strong>
+        <span class="aug-rarity-pill rarity-${escapeHtml(g.aug.rarity||"gold")}">${escapeHtml(TIER_LABELS[g.aug.rarity]||"黃金")}</span>
+        <span class="patch-pill">Hexdata ${g.hex.score} · 勝率 ${g.hex.winrate}% · 樣本 ${(g.hex.samples||0).toLocaleString()}</span>
+        ${hasBuild(g)?"":'<span class="patch-pill">未有真實數據出裝</span>'}</div>
+        <div class="aug-dir-desc">${hl(g.aug.description||"")}</div></div></div>
         ${commonBuildHtml(g)}
-        <div class="aug-best-note">推薦英雄：${(g.hex.topHeroes||[]).slice(0,5).map(h=>escapeHtml(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||h.nameZh)).join("、")}</div>
+        <div class="aug-best-note">推薦英雄：${(g.hex.topHeroes||[]).slice(0,5).map(h=>hl(([...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey)||{}).name||h.nameZh)).join("、")}</div>
         <button type="button" class="btn btn-sm btn-primary" data-goto-aug="${escapeHtml(g.aug.name)}">睇完整海克斯卡 →</button>
-      </article>`).join("");
+      </article>`).join("")
+      +(shown<total?`<div class="ms-more"><button type="button" class="btn btn-primary" id="mainstream-more">載入更多（仲有 ${total-shown} 個）</button><div id="mainstream-sentinel"></div></div>`:"");
     els.mainstreamGrid.querySelectorAll("[data-goto-aug]").forEach(b=>b.addEventListener("click",()=>{
       state.augSearchQuery=b.dataset.gotoAug; if(els.augViewSearch) els.augViewSearch.value=b.dataset.gotoAug;
       switchView("augments"); renderAugmentsView();
     }));
+    const more=els.mainstreamGrid.querySelector("#mainstream-more");
+    const loadMore=()=>{ state.mainstreamShown=(state.mainstreamShown||30)+30; renderMainstreamView(); };
+    if(more) more.addEventListener("click",loadMore);
+    const sentinel=els.mainstreamGrid.querySelector("#mainstream-sentinel");
+    if(sentinel && "IntersectionObserver" in window){
+      if(state._msObserver) state._msObserver.disconnect();
+      state._msObserver=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) loadMore(); },{rootMargin:"600px"});
+      state._msObserver.observe(sentinel);
+    }
   }
   /* ==========================================================================
      Global Bilingual Instant Search Autocomplete Dropdown
@@ -2563,9 +2600,15 @@
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
     if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
     if (els.tabMainstream) els.tabMainstream.addEventListener("click", () => switchView("mainstream"));
-    if (els.mainstreamSearch) els.mainstreamSearch.addEventListener("input", () => { state.mainstreamQuery = els.mainstreamSearch.value; renderMainstreamView(); });
-    if (els.mainstreamRarity) els.mainstreamRarity.addEventListener("change", () => { state.mainstreamRarity = els.mainstreamRarity.value; renderMainstreamView(); });
-    if (els.mainstreamClear) els.mainstreamClear.addEventListener("click", () => { state.mainstreamQuery=""; state.mainstreamRarity=""; if(els.mainstreamSearch) els.mainstreamSearch.value=""; if(els.mainstreamRarity) els.mainstreamRarity.value=""; renderMainstreamView(); });
+    const msReset=()=>{ state.mainstreamShown=30; renderMainstreamView(); };
+    if (els.mainstreamSearch) els.mainstreamSearch.addEventListener("input", () => { state.mainstreamQuery = els.mainstreamSearch.value; msReset(); });
+    if (els.mainstreamRarity) els.mainstreamRarity.querySelectorAll("[data-rarity]").forEach(chip=>chip.addEventListener("click",()=>{
+      state.mainstreamRarity=chip.dataset.rarity;
+      els.mainstreamRarity.querySelectorAll("[data-rarity]").forEach(c=>c.classList.toggle("active",c===chip));
+      msReset();
+    }));
+    if (els.mainstreamSort) els.mainstreamSort.addEventListener("change", () => { state.mainstreamSort = els.mainstreamSort.value; msReset(); });
+    if (els.mainstreamClear) els.mainstreamClear.addEventListener("click", () => { state.mainstreamQuery=""; if(els.mainstreamSearch){els.mainstreamSearch.value=""; els.mainstreamSearch.focus();} msReset(); });
     els.tabTierlist.addEventListener("click", () => switchView("tierlist"));
     els.tabFeed.addEventListener("click", () => switchView("feed"));
 

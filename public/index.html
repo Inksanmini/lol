@@ -274,13 +274,28 @@
   <section id="view-mainstream" class="feed-view hidden" aria-label="主流區">
     <div class="feed-header-bar"><div>
       <h2>主流區（真實數據 · 唔係AI）</h2>
-      <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--text-secondary);">真實數據主流（唔係AI砌裝）：Hexdata Patch 16.24 · 2026-12-15 實戰統計，有真實出裝（最少3件）嘅海克斯（預設 Top 30，搜尋可查全部），每海克斯 3 套通用出裝連範本英雄、場次、勝率。冇真實數據嘅唔入主流區。命定武器主流喺「海克斯強化推薦」版入面。本站非主流已核實出裝喺英雄頁，兩邊分開標明，唔好撈亂。</p>
+      <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--text-secondary);">真實數據主流（唔係AI砌裝）：Hexdata Patch 16.24 · 2026-12-15 實戰統計，全部 235 個海克斯都放晒（勝率唔過50%都放），每海克斯 3 套通用出裝連範本英雄、場次、勝率；18 個未有真實數據出裝嘅排最後標明，唔估。命定武器主流喺「海克斯強化推薦」版入面。本站非主流已核實出裝喺英雄頁，兩邊分開標明，唔好撈亂。</p>
     </div></div>
-    <div class="aug-search-bar" style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin:0.8rem 0;">
-      <input id="mainstream-search" type="search" placeholder="搜尋主流區：海克斯／英雄／裝備（繁簡都得）" style="flex:1;min-width:220px;padding:0.55rem 0.8rem;border-radius:10px;">
-      <select id="mainstream-rarity" style="padding:0.55rem;border-radius:10px;"><option value="">全部稀有度</option><option value="prismatic">稜彩</option><option value="gold">黃金</option><option value="silver">白銀</option></select>
-      <button id="mainstream-clear" type="button" class="btn btn-sm">清除</button>
-      <span id="mainstream-count" style="font-size:0.85rem;color:var(--text-secondary);"></span>
+    <div class="ms-searchbar">
+      <div class="ms-searchbox">
+        <span class="ms-search-icon" aria-hidden="true">⌕</span>
+        <input id="mainstream-search" type="search" placeholder="搜海克斯 / 英雄 / 裝備…" autocomplete="off">
+        <button id="mainstream-clear" type="button" class="ms-clear hidden" aria-label="清除搜尋">×</button>
+      </div>
+      <div class="ms-chips" id="mainstream-rarity" role="group" aria-label="稀有度">
+        <button type="button" class="ms-chip active" data-rarity="">全部</button>
+        <button type="button" class="ms-chip" data-rarity="prismatic">稜彩</button>
+        <button type="button" class="ms-chip" data-rarity="gold">黃金</button>
+        <button type="button" class="ms-chip" data-rarity="silver">白銀</button>
+      </div>
+      <label class="ms-sort">排序
+        <select id="mainstream-sort">
+          <option value="score">評分</option>
+          <option value="winrate">勝率</option>
+          <option value="samples">樣本</option>
+        </select>
+      </label>
+      <span id="mainstream-count" class="ms-count"></span>
     </div>
     <div id="mainstream-grid" class="aug-dir-grid"></div>
   </section>
