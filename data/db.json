@@ -9639,6 +9639,958 @@
         "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（雄心之鋼/好戰者鎧甲/峽谷製造者/死亡之帽/黯影之炎/暮夜與黎明），計分板t=1000s本人行貪啃奇KDA 44/10/7同右上cross-check，最終48/10/7。雄心之鋼分數係t=166s乾淨圖示真分數（同一格連續到結尾，疊層1198@t=1040s遮擋後期圖示）。牙仙子只有標題證據，海克斯卡牌pick未確認，唔入庫。"
       },
       "updatedAt": "2026-12-16"
+    },
+    {
+      "id": "katarina-statikk-crit-hud",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "電刀臨界點暴擊・卡特琳娜",
+      "archetype": "電刀臨界點暴擊・卡特琳娜",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=1F_sRSV7ikI",
+        "videoId": "1F_sRSV7ikI",
+        "videoTitle": "彻底告别刮痧！这套卡特玩法版本唯一真神 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/1F_sRSV7ikI/hqdefault.jpg",
+        "publishedAt": "2026-12-02"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3087",
+          "3302",
+          "2512",
+          "3008",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：多局合輯主段（t=220-268s）底欄HUD認到5/6（史提克彈簧刀/臨界點/獵魔弩箭/貪婪護脛/無盡之刃例外格），第5格候選3153殞落王者之劍0.760 margin0.147差少少唔過0.15留空唔估；t~256s法爆clip係另一局已剔除。計分板t=170s卡特行只作合輯身份證據。小丑學院只喺早期段tooltip確認，主局未確認，唔綁入庫。 點玩：AD暴擊卡特，電刀+臨界點+獵魔弩箭+無盡之刃；第五格未達門檻留空，唔好當完整六神裝抄。字幕證據：先出海妖或者破敗都是錯的。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3087",
+        "3302",
+        "2512",
+        "3008",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 252,
+        "note": "2026-12-17 AI認裝（YouTube自動）：多局合輯主段（t=220-268s）底欄HUD認到5/6（史提克彈簧刀/臨界點/獵魔弩箭/貪婪護脛/無盡之刃例外格），第5格候選3153殞落王者之劍0.760 margin0.147差少少唔過0.15留空唔估；t~256s法爆clip係另一局已剔除。計分板t=170s卡特行只作合輯身份證據。小丑學院只喺早期段tooltip確認，主局未確認，唔綁入庫。",
+        "slots": [
+          {
+            "id": "3087",
+            "score": 0.856,
+            "margin": 0.338,
+            "timestampSec": 250
+          },
+          {
+            "id": "3302",
+            "score": 0.817,
+            "margin": 0.283,
+            "timestampSec": 252
+          },
+          {
+            "id": "2512",
+            "score": 0.705,
+            "margin": 0.279,
+            "timestampSec": 252
+          },
+          {
+            "id": "3008",
+            "score": 0.778,
+            "margin": 0.199,
+            "timestampSec": 255
+          },
+          {
+            "id": null,
+            "score": 0.76,
+            "margin": 0.147,
+            "timestampSec": 251,
+            "note": "候選3153殞落王者之劍margin0.147未達0.15留空"
+          },
+          {
+            "id": "3031",
+            "score": 0.679,
+            "margin": 0.266,
+            "timestampSec": 260,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：多局合輯主段（t=220-268s）底欄HUD認到5/6（史提克彈簧刀/臨界點/獵魔弩箭/貪婪護脛/無盡之刃例外格），第5格候選3153殞落王者之劍0.760 margin0.147差少少唔過0.15留空唔估；t~256s法爆clip係另一局已剔除。計分板t=170s卡特行只作合輯身份證據。小丑學院只喺早期段tooltip確認，主局未確認，唔綁入庫。",
+        "stats": "",
+        "gameplay": "AD暴擊",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：多局合輯主段（t=220-268s）底欄HUD認到5/6（史提克彈簧刀/臨界點/獵魔弩箭/貪婪護脛/無盡之刃例外格），第5格候選3153殞落王者之劍0.760 margin0.147差少少唔過0.15留空唔估；t~256s法爆clip係另一局已剔除。計分板t=170s卡特行只作合輯身份證據。小丑學院只喺早期段tooltip確認，主局未確認，唔綁入庫。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "jarvaniv-hubris-divebomb-hud",
+      "championId": "JarvanIV",
+      "category": "AD",
+      "tier": null,
+      "title": "傲慢蒐集者自爆・嘉文四世",
+      "archetype": "傲慢蒐集者自爆・嘉文四世",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "自爆"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=6NmAlZHEHWg",
+        "videoId": "6NmAlZHEHWg",
+        "videoTitle": "海斗4.0更新两套自爆套路，其中一套绑定单曲红人机制，皇子拿到直接一击秒杀全场 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/6NmAlZHEHWg/hqdefault.jpg",
+        "publishedAt": "2026-12-03",
+        "segment": {
+          "start": 116,
+          "end": 304,
+          "label": "嘉文四世段"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6676",
+          "3036",
+          "3031",
+          "2517",
+          "4645"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：兩套合輯皇子段（t=116-304s）底欄HUD認到6/6（傲慢/蒐集者例外格/多明尼克的問候/無盡之刃/無盡飢渴/黯影之炎），後期賣鞋換無盡飢渴；E技能tooltip+底欄頭像確認嘉文四世（無計分板捕捉）。阿木木段裝備碎片化唔入。海克斯卡牌pick未確認，唔入庫。 點玩：自爆秒殺流，傲慢+蒐集者+多明尼克的問候+無盡之刃+無盡飢渴+黯影之炎六格全核實；海克斯實際pick未確認。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6676",
+        "3036",
+        "3031",
+        "2517",
+        "4645"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 234,
+        "note": "2026-12-17 AI認裝（YouTube自動）：兩套合輯皇子段（t=116-304s）底欄HUD認到6/6（傲慢/蒐集者例外格/多明尼克的問候/無盡之刃/無盡飢渴/黯影之炎），後期賣鞋換無盡飢渴；E技能tooltip+底欄頭像確認嘉文四世（無計分板捕捉）。阿木木段裝備碎片化唔入。海克斯卡牌pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.861,
+            "margin": 0.363,
+            "timestampSec": 234
+          },
+          {
+            "id": "6676",
+            "score": 0.677,
+            "margin": 0.257,
+            "timestampSec": 234,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          },
+          {
+            "id": "3036",
+            "score": 0.795,
+            "margin": 0.265,
+            "timestampSec": 234
+          },
+          {
+            "id": "3031",
+            "score": 0.718,
+            "margin": 0.289,
+            "timestampSec": 234
+          },
+          {
+            "id": "2517",
+            "score": 0.744,
+            "margin": 0.193,
+            "timestampSec": 300
+          },
+          {
+            "id": "4645",
+            "score": 0.784,
+            "margin": 0.272,
+            "timestampSec": 302
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：兩套合輯皇子段（t=116-304s）底欄HUD認到6/6（傲慢/蒐集者例外格/多明尼克的問候/無盡之刃/無盡飢渴/黯影之炎），後期賣鞋換無盡飢渴；E技能tooltip+底欄頭像確認嘉文四世（無計分板捕捉）。阿木木段裝備碎片化唔入。海克斯卡牌pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "自爆秒殺",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：兩套合輯皇子段（t=116-304s）底欄HUD認到6/6（傲慢/蒐集者例外格/多明尼克的問候/無盡之刃/無盡飢渴/黯影之炎），後期賣鞋換無盡飢渴；E技能tooltip+底欄頭像確認嘉文四世（無計分板捕捉）。阿木木段裝備碎片化唔入。海克斯卡牌pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "ambessa-toothfairy-overload-hud",
+      "championId": "Ambessa",
+      "category": "AD",
+      "tier": null,
+      "title": "牙仙子36層超負荷E・安比薩",
+      "archetype": "牙仙子36層超負荷E・安比薩",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "36殺"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=NPPvGDR4etI",
+        "videoId": "NPPvGDR4etI",
+        "videoTitle": "小超梦海斗！这把全程砍瓜切菜!36层牙仙子+将他们放倒+超负荷E狼母36杀,开启核弹倒计时,直冲泉水斩下五杀！",
+        "thumbnail": "https://i.ytimg.com/vi/NPPvGDR4etI/hqdefault.jpg",
+        "publishedAt": "2026-12-16"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "126697",
+          "2517",
+          "6333",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（傲慢/無盡飢渴/死亡之舞/貪婪護脛），另外兩格鑽掘機+十字鎬係未合成組件唔計core；計分板t=504s本人行安比薩KDA 28/9/18 cross-check，最終36/9/19。牙仙子/罪惡快感/超負荷面板圖示確認揀咗，但無DB exact名，唔入augment id。 點玩：牙仙子疊牙（呢局36層，拾取永久穿甲+法穿）加超負荷（用另一個技能重置E冷卻，EQEQ連續斬）；四件核心核實，兩格組件唔好當六神裝抄。36/9/19五殺收尾。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "2517",
+        "6333",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 610,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（傲慢/無盡飢渴/死亡之舞/貪婪護脛），另外兩格鑽掘機+十字鎬係未合成組件唔計core；計分板t=504s本人行安比薩KDA 28/9/18 cross-check，最終36/9/19。牙仙子/罪惡快感/超負荷面板圖示確認揀咗，但無DB exact名，唔入augment id。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.762,
+            "margin": 0.343,
+            "timestampSec": 552,
+            "note": "2021鑽掘機組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.892,
+            "margin": 0.435,
+            "timestampSec": 618,
+            "note": "1037十字鎬組件認到，唔計入core"
+          },
+          {
+            "id": "126697",
+            "score": 0.85,
+            "margin": 0.429,
+            "timestampSec": 510
+          },
+          {
+            "id": "2517",
+            "score": 0.751,
+            "margin": 0.299,
+            "timestampSec": 554
+          },
+          {
+            "id": "6333",
+            "score": 0.818,
+            "margin": 0.424,
+            "timestampSec": 610
+          },
+          {
+            "id": "3008",
+            "score": 0.74,
+            "margin": 0.267,
+            "timestampSec": 610
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（傲慢/無盡飢渴/死亡之舞/貪婪護脛），另外兩格鑽掘機+十字鎬係未合成組件唔計core；計分板t=504s本人行安比薩KDA 28/9/18 cross-check，最終36/9/19。牙仙子/罪惡快感/超負荷面板圖示確認揀咗，但無DB exact名，唔入augment id。",
+        "stats": "",
+        "gameplay": "牙仙子+超負荷E",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（傲慢/無盡飢渴/死亡之舞/貪婪護脛），另外兩格鑽掘機+十字鎬係未合成組件唔計core；計分板t=504s本人行安比薩KDA 28/9/18 cross-check，最終36/9/19。牙仙子/罪惡快感/超負荷面板圖示確認揀咗，但無DB exact名，唔入augment id。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "xinzhao-g1-duskdawn-hud",
+      "championId": "XinZhao",
+      "category": "AD",
+      "tier": null,
+      "title": "暮夜黎明彈簧刀・趙信（第一場）",
+      "archetype": "暮夜黎明彈簧刀・趙信（第一場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "合輯第一場"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=i33UGELkgV4",
+        "videoId": "i33UGELkgV4",
+        "videoTitle": "搔癢怪獸趙信嘟嘟嘟！三場合輯一次看！",
+        "thumbnail": "https://i.ytimg.com/vi/i33UGELkgV4/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 10,
+          "end": 210,
+          "label": "趙信第一場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "2510",
+          "3087",
+          "3111",
+          "6333",
+          "3065"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：三場合輯第1場（t=10-210s）底欄HUD認到5/6（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞/振奮盔甲），slot2疊層數字遮擋候選未達門檻留空唔估；底欄頭像+技能+chat確認趙信。海克斯卡牌pick未確認，唔入庫。 點玩：第一場暮夜與黎明+電刀+死亡之舞+振奮盔甲又打又坦；slot2留空，唔好撈埋其他場次出裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2510",
+        "3087",
+        "3111",
+        "6333",
+        "3065"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 200,
+        "note": "2026-12-17 AI認裝（YouTube自動）：三場合輯第1場（t=10-210s）底欄HUD認到5/6（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞/振奮盔甲），slot2疊層數字遮擋候選未達門檻留空唔估；底欄頭像+技能+chat確認趙信。海克斯卡牌pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "2510",
+            "score": 0.791,
+            "margin": 0.377,
+            "timestampSec": 164
+          },
+          {
+            "id": null,
+            "score": 0.681,
+            "margin": 0.073,
+            "timestampSec": 202,
+            "note": "候選2526低語之環margin不足留空（疊層遮擋）"
+          },
+          {
+            "id": "3087",
+            "score": 0.906,
+            "margin": 0.397,
+            "timestampSec": 198
+          },
+          {
+            "id": "3111",
+            "score": 0.81,
+            "margin": 0.458,
+            "timestampSec": 200
+          },
+          {
+            "id": "6333",
+            "score": 0.869,
+            "margin": 0.403,
+            "timestampSec": 200
+          },
+          {
+            "id": "3065",
+            "score": 0.777,
+            "margin": 0.286,
+            "timestampSec": 200
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：三場合輯第1場（t=10-210s）底欄HUD認到5/6（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞/振奮盔甲），slot2疊層數字遮擋候選未達門檻留空唔估；底欄頭像+技能+chat確認趙信。海克斯卡牌pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "暮夜黎明電刀",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：三場合輯第1場（t=10-210s）底欄HUD認到5/6（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞/振奮盔甲），slot2疊層數字遮擋候選未達門檻留空唔估；底欄頭像+技能+chat確認趙信。海克斯卡牌pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "xinzhao-g2-duskdawn-hud",
+      "championId": "XinZhao",
+      "category": "AD",
+      "tier": null,
+      "title": "K/DA暮夜彈簧刀・趙信（第二場）",
+      "archetype": "K/DA暮夜彈簧刀・趙信（第二場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "合輯第二場"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=i33UGELkgV4",
+        "videoId": "i33UGELkgV4",
+        "videoTitle": "搔癢怪獸趙信嘟嘟嘟！三場合輯一次看！",
+        "thumbnail": "https://i.ytimg.com/vi/i33UGELkgV4/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 212,
+          "end": 392,
+          "label": "趙信第二場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "2510",
+          "3087",
+          "3111",
+          "6333"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：三場合輯第2場（t=212-392s）底欄HUD認到4/6核心（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞），slot5催化魔方係組件唔計core，slot6空位；計分板t=380s本人行趙信KDA 20/10/10 cross-check。海克斯pick未確認，唔入庫。 點玩：第二場核心同第一場相近，尾段補催化魔方組件；簡介講K/DA撿卡牌，但pick未確認。唔好撈埋其他場次。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2510",
+        "3087",
+        "3111",
+        "6333"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 378,
+        "note": "2026-12-17 AI認裝（YouTube自動）：三場合輯第2場（t=212-392s）底欄HUD認到4/6核心（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞），slot5催化魔方係組件唔計core，slot6空位；計分板t=380s本人行趙信KDA 20/10/10 cross-check。海克斯pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "2510",
+            "score": 0.788,
+            "margin": 0.37,
+            "timestampSec": 358
+          },
+          {
+            "id": "3087",
+            "score": 0.872,
+            "margin": 0.35,
+            "timestampSec": 366
+          },
+          {
+            "id": "3111",
+            "score": 0.8,
+            "margin": 0.451,
+            "timestampSec": 378
+          },
+          {
+            "id": "6333",
+            "score": 0.861,
+            "margin": 0.394,
+            "timestampSec": 348
+          },
+          {
+            "id": null,
+            "score": 0.948,
+            "margin": 0.31,
+            "timestampSec": 380,
+            "note": "3803催化魔方組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.685,
+            "margin": 0.078,
+            "timestampSec": 380,
+            "note": "空位，候選係空格假象，留空"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：三場合輯第2場（t=212-392s）底欄HUD認到4/6核心（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞），slot5催化魔方係組件唔計core，slot6空位；計分板t=380s本人行趙信KDA 20/10/10 cross-check。海克斯pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "暮夜黎明電刀",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：三場合輯第2場（t=212-392s）底欄HUD認到4/6核心（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞），slot5催化魔方係組件唔計core，slot6空位；計分板t=380s本人行趙信KDA 20/10/10 cross-check。海克斯pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "xinzhao-g3-tickle-hud",
+      "championId": "XinZhao",
+      "category": "攻速",
+      "tier": null,
+      "title": "搔癢怪獸攻速4.12・趙信（第三場）",
+      "archetype": "搔癢怪獸攻速4.12・趙信（第三場）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "合輯第三場",
+        "攻速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=i33UGELkgV4",
+        "videoId": "i33UGELkgV4",
+        "videoTitle": "搔癢怪獸趙信嘟嘟嘟！三場合輯一次看！",
+        "thumbnail": "https://i.ytimg.com/vi/i33UGELkgV4/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 396,
+          "end": 521,
+          "label": "趙信第三場"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "6333",
+          "6675",
+          "3047",
+          "3087",
+          "2510"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：三場合輯第3場（t=396-521s）底欄HUD認到5/6（死亡之舞/那歐閃刃/鍍板鋼蓋/史提克彈簧刀/暮夜與黎明），slot3組件升級後候選未達門檻留空唔估；底欄頭像+技能確認趙信，攻速面板4.12@t=500s。搔癢怪獸卡牌+標題證據，pick未確認，唔入庫。 點玩：第三場主打搔癢怪獸物攻轉攻速，最後一波攻速衝到4.12；五格核實，slot3留空。唔好撈埋其他場次。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6333",
+        "6675",
+        "3047",
+        "3087",
+        "2510"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 510,
+        "note": "2026-12-17 AI認裝（YouTube自動）：三場合輯第3場（t=396-521s）底欄HUD認到5/6（死亡之舞/那歐閃刃/鍍板鋼蓋/史提克彈簧刀/暮夜與黎明），slot3組件升級後候選未達門檻留空唔估；底欄頭像+技能確認趙信，攻速面板4.12@t=500s。搔癢怪獸卡牌+標題證據，pick未確認，唔入庫。",
+        "slots": [
+          {
+            "id": "6333",
+            "score": 0.826,
+            "margin": 0.376,
+            "timestampSec": 450
+          },
+          {
+            "id": "6675",
+            "score": 0.848,
+            "margin": 0.518,
+            "timestampSec": 476
+          },
+          {
+            "id": null,
+            "score": 0.675,
+            "margin": 0.158,
+            "timestampSec": 500,
+            "note": "候選3803催化魔方升級後未達門檻留空"
+          },
+          {
+            "id": "3047",
+            "score": 0.868,
+            "margin": 0.459,
+            "timestampSec": 510
+          },
+          {
+            "id": "3087",
+            "score": 0.907,
+            "margin": 0.407,
+            "timestampSec": 510
+          },
+          {
+            "id": "2510",
+            "score": 0.789,
+            "margin": 0.433,
+            "timestampSec": 450
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：三場合輯第3場（t=396-521s）底欄HUD認到5/6（死亡之舞/那歐閃刃/鍍板鋼蓋/史提克彈簧刀/暮夜與黎明），slot3組件升級後候選未達門檻留空唔估；底欄頭像+技能確認趙信，攻速面板4.12@t=500s。搔癢怪獸卡牌+標題證據，pick未確認，唔入庫。",
+        "stats": "",
+        "gameplay": "搔癢怪獸攻速",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：三場合輯第3場（t=396-521s）底欄HUD認到5/6（死亡之舞/那歐閃刃/鍍板鋼蓋/史提克彈簧刀/暮夜與黎明），slot3組件升級後候選未達門檻留空唔估；底欄頭像+技能確認趙信，攻速面板4.12@t=500s。搔癢怪獸卡牌+標題證據，pick未確認，唔入庫。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "nasus-bouncingbees-crit-hud",
+      "championId": "Nasus",
+      "category": "AD",
+      "tier": null,
+      "title": "彈跳蜜蜂暴擊敲・納瑟斯",
+      "archetype": "彈跳蜜蜂暴擊敲・納瑟斯",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=hSpn0DNWEBo",
+        "videoId": "hSpn0DNWEBo",
+        "videoTitle": "對面想虐泉不肯G？彈跳蜜蜂納瑟斯狂敲27萬！",
+        "thumbnail": "https://i.ytimg.com/vi/hSpn0DNWEBo/hqdefault.jpg",
+        "publishedAt": "2026-11-22"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3033",
+          "3508",
+          "3031",
+          "3111",
+          "6333",
+          "6673"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（致死宣告/奪魄之鐮/無盡之刃/水星之靴/死亡之舞/不朽盾弓），底欄頭像+技能+chat確認納瑟斯，最終29/22/32，彈跳蜜蜂任務計數123/123。彈跳蜜蜂只係標題+任務面板證據，card/pick未捕捉，唔入augment id。 點玩：彈跳蜜蜂任務敲到123/123，暴擊裝致死宣告+奪魄之鐮+無盡之刃+不朽盾弓，暴擊率100%；六格全核實。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3033",
+        "3508",
+        "3031",
+        "3111",
+        "6333",
+        "6673"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 610,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（致死宣告/奪魄之鐮/無盡之刃/水星之靴/死亡之舞/不朽盾弓），底欄頭像+技能+chat確認納瑟斯，最終29/22/32，彈跳蜜蜂任務計數123/123。彈跳蜜蜂只係標題+任務面板證據，card/pick未捕捉，唔入augment id。",
+        "slots": [
+          {
+            "id": "3033",
+            "score": 0.786,
+            "margin": 0.475,
+            "timestampSec": 556
+          },
+          {
+            "id": "3508",
+            "score": 0.857,
+            "margin": 0.29,
+            "timestampSec": 610
+          },
+          {
+            "id": "3031",
+            "score": 0.755,
+            "margin": 0.351,
+            "timestampSec": 610
+          },
+          {
+            "id": "3111",
+            "score": 0.801,
+            "margin": 0.447,
+            "timestampSec": 608
+          },
+          {
+            "id": "6333",
+            "score": 0.84,
+            "margin": 0.35,
+            "timestampSec": 608
+          },
+          {
+            "id": "6673",
+            "score": 0.742,
+            "margin": 0.286,
+            "timestampSec": 534
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（致死宣告/奪魄之鐮/無盡之刃/水星之靴/死亡之舞/不朽盾弓），底欄頭像+技能+chat確認納瑟斯，最終29/22/32，彈跳蜜蜂任務計數123/123。彈跳蜜蜂只係標題+任務面板證據，card/pick未捕捉，唔入augment id。",
+        "stats": "",
+        "gameplay": "彈跳蜜蜂暴擊敲",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（致死宣告/奪魄之鐮/無盡之刃/水星之靴/死亡之舞/不朽盾弓），底欄頭像+技能+chat確認納瑟斯，最終29/22/32，彈跳蜜蜂任務計數123/123。彈跳蜜蜂只係標題+任務面板證據，card/pick未捕捉，唔入augment id。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "gragas-ap-assassin-hud",
+      "championId": "Gragas",
+      "category": "AP",
+      "tier": null,
+      "title": "登峰造極無限大招法刺・酒桶",
+      "archetype": "登峰造極無限大招法刺・酒桶",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "法刺",
+        "大招重置"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=HKDkTFyW3xw",
+        "videoId": "HKDkTFyW3xw",
+        "videoTitle": "酒桶才是真法刺！一波团四个大招，真正的无限崩飞！",
+        "thumbnail": "https://i.ytimg.com/vi/HKDkTFyW3xw/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3089",
+          "4645",
+          "3100",
+          "4646",
+          "3137",
+          "3118"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（死亡之帽/黯影之炎/巫妖之禍/雷霆風暴/死墓之花/惡意），尾段賣貪婪護脛換雷霆風暴；底欄頭像+技能確認酒桶，KDA 40/6/19@t=1100s（無計分板捕捉）。登峰造極境等卡牌pick未確認且無DB exact名，唔入庫。 點玩：真法刺，一波團四個大招；死亡之帽+黯影之炎+巫妖之禍+雷霆風暴+死墓之花+惡意六格全核實，法強722-838。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3089",
+        "4645",
+        "3100",
+        "4646",
+        "3137",
+        "3118"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1112,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（死亡之帽/黯影之炎/巫妖之禍/雷霆風暴/死墓之花/惡意），尾段賣貪婪護脛換雷霆風暴；底欄頭像+技能確認酒桶，KDA 40/6/19@t=1100s（無計分板捕捉）。登峰造極境等卡牌pick未確認且無DB exact名，唔入庫。",
+        "slots": [
+          {
+            "id": "3089",
+            "score": 0.857,
+            "margin": 0.432,
+            "timestampSec": 1100
+          },
+          {
+            "id": "4645",
+            "score": 0.857,
+            "margin": 0.378,
+            "timestampSec": 1168
+          },
+          {
+            "id": "3100",
+            "score": 0.889,
+            "margin": 0.302,
+            "timestampSec": 1110
+          },
+          {
+            "id": "4646",
+            "score": 0.823,
+            "margin": 0.385,
+            "timestampSec": 1112
+          },
+          {
+            "id": "3137",
+            "score": 0.839,
+            "margin": 0.456,
+            "timestampSec": 1112
+          },
+          {
+            "id": "3118",
+            "score": 0.846,
+            "margin": 0.409,
+            "timestampSec": 1116
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（死亡之帽/黯影之炎/巫妖之禍/雷霆風暴/死墓之花/惡意），尾段賣貪婪護脛換雷霆風暴；底欄頭像+技能確認酒桶，KDA 40/6/19@t=1100s（無計分板捕捉）。登峰造極境等卡牌pick未確認且無DB exact名，唔入庫。",
+        "stats": "",
+        "gameplay": "AP法刺無限大招",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（死亡之帽/黯影之炎/巫妖之禍/雷霆風暴/死墓之花/惡意），尾段賣貪婪護脛換雷霆風暴；底欄頭像+技能確認酒桶，KDA 40/6/19@t=1100s（無計分板捕捉）。登峰造極境等卡牌pick未確認且無DB exact名，唔入庫。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "jinx-doublecrit-missile-hud",
+      "championId": "Jinx",
+      "category": "AD",
+      "tier": null,
+      "title": "雙暴擊導彈珠光・金克斯（4/6核實）",
+      "archetype": "雙暴擊導彈珠光・金克斯（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊",
+        "部分裝備"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=NHYmkem5ces",
+        "videoId": "NHYmkem5ces",
+        "videoTitle": "双暴击导弹金克斯，比寒冰还爽！满血照样一炮斩杀！",
+        "thumbnail": "https://i.ytimg.com/vi/NHYmkem5ces/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "6676",
+          "3006",
+          "6696",
+          "3031"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（蒐集者/狂戰士護脛/公理弧刃/無盡之刃），保衛者之刃係起始裝、狂熱雙刀係組件唔計core；計分板t=96s本人行金克斯cross-check，對局13-14級完，唔係完整六神裝。珠光/大腕卡牌+字幕證據，pick未確認，唔入庫；無命定武器證據，唔填唔highlight。 點玩：雙暴擊導彈一炮斬殺，尾段暴擊率100%、攻擊力408；只核實四格核心，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6676",
+        "3006",
+        "6696",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 612,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（蒐集者/狂戰士護脛/公理弧刃/無盡之刃），保衛者之刃係起始裝、狂熱雙刀係組件唔計core；計分板t=96s本人行金克斯cross-check，對局13-14級完，唔係完整六神裝。珠光/大腕卡牌+字幕證據，pick未確認，唔入庫；無命定武器證據，唔填唔highlight。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.884,
+            "margin": 0.353,
+            "timestampSec": 548,
+            "note": "3177保衛者之刃起始裝認到，唔計入core"
+          },
+          {
+            "id": "6676",
+            "score": 0.718,
+            "margin": 0.311,
+            "timestampSec": 546
+          },
+          {
+            "id": "3006",
+            "score": 0.809,
+            "margin": 0.318,
+            "timestampSec": 612
+          },
+          {
+            "id": "6696",
+            "score": 0.806,
+            "margin": 0.266,
+            "timestampSec": 546
+          },
+          {
+            "id": "3031",
+            "score": 0.715,
+            "margin": 0.3,
+            "timestampSec": 550
+          },
+          {
+            "id": null,
+            "score": 0.867,
+            "margin": 0.392,
+            "timestampSec": 692,
+            "note": "3086狂熱雙刀組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（蒐集者/狂戰士護脛/公理弧刃/無盡之刃），保衛者之刃係起始裝、狂熱雙刀係組件唔計core；計分板t=96s本人行金克斯cross-check，對局13-14級完，唔係完整六神裝。珠光/大腕卡牌+字幕證據，pick未確認，唔入庫；無命定武器證據，唔填唔highlight。",
+        "stats": "",
+        "gameplay": "雙暴擊導彈",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（蒐集者/狂戰士護脛/公理弧刃/無盡之刃），保衛者之刃係起始裝、狂熱雙刀係組件唔計core；計分板t=96s本人行金克斯cross-check，對局13-14級完，唔係完整六神裝。珠光/大腕卡牌+字幕證據，pick未確認，唔入庫；無命定武器證據，唔填唔highlight。"
+      },
+      "updatedAt": "2026-12-17"
     }
   ],
   "channelFeed": [
