@@ -10591,6 +10591,849 @@
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（蒐集者/狂戰士護脛/公理弧刃/無盡之刃），保衛者之刃係起始裝、狂熱雙刀係組件唔計core；計分板t=96s本人行金克斯cross-check，對局13-14級完，唔係完整六神裝。珠光/大腕卡牌+字幕證據，pick未確認，唔入庫；無命定武器證據，唔填唔highlight。"
       },
       "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "katarina-fate-ethereal-tank-hud",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "命運虛幻雙強化特效坦・卡特琳娜",
+      "archetype": "命運虛幻雙強化特效坦・卡特琳娜",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "特效流"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=m9u94ZQGzSY",
+        "videoId": "m9u94ZQGzSY",
+        "videoTitle": "命运虚幻双强化到手，卡特强度直接超标 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/m9u94ZQGzSY/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6631",
+          "6333",
+          "3153",
+          "6665",
+          "3302"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到5/6（步履破壞者/死亡之舞/殞落王者之劍/千變萬化之賈克修/臨界點，全嚴格過門檻），slot5命定邊框紅icon候選無盡飢渴0.560/0.026未達門檻留空唔估（tooltip提及唔取代分數）。計分板本人行卡特琳娜KDA 49/15/16 cross-check。命運之武器/虛幻武器等卡牌無DB exact名，唔入augment。 點玩：特效坦卡特，破敗+死亡之舞+賈克修+臨界點五格核實；第五格未達門檻留空，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6631",
+        "6333",
+        "3153",
+        "6665",
+        "3302"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 164,
+        "note": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到5/6（步履破壞者/死亡之舞/殞落王者之劍/千變萬化之賈克修/臨界點，全嚴格過門檻），slot5命定邊框紅icon候選無盡飢渴0.560/0.026未達門檻留空唔估（tooltip提及唔取代分數）。計分板本人行卡特琳娜KDA 49/15/16 cross-check。命運之武器/虛幻武器等卡牌無DB exact名，唔入augment。",
+        "slots": [
+          {
+            "id": "6631",
+            "score": 0.82,
+            "margin": 0.341,
+            "timestampSec": 164
+          },
+          {
+            "id": "6333",
+            "score": 0.897,
+            "margin": 0.464,
+            "timestampSec": 164
+          },
+          {
+            "id": "3153",
+            "score": 0.852,
+            "margin": 0.327,
+            "timestampSec": 164
+          },
+          {
+            "id": "6665",
+            "score": 0.817,
+            "margin": 0.236,
+            "timestampSec": 164
+          },
+          {
+            "id": null,
+            "score": 0.56,
+            "margin": 0.026,
+            "timestampSec": 164,
+            "note": "命定邊框紅icon候選2517無盡飢渴未達門檻留空"
+          },
+          {
+            "id": "3302",
+            "score": 0.904,
+            "margin": 0.506,
+            "timestampSec": 164
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到5/6（步履破壞者/死亡之舞/殞落王者之劍/千變萬化之賈克修/臨界點，全嚴格過門檻），slot5命定邊框紅icon候選無盡飢渴0.560/0.026未達門檻留空唔估（tooltip提及唔取代分數）。計分板本人行卡特琳娜KDA 49/15/16 cross-check。命運之武器/虛幻武器等卡牌無DB exact名，唔入augment。",
+        "stats": "",
+        "gameplay": "命運虛幻特效坦",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到5/6（步履破壞者/死亡之舞/殞落王者之劍/千變萬化之賈克修/臨界點，全嚴格過門檻），slot5命定邊框紅icon候選無盡飢渴0.560/0.026未達門檻留空唔估（tooltip提及唔取代分數）。計分板本人行卡特琳娜KDA 49/15/16 cross-check。命運之武器/虛幻武器等卡牌無DB exact名，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "taliyah-archmage-150cd-overlay",
+      "championId": "Taliyah",
+      "category": "AP",
+      "tier": null,
+      "title": "大法師150CD・塔莉雅（單大法師套）",
+      "archetype": "大法師150CD・塔莉雅（單大法師套）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "冷卻縮減"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=Fi1e_D78FiY",
+        "videoId": "Fi1e_D78FiY",
+        "videoTitle": "岩雀拿到大法师增幅，满地石阵不停铺开 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/Fi1e_D78FiY/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3009",
+        "core": [
+          "2503",
+          "4628",
+          "3009",
+          "4005",
+          "3137"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（單大法師套，成型條件150CD；黑焰火炬/視界專注/輕靈之靴/帝王命令嚴格過門檻，死墓之花0.659/0.445係唯一例外格），slot3金翼icon資料庫無對應候選失落之章0.364/0.080留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。 點玩：一級W滿級E，W抬人上E石陣，唔好學大招（字幕證據）；命運之武器可升級視界專注。第三格留空，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "4628",
+        "3009",
+        "4005",
+        "3137"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 65,
+        "note": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（單大法師套，成型條件150CD；黑焰火炬/視界專注/輕靈之靴/帝王命令嚴格過門檻，死墓之花0.659/0.445係唯一例外格），slot3金翼icon資料庫無對應候選失落之章0.364/0.080留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。",
+        "slots": [
+          {
+            "id": "2503",
+            "score": 0.761,
+            "margin": 0.543,
+            "timestampSec": 65
+          },
+          {
+            "id": "4628",
+            "score": 0.746,
+            "margin": 0.488,
+            "timestampSec": 65
+          },
+          {
+            "id": null,
+            "score": 0.364,
+            "margin": 0.08,
+            "timestampSec": 65,
+            "note": "金翼icon資料庫無對應，候選3802失落之章未達門檻留空"
+          },
+          {
+            "id": "3009",
+            "score": 0.909,
+            "margin": 0.474,
+            "timestampSec": 65
+          },
+          {
+            "id": "4005",
+            "score": 0.858,
+            "margin": 0.59,
+            "timestampSec": 64
+          },
+          {
+            "id": "3137",
+            "score": 0.659,
+            "margin": 0.445,
+            "timestampSec": 65,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（單大法師套，成型條件150CD；黑焰火炬/視界專注/輕靈之靴/帝王命令嚴格過門檻，死墓之花0.659/0.445係唯一例外格），slot3金翼icon資料庫無對應候選失落之章0.364/0.080留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。",
+        "stats": "",
+        "gameplay": "大法師150CD石陣",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（單大法師套，成型條件150CD；黑焰火炬/視界專注/輕靈之靴/帝王命令嚴格過門檻，死墓之花0.659/0.445係唯一例外格），slot3金翼icon資料庫無對應候選失落之章0.364/0.080留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "taliyah-archmage-warlock-100cd-overlay",
+      "championId": "Taliyah",
+      "category": "AP",
+      "tier": null,
+      "title": "大法師術士100CD・塔莉雅（大法術士套）",
+      "archetype": "大法師術士100CD・塔莉雅（大法術士套）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "冷卻縮減"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=Fi1e_D78FiY",
+        "videoId": "Fi1e_D78FiY",
+        "videoTitle": "岩雀拿到大法师增幅，满地石阵不停铺开 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/Fi1e_D78FiY/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3009",
+        "core": [
+          "4645",
+          "3089",
+          "3009",
+          "3115",
+          "3137"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（大法術士套，成型條件100CD；黯影之炎/死亡之帽/輕靈之靴/納什之牙/死墓之花全嚴格過門檻），slot3金翼icon資料庫無對應候選蒼穹神火0.459/0.112留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。 點玩：一級W滿級E，W抬人上E石陣；呢套100CD用黯影之炎+死亡之帽+納什之牙。第三格留空，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4645",
+        "3089",
+        "3009",
+        "3115",
+        "3137"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 65,
+        "note": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（大法術士套，成型條件100CD；黯影之炎/死亡之帽/輕靈之靴/納什之牙/死墓之花全嚴格過門檻），slot3金翼icon資料庫無對應候選蒼穹神火0.459/0.112留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。",
+        "slots": [
+          {
+            "id": "4645",
+            "score": 0.812,
+            "margin": 0.445,
+            "timestampSec": 65
+          },
+          {
+            "id": "3089",
+            "score": 0.795,
+            "margin": 0.523,
+            "timestampSec": 65
+          },
+          {
+            "id": null,
+            "score": 0.459,
+            "margin": 0.112,
+            "timestampSec": 63,
+            "note": "金翼icon資料庫無對應，候選3113蒼穹神火未達門檻留空"
+          },
+          {
+            "id": "3009",
+            "score": 0.938,
+            "margin": 0.517,
+            "timestampSec": 65
+          },
+          {
+            "id": "3115",
+            "score": 0.802,
+            "margin": 0.375,
+            "timestampSec": 65
+          },
+          {
+            "id": "3137",
+            "score": 0.719,
+            "margin": 0.459,
+            "timestampSec": 65
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（大法術士套，成型條件100CD；黯影之炎/死亡之帽/輕靈之靴/納什之牙/死墓之花全嚴格過門檻），slot3金翼icon資料庫無對應候選蒼穹神火0.459/0.112留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。",
+        "stats": "",
+        "gameplay": "大法術士100CD石陣",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（大法術士套，成型條件100CD；黯影之炎/死亡之帽/輕靈之靴/納什之牙/死墓之花全嚴格過門檻），slot3金翼icon資料庫無對應候選蒼穹神火0.459/0.112留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "belveth-bork-deathdance-crit-hud",
+      "championId": "Belveth",
+      "category": "攻速",
+      "tier": null,
+      "title": "破敗死舞臨界點攻速・貝爾薇斯（4/6核實）",
+      "archetype": "破敗死舞臨界點攻速・貝爾薇斯（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "攻速",
+        "移速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=62B4nGN8V5U",
+        "videoId": "62B4nGN8V5U",
+        "videoTitle": "小超梦海斗1900移速+7.0攻速大卑玩嗨了!178层踢踏舞+双刀流+秘术冲拳+鼓声暴起,无限成长展示离谱数值!",
+        "thumbnail": "https://i.ytimg.com/vi/62B4nGN8V5U/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6333",
+          "3302",
+          "3153",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（死亡之舞/臨界點/殞落王者之劍/貪婪護脛，全嚴格過門檻），slot1反曲弓係組件、slot5保衛者之刃係開局裝，認到但唔計core。計分板本人行貝爾薇斯cross-check，單局完場KDA 12/9/30，攻速6.02/移速2010。踢踏舞/秘術衝拳卡牌pick未確認且無DB exact名，唔入augment。 點玩：破敗+死亡之舞+臨界點+貪婪護脛四格核心核實，後期攻速6.02移速2010；組件同開局裝唔好當六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6333",
+        "3302",
+        "3153",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 604,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（死亡之舞/臨界點/殞落王者之劍/貪婪護脛，全嚴格過門檻），slot1反曲弓係組件、slot5保衛者之刃係開局裝，認到但唔計core。計分板本人行貝爾薇斯cross-check，單局完場KDA 12/9/30，攻速6.02/移速2010。踢踏舞/秘術衝拳卡牌pick未確認且無DB exact名，唔入augment。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.845,
+            "margin": 0.563,
+            "timestampSec": 604,
+            "note": "1043反曲弓組件認到，唔計入core"
+          },
+          {
+            "id": "6333",
+            "score": 0.818,
+            "margin": 0.4,
+            "timestampSec": 568
+          },
+          {
+            "id": "3302",
+            "score": 0.831,
+            "margin": 0.386,
+            "timestampSec": 566
+          },
+          {
+            "id": "3153",
+            "score": 0.813,
+            "margin": 0.372,
+            "timestampSec": 566
+          },
+          {
+            "id": null,
+            "score": 0.847,
+            "margin": 0.375,
+            "timestampSec": 604,
+            "note": "3177保衛者之刃開局裝認到，唔計入core"
+          },
+          {
+            "id": "3008",
+            "score": 0.722,
+            "margin": 0.174,
+            "timestampSec": 566
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（死亡之舞/臨界點/殞落王者之劍/貪婪護脛，全嚴格過門檻），slot1反曲弓係組件、slot5保衛者之刃係開局裝，認到但唔計core。計分板本人行貝爾薇斯cross-check，單局完場KDA 12/9/30，攻速6.02/移速2010。踢踏舞/秘術衝拳卡牌pick未確認且無DB exact名，唔入augment。",
+        "stats": "",
+        "gameplay": "攻速移速成長",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（死亡之舞/臨界點/殞落王者之劍/貪婪護脛，全嚴格過門檻），slot1反曲弓係組件、slot5保衛者之刃係開局裝，認到但唔計core。計分板本人行貝爾薇斯cross-check，單局完場KDA 12/9/30，攻速6.02/移速2010。踢踏舞/秘術衝拳卡牌pick未確認且無DB exact名，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "leesin-hubris-deathdance-hud",
+      "championId": "LeeSin",
+      "category": "AD",
+      "tier": null,
+      "title": "傲慢死亡之舞・李星（5/6核實）",
+      "archetype": "傲慢死亡之舞・李星（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "物理致命"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=ccduGu1xVa0",
+        "videoId": "ccduGu1xVa0",
+        "videoTitle": "小超梦海斗！你们四个被我包围了!华尔兹+大力盲僧25杀,越塔强杀帅翻天,超远距离一包四,堵泉虐杀太残忍了!",
+        "thumbnail": "https://i.ytimg.com/vi/ccduGu1xVa0/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6695",
+          "126697",
+          "6333",
+          "2517",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6核心（巨蛇鋒牙/傲慢/死亡之舞/無盡飢渴/貪婪護脛，全嚴格過門檻），slot4保衛者之刃係開局裝認到但唔計core。計分板t=194s本人行李星KDA 9/5/13同底欄吻合cross-check，單局。華爾茲只係標題，大力/過量延伸者無DB exact名，唔入augment。 點玩：傲慢+死亡之舞+無盡飢渴+巨蛇鋒牙五格核心核實，越塔一包四；開局裝唔好當六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6695",
+        "126697",
+        "6333",
+        "2517",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 564,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6核心（巨蛇鋒牙/傲慢/死亡之舞/無盡飢渴/貪婪護脛，全嚴格過門檻），slot4保衛者之刃係開局裝認到但唔計core。計分板t=194s本人行李星KDA 9/5/13同底欄吻合cross-check，單局。華爾茲只係標題，大力/過量延伸者無DB exact名，唔入augment。",
+        "slots": [
+          {
+            "id": "6695",
+            "score": 0.739,
+            "margin": 0.36,
+            "timestampSec": 564
+          },
+          {
+            "id": "126697",
+            "score": 0.818,
+            "margin": 0.39,
+            "timestampSec": 522
+          },
+          {
+            "id": "6333",
+            "score": 0.798,
+            "margin": 0.429,
+            "timestampSec": 560
+          },
+          {
+            "id": null,
+            "score": 0.837,
+            "margin": 0.36,
+            "timestampSec": 500,
+            "note": "3177保衛者之刃開局裝認到，唔計入core"
+          },
+          {
+            "id": "2517",
+            "score": 0.721,
+            "margin": 0.27,
+            "timestampSec": 508
+          },
+          {
+            "id": "3008",
+            "score": 0.734,
+            "margin": 0.217,
+            "timestampSec": 532
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6核心（巨蛇鋒牙/傲慢/死亡之舞/無盡飢渴/貪婪護脛，全嚴格過門檻），slot4保衛者之刃係開局裝認到但唔計core。計分板t=194s本人行李星KDA 9/5/13同底欄吻合cross-check，單局。華爾茲只係標題，大力/過量延伸者無DB exact名，唔入augment。",
+        "stats": "",
+        "gameplay": "傲慢物理致命",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6核心（巨蛇鋒牙/傲慢/死亡之舞/無盡飢渴/貪婪護脛，全嚴格過門檻），slot4保衛者之刃係開局裝認到但唔計core。計分板t=194s本人行李星KDA 9/5/13同底欄吻合cross-check，單局。華爾茲只係標題，大力/過量延伸者無DB exact名，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "poppy-armoredimpact-armor-hud",
+      "championId": "Poppy",
+      "category": "坦克",
+      "tier": null,
+      "title": "裝甲衝擊全護甲・波比",
+      "archetype": "裝甲衝擊全護甲・波比",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "護甲流"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=S2EWMu8P1IE",
+        "videoId": "S2EWMu8P1IE",
+        "videoTitle": "海斗锤神波比，一锤一个小朋友 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/S2EWMu8P1IE/hqdefault.jpg",
+        "publishedAt": "2026-12-16"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6662",
+          "3068",
+          "2502",
+          "3143",
+          "3110",
+          "3075"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ArmoredImpact",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到6/6全護甲（寒冰霸拳/日炎聖盾/無盡絕望/蘭頓之兆/冰霜之心/荊棘之甲，全嚴格過門檻，無鞋）。計分板t=110s本人行波比18級KDA 29/9/20 cross-check，單局。裝甲衝擊卡牌確認揀咗（DB exact名）；其餘卡牌無exact名唔入。 點玩：裝甲衝擊配全護甲六件（無鞋），護甲轉衝擊傷害，一錘一個；六格全核實。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6662",
+        "3068",
+        "2502",
+        "3143",
+        "3110",
+        "3075"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 110,
+        "note": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到6/6全護甲（寒冰霸拳/日炎聖盾/無盡絕望/蘭頓之兆/冰霜之心/荊棘之甲，全嚴格過門檻，無鞋）。計分板t=110s本人行波比18級KDA 29/9/20 cross-check，單局。裝甲衝擊卡牌確認揀咗（DB exact名）；其餘卡牌無exact名唔入。",
+        "slots": [
+          {
+            "id": "6662",
+            "score": 0.892,
+            "margin": 0.24,
+            "timestampSec": 110
+          },
+          {
+            "id": "3068",
+            "score": 0.717,
+            "margin": 0.16,
+            "timestampSec": 106
+          },
+          {
+            "id": "2502",
+            "score": 0.847,
+            "margin": 0.45,
+            "timestampSec": 110
+          },
+          {
+            "id": "3143",
+            "score": 0.853,
+            "margin": 0.494,
+            "timestampSec": 110
+          },
+          {
+            "id": "3110",
+            "score": 0.911,
+            "margin": 0.478,
+            "timestampSec": 110
+          },
+          {
+            "id": "3075",
+            "score": 0.805,
+            "margin": 0.335,
+            "timestampSec": 110
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到6/6全護甲（寒冰霸拳/日炎聖盾/無盡絕望/蘭頓之兆/冰霜之心/荊棘之甲，全嚴格過門檻，無鞋）。計分板t=110s本人行波比18級KDA 29/9/20 cross-check，單局。裝甲衝擊卡牌確認揀咗（DB exact名）；其餘卡牌無exact名唔入。",
+        "stats": "",
+        "gameplay": "裝甲衝擊全護甲",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到6/6全護甲（寒冰霸拳/日炎聖盾/無盡絕望/蘭頓之兆/冰霜之心/荊棘之甲，全嚴格過門檻，無鞋）。計分板t=110s本人行波比18級KDA 29/9/20 cross-check，單局。裝甲衝擊卡牌確認揀咗（DB exact名）；其餘卡牌無exact名唔入。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "veigar-singlered-q-hud",
+      "championId": "Veigar",
+      "category": "AP",
+      "tier": null,
+      "title": "單曲紅人尤里卡Q傷・維迦（5/6核實）",
+      "archetype": "單曲紅人尤里卡Q傷・維迦（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "技能急速",
+        "Q傷"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=ZsmcGqIDJYk",
+        "videoId": "ZsmcGqIDJYk",
+        "videoTitle": "海斗单曲红人搭配尤里卡，小法一发Q伤害炸裂 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/ZsmcGqIDJYk/hqdefault.jpg",
+        "publishedAt": "2026-12-16"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6657",
+          "3008",
+          "6653",
+          "3089",
+          "3135"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ShrinkEngine",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（時光之杖/貪婪護脛/黎安卓的折磨/死亡之帽/虛空之杖，全嚴格過門檻），slot2候選大天使之杖0.469未達門檻留空唔估（tooltip提及熾天使之擁唔取代分數）。計分板t=150s底行維迦18級，單局。縮小引擎卡牌確認揀咗（DB exact名）；單曲紅人/尤里卡無exact名唔入。 點玩：時光之杖+黎安卓的折磨+死亡之帽+虛空之杖，一發Q傷害炸裂；第二格未達門檻留空，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6657",
+        "3008",
+        "6653",
+        "3089",
+        "3135"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 144,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（時光之杖/貪婪護脛/黎安卓的折磨/死亡之帽/虛空之杖，全嚴格過門檻），slot2候選大天使之杖0.469未達門檻留空唔估（tooltip提及熾天使之擁唔取代分數）。計分板t=150s底行維迦18級，單局。縮小引擎卡牌確認揀咗（DB exact名）；單曲紅人/尤里卡無exact名唔入。",
+        "slots": [
+          {
+            "id": "6657",
+            "score": 0.846,
+            "margin": 0.469,
+            "timestampSec": 112
+          },
+          {
+            "id": null,
+            "score": 0.61,
+            "margin": 0.145,
+            "timestampSec": 144,
+            "note": "最佳命中3057閃耀劍未達門檻；候選3003大天使之杖0.469，留空"
+          },
+          {
+            "id": "3008",
+            "score": 0.92,
+            "margin": 0.398,
+            "timestampSec": 144
+          },
+          {
+            "id": "6653",
+            "score": 0.87,
+            "margin": 0.613,
+            "timestampSec": 146
+          },
+          {
+            "id": "3089",
+            "score": 0.909,
+            "margin": 0.58,
+            "timestampSec": 110
+          },
+          {
+            "id": "3135",
+            "score": 0.914,
+            "margin": 0.434,
+            "timestampSec": 144
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（時光之杖/貪婪護脛/黎安卓的折磨/死亡之帽/虛空之杖，全嚴格過門檻），slot2候選大天使之杖0.469未達門檻留空唔估（tooltip提及熾天使之擁唔取代分數）。計分板t=150s底行維迦18級，單局。縮小引擎卡牌確認揀咗（DB exact名）；單曲紅人/尤里卡無exact名唔入。",
+        "stats": "",
+        "gameplay": "單曲紅人Q傷",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（時光之杖/貪婪護脛/黎安卓的折磨/死亡之帽/虛空之杖，全嚴格過門檻），slot2候選大天使之杖0.469未達門檻留空唔估（tooltip提及熾天使之擁唔取代分數）。計分板t=150s底行維迦18級，單局。縮小引擎卡牌確認揀咗（DB exact名）；單曲紅人/尤里卡無exact名唔入。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "ekko-duskdawn-shadowflame-hud",
+      "championId": "Ekko",
+      "category": "AP",
+      "tier": null,
+      "title": "暮夜黯影雷霆風暴・艾克（5/6核實）",
+      "archetype": "暮夜黯影雷霆風暴・艾克（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "增傷"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=HXqaMPkAjHk",
+        "videoId": "HXqaMPkAjHk",
+        "videoTitle": "海斗虚幻武器给到艾克，多重增伤伤害拉满 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/HXqaMPkAjHk/hqdefault.jpg",
+        "publishedAt": "2026-12-16"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2510",
+          "4645",
+          "4646",
+          "3135",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（暮夜與黎明/黯影之炎/雷霆風暴/虛空之杖/死亡之帽，全嚴格過門檻），slot4鞋格候選法師之靴0.677/0.222未達門檻（例外margin<0.25）留空唔估。底欄頭像+技能確認艾克，單局18級（無計分板抽樣）。虛幻武器等卡牌無DB exact名，唔入augment。 點玩：暮夜與黎明+黯影之炎+雷霆風暴+虛空之杖+死亡之帽多重增傷；鞋格留空唔估，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2510",
+        "4645",
+        "4646",
+        "3135",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 146,
+        "note": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（暮夜與黎明/黯影之炎/雷霆風暴/虛空之杖/死亡之帽，全嚴格過門檻），slot4鞋格候選法師之靴0.677/0.222未達門檻（例外margin<0.25）留空唔估。底欄頭像+技能確認艾克，單局18級（無計分板抽樣）。虛幻武器等卡牌無DB exact名，唔入augment。",
+        "slots": [
+          {
+            "id": "2510",
+            "score": 0.769,
+            "margin": 0.379,
+            "timestampSec": 146
+          },
+          {
+            "id": "4645",
+            "score": 0.754,
+            "margin": 0.236,
+            "timestampSec": 158
+          },
+          {
+            "id": "4646",
+            "score": 0.72,
+            "margin": 0.28,
+            "timestampSec": 0
+          },
+          {
+            "id": null,
+            "score": 0.677,
+            "margin": 0.222,
+            "timestampSec": 0,
+            "note": "候選3020法師之靴未達門檻留空"
+          },
+          {
+            "id": "3135",
+            "score": 0.796,
+            "margin": 0.305,
+            "timestampSec": 0
+          },
+          {
+            "id": "3089",
+            "score": 0.727,
+            "margin": 0.237,
+            "timestampSec": 0
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（暮夜與黎明/黯影之炎/雷霆風暴/虛空之杖/死亡之帽，全嚴格過門檻），slot4鞋格候選法師之靴0.677/0.222未達門檻（例外margin<0.25）留空唔估。底欄頭像+技能確認艾克，單局18級（無計分板抽樣）。虛幻武器等卡牌無DB exact名，唔入augment。",
+        "stats": "",
+        "gameplay": "多重增傷法刺",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（暮夜與黎明/黯影之炎/雷霆風暴/虛空之杖/死亡之帽，全嚴格過門檻），slot4鞋格候選法師之靴0.677/0.222未達門檻（例外margin<0.25）留空唔估。底欄頭像+技能確認艾克，單局18級（無計分板抽樣）。虛幻武器等卡牌無DB exact名，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
     }
   ],
   "channelFeed": [
