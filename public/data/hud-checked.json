@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-17T12:32:00Z",
   "note": "Videos already watched by the HUD batch (successful extraction) but not recorded as a verified/partial build: shown as 無法辨認. Build-source videos are excluded (their badge comes from the build). Pruned by scripts/sync_static.js on every sync: build sources, rejected and aged-out feed videos are removed.",
   "checkedVideoIds": [
     "-dKeGHMYSLA",
