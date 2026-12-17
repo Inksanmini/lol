@@ -11434,6 +11434,928 @@
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（暮夜與黎明/黯影之炎/雷霆風暴/虛空之杖/死亡之帽，全嚴格過門檻），slot4鞋格候選法師之靴0.677/0.222未達門檻（例外margin<0.25）留空唔估。底欄頭像+技能確認艾克，單局18級（無計分板抽樣）。虛幻武器等卡牌無DB exact名，唔入augment。"
       },
       "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "sivir-archmage-qe-hud",
+      "championId": "Sivir",
+      "category": "AD",
+      "tier": null,
+      "title": "大法師QE互刷飛輪海・希維爾（1/6核實）",
+      "archetype": "大法師QE互刷飛輪海・希維爾（1/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "大法師",
+        "技能急速流"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=w-BG940VYSI",
+        "videoId": "w-BG940VYSI",
+        "videoTitle": "海斗大法师轮子妈，无限QE互刷化身飞轮海！ #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/w-BG940VYSI/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3161"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_Archmage",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認t=10s"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：實戰HUD core認到1/6（精進之矛嚴格過門檻）；slot2保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50貝爾薇斯/李星先例，slot id:null留分數）；slot1/3/5候選未達門檻留空唔估（教學overlay雙眼泪/暴击书係推薦唔係實裝，唔填入）。無計分板抽樣，身份靠底欄頭像+名牌。核心裝備證據薄弱，唔好當完整出裝抄。大法師卡牌確認揀咗（DB exact名）；纯粹主义者-术师/面包和奶酪無exact名唔入augment。 點玩：大法師第一個海克斯，簡單版QW互刷、進階版QE互刷（E全等級最低CD18秒、約需350技能急速先做到QE互刷）；核實到嘅成品只有精進之矛一格，其餘留空，唔好照抄當六神裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3161"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 72,
+        "note": "2026-12-17 AI認裝（YouTube自動）：實戰HUD core認到1/6（精進之矛嚴格過門檻）；slot2保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50貝爾薇斯/李星先例，slot id:null留分數）；slot1/3/5候選未達門檻留空唔估（教學overlay雙眼泪/暴击书係推薦唔係實裝，唔填入）。無計分板抽樣，身份靠底欄頭像+名牌。核心裝備證據薄弱，唔好當完整出裝抄。大法師卡牌確認揀咗（DB exact名）；纯粹主义者-术师/面包和奶酪無exact名唔入augment。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.667,
+            "margin": 0.064,
+            "timestampSec": 0,
+            "note": "候選3803催化魔方未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.858,
+            "margin": 0.328,
+            "timestampSec": 20,
+            "note": "3177保衛者之刃起始裝認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.736,
+            "margin": 0.037,
+            "timestampSec": 87,
+            "note": "候選3113蒼穹神火margin未達門檻留空唔估"
+          },
+          {
+            "id": "3161",
+            "score": 0.841,
+            "margin": 0.369,
+            "timestampSec": 0
+          },
+          {
+            "id": null,
+            "score": 0.577,
+            "margin": 0.106,
+            "timestampSec": 68,
+            "note": "候選1018靈巧披風未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.927,
+            "margin": 0.31,
+            "timestampSec": 72,
+            "note": "3803催化魔方組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：實戰HUD core認到1/6（精進之矛嚴格過門檻）；slot2保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50貝爾薇斯/李星先例，slot id:null留分數）；slot1/3/5候選未達門檻留空唔估（教學overlay雙眼泪/暴击书係推薦唔係實裝，唔填入）。無計分板抽樣，身份靠底欄頭像+名牌。核心裝備證據薄弱，唔好當完整出裝抄。大法師卡牌確認揀咗（DB exact名）；纯粹主义者-术师/面包和奶酪無exact名唔入augment。",
+        "stats": "",
+        "gameplay": "大法師QE互刷",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD core認到1/6（精進之矛嚴格過門檻）；slot2保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50貝爾薇斯/李星先例，slot id:null留分數）；slot1/3/5候選未達門檻留空唔估（教學overlay雙眼泪/暴击书係推薦唔係實裝，唔填入）。無計分板抽樣，身份靠底欄頭像+名牌。核心裝備證據薄弱，唔好當完整出裝抄。大法師卡牌確認揀咗（DB exact名）；纯粹主义者-术师/面包和奶酪無exact名唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "sona-singlered-flash-overlay",
+      "championId": "Sona",
+      "category": "AP",
+      "tier": null,
+      "title": "單曲紅人配閃光無限Q・索娜",
+      "archetype": "單曲紅人配閃光無限Q・索娜",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "無限Q",
+        "QA瞬秒"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=2d0ybF_hL7c",
+        "videoId": "2d0ybF_hL7c",
+        "videoTitle": "海斗单曲红人配闪光，琴女无限Q打出QA瞬秒！ #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/2d0ybF_hL7c/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3020",
+        "core": [
+          "3020",
+          "6655",
+          "4646",
+          "3100",
+          "4645",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ShrinkEngine",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "tooltip確認t=24s"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表6/6（法師之靴/盧登回音/雷霆風暴/巫妖之禍/黯影之炎/死亡之帽，全嚴格過門檻，7幀一致）。證據係overlay出裝表唔係實戰HUD/計分板；無計分板抽樣，身份靠底欄索娜頭像+名牌。縮小引擎tooltip確認（DB exact名）；单曲红人/深红钴蓝闪光/尤里卡無exact名，唔入augment只作提及。 點玩：用縮小引擎+尤里卡堆技能急速抵消單曲紅人debuff，Q同時畀兩個敵人掛標、引爆標記減Q冷卻做到近乎無限Q，再用Q被動平A附帶魔法傷害+巫妖之禍打QA爆發（字幕證據）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3020",
+        "6655",
+        "4646",
+        "3100",
+        "4645",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 56,
+        "note": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表6/6（法師之靴/盧登回音/雷霆風暴/巫妖之禍/黯影之炎/死亡之帽，全嚴格過門檻，7幀一致）。證據係overlay出裝表唔係實戰HUD/計分板；無計分板抽樣，身份靠底欄索娜頭像+名牌。縮小引擎tooltip確認（DB exact名）；单曲红人/深红钴蓝闪光/尤里卡無exact名，唔入augment只作提及。",
+        "slots": [
+          {
+            "id": "3020",
+            "score": 0.715,
+            "margin": 0.491,
+            "timestampSec": 56
+          },
+          {
+            "id": "6655",
+            "score": 0.857,
+            "margin": 0.431,
+            "timestampSec": 56
+          },
+          {
+            "id": "4646",
+            "score": 0.907,
+            "margin": 0.55,
+            "timestampSec": 54
+          },
+          {
+            "id": "3100",
+            "score": 0.927,
+            "margin": 0.385,
+            "timestampSec": 56
+          },
+          {
+            "id": "4645",
+            "score": 0.924,
+            "margin": 0.485,
+            "timestampSec": 56
+          },
+          {
+            "id": "3089",
+            "score": 0.914,
+            "margin": 0.547,
+            "timestampSec": 54
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表6/6（法師之靴/盧登回音/雷霆風暴/巫妖之禍/黯影之炎/死亡之帽，全嚴格過門檻，7幀一致）。證據係overlay出裝表唔係實戰HUD/計分板；無計分板抽樣，身份靠底欄索娜頭像+名牌。縮小引擎tooltip確認（DB exact名）；单曲红人/深红钴蓝闪光/尤里卡無exact名，唔入augment只作提及。",
+        "stats": "",
+        "gameplay": "單曲紅人無限Q QA瞬秒",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表6/6（法師之靴/盧登回音/雷霆風暴/巫妖之禍/黯影之炎/死亡之帽，全嚴格過門檻，7幀一致）。證據係overlay出裝表唔係實戰HUD/計分板；無計分板抽樣，身份靠底欄索娜頭像+名牌。縮小引擎tooltip確認（DB exact名）；单曲红人/深红钴蓝闪光/尤里卡無exact名，唔入augment只作提及。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "pyke-archmage-ew-overlay",
+      "championId": "Pyke",
+      "category": "輔助",
+      "tier": null,
+      "title": "大法師派克・EW無限互刷（4/6核實）",
+      "archetype": "大法師派克・EW無限互刷（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "大法師",
+        "EW互刷"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=8_KqRPUNwec",
+        "videoId": "8_KqRPUNwec",
+        "videoTitle": "海斗三大隐藏大法师玩法，一个比一个离谱！ #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/8_KqRPUNwec/hqdefault.jpg",
+        "publishedAt": "2026-12-17",
+        "segment": {
+          "start": 30,
+          "end": 49,
+          "label": "第二名・派克"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "3004",
+          "2517",
+          "3071"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：合輯第二名派克段（~30-49s）overlay出裝表「固定出装顺序」core認到4/6（傲慢/魔劍正宗/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄技能。大法師係影片主題，pick未逐個確認，唔入augment。 點玩：有種來追我——E/W無限互刷拉扯短手，靠大法師刷冷卻，固定順序出裝如上（overlay文字證據）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3004",
+        "2517",
+        "3071"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 48,
+        "note": "2026-12-17 AI認裝（YouTube自動）：合輯第二名派克段（~30-49s）overlay出裝表「固定出装顺序」core認到4/6（傲慢/魔劍正宗/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄技能。大法師係影片主題，pick未逐個確認，唔入augment。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.883,
+            "margin": 0.384,
+            "timestampSec": 48,
+            "note": "3177保衛者之刃起始裝認到，唔計入core"
+          },
+          {
+            "id": "126697",
+            "score": 0.854,
+            "margin": 0.436,
+            "timestampSec": 47
+          },
+          {
+            "id": "3004",
+            "score": 0.914,
+            "margin": 0.427,
+            "timestampSec": 48
+          },
+          {
+            "id": "2517",
+            "score": 0.86,
+            "margin": 0.447,
+            "timestampSec": 47
+          },
+          {
+            "id": "3071",
+            "score": 0.854,
+            "margin": 0.532,
+            "timestampSec": 47
+          },
+          {
+            "id": null,
+            "score": 0.877,
+            "margin": 0.235,
+            "timestampSec": 48,
+            "note": "3803催化魔方組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：合輯第二名派克段（~30-49s）overlay出裝表「固定出装顺序」core認到4/6（傲慢/魔劍正宗/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄技能。大法師係影片主題，pick未逐個確認，唔入augment。",
+        "stats": "",
+        "gameplay": "大法師EW互刷",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：合輯第二名派克段（~30-49s）overlay出裝表「固定出装顺序」core認到4/6（傲慢/魔劍正宗/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄技能。大法師係影片主題，pick未逐個確認，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "garen-archmage-silence-overlay",
+      "championId": "Garen",
+      "category": "坦克",
+      "tier": null,
+      "title": "大法師蓋倫・無限沉默護盾（5/6核實）",
+      "archetype": "大法師蓋倫・無限沉默護盾（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "大法師",
+        "無限沉默"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=8_KqRPUNwec",
+        "videoId": "8_KqRPUNwec",
+        "videoTitle": "海斗三大隐藏大法师玩法，一个比一个离谱！ #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/8_KqRPUNwec/hqdefault.jpg",
+        "publishedAt": "2026-12-17",
+        "segment": {
+          "start": 50,
+          "end": 78,
+          "label": "第一名・蓋倫"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "2501",
+          "3161",
+          "2517",
+          "3071"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：合輯第一名蓋倫段（~50-78s）overlay出裝表「固定出装顺序」core認到5/6（雄心之鋼/狂霸血甲/精進之矛/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄頭像。大法師係影片主題，pick未逐個確認，唔入augment。 點玩：有種來單挑——靠大法師刷出無限沉默+無限護盾，固定順序出裝如上，血量裝疊AD（overlay文字證據）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "2501",
+        "3161",
+        "2517",
+        "3071"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 76,
+        "note": "2026-12-17 AI認裝（YouTube自動）：合輯第一名蓋倫段（~50-78s）overlay出裝表「固定出装顺序」core認到5/6（雄心之鋼/狂霸血甲/精進之矛/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄頭像。大法師係影片主題，pick未逐個確認，唔入augment。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.848,
+            "margin": 0.355,
+            "timestampSec": 76,
+            "note": "3177保衛者之刃起始裝認到，唔計入core"
+          },
+          {
+            "id": "3084",
+            "score": 0.846,
+            "margin": 0.465,
+            "timestampSec": 73
+          },
+          {
+            "id": "2501",
+            "score": 0.818,
+            "margin": 0.453,
+            "timestampSec": 76
+          },
+          {
+            "id": "3161",
+            "score": 0.887,
+            "margin": 0.464,
+            "timestampSec": 74
+          },
+          {
+            "id": "2517",
+            "score": 0.847,
+            "margin": 0.429,
+            "timestampSec": 77
+          },
+          {
+            "id": "3071",
+            "score": 0.871,
+            "margin": 0.528,
+            "timestampSec": 76
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：合輯第一名蓋倫段（~50-78s）overlay出裝表「固定出装顺序」core認到5/6（雄心之鋼/狂霸血甲/精進之矛/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄頭像。大法師係影片主題，pick未逐個確認，唔入augment。",
+        "stats": "",
+        "gameplay": "大法師無限沉默護盾",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：合輯第一名蓋倫段（~50-78s）overlay出裝表「固定出装顺序」core認到5/6（雄心之鋼/狂霸血甲/精進之矛/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄頭像。大法師係影片主題，pick未逐個確認，唔入augment。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "ashe-archmage-er-overlay",
+      "championId": "Ashe",
+      "category": "AP",
+      "tier": null,
+      "title": "大法師無縫射箭流・AP艾希",
+      "archetype": "大法師無縫射箭流・AP艾希",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "大法師",
+        "無限大招",
+        "E/R互刷"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=kNf1_0ZtmCw",
+        "videoId": "kNf1_0ZtmCw",
+        "videoTitle": "海斗4.0大法师寒冰，掌握无缝射箭诀窍 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/kNf1_0ZtmCw/hqdefault.jpg",
+        "publishedAt": "2026-12-17",
+        "segment": {
+          "start": 106,
+          "end": 111,
+          "label": "只拿大法師出裝推薦"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3118",
+          "4005",
+          "4628",
+          "6696",
+          "3003",
+          "3137"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ARAM_Archmage",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌+tooltip確認t=4-28s"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「只拿大法師出裝推薦」6/6（惡意/帝王命令/視界專注/公理弧刃/大天使之杖/死墓之花，全嚴格過門檻，無鞋）。證據係overlay出裝表唔係實戰HUD；無計分板抽樣，身份靠底欄艾希頭像+技能+R tooltip。大法師卡牌+tooltip確認揀咗（DB exact名）。底欄後期換裝狀態（虛空之杖/死亡之帽/黯影之炎/黃金鍋鏟）係另一狀態，唔同overlay合併。 點玩：靠大法師令E（鷹擊長空）同R（魔法水晶箭）互相返還冷卻，先將E/R冷卻壓到可互刷門檻（片中講約24秒以下），留意E兩層充能要先耗盡先入CD、技能點取捨；成型後E→R→E循環射箭企後排，後期按魔抗換法穿/帽子（字幕證據）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3118",
+        "4005",
+        "4628",
+        "6696",
+        "3003",
+        "3137"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 111,
+        "note": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「只拿大法師出裝推薦」6/6（惡意/帝王命令/視界專注/公理弧刃/大天使之杖/死墓之花，全嚴格過門檻，無鞋）。證據係overlay出裝表唔係實戰HUD；無計分板抽樣，身份靠底欄艾希頭像+技能+R tooltip。大法師卡牌+tooltip確認揀咗（DB exact名）。底欄後期換裝狀態（虛空之杖/死亡之帽/黯影之炎/黃金鍋鏟）係另一狀態，唔同overlay合併。",
+        "slots": [
+          {
+            "id": "3118",
+            "score": 0.92,
+            "margin": 0.54,
+            "timestampSec": 111
+          },
+          {
+            "id": "4005",
+            "score": 0.927,
+            "margin": 0.654,
+            "timestampSec": 111
+          },
+          {
+            "id": "4628",
+            "score": 0.887,
+            "margin": 0.524,
+            "timestampSec": 111
+          },
+          {
+            "id": "6696",
+            "score": 0.908,
+            "margin": 0.46,
+            "timestampSec": 111
+          },
+          {
+            "id": "3003",
+            "score": 0.941,
+            "margin": 0.415,
+            "timestampSec": 111
+          },
+          {
+            "id": "3137",
+            "score": 0.935,
+            "margin": 0.63,
+            "timestampSec": 111
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「只拿大法師出裝推薦」6/6（惡意/帝王命令/視界專注/公理弧刃/大天使之杖/死墓之花，全嚴格過門檻，無鞋）。證據係overlay出裝表唔係實戰HUD；無計分板抽樣，身份靠底欄艾希頭像+技能+R tooltip。大法師卡牌+tooltip確認揀咗（DB exact名）。底欄後期換裝狀態（虛空之杖/死亡之帽/黯影之炎/黃金鍋鏟）係另一狀態，唔同overlay合併。",
+        "stats": "",
+        "gameplay": "大法師E/R互刷無縫射箭",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「只拿大法師出裝推薦」6/6（惡意/帝王命令/視界專注/公理弧刃/大天使之杖/死墓之花，全嚴格過門檻，無鞋）。證據係overlay出裝表唔係實戰HUD；無計分板抽樣，身份靠底欄艾希頭像+技能+R tooltip。大法師卡牌+tooltip確認揀咗（DB exact名）。底欄後期換裝狀態（虛空之杖/死亡之帽/黯影之炎/黃金鍋鏟）係另一狀態，唔同overlay合併。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "ashe-archmage-purist-variant-overlay",
+      "championId": "Ashe",
+      "category": "AP",
+      "tier": null,
+      "title": "大法師+純粹主義者・納什巫妖艾希（變體4/6核實）",
+      "archetype": "大法師+純粹主義者・納什巫妖艾希（變體4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "大法師",
+        "變體"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=kNf1_0ZtmCw",
+        "videoId": "kNf1_0ZtmCw",
+        "videoTitle": "海斗4.0大法师寒冰，掌握无缝射箭诀窍 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/kNf1_0ZtmCw/hqdefault.jpg",
+        "publishedAt": "2026-12-17",
+        "segment": {
+          "start": 128,
+          "end": 142,
+          "label": "大法師+純粹主義者出裝推薦（變體）"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3115",
+          "3100",
+          "3118",
+          "4005"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「大法師+純粹主義者出裝推薦」變體core認到4/6（納什之牙/巫妖之禍/惡意/帝王命令，全嚴格過門檻）；slot5女神之淚係組件認到但唔計core（跟13:50先例），表內只有5件、slot6留空唔補。證據係overlay出裝表唔係實戰HUD。純粹主義者·術士係變體條件、pick未確認（DB名純粹-法師唔係exact呈現），唔入augment；大法師已喺主套確認，呢套係 separately-labelled variant，唔同主套合併。 點玩：大法師+純粹主義者條件下嘅變體表，納什之牙+巫妖之禍補平A傷害，惡意+帝王命令維持技能急速/大絕急速，女神之淚保證藍量；第六格表內未俾，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3115",
+        "3100",
+        "3118",
+        "4005"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 137,
+        "note": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「大法師+純粹主義者出裝推薦」變體core認到4/6（納什之牙/巫妖之禍/惡意/帝王命令，全嚴格過門檻）；slot5女神之淚係組件認到但唔計core（跟13:50先例），表內只有5件、slot6留空唔補。證據係overlay出裝表唔係實戰HUD。純粹主義者·術士係變體條件、pick未確認（DB名純粹-法師唔係exact呈現），唔入augment；大法師已喺主套確認，呢套係 separately-labelled variant，唔同主套合併。",
+        "slots": [
+          {
+            "id": "3115",
+            "score": 0.938,
+            "margin": 0.523,
+            "timestampSec": 137
+          },
+          {
+            "id": "3100",
+            "score": 0.947,
+            "margin": 0.426,
+            "timestampSec": 137
+          },
+          {
+            "id": "3118",
+            "score": 0.905,
+            "margin": 0.555,
+            "timestampSec": 137
+          },
+          {
+            "id": "4005",
+            "score": 0.923,
+            "margin": 0.664,
+            "timestampSec": 137
+          },
+          {
+            "id": null,
+            "score": 0.968,
+            "margin": 0.341,
+            "timestampSec": 137,
+            "note": "3070女神之淚組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 137,
+            "note": "overlay表內只有5件，第六格留空唔補"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「大法師+純粹主義者出裝推薦」變體core認到4/6（納什之牙/巫妖之禍/惡意/帝王命令，全嚴格過門檻）；slot5女神之淚係組件認到但唔計core（跟13:50先例），表內只有5件、slot6留空唔補。證據係overlay出裝表唔係實戰HUD。純粹主義者·術士係變體條件、pick未確認（DB名純粹-法師唔係exact呈現），唔入augment；大法師已喺主套確認，呢套係 separately-labelled variant，唔同主套合併。",
+        "stats": "",
+        "gameplay": "大法師純粹主義者變體",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「大法師+純粹主義者出裝推薦」變體core認到4/6（納什之牙/巫妖之禍/惡意/帝王命令，全嚴格過門檻）；slot5女神之淚係組件認到但唔計core（跟13:50先例），表內只有5件、slot6留空唔補。證據係overlay出裝表唔係實戰HUD。純粹主義者·術士係變體條件、pick未確認（DB名純粹-法師唔係exact呈現），唔入augment；大法師已喺主套確認，呢套係 separately-labelled variant，唔同主套合併。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "yunara-transmute-tapdancer-hud",
+      "championId": "Yunara",
+      "category": "AD",
+      "tier": null,
+      "title": "質變輕舞飛揚疊層・尤娜拉（3/6核實）",
+      "archetype": "質變輕舞飛揚疊層・尤娜拉（3/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "輕舞飛揚",
+        "攻速流"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=QcMyEQNSq94",
+        "videoId": "QcMyEQNSq94",
+        "videoTitle": "質變大混亂竟然變出輕舞飛揚！尤娜拉狂疊577層！",
+        "thumbnail": "https://i.ytimg.com/vi/QcMyEQNSq94/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3032",
+          "3085",
+          "3065"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "StillHere",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌+結算圖示確認"
+        },
+        {
+          "id": "ARAM_TransmuteChaos",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌+結算圖示確認"
+        },
+        {
+          "id": "ARAM_TapDancer",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "質變轉化聊天確認t=102s"
+        },
+        {
+          "id": "UltimateRecursion",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "質變轉化聊天確認t=102s"
+        },
+        {
+          "id": "ARAM_Deft",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌+結算圖示確認"
+        },
+        {
+          "id": "ARAM_DualWield",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌+tooltip+結算圖示確認"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板/結算計分板core認到3/6（雲陶狂箭/芮蘭颶風箭/振奮盔甲，全嚴格過門檻，兩張計分板一致）；slot4-6完場只係布甲/十字鎬/吸血鬼權杖組件，認到但唔計core留空（跟先例），無鞋。計分板本人行尤娜拉21級KDA 21/6/22 cross-check，單局。屹立不退/質變：大混亂（變出輕舞飛揚+大絕循環）/手腳麻利/雙刀流卡牌+結算圖示確認（DB exact名）。 點玩：靠質變：大混亂變出輕舞飛揚（普攻疊跑速再轉攻速，片中疊到574層以上）加雙刀流同手腳麻利狂疊攻速，放超級小兵入嚟畀輕舞飛揚疊層、靠高跑速拉扯；裝備只核實到三件成品，唔係正常出裝順序教學，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "3085",
+        "3065"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 444,
+        "note": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板/結算計分板core認到3/6（雲陶狂箭/芮蘭颶風箭/振奮盔甲，全嚴格過門檻，兩張計分板一致）；slot4-6完場只係布甲/十字鎬/吸血鬼權杖組件，認到但唔計core留空（跟先例），無鞋。計分板本人行尤娜拉21級KDA 21/6/22 cross-check，單局。屹立不退/質變：大混亂（變出輕舞飛揚+大絕循環）/手腳麻利/雙刀流卡牌+結算圖示確認（DB exact名）。",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.918,
+            "margin": 0.557,
+            "timestampSec": 444
+          },
+          {
+            "id": "3085",
+            "score": 0.929,
+            "margin": 0.475,
+            "timestampSec": 444
+          },
+          {
+            "id": "3065",
+            "score": 0.852,
+            "margin": 0.467,
+            "timestampSec": 444
+          },
+          {
+            "id": null,
+            "score": 0.922,
+            "margin": 0.324,
+            "timestampSec": 448,
+            "note": "1029布甲組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.846,
+            "margin": 0.323,
+            "timestampSec": 448,
+            "note": "1037十字鎬組件認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.824,
+            "margin": 0.337,
+            "timestampSec": 448,
+            "note": "1053吸血鬼權杖組件認到，唔計入core"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板/結算計分板core認到3/6（雲陶狂箭/芮蘭颶風箭/振奮盔甲，全嚴格過門檻，兩張計分板一致）；slot4-6完場只係布甲/十字鎬/吸血鬼權杖組件，認到但唔計core留空（跟先例），無鞋。計分板本人行尤娜拉21級KDA 21/6/22 cross-check，單局。屹立不退/質變：大混亂（變出輕舞飛揚+大絕循環）/手腳麻利/雙刀流卡牌+結算圖示確認（DB exact名）。",
+        "stats": "",
+        "gameplay": "質變輕舞飛揚疊層",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板/結算計分板core認到3/6（雲陶狂箭/芮蘭颶風箭/振奮盔甲，全嚴格過門檻，兩張計分板一致）；slot4-6完場只係布甲/十字鎬/吸血鬼權杖組件，認到但唔計core留空（跟先例），無鞋。計分板本人行尤娜拉21級KDA 21/6/22 cross-check，單局。屹立不退/質變：大混亂（變出輕舞飛揚+大絕循環）/手腳麻利/雙刀流卡牌+結算圖示確認（DB exact名）。"
+      },
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "zed-onehitwonder-q-hud",
+      "championId": "Zed",
+      "category": "AD",
+      "tier": null,
+      "title": "一片歌手Q增傷流・技能加速穿透劫（4/6核實）",
+      "archetype": "一片歌手Q增傷流・技能加速穿透劫（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "一片歌手",
+        "Q增傷",
+        "技能加速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "videoUrl": "https://www.youtube.com/watch?v=QZ77CXNkwio",
+        "videoId": "QZ77CXNkwio",
+        "videoTitle": "一片歌手劫！67.5% Q增傷，一秒秒殺！海鬥4.0｜蟲蟲小祥#shorts",
+        "thumbnail": "https://i.ytimg.com/vi/QZ77CXNkwio/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "126697",
+          "6696",
+          "3033",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "OneHitWonder",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認t=1s"
+        }
+      ],
+      "mechanics": "2026-12-17 AI認裝（YouTube自動）：實戰HUD認到4/6（傲慢/公理弧刃/致死宣告/貪婪護脛，全嚴格過門檻，9幀一致）；slot5-6真空（12-13級中段快照）留空唔補。無計分板抽樣，身份靠底欄劫頭像+技能+augment卡。 一片歌手卡牌確認揀咗（DB exact名）。 點玩：核心係一片歌手將技能加速換成Q風魔手裡劍增傷（片中90技能加速=+67.5% Q傷害，Q本身唔再食技能加速冷卻），出裝堆技能加速同物理穿透：傲慢+公理弧刃+致死宣告+貪婪護脛；Q遠距離消耗壓血，殘血先W/R入場收割，靠公理弧刃重置大絕連殺。只得4件，屬中段快照唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6696",
+        "3033",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 2,
+        "note": "2026-12-17 AI認裝（YouTube自動）：實戰HUD認到4/6（傲慢/公理弧刃/致死宣告/貪婪護脛，全嚴格過門檻，9幀一致）；slot5-6真空（12-13級中段快照）留空唔補。無計分板抽樣，身份靠底欄劫頭像+技能+augment卡。 一片歌手卡牌確認揀咗（DB exact名）。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.78,
+            "margin": 0.298,
+            "timestampSec": 2
+          },
+          {
+            "id": "6696",
+            "score": 0.811,
+            "margin": 0.294,
+            "timestampSec": 4
+          },
+          {
+            "id": "3033",
+            "score": 0.79,
+            "margin": 0.429,
+            "timestampSec": 2
+          },
+          {
+            "id": "3008",
+            "score": 0.874,
+            "margin": 0.275,
+            "timestampSec": 9
+          },
+          {
+            "id": null,
+            "score": 0.588,
+            "margin": 0.052,
+            "timestampSec": 2,
+            "note": "第五格真空，未出裝留空"
+          },
+          {
+            "id": null,
+            "score": 0.575,
+            "margin": 0.058,
+            "timestampSec": 0,
+            "note": "第六格真空，未出裝留空"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-17 AI認裝（YouTube自動）：實戰HUD認到4/6（傲慢/公理弧刃/致死宣告/貪婪護脛，全嚴格過門檻，9幀一致）；slot5-6真空（12-13級中段快照）留空唔補。無計分板抽樣，身份靠底欄劫頭像+技能+augment卡。 一片歌手卡牌確認揀咗（DB exact名）。",
+        "stats": "",
+        "gameplay": "一片歌手Q增傷",
+        "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD認到4/6（傲慢/公理弧刃/致死宣告/貪婪護脛，全嚴格過門檻，9幀一致）；slot5-6真空（12-13級中段快照）留空唔補。無計分板抽樣，身份靠底欄劫頭像+技能+augment卡。 一片歌手卡牌確認揀咗（DB exact名）。"
+      },
+      "updatedAt": "2026-12-17"
     }
   ],
   "channelFeed": [
