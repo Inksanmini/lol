@@ -3035,3 +3035,131 @@ body {
 .ms-empty{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--text-muted)}
 .ms-more{grid-column:1/-1;text-align:center;padding:1rem}
 @media(max-width:640px){.ms-searchbar{top:0}.ms-rarity-bar{flex-basis:100%}}
+
+/* ==========================================================================
+   Layout v3 — unified page width, 2-column Build view on desktop,
+   compact header/role cards, mobile-friendly tabs & strips
+   ========================================================================== */
+:root { --page-max: 1440px; --page-pad: 1rem; }
+
+.topbar-inner,
+.subnav-inner,
+.howto-wrap,
+.allocation-wrap,
+.opgg-workspace,
+.feed-view,
+.fated-wrap,
+.patch-changes-wrap,
+.lcu-bench-wrap {
+  max-width: var(--page-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+  box-sizing: border-box;
+}
+
+/* Header: one tidy row, tabs + featured strip never wrap into tall blocks */
+.subnav-inner { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.subnav-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.subnav-tabs::-webkit-scrollbar,
+.featured-strip::-webkit-scrollbar { display: none; }
+.subnav-tab { white-space: nowrap; flex: 0 0 auto; }
+.featured-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0.1rem 0; }
+.featured-chip { flex: 0 0 auto; white-space: nowrap; }
+
+/* 點樣睇 bar slimmer */
+.howto-wrap { margin-top: 0.75rem; }
+.howto-box > summary { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+
+/* 六大類 cards: denser */
+.allocation-wrap { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+.allocation-grid { gap: 0.6rem; }
+.alloc-card { padding: 0.7rem 0.85rem; border-radius: 14px; }
+
+/* Champion tiles: badge sits as a small strip, not over the portrait */
+.champ-tile { padding-top: 1.25rem; }
+.tile-badges { top: 4px; left: 4px; right: 4px; max-width: none; display: flex; gap: 2px; justify-content: center; }
+.tile-badges > span { font-size: 0.56rem; padding: 0 5px; box-shadow: none; }
+
+/* Build view on wide screens: champion list left (sticky), build right */
+.opgg-main-stage { scroll-margin-top: calc(var(--hdr-h, 0px) + 12px); }
+
+@media (min-width: 1200px) {
+  body[data-view="builds"] .opgg-workspace {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  body[data-view="builds"] .opgg-champ-sidebar {
+    position: sticky;
+    top: calc(var(--hdr-h, 0px) + 12px);
+    margin-bottom: 0;
+    max-height: calc(100vh - var(--hdr-h, 0px) - 24px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  body[data-view="builds"] .opgg-champ-sidebar .sidebar-top { padding: 0.8rem 0.85rem 0.6rem; }
+  body[data-view="builds"] .opgg-role-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  body[data-view="builds"] .alpha-bar { flex-wrap: wrap; }
+  body[data-view="builds"] .opgg-champ-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    gap: 0.45rem;
+    padding: 0.7rem;
+  }
+  body[data-view="builds"] .champ-avatar-wrap { width: 48px; height: 48px; border-radius: 12px; }
+  body[data-view="builds"] .opgg-main-stage { min-width: 0; }
+}
+
+/* Tablet */
+@media (max-width: 1199px) {
+  .allocation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Mobile: header scrolls away (not sticky), cards become a swipe row */
+@media (max-width: 760px) {
+  :root { --page-pad: 0.7rem; }
+  .topbar { position: static; }
+  .topbar-inner { flex-wrap: wrap; gap: 0.5rem; }
+  .global-search-wrap { order: 3; flex: 1 1 100%; max-width: none; }
+  .search-kbd, .sync-status-text { display: none; }
+  .topbar-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0.35rem; }
+  .topbar-actions .btn { flex: 0 0 auto; white-space: nowrap; }
+  .brand-sub > span:not(.patch-pill) { display: none; }
+
+  .allocation-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 0.5rem;
+  }
+  .allocation-grid::-webkit-scrollbar { display: none; }
+  .alloc-card { flex: 0 0 72%; scroll-snap-align: start; }
+
+  .opgg-role-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .alpha-bar { flex-wrap: wrap; }
+  .opgg-champ-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); max-height: 320px; gap: 0.4rem; padding: 0.6rem; }
+  .champ-avatar-wrap { width: 46px; height: 46px; }
+}
+
+/* Build variant tabs: chips never break into vertical single characters */
+.subnav-tabs, .featured-strip { justify-content: flex-start; }
+.opgg-build-tab { flex: 0 0 auto; min-width: 230px; max-width: 340px; }
+.b-tab-meta { flex-wrap: wrap; row-gap: 0.25rem; }
+.b-tab-meta > span { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .opgg-build-tab { min-width: 78vw; }
+  /* Item table: label on top, items full width */
+  .opgg-item-table, .opgg-item-table tbody, .opgg-item-table tr,
+  .opgg-item-table th, .opgg-item-table td { display: block; width: auto; }
+  .opgg-item-table th { padding: 0.6rem 0.8rem 0.2rem; }
+  .opgg-item-table td { padding: 0.2rem 0.8rem 0.7rem; }
+}

@@ -2589,7 +2589,11 @@
     // Detail panel sits below the champion grid; bring it into view
     // so clicking a tile visibly opens that champion's build.
     requestAnimationFrame(() => {
-      els.buildStage.scrollIntoView({ behavior: "smooth", block: "start" });
+      const top = els.buildStage.getBoundingClientRect().top;
+      const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr-h")) || 0;
+      if (top < hdr || top > window.innerHeight * 0.6) {
+        els.buildStage.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   }
 
@@ -2600,6 +2604,7 @@
     els.tabTierlist.classList.toggle("active", mode === "tierlist");
     els.tabFeed.classList.toggle("active", mode === "feed");
 
+    document.body.dataset.view = mode;
     const isDash = mode === "builds" || mode === "tierlist";
     els.viewDashboard.classList.toggle("hidden", !isDash);
     els.allocationOverview.classList.toggle("hidden", !isDash);
@@ -3098,6 +3103,17 @@
   }
 
   async function init() {
+    document.body.dataset.view = document.body.dataset.view || "builds";
+    const topbarEl = document.querySelector(".topbar");
+    if (topbarEl) {
+      const setHdr = () => {
+        const sticky = getComputedStyle(topbarEl).position === "sticky";
+        document.documentElement.style.setProperty("--hdr-h", (sticky ? topbarEl.offsetHeight : 0) + "px");
+      };
+      setHdr();
+      if ("ResizeObserver" in window) new ResizeObserver(setHdr).observe(topbarEl);
+      window.addEventListener("resize", setHdr);
+    }
     bindEvents();
 
     // HUD checked list: watched-but-unclassified videos show 無法辨認
