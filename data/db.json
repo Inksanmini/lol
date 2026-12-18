@@ -14523,6 +14523,761 @@
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（無盡飢渴/雲陶狂箭/蒐集者/海克斯光學C44嚴格過門檻，無盡之刃0.673/0.350例外格；t1335s主證據，右隊首行KDA 63/14/18同右上對上，底欄多幀同一套）。slot2最佳0.521未達門檻留空。無靴；海克斯卡名無exact唔入augment。"
       },
       "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "wukong-hybrid-crit-hud",
+      "championId": "MonkeyKing",
+      "category": "AD",
+      "tier": null,
+      "title": "雙修混傷暴擊・悟空（3/6核實）",
+      "archetype": "雙修混傷暴擊・悟空（3/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "悟空",
+        "混傷",
+        "暴擊"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=1iPEMLvNLMg",
+        "videoId": "1iPEMLvNLMg",
+        "videoTitle": "海斗双修蓝量猴，无限EQ混伤暴击直接秒人 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/1iPEMLvNLMg/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2510",
+          "3031",
+          "4645"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：底欄HUD最終版（t92-118s）認到3/6（暮夜與黎明/無盡之刃/黯影之炎嚴格過門檻；計分板t30s本人行KDA 9/6/11同底欄對上）。S1/S2/S3圖示對198件icon全部未達門檻（疑icon集外進化裝）留空唔估；無靴證據。海克斯卡名簡體無exact唔入augment。 點玩：認到嘅三件入面，暮夜與黎明（魔法彎刀：用技能後下一次普攻額外魔法傷害並治療）負責技能接普攻節奏，無盡之刃補物理暴擊，黯影之炎補魔法斬殺。S1/S2/S3未認到，唔好照抄滿裝，保留空格。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2510",
+        "3031",
+        "4645"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 118,
+        "note": "2026-12-18 AI認裝（YouTube自動）：底欄HUD最終版（t92-118s）認到3/6（暮夜與黎明/無盡之刃/黯影之炎嚴格過門檻；計分板t30s本人行KDA 9/6/11同底欄對上）。S1/S2/S3圖示對198件icon全部未達門檻（疑icon集外進化裝）留空唔估；無靴證據。海克斯卡名簡體無exact唔入augment。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.622,
+            "margin": 0.027,
+            "timestampSec": 99,
+            "note": "最佳候選3113未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.608,
+            "margin": 0.045,
+            "timestampSec": 109,
+            "note": "最佳候選3803未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.528,
+            "margin": 0.011,
+            "timestampSec": 93,
+            "note": "最佳候選3113未達門檻留空唔估"
+          },
+          {
+            "id": "2510",
+            "score": 0.756,
+            "margin": 0.297,
+            "timestampSec": 118
+          },
+          {
+            "id": "3031",
+            "score": 0.705,
+            "margin": 0.292,
+            "timestampSec": 97
+          },
+          {
+            "id": "4645",
+            "score": 0.784,
+            "margin": 0.318,
+            "timestampSec": 101
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：底欄HUD最終版（t92-118s）認到3/6（暮夜與黎明/無盡之刃/黯影之炎嚴格過門檻；計分板t30s本人行KDA 9/6/11同底欄對上）。S1/S2/S3圖示對198件icon全部未達門檻（疑icon集外進化裝）留空唔估；無靴證據。海克斯卡名簡體無exact唔入augment。",
+        "stats": "",
+        "gameplay": "雙修混傷暴擊",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD最終版（t92-118s）認到3/6（暮夜與黎明/無盡之刃/黯影之炎嚴格過門檻；計分板t30s本人行KDA 9/6/11同底欄對上）。S1/S2/S3圖示對198件icon全部未達門檻（疑icon集外進化裝）留空唔估；無靴證據。海克斯卡名簡體無exact唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "ashe-ap-er-hud",
+      "championId": "Ashe",
+      "category": "AP",
+      "tier": null,
+      "title": "ER無限互刷・AP艾希（5/6核實）",
+      "archetype": "ER無限互刷・AP艾希（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "艾希",
+        "AP",
+        "公理弧刃",
+        "惡意"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=S6iPcQLmIG0",
+        "videoId": "S6iPcQLmIG0",
+        "videoTitle": "海斗AP寒冰，掌握正确的出装，实现ER无限互刷 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "thumbnail": "https://i.ytimg.com/vi/S6iPcQLmIG0/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6696",
+          "3118",
+          "4005",
+          "4628",
+          "4629"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到5/6完成品（公理弧刃/惡意/帝王命令/視界專注/星河馳騁全部嚴格過門檻，多幀同一套，無計分板、無overlay）。slot6認到女神之淚組件（0.907）唔計core留空，唔估最終合成；無靴。海克斯卡名簡體無exact唔入augment。 點玩：公理弧刃同惡意雙大絕冷卻打底，帝王命令配合大絕暈眩標記易傷，視界專注同星河馳騁補技能加速同拉打，靠技能加速令E同大絕冷卻相近互刷。第六格片尾仍係未合成女神之淚，留空唔估；全套無靴。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6696",
+        "3118",
+        "4005",
+        "4628",
+        "4629"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 212,
+        "note": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到5/6完成品（公理弧刃/惡意/帝王命令/視界專注/星河馳騁全部嚴格過門檻，多幀同一套，無計分板、無overlay）。slot6認到女神之淚組件（0.907）唔計core留空，唔估最終合成；無靴。海克斯卡名簡體無exact唔入augment。",
+        "slots": [
+          {
+            "id": "6696",
+            "score": 0.867,
+            "margin": 0.441,
+            "timestampSec": 180
+          },
+          {
+            "id": "3118",
+            "score": 0.862,
+            "margin": 0.427,
+            "timestampSec": 212
+          },
+          {
+            "id": "4005",
+            "score": 0.779,
+            "margin": 0.507,
+            "timestampSec": 204
+          },
+          {
+            "id": "4628",
+            "score": 0.8,
+            "margin": 0.456,
+            "timestampSec": 180
+          },
+          {
+            "id": "4629",
+            "score": 0.893,
+            "margin": 0.508,
+            "timestampSec": 202
+          },
+          {
+            "id": null,
+            "score": 0.907,
+            "margin": 0.384,
+            "timestampSec": 178,
+            "note": "認到3070女神之淚組件唔計core留空唔估合成"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到5/6完成品（公理弧刃/惡意/帝王命令/視界專注/星河馳騁全部嚴格過門檻，多幀同一套，無計分板、無overlay）。slot6認到女神之淚組件（0.907）唔計core留空，唔估最終合成；無靴。海克斯卡名簡體無exact唔入augment。",
+        "stats": "",
+        "gameplay": "ER無限互刷AP",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到5/6完成品（公理弧刃/惡意/帝王命令/視界專注/星河馳騁全部嚴格過門檻，多幀同一套，無計分板、無overlay）。slot6認到女神之淚組件（0.907）唔計core留空，唔估最終合成；無靴。海克斯卡名簡體無exact唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "warwick-guinsoo-compilation-hud",
+      "championId": "Warwick",
+      "category": "AD",
+      "tier": null,
+      "title": "踢踏舞狂撓・沃維克（合輯段1，2/6核實）",
+      "archetype": "踢踏舞狂撓・沃維克（合輯段1，2/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "沃維克",
+        "鬼索",
+        "合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=1M4diPfI5U8&t=0s",
+        "videoId": "1M4diPfI5U8",
+        "videoTitle": "这飞身踢猪妹和踢踏舞狼人玩了能不笑的吗？",
+        "thumbnail": "https://i.ytimg.com/vi/1M4diPfI5U8/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 0,
+          "end": 100,
+          "label": "合輯段1 沃維克"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3177",
+          "3124"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：合輯段1（0-100s）底欄HUD認到2/6（保衛者之刃/鬼索的狂暴之刃；計分板t71s本人行KDA 8/4/13同底欄一致）。slot3認到鞋子組件唔計core，其餘空格留空唔估。海克斯揀選扇巴掌簡體無exact唔入augment。 點玩：鬼索疊攻速貼身狂撓，雪球跟進黏人；只認到兩件完成裝，其餘空格唔好照抄滿裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3177",
+        "3124"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 66,
+        "note": "2026-12-18 AI認裝（YouTube自動）：合輯段1（0-100s）底欄HUD認到2/6（保衛者之刃/鬼索的狂暴之刃；計分板t71s本人行KDA 8/4/13同底欄一致）。slot3認到鞋子組件唔計core，其餘空格留空唔估。海克斯揀選扇巴掌簡體無exact唔入augment。",
+        "slots": [
+          {
+            "id": "3177",
+            "score": 0.816,
+            "margin": 0.254,
+            "timestampSec": 66
+          },
+          {
+            "id": "3124",
+            "score": 0.923,
+            "margin": 0.423,
+            "timestampSec": 66
+          },
+          {
+            "id": null,
+            "score": 0.9,
+            "margin": 0.447,
+            "timestampSec": 66,
+            "note": "認到1001鞋子組件唔計core留空"
+          },
+          {
+            "id": null,
+            "score": 0.333,
+            "margin": 0.008,
+            "timestampSec": 66,
+            "note": "空格"
+          },
+          {
+            "id": null,
+            "score": 0.371,
+            "margin": 0.024,
+            "timestampSec": 66,
+            "note": "空格"
+          },
+          {
+            "id": null,
+            "score": 0.402,
+            "margin": 0.09,
+            "timestampSec": 66,
+            "note": "空格"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：合輯段1（0-100s）底欄HUD認到2/6（保衛者之刃/鬼索的狂暴之刃；計分板t71s本人行KDA 8/4/13同底欄一致）。slot3認到鞋子組件唔計core，其餘空格留空唔估。海克斯揀選扇巴掌簡體無exact唔入augment。",
+        "stats": "",
+        "gameplay": "鬼索貼身狂撓",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段1（0-100s）底欄HUD認到2/6（保衛者之刃/鬼索的狂暴之刃；計分板t71s本人行KDA 8/4/13同底欄一致）。slot3認到鞋子組件唔計core，其餘空格留空唔估。海克斯揀選扇巴掌簡體無exact唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "sejuani-heartsteel-compilation-hud",
+      "championId": "Sejuani",
+      "category": "坦克",
+      "tier": null,
+      "title": "飛身踢疊血・史瓦妮（合輯段2，4/6核實）",
+      "archetype": "飛身踢疊血・史瓦妮（合輯段2，4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "史瓦妮",
+        "雄心之鋼",
+        "合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=1M4diPfI5U8&t=101s",
+        "videoId": "1M4diPfI5U8",
+        "videoTitle": "这飞身踢猪妹和踢踏舞狼人玩了能不笑的吗？",
+        "thumbnail": "https://i.ytimg.com/vi/1M4diPfI5U8/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 101,
+          "end": 147,
+          "label": "合輯段2 史瓦妮"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3158",
+        "core": [
+          "3112",
+          "3084",
+          "2510",
+          "3158"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：合輯段2（101-147s）底欄HUD認到4/6（保衛者冰玉/雄心之鋼/暮夜與黎明/愛歐尼亞之靴；計分板t147s本人行KDA 16/4/17同底欄一致）。slot5認到紅水晶組件唔計core，slot3空格留空唔估。海克斯揀選飞身踢簡體無exact唔入augment。 點玩：雄心之鋼疊血（片中135→187層）越打越肉，暮夜與黎明技能接普攻回血，冰柱封路；認唔到嘅格留空唔估。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3112",
+        "3084",
+        "2510",
+        "3158"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 146,
+        "note": "2026-12-18 AI認裝（YouTube自動）：合輯段2（101-147s）底欄HUD認到4/6（保衛者冰玉/雄心之鋼/暮夜與黎明/愛歐尼亞之靴；計分板t147s本人行KDA 16/4/17同底欄一致）。slot5認到紅水晶組件唔計core，slot3空格留空唔估。海克斯揀選飞身踢簡體無exact唔入augment。",
+        "slots": [
+          {
+            "id": "3112",
+            "score": 0.931,
+            "margin": 0.304,
+            "timestampSec": 146
+          },
+          {
+            "id": "3084",
+            "score": 0.704,
+            "margin": 0.174,
+            "timestampSec": 110,
+            "note": "疊層數字遮擋，topleft mask測得"
+          },
+          {
+            "id": null,
+            "score": 0.431,
+            "margin": 0.022,
+            "timestampSec": 146,
+            "note": "空格"
+          },
+          {
+            "id": "2510",
+            "score": 0.783,
+            "margin": 0.223,
+            "timestampSec": 146
+          },
+          {
+            "id": null,
+            "score": 0.928,
+            "margin": 0.293,
+            "timestampSec": 146,
+            "note": "認到1028紅水晶組件唔計core留空"
+          },
+          {
+            "id": "3158",
+            "score": 0.869,
+            "margin": 0.353,
+            "timestampSec": 146
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：合輯段2（101-147s）底欄HUD認到4/6（保衛者冰玉/雄心之鋼/暮夜與黎明/愛歐尼亞之靴；計分板t147s本人行KDA 16/4/17同底欄一致）。slot5認到紅水晶組件唔計core，slot3空格留空唔估。海克斯揀選飞身踢簡體無exact唔入augment。",
+        "stats": "",
+        "gameplay": "雄心之鋼疊血",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段2（101-147s）底欄HUD認到4/6（保衛者冰玉/雄心之鋼/暮夜與黎明/愛歐尼亞之靴；計分板t147s本人行KDA 16/4/17同底欄一致）。slot5認到紅水晶組件唔計core，slot3空格留空唔估。海克斯揀選飞身踢簡體無exact唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "vi-hubris-compilation-hud",
+      "championId": "Vi",
+      "category": "AD",
+      "tier": null,
+      "title": "利刃華爾茲・菲艾（合輯段3，5/6核實）",
+      "archetype": "利刃華爾茲・菲艾（合輯段3，5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "菲艾",
+        "傲慢",
+        "合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=1M4diPfI5U8&t=148s",
+        "videoId": "1M4diPfI5U8",
+        "videoTitle": "这飞身踢猪妹和踢踏舞狼人玩了能不笑的吗？",
+        "thumbnail": "https://i.ytimg.com/vi/1M4diPfI5U8/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 148,
+          "end": 182,
+          "label": "合輯段3 菲艾"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3158",
+        "core": [
+          "3177",
+          "126697",
+          "3158",
+          "6696",
+          "3033"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：合輯段3（148-182s）底欄HUD認到5/6（保衛者之刃/傲慢/愛歐尼亞之靴/公理弧刃/致死宣告）。slot5全程冷卻遮罩圖示不可見留空唔估。海克斯揀選利刃华尔兹簡體無exact唔入augment。 點玩：傲慢疊層越殺越痛，公理弧刃參與擊殺返還大絕冷卻，致死宣告穿甲收頭；slot5冷卻遮罩認唔到留空。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3177",
+        "126697",
+        "3158",
+        "6696",
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 180,
+        "note": "2026-12-18 AI認裝（YouTube自動）：合輯段3（148-182s）底欄HUD認到5/6（保衛者之刃/傲慢/愛歐尼亞之靴/公理弧刃/致死宣告）。slot5全程冷卻遮罩圖示不可見留空唔估。海克斯揀選利刃华尔兹簡體無exact唔入augment。",
+        "slots": [
+          {
+            "id": "3177",
+            "score": 0.815,
+            "margin": 0.245,
+            "timestampSec": 180
+          },
+          {
+            "id": "126697",
+            "score": 0.767,
+            "margin": 0.208,
+            "timestampSec": 180
+          },
+          {
+            "id": "3158",
+            "score": 0.871,
+            "margin": 0.359,
+            "timestampSec": 180
+          },
+          {
+            "id": "6696",
+            "score": 0.855,
+            "margin": 0.249,
+            "timestampSec": 180
+          },
+          {
+            "id": null,
+            "score": 0.477,
+            "margin": 0.006,
+            "timestampSec": 180,
+            "note": "冷卻遮罩圖示不可見留空唔估"
+          },
+          {
+            "id": "3033",
+            "score": 0.89,
+            "margin": 0.421,
+            "timestampSec": 180
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：合輯段3（148-182s）底欄HUD認到5/6（保衛者之刃/傲慢/愛歐尼亞之靴/公理弧刃/致死宣告）。slot5全程冷卻遮罩圖示不可見留空唔估。海克斯揀選利刃华尔兹簡體無exact唔入augment。",
+        "stats": "",
+        "gameplay": "傲慢疊層連斬",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段3（148-182s）底欄HUD認到5/6（保衛者之刃/傲慢/愛歐尼亞之靴/公理弧刃/致死宣告）。slot5全程冷卻遮罩圖示不可見留空唔估。海克斯揀選利刃华尔兹簡體無exact唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "samira-crit-compilation-hud",
+      "championId": "Samira",
+      "category": "AD",
+      "tier": null,
+      "title": "EQA五殺・煞蜜拉（合輯段4，4/6核實）",
+      "archetype": "EQA五殺・煞蜜拉（合輯段4，4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "煞蜜拉",
+        "暴擊",
+        "合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=1M4diPfI5U8&t=183s",
+        "videoId": "1M4diPfI5U8",
+        "videoTitle": "这飞身踢猪妹和踢踏舞狼人玩了能不笑的吗？",
+        "thumbnail": "https://i.ytimg.com/vi/1M4diPfI5U8/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 183,
+          "end": 204,
+          "label": "合輯段4 煞蜜拉"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6676",
+          "3031",
+          "3508",
+          "3033"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：合輯段4（183-204s）底欄HUD認到4/6（蒐集者/無盡之刃/奪魄之鐮/致死宣告）。slot2認到鞋子組件唔計core，slot6空格留空唔估。本段無海克斯揀選畫面。 點玩：蒐集者處決低血目標，無盡之刃加奪魄之鐮暴擊吸血，致死宣告穿甲；EQA疊評級閃現斬殺收頭。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6676",
+        "3031",
+        "3508",
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 202,
+        "note": "2026-12-18 AI認裝（YouTube自動）：合輯段4（183-204s）底欄HUD認到4/6（蒐集者/無盡之刃/奪魄之鐮/致死宣告）。slot2認到鞋子組件唔計core，slot6空格留空唔估。本段無海克斯揀選畫面。",
+        "slots": [
+          {
+            "id": "6676",
+            "score": 0.76,
+            "margin": 0.211,
+            "timestampSec": 202
+          },
+          {
+            "id": null,
+            "score": 0.887,
+            "margin": 0.421,
+            "timestampSec": 202,
+            "note": "認到1001鞋子組件唔計core留空"
+          },
+          {
+            "id": "3031",
+            "score": 0.795,
+            "margin": 0.368,
+            "timestampSec": 202
+          },
+          {
+            "id": "3508",
+            "score": 0.843,
+            "margin": 0.31,
+            "timestampSec": 202
+          },
+          {
+            "id": "3033",
+            "score": 0.886,
+            "margin": 0.416,
+            "timestampSec": 202
+          },
+          {
+            "id": null,
+            "score": 0.337,
+            "margin": 0.036,
+            "timestampSec": 202,
+            "note": "空格"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：合輯段4（183-204s）底欄HUD認到4/6（蒐集者/無盡之刃/奪魄之鐮/致死宣告）。slot2認到鞋子組件唔計core，slot6空格留空唔估。本段無海克斯揀選畫面。",
+        "stats": "",
+        "gameplay": "暴擊收頭",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段4（183-204s）底欄HUD認到4/6（蒐集者/無盡之刃/奪魄之鐮/致死宣告）。slot2認到鞋子組件唔計core，slot6空格留空唔估。本段無海克斯揀選畫面。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "rammus-atspeed-compilation-hud",
+      "championId": "Rammus",
+      "category": "坦克",
+      "tier": null,
+      "title": "奶龜站擼・拉姆斯（合輯段5，5/6核實）",
+      "archetype": "奶龜站擼・拉姆斯（合輯段5，5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "拉姆斯",
+        "攻速",
+        "合輯"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=1M4diPfI5U8&t=205s",
+        "videoId": "1M4diPfI5U8",
+        "videoTitle": "这飞身踢猪妹和踢踏舞狼人玩了能不笑的吗？",
+        "thumbnail": "https://i.ytimg.com/vi/1M4diPfI5U8/hqdefault.jpg",
+        "publishedAt": "2026-12-11",
+        "segment": {
+          "start": 205,
+          "end": 231,
+          "label": "合輯段5 拉姆斯"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "124011",
+          "3047",
+          "2525",
+          "6665",
+          "3075"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：合輯段5（205-231s）底欄HUD認到5/6（破曉綻放之劍/鍍板鋼蓋/原質馭帶/千變萬化之賈克修/荊棘之甲）。slot2最佳候選蘭頓之兆0.586未達門檻留空唔估。本段無海克斯揀選畫面。 點玩：破曉綻放之劍攻速治療站擼對A，荊棘之甲反傷，賈克修同原質馭帶補坦度；slot2未認到留空。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "124011",
+        "3047",
+        "2525",
+        "6665",
+        "3075"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 206,
+        "note": "2026-12-18 AI認裝（YouTube自動）：合輯段5（205-231s）底欄HUD認到5/6（破曉綻放之劍/鍍板鋼蓋/原質馭帶/千變萬化之賈克修/荊棘之甲）。slot2最佳候選蘭頓之兆0.586未達門檻留空唔估。本段無海克斯揀選畫面。",
+        "slots": [
+          {
+            "id": "124011",
+            "score": 0.801,
+            "margin": 0.332,
+            "timestampSec": 206
+          },
+          {
+            "id": null,
+            "score": 0.586,
+            "margin": 0.125,
+            "timestampSec": 206,
+            "note": "最佳候選3143蘭頓之兆未達門檻留空唔估"
+          },
+          {
+            "id": "3047",
+            "score": 0.904,
+            "margin": 0.441,
+            "timestampSec": 206
+          },
+          {
+            "id": "2525",
+            "score": 0.794,
+            "margin": 0.29,
+            "timestampSec": 206
+          },
+          {
+            "id": "6665",
+            "score": 0.823,
+            "margin": 0.304,
+            "timestampSec": 206
+          },
+          {
+            "id": "3075",
+            "score": 0.841,
+            "margin": 0.389,
+            "timestampSec": 206
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：合輯段5（205-231s）底欄HUD認到5/6（破曉綻放之劍/鍍板鋼蓋/原質馭帶/千變萬化之賈克修/荊棘之甲）。slot2最佳候選蘭頓之兆0.586未達門檻留空唔估。本段無海克斯揀選畫面。",
+        "stats": "",
+        "gameplay": "攻速站擼對A",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段5（205-231s）底欄HUD認到5/6（破曉綻放之劍/鍍板鋼蓋/原質馭帶/千變萬化之賈克修/荊棘之甲）。slot2最佳候選蘭頓之兆0.586未達門檻留空唔估。本段無海克斯揀選畫面。"
+      },
+      "updatedAt": "2026-12-18"
     }
   ],
   "channelFeed": [
