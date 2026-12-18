@@ -12356,6 +12356,554 @@
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD認到4/6（傲慢/公理弧刃/致死宣告/貪婪護脛，全嚴格過門檻，9幀一致）；slot5-6真空（12-13級中段快照）留空唔補。無計分板抽樣，身份靠底欄劫頭像+技能+augment卡。 一片歌手卡牌確認揀咗（DB exact名）。"
       },
       "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "sylas-voidstaff-shadowflame-hud",
+      "championId": "Sylas",
+      "category": "AP",
+      "tier": null,
+      "title": "法穿爆發流・虛空之杖黯影之炎賽勒斯（2/6核實）",
+      "archetype": "法穿爆發流・虛空之杖黯影之炎賽勒斯（2/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "法術穿透",
+        "黯影之炎",
+        "虛空之杖",
+        "偷大變身"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=w4JKo1p4YQU",
+        "videoId": "w4JKo1p4YQU",
+        "videoTitle": "海斗塞拉斯解锁常驻变身，金身触发转圈特效 #英雄联盟 #lol #游戏 #海克斯大亂斗",
+        "thumbnail": "https://i.ytimg.com/vi/w4JKo1p4YQU/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3135",
+          "4645"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到2/6（虛空之杖/黯影之炎嚴格過門檻，37幀一致）；slot4保衛者冰玉係ARAM起始裝認到但唔計core（slot id:null留分數）；slot1主動裝冷卻遮罩認唔到（中婭沙漏候選0.653/0.131未達門檻，唔填）、slot2/3空格留空唔估。無計分板（37秒直式短片，最高576x1024），身份靠底欄頭像+技能。核心證據薄弱，屬中段快照唔好當完整出裝抄。 點玩：核實到嘅核心只有兩件法穿裝：虛空之杖（95法強、40%法術穿透）+黯影之炎（110法強、15法穿，低血量目標食額外暴擊傷害），起手保衛者冰玉未換走，屬中段快照唔好當完整六神裝抄。玩法重點係兩招小技巧：一係偷完大絕即刻按回城，回城完保留偷嚟英雄嘅模型（技能仍然係賽勒斯自己嗰套）；二係金身凝滯期間不停向唔同方向㩒，角色會原地轉圈。出裝思路堆法穿打前排，偷到好大絕先入場，冇大絕靠Q/W消耗等機會。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3135",
+        "4645"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 5,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到2/6（虛空之杖/黯影之炎嚴格過門檻，37幀一致）；slot4保衛者冰玉係ARAM起始裝認到但唔計core（slot id:null留分數）；slot1主動裝冷卻遮罩認唔到（中婭沙漏候選0.653/0.131未達門檻，唔填）、slot2/3空格留空唔估。無計分板（37秒直式短片，最高576x1024），身份靠底欄頭像+技能。核心證據薄弱，屬中段快照唔好當完整出裝抄。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.716,
+            "margin": 0.08,
+            "timestampSec": 20,
+            "note": "主動裝冷卻遮罩認唔到；中婭沙漏候選0.653/0.131未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.534,
+            "margin": 0.005,
+            "timestampSec": 30,
+            "note": "空格（t30商店段組件巨型魔棒0.820/0.226，唔計core）"
+          },
+          {
+            "id": null,
+            "score": 0.524,
+            "margin": 0.006,
+            "timestampSec": 18,
+            "note": "空格留空"
+          },
+          {
+            "id": null,
+            "score": 0.897,
+            "margin": 0.235,
+            "timestampSec": 6,
+            "note": "3112保衛者冰玉起始裝認到，唔計core"
+          },
+          {
+            "id": "3135",
+            "score": 0.783,
+            "margin": 0.319,
+            "timestampSec": 5
+          },
+          {
+            "id": "4645",
+            "score": 0.718,
+            "margin": 0.229,
+            "timestampSec": 5
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到2/6（虛空之杖/黯影之炎嚴格過門檻，37幀一致）；slot4保衛者冰玉係ARAM起始裝認到但唔計core（slot id:null留分數）；slot1主動裝冷卻遮罩認唔到（中婭沙漏候選0.653/0.131未達門檻，唔填）、slot2/3空格留空唔估。無計分板（37秒直式短片，最高576x1024），身份靠底欄頭像+技能。核心證據薄弱，屬中段快照唔好當完整出裝抄。",
+        "stats": "",
+        "gameplay": "法穿爆發+偷大變身技巧",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到2/6（虛空之杖/黯影之炎嚴格過門檻，37幀一致）；slot4保衛者冰玉係ARAM起始裝認到但唔計core（slot id:null留分數）；slot1主動裝冷卻遮罩認唔到（中婭沙漏候選0.653/0.131未達門檻，唔填）、slot2/3空格留空唔估。無計分板（37秒直式短片，最高576x1024），身份靠底欄頭像+技能。核心證據薄弱，屬中段快照唔好當完整出裝抄。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "volibear-bee-statikk-overlay",
+      "championId": "Volibear",
+      "category": "AP",
+      "tier": null,
+      "title": "小蜜蜂電刀影焰流・暴力AP狗熊（5/6核實）",
+      "archetype": "小蜜蜂電刀影焰流・暴力AP狗熊（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "電刀",
+        "影焰",
+        "AP爆發",
+        "法穿"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=Qv-xx7-VFvs",
+        "videoId": "Qv-xx7-VFvs",
+        "videoTitle": "海斗小蜜蜂狗熊攻略，电刀影焰直接暴力五杀！ #英雄联盟 #lol #游戏 #海克斯大亂斗",
+        "thumbnail": "https://i.ytimg.com/vi/Qv-xx7-VFvs/hqdefault.jpg",
+        "publishedAt": "2026-12-16"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3087",
+          "4645",
+          "3135",
+          "3089",
+          "3157"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：overlay出裝表認到5/6（史提克彈簧刀/黯影之炎/虛空之杖/死亡之帽/中婭沙漏，全嚴格過門檻）；slot6 overlay冇列（無鞋）留空唔估。證據係作者推薦配置overlay，唔係實戰底欄；無計分板/底欄（觀戰replay裁切），身份靠擊殺橫額頭像+數據卡。海克斯「小蜜蜂」無DB exact名，唔入augment。 點玩：核心係小蜜蜂海克斯配合狗熊近身纏鬥，裝備全走暴力AP：史提克彈簧刀（電刀，攻速+連鎖閃電）+黯影之炎（低血暴擊收割）+虛空之杖（40%法穿）+死亡之帽（總法強+30%）+中婭沙漏（金身入場打完一套保命等冷卻）。打法唔好慢慢坦，開大跳入人堆靠電刀同蜜蜂範圍傷害壓血，影焰斬殺殘血；overlay只列5件、冇鞋同第6件，屬作者推薦配置，鞋同尾件按局勢自己補。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3087",
+        "4645",
+        "3135",
+        "3089",
+        "3157"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 15,
+        "note": "2026-12-18 AI認裝（YouTube自動）：overlay出裝表認到5/6（史提克彈簧刀/黯影之炎/虛空之杖/死亡之帽/中婭沙漏，全嚴格過門檻）；slot6 overlay冇列（無鞋）留空唔估。證據係作者推薦配置overlay，唔係實戰底欄；無計分板/底欄（觀戰replay裁切），身份靠擊殺橫額頭像+數據卡。海克斯「小蜜蜂」無DB exact名，唔入augment。",
+        "slots": [
+          {
+            "id": "3087",
+            "score": 0.93,
+            "margin": 0.508,
+            "timestampSec": 15
+          },
+          {
+            "id": "4645",
+            "score": 0.896,
+            "margin": 0.475,
+            "timestampSec": 15
+          },
+          {
+            "id": "3135",
+            "score": 0.936,
+            "margin": 0.464,
+            "timestampSec": 15
+          },
+          {
+            "id": "3089",
+            "score": 0.885,
+            "margin": 0.506,
+            "timestampSec": 15
+          },
+          {
+            "id": "3157",
+            "score": 0.884,
+            "margin": 0.46,
+            "timestampSec": 15
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "note": "overlay只列5件，無第6件/鞋，留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：overlay出裝表認到5/6（史提克彈簧刀/黯影之炎/虛空之杖/死亡之帽/中婭沙漏，全嚴格過門檻）；slot6 overlay冇列（無鞋）留空唔估。證據係作者推薦配置overlay，唔係實戰底欄；無計分板/底欄（觀戰replay裁切），身份靠擊殺橫額頭像+數據卡。海克斯「小蜜蜂」無DB exact名，唔入augment。",
+        "stats": "",
+        "gameplay": "小蜜蜂+電刀影焰暴力AP",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：overlay出裝表認到5/6（史提克彈簧刀/黯影之炎/虛空之杖/死亡之帽/中婭沙漏，全嚴格過門檻）；slot6 overlay冇列（無鞋）留空唔估。證據係作者推薦配置overlay，唔係實戰底欄；無計分板/底欄（觀戰replay裁切），身份靠擊殺橫額頭像+數據卡。海克斯「小蜜蜂」無DB exact名，唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "karthus-fated-voidstaff-hud",
+      "championId": "Karthus",
+      "category": "AP",
+      "tier": null,
+      "title": "無限成長居家流・命定虛空杖死歌（6/6核實）",
+      "archetype": "無限成長居家流・命定虛空杖死歌（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "命定武器",
+        "縮小引擎",
+        "無限成長",
+        "安魂曲"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "不死斬劍聖",
+        "creatorUrl": "https://www.youtube.com/channel/UCvpw8eonFUI0ON-z25asr8Q",
+        "videoUrl": "https://www.youtube.com/watch?v=8qVn4YFt6cQ",
+        "videoId": "8qVn4YFt6cQ",
+        "videoTitle": "魔音贯耳！无限成长居家死歌！居家流最舒适的一集！",
+        "thumbnail": "https://i.ytimg.com/vi/8qVn4YFt6cQ/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3135",
+          "3036",
+          "3118",
+          "4628",
+          "4645",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "WeaponOfDestiny",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認t~30s，白框綁虛空之杖"
+        },
+        {
+          "id": "ShrinkEngine",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認t~82s"
+        }
+      ],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（虛空之杖例外格0.653/0.254，白框=命定武器；多明尼克的問候/惡意/視界專注/黯影之炎/死亡之帽嚴格過門檻）。計分板t~94s玩家行「一直都邪」KDA 43/22/6同右上對上，行裝備同底欄一致。slot2大部份時間係黑焰火炬（0.714/0.352），最尾換多明尼克的問候，入庫用最終快照。命定武器/縮小引擎卡牌確認（DB exact名）；王冠之重/杀戮时间到了無exact名唔入augment。無鞋。 點玩：核心係無限成長疊層：命定武器綁第一件傳說裝虛空之杖（白框），縮小引擎疊技能急速同移速，後期面板約990物攻、5560法強、500技能急速。出裝以法穿法強為主：虛空之杖（命定）+惡意+視界專注+黯影之炎+死亡之帽；片中大部份時間第2格係黑焰火炬（持續灼燒疊法強），最尾換多明尼克的問候攞巨人殺手增傷同暴擊。居家流打法：唔衝前排，靠E同Q喺塔下/團戰邊緣疊層，R安魂曲全圖收割，死後被動繼續輸出。無鞋、層數未起之前好脆，唔好照抄去打前期團。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3135",
+        "3036",
+        "3118",
+        "4628",
+        "4645",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 422,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（虛空之杖例外格0.653/0.254，白框=命定武器；多明尼克的問候/惡意/視界專注/黯影之炎/死亡之帽嚴格過門檻）。計分板t~94s玩家行「一直都邪」KDA 43/22/6同右上對上，行裝備同底欄一致。slot2大部份時間係黑焰火炬（0.714/0.352），最尾換多明尼克的問候，入庫用最終快照。命定武器/縮小引擎卡牌確認（DB exact名）；王冠之重/杀戮时间到了無exact名唔入augment。無鞋。",
+        "slots": [
+          {
+            "id": "3135",
+            "score": 0.653,
+            "margin": 0.254,
+            "timestampSec": 92,
+            "note": "一格例外（>=0.65，margin>=0.25）；白框命定武器"
+          },
+          {
+            "id": "3036",
+            "score": 0.796,
+            "margin": 0.271,
+            "timestampSec": 422,
+            "note": "最終快照；大部份時間係2503黑焰火炬0.714/0.352，最尾換裝"
+          },
+          {
+            "id": "3118",
+            "score": 0.788,
+            "margin": 0.32,
+            "timestampSec": 384
+          },
+          {
+            "id": "4628",
+            "score": 0.738,
+            "margin": 0.21,
+            "timestampSec": 422
+          },
+          {
+            "id": "4645",
+            "score": 0.784,
+            "margin": 0.314,
+            "timestampSec": 422
+          },
+          {
+            "id": "3089",
+            "score": 0.774,
+            "margin": 0.282,
+            "timestampSec": 380
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（虛空之杖例外格0.653/0.254，白框=命定武器；多明尼克的問候/惡意/視界專注/黯影之炎/死亡之帽嚴格過門檻）。計分板t~94s玩家行「一直都邪」KDA 43/22/6同右上對上，行裝備同底欄一致。slot2大部份時間係黑焰火炬（0.714/0.352），最尾換多明尼克的問候，入庫用最終快照。命定武器/縮小引擎卡牌確認（DB exact名）；王冠之重/杀戮时间到了無exact名唔入augment。無鞋。",
+        "stats": "",
+        "gameplay": "無限成長居家流",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（虛空之杖例外格0.653/0.254，白框=命定武器；多明尼克的問候/惡意/視界專注/黯影之炎/死亡之帽嚴格過門檻）。計分板t~94s玩家行「一直都邪」KDA 43/22/6同右上對上，行裝備同底欄一致。slot2大部份時間係黑焰火炬（0.714/0.352），最尾換多明尼克的問候，入庫用最終快照。命定武器/縮小引擎卡牌確認（DB exact名）；王冠之重/杀戮时间到了無exact名唔入augment。無鞋。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "missfortune-fullcrit-ult-hud",
+      "championId": "MissFortune",
+      "category": "AD",
+      "tier": null,
+      "title": "一Q三顆牙・滿暴擊大絕掃射好運姐（6/6核實）",
+      "archetype": "一Q三顆牙・滿暴擊大絕掃射好運姐（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "滿暴擊",
+        "Q彈射",
+        "大絕掃射",
+        "公理弧刃"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=_xRyXpZ1Pk4",
+        "videoId": "_xRyXpZ1Pk4",
+        "videoTitle": "一Q三颗牙！三重射击女枪，大招无限开着扫！",
+        "thumbnail": "https://i.ytimg.com/vi/_xRyXpZ1Pk4/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2523",
+          "6676",
+          "3031",
+          "3036",
+          "6696",
+          "2517"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（海克斯光學C44/蒐集者例外格0.693/0.265/無盡之刃/多明尼克的問候/公理弧刃/無盡飢渴，多幀t=850-1270s一致，HUD暴擊100%吻合）。計分板左隊第3行女槍頭像+藍名「阿怪把把胡」KDA同右上對上。海克斯卡名多數無DB exact名、exact嗰啲未確認揀選，唔入augment（唔好將片名「三重射擊」當已核實）。無鞋。 點玩：核心係滿暴擊（海克斯光學C44+蒐集者+無盡之刃+多明尼克的問候四件各25%暴擊=100%）配合Q彈射清線同大絕槍林彈雨掃射：C44距離越遠普攻增傷，蒐集者處決殘血，多明尼克打坦，無盡之刃放大暴擊；公理弧刃擊殺返還大絕冷卻，大絕一波接一波；無盡飢渴額外物攻轉技能加速+全能吸血續航。企後排Q彈射消耗，等對面交完控制先開大掃滿，擊殺後靠公理弧刃重置再掃。冇鞋冇保命裝，怕突臉，留閃現同W拉開。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2523",
+        "6676",
+        "3031",
+        "3036",
+        "6696",
+        "2517"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 920,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（海克斯光學C44/蒐集者例外格0.693/0.265/無盡之刃/多明尼克的問候/公理弧刃/無盡飢渴，多幀t=850-1270s一致，HUD暴擊100%吻合）。計分板左隊第3行女槍頭像+藍名「阿怪把把胡」KDA同右上對上。海克斯卡名多數無DB exact名、exact嗰啲未確認揀選，唔入augment（唔好將片名「三重射擊」當已核實）。無鞋。",
+        "slots": [
+          {
+            "id": "2523",
+            "score": 0.79,
+            "margin": 0.341,
+            "timestampSec": 920
+          },
+          {
+            "id": "6676",
+            "score": 0.693,
+            "margin": 0.265,
+            "timestampSec": 930,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          },
+          {
+            "id": "3031",
+            "score": 0.748,
+            "margin": 0.333,
+            "timestampSec": 1200
+          },
+          {
+            "id": "3036",
+            "score": 0.81,
+            "margin": 0.294,
+            "timestampSec": 1000
+          },
+          {
+            "id": "6696",
+            "score": 0.787,
+            "margin": 0.24,
+            "timestampSec": 920
+          },
+          {
+            "id": "2517",
+            "score": 0.746,
+            "margin": 0.216,
+            "timestampSec": 920
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（海克斯光學C44/蒐集者例外格0.693/0.265/無盡之刃/多明尼克的問候/公理弧刃/無盡飢渴，多幀t=850-1270s一致，HUD暴擊100%吻合）。計分板左隊第3行女槍頭像+藍名「阿怪把把胡」KDA同右上對上。海克斯卡名多數無DB exact名、exact嗰啲未確認揀選，唔入augment（唔好將片名「三重射擊」當已核實）。無鞋。",
+        "stats": "",
+        "gameplay": "滿暴擊大絕掃射",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（海克斯光學C44/蒐集者例外格0.693/0.265/無盡之刃/多明尼克的問候/公理弧刃/無盡飢渴，多幀t=850-1270s一致，HUD暴擊100%吻合）。計分板左隊第3行女槍頭像+藍名「阿怪把把胡」KDA同右上對上。海克斯卡名多數無DB exact名、exact嗰啲未確認揀選，唔入augment（唔好將片名「三重射擊」當已核實）。無鞋。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "karthus-ap-requiem-hud",
+      "championId": "Karthus",
+      "category": "AP",
+      "tier": null,
+      "title": "無限法強安魂曲流・全法穿死歌（6/6核實）",
+      "archetype": "無限法強安魂曲流・全法穿死歌（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "安魂曲",
+        "法強成長",
+        "魔法穿透",
+        "燃燒"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=QyAdZ3wvNaE",
+        "videoId": "QyAdZ3wvNaE",
+        "videoTitle": "10秒一首安魂曲！法强无限成长，4000法强死歌越唱越要命！",
+        "thumbnail": "https://i.ytimg.com/vi/QyAdZ3wvNaE/hqdefault.jpg",
+        "publishedAt": "2026-12-13"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2503",
+          "6653",
+          "3118",
+          "3135",
+          "4645",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（黑焰火炬/黎安卓的折磨例外格0.661/0.359/惡意/虛空之杖/黯影之炎/死亡之帽，t=1900同幀，t=1800/2000一致）。計分板t=1200玩家行「死亡頌唱者」KDA 29/11/15同右上對上，行裝備同底欄一致。無海克斯卡抽樣，符文名未確認唔入augment。無鞋，HUD法強3591→4646。 點玩：核心係堆法強加法穿，靠大絕安魂曲全圖收割：黑焰火炬（燃燒疊%法攻）+黎安卓的折磨（%最大生命燃燒）+惡意（大絕技能加速、燃燒地面減魔防）+虛空之杖（40%法穿）+黯影之炎（低血暴擊增傷）+死亡之帽（總法攻+30%），全套冇鞋冇保命裝。前期Q補刀消耗、E燒人，團戰企後排，敵方殘血先開大收頭；片中法強由三千幾成長到4600+。被突進要靠隊友保護同站位，唔好行太前。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "6653",
+        "3118",
+        "3135",
+        "4645",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1900,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（黑焰火炬/黎安卓的折磨例外格0.661/0.359/惡意/虛空之杖/黯影之炎/死亡之帽，t=1900同幀，t=1800/2000一致）。計分板t=1200玩家行「死亡頌唱者」KDA 29/11/15同右上對上，行裝備同底欄一致。無海克斯卡抽樣，符文名未確認唔入augment。無鞋，HUD法強3591→4646。",
+        "slots": [
+          {
+            "id": "2503",
+            "score": 0.776,
+            "margin": 0.478,
+            "timestampSec": 1900
+          },
+          {
+            "id": "6653",
+            "score": 0.661,
+            "margin": 0.359,
+            "timestampSec": 1900,
+            "note": "一格例外（>=0.65，margin>=0.25）"
+          },
+          {
+            "id": "3118",
+            "score": 0.852,
+            "margin": 0.43,
+            "timestampSec": 1900
+          },
+          {
+            "id": "3135",
+            "score": 0.841,
+            "margin": 0.374,
+            "timestampSec": 1900
+          },
+          {
+            "id": "4645",
+            "score": 0.845,
+            "margin": 0.389,
+            "timestampSec": 1900
+          },
+          {
+            "id": "3089",
+            "score": 0.85,
+            "margin": 0.448,
+            "timestampSec": 1900
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（黑焰火炬/黎安卓的折磨例外格0.661/0.359/惡意/虛空之杖/黯影之炎/死亡之帽，t=1900同幀，t=1800/2000一致）。計分板t=1200玩家行「死亡頌唱者」KDA 29/11/15同右上對上，行裝備同底欄一致。無海克斯卡抽樣，符文名未確認唔入augment。無鞋，HUD法強3591→4646。",
+        "stats": "",
+        "gameplay": "無限法強安魂曲",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（黑焰火炬/黎安卓的折磨例外格0.661/0.359/惡意/虛空之杖/黯影之炎/死亡之帽，t=1900同幀，t=1800/2000一致）。計分板t=1200玩家行「死亡頌唱者」KDA 29/11/15同右上對上，行裝備同底欄一致。無海克斯卡抽樣，符文名未確認唔入augment。無鞋，HUD法強3591→4646。"
+      },
+      "updatedAt": "2026-12-18"
     }
   ],
   "channelFeed": [
