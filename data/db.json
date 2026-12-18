@@ -12904,6 +12904,873 @@
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（黑焰火炬/黎安卓的折磨例外格0.661/0.359/惡意/虛空之杖/黯影之炎/死亡之帽，t=1900同幀，t=1800/2000一致）。計分板t=1200玩家行「死亡頌唱者」KDA 29/11/15同右上對上，行裝備同底欄一致。無海克斯卡抽樣，符文名未確認唔入augment。無鞋，HUD法強3591→4646。"
       },
       "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "shen-hp-dualattack-hud",
+      "championId": "Shen",
+      "category": "坦克",
+      "tier": null,
+      "title": "血量轉雙攻・AP慎一刀流（5/6核實）",
+      "archetype": "血量轉雙攻・AP慎一刀流（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AP慎",
+        "血量流",
+        "峽谷製造者",
+        "死亡之帽"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=CVO6KCu5ZmQ",
+        "videoId": "CVO6KCu5ZmQ",
+        "videoTitle": "慎天帝一刀400%最大生命值伤害！你再能叠血，也只够我砍一刀！",
+        "thumbnail": "https://i.ytimg.com/vi/CVO6KCu5ZmQ/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4633",
+          "3089",
+          "2517",
+          "3083",
+          "2501"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（峽谷製造者/死亡之帽/無盡飢渴/好戰者鎧甲/狂霸血甲嚴格過門檻，多幀一致；計分板t2280s玩家行「暮光之眼」KDA 73/13/14同右上對上，獨立確認5件）。slot4疑似雄心之鋼但64635層數遮圖示，最高0.569未達門檻留空唔估。無鞋；海克斯卡名無exact+揀選證據唔入augment。 點玩：認到嘅裝全部圍繞「堆生命再轉攻擊」：峽谷製造者（額外生命2%轉法強、戰鬥增傷+全能吸血）+死亡之帽（法強+30%）放大AP；狂霸血甲（額外生命2.5%轉物攻）+無盡飢渴（全能吸血、額外物攻轉技能加速）補AD同續航；好戰者鎧甲（1000生命、額外生命再+12%）繼續撐血池。第4格未辨認，唔好照抄補齊；片中後期血量去到33萬、AD/AP過萬係海克斯疊加效果，唔係裝備本身數值。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4633",
+        "3089",
+        "2517",
+        "3083",
+        "2501"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 2920,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（峽谷製造者/死亡之帽/無盡飢渴/好戰者鎧甲/狂霸血甲嚴格過門檻，多幀一致；計分板t2280s玩家行「暮光之眼」KDA 73/13/14同右上對上，獨立確認5件）。slot4疑似雄心之鋼但64635層數遮圖示，最高0.569未達門檻留空唔估。無鞋；海克斯卡名無exact+揀選證據唔入augment。",
+        "slots": [
+          {
+            "id": "4633",
+            "score": 0.823,
+            "margin": 0.375,
+            "timestampSec": 2920
+          },
+          {
+            "id": "3089",
+            "score": 0.859,
+            "margin": 0.458,
+            "timestampSec": 2920
+          },
+          {
+            "id": "2517",
+            "score": 0.823,
+            "margin": 0.309,
+            "timestampSec": 2920
+          },
+          {
+            "id": null,
+            "score": 0.569,
+            "margin": 0.171,
+            "timestampSec": 2760,
+            "note": "疑似3084雄心之鋼，64635層數遮圖示未達門檻留空唔估"
+          },
+          {
+            "id": "3083",
+            "score": 0.768,
+            "margin": 0.374,
+            "timestampSec": 2920
+          },
+          {
+            "id": "2501",
+            "score": 0.724,
+            "margin": 0.342,
+            "timestampSec": 2880
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（峽谷製造者/死亡之帽/無盡飢渴/好戰者鎧甲/狂霸血甲嚴格過門檻，多幀一致；計分板t2280s玩家行「暮光之眼」KDA 73/13/14同右上對上，獨立確認5件）。slot4疑似雄心之鋼但64635層數遮圖示，最高0.569未達門檻留空唔估。無鞋；海克斯卡名無exact+揀選證據唔入augment。",
+        "stats": "",
+        "gameplay": "血量轉雙攻一刀流",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（峽谷製造者/死亡之帽/無盡飢渴/好戰者鎧甲/狂霸血甲嚴格過門檻，多幀一致；計分板t2280s玩家行「暮光之眼」KDA 73/13/14同右上對上，獨立確認5件）。slot4疑似雄心之鋼但64635層數遮圖示，最高0.569未達門檻留空唔估。無鞋；海克斯卡名無exact+揀選證據唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "swain-heartsteel-giant-hud",
+      "championId": "Swain",
+      "category": "AP",
+      "tier": null,
+      "title": "心鋼疊到三萬・血量轉AP巨型烏鴉流（5/6核實）",
+      "archetype": "心鋼疊到三萬・血量轉AP巨型烏鴉流（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AP斯溫",
+        "雄心之鋼",
+        "血量流"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=5iG8oEGIlXA",
+        "videoId": "5iG8oEGIlXA",
+        "videoTitle": "4673码射程乌鸦！法天象地大鹏展翅，跑出屏幕照样A你！",
+        "thumbnail": "https://i.ytimg.com/vi/5iG8oEGIlXA/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3084",
+          "3083",
+          "4633",
+          "6665",
+          "2502"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（雄心之鋼/好戰者鎧甲/峽谷製造者/千變萬化之賈克修/無盡絕望嚴格過門檻）。計分板t60s右隊第4行KDA 1/1/0同右上對上。slot2片尾由死亡之帽換走做一件未達門檻嘅裝（疑似時光之杖0.613/0.164）留空唔估，唔用死亡之帽版入庫。無鞋；海克斯無exact名唔入augment。 點玩：雄心之鋼（擊殺或助攻回復生命，疊層加最大生命同體型）由頭疊到尾，片尾層數34374、血量47820；好戰者鎧甲（大幅生命和生命回復）同千變萬化之賈克修（350生命、雙防，戰鬥後再加額外雙防）撐坦度，峽谷製造者將額外生命轉做魔法攻擊（2%額外生命），無盡絕望（400生命、50物防，戰鬥時對鄰近敵人造成魔法傷害並回復）貼身打持續戰。開大變巨型烏鴉衝入人群，靠超高血量同回復企喺中間打，血量愈高峽谷製造者俾嘅AP愈多。第2格片尾換咗未達門檻嘅裝，留空唔估；全套冇鞋。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3084",
+        "3083",
+        "4633",
+        "6665",
+        "2502"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1330,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（雄心之鋼/好戰者鎧甲/峽谷製造者/千變萬化之賈克修/無盡絕望嚴格過門檻）。計分板t60s右隊第4行KDA 1/1/0同右上對上。slot2片尾由死亡之帽換走做一件未達門檻嘅裝（疑似時光之杖0.613/0.164）留空唔估，唔用死亡之帽版入庫。無鞋；海克斯無exact名唔入augment。",
+        "slots": [
+          {
+            "id": "3084",
+            "score": 0.802,
+            "margin": 0.236,
+            "timestampSec": 60,
+            "note": "同格同裝全程，層數77→34374，尾段層數遮圖示分數下跌"
+          },
+          {
+            "id": null,
+            "score": 0.613,
+            "margin": 0.164,
+            "timestampSec": 1330,
+            "note": "片尾換裝未達門檻（疑似6657時光之杖），原死亡之帽已換走唔入庫，留空唔估"
+          },
+          {
+            "id": "3083",
+            "score": 0.802,
+            "margin": 0.352,
+            "timestampSec": 1330
+          },
+          {
+            "id": "4633",
+            "score": 0.763,
+            "margin": 0.249,
+            "timestampSec": 1330
+          },
+          {
+            "id": "6665",
+            "score": 0.757,
+            "margin": 0.171,
+            "timestampSec": 1330
+          },
+          {
+            "id": "2502",
+            "score": 0.733,
+            "margin": 0.159,
+            "timestampSec": 1330
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（雄心之鋼/好戰者鎧甲/峽谷製造者/千變萬化之賈克修/無盡絕望嚴格過門檻）。計分板t60s右隊第4行KDA 1/1/0同右上對上。slot2片尾由死亡之帽換走做一件未達門檻嘅裝（疑似時光之杖0.613/0.164）留空唔估，唔用死亡之帽版入庫。無鞋；海克斯無exact名唔入augment。",
+        "stats": "",
+        "gameplay": "心鋼血量轉AP巨型烏鴉",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（雄心之鋼/好戰者鎧甲/峽谷製造者/千變萬化之賈克修/無盡絕望嚴格過門檻）。計分板t60s右隊第4行KDA 1/1/0同右上對上。slot2片尾由死亡之帽換走做一件未達門檻嘅裝（疑似時光之杖0.613/0.164）留空唔估，唔用死亡之帽版入庫。無鞋；海克斯無exact名唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "veigar-deathcap-mr-tank-hud",
+      "championId": "Veigar",
+      "category": "AP",
+      "tier": null,
+      "title": "死帽法穿棒・雙魔防坦克小法師流（4/6核實）",
+      "archetype": "死帽法穿棒・雙魔防坦克小法師流（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AP維迦",
+        "死亡之帽",
+        "虛空之杖"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=1PflVsv4VWs",
+        "videoId": "1PflVsv4VWs",
+        "videoTitle": "小法一秒10个W！满屏陨石雨，对面打个团跟渡劫一样！",
+        "thumbnail": "https://i.ytimg.com/vi/1PflVsv4VWs/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3089",
+          "3135",
+          "3065",
+          "2504"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到4/6（死亡之帽/虛空之杖/振奮盔甲/凱尼克欺瞞者嚴格過門檻，t1450同t1650一致）。無計分板幀，身份靠底欄頭像+W tooltip+被動層數。slot2/4完成裝圖示全程未達門檻（早期組件女神之淚/催化魔方認到但唔計core）留空唔估。中段盧登回音+貪婪護脛片尾已換走唔入庫。無鞋；海克斯無exact名唔入augment。 點玩：死亡之帽（130魔法攻擊，總魔法攻擊+30%）同虛空之杖（95魔法攻擊、40%魔法穿透）係輸出核心，片尾被動疊到1911層、AP 2894，W幾乎無冷卻落隕石雨；振奮盔甲（400生命、50魔防、技能加速，治療同護盾+25%）同凱尼克欺瞞者（400生命、80魔防，15秒未受魔法傷害獲魔法護盾）撐雙魔防，企得住先可以狂放W。第2、4格未達門檻留空唔估；全套冇鞋，盧登回音同貪婪護脛係中段裝片尾已換走。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3089",
+        "3135",
+        "3065",
+        "2504"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1450,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到4/6（死亡之帽/虛空之杖/振奮盔甲/凱尼克欺瞞者嚴格過門檻，t1450同t1650一致）。無計分板幀，身份靠底欄頭像+W tooltip+被動層數。slot2/4完成裝圖示全程未達門檻（早期組件女神之淚/催化魔方認到但唔計core）留空唔估。中段盧登回音+貪婪護脛片尾已換走唔入庫。無鞋；海克斯無exact名唔入augment。",
+        "slots": [
+          {
+            "id": "3089",
+            "score": 0.825,
+            "margin": 0.359,
+            "timestampSec": 1450
+          },
+          {
+            "id": null,
+            "score": 0.521,
+            "margin": 0.044,
+            "timestampSec": 1450,
+            "note": "完成裝未達門檻留空（早期組件3070女神之淚認到唔計core）"
+          },
+          {
+            "id": "3135",
+            "score": 0.831,
+            "margin": 0.352,
+            "timestampSec": 1450
+          },
+          {
+            "id": null,
+            "score": 0.617,
+            "margin": 0.139,
+            "timestampSec": 1450,
+            "note": "完成裝未達門檻留空（早期組件3803催化魔方認到唔計core）"
+          },
+          {
+            "id": "3065",
+            "score": 0.778,
+            "margin": 0.279,
+            "timestampSec": 1450
+          },
+          {
+            "id": "2504",
+            "score": 0.751,
+            "margin": 0.297,
+            "timestampSec": 1450
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到4/6（死亡之帽/虛空之杖/振奮盔甲/凱尼克欺瞞者嚴格過門檻，t1450同t1650一致）。無計分板幀，身份靠底欄頭像+W tooltip+被動層數。slot2/4完成裝圖示全程未達門檻（早期組件女神之淚/催化魔方認到但唔計core）留空唔估。中段盧登回音+貪婪護脛片尾已換走唔入庫。無鞋；海克斯無exact名唔入augment。",
+        "stats": "",
+        "gameplay": "死帽法穿+雙魔防坦克",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到4/6（死亡之帽/虛空之杖/振奮盔甲/凱尼克欺瞞者嚴格過門檻，t1450同t1650一致）。無計分板幀，身份靠底欄頭像+W tooltip+被動層數。slot2/4完成裝圖示全程未達門檻（早期組件女神之淚/催化魔方認到但唔計core）留空唔估。中段盧登回音+貪婪護脛片尾已換走唔入庫。無鞋；海克斯無exact名唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "smolder-crit-tank-hud",
+      "championId": "Smolder",
+      "category": "AD",
+      "tier": null,
+      "title": "零CD機關槍・暴擊坦克小火龍流（6/6核實）",
+      "archetype": "零CD機關槍・暴擊坦克小火龍流（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AD史矛德",
+        "暴擊流",
+        "技能加速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=XuYaEMJac8U",
+        "videoId": "XuYaEMJac8U",
+        "videoTitle": "零CD机关枪小火龙！25层Q触发三次秘术冲拳，一口接一口根本停不下来！",
+        "thumbnail": "https://i.ytimg.com/vi/XuYaEMJac8U/hqdefault.jpg",
+        "publishedAt": "2026-12-17"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6665",
+          "2517",
+          "3083",
+          "3508",
+          "3031",
+          "3033"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（千變萬化之賈克修/無盡飢渴/好戰者鎧甲/奪魄之鐮/無盡之刃/致死宣告全嚴格過門檻，t1600同t1580一致）。計分板t100s右隊第1行KDA 3/1/0同右上對上，t1600同行72/12/1。slot6片尾由海克斯光學C44換致死宣告，入庫用最終快照。無鞋；海克斯「秘术冲拳」無exact名唔入augment。 點玩：奪魄之鐮（50物攻、20技能加速、25%暴擊，用技能後下一次普攻額外傷害）係核心，配合無盡飢渴（65物攻、5%全能吸血、額外物攻轉技能加速）將技能加速堆到片中350–373，Q幾乎零CD連續噴；無盡之刃（75物攻、25%暴擊、30%暴擊傷害）加致死宣告（35物攻、30%物穿、25%暴擊、40%重創）補暴擊同穿透。千變萬化之賈克修（350生命、雙防）同好戰者鎧甲（1000生命）撐坦度，企定連噴唔怕被秒（血量5730）。全套冇鞋，片尾第6格由海克斯光學C44換咗致死宣告。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6665",
+        "2517",
+        "3083",
+        "3508",
+        "3031",
+        "3033"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 1600,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（千變萬化之賈克修/無盡飢渴/好戰者鎧甲/奪魄之鐮/無盡之刃/致死宣告全嚴格過門檻，t1600同t1580一致）。計分板t100s右隊第1行KDA 3/1/0同右上對上，t1600同行72/12/1。slot6片尾由海克斯光學C44換致死宣告，入庫用最終快照。無鞋；海克斯「秘术冲拳」無exact名唔入augment。",
+        "slots": [
+          {
+            "id": "6665",
+            "score": 0.782,
+            "margin": 0.246,
+            "timestampSec": 1600
+          },
+          {
+            "id": "2517",
+            "score": 0.812,
+            "margin": 0.3,
+            "timestampSec": 1600
+          },
+          {
+            "id": "3083",
+            "score": 0.846,
+            "margin": 0.433,
+            "timestampSec": 1600
+          },
+          {
+            "id": "3508",
+            "score": 0.898,
+            "margin": 0.339,
+            "timestampSec": 1600
+          },
+          {
+            "id": "3031",
+            "score": 0.784,
+            "margin": 0.435,
+            "timestampSec": 1600
+          },
+          {
+            "id": "3033",
+            "score": 0.818,
+            "margin": 0.456,
+            "timestampSec": 1600,
+            "note": "最終快照；t1340-1560係2523海克斯光學C44，片尾換走"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（千變萬化之賈克修/無盡飢渴/好戰者鎧甲/奪魄之鐮/無盡之刃/致死宣告全嚴格過門檻，t1600同t1580一致）。計分板t100s右隊第1行KDA 3/1/0同右上對上，t1600同行72/12/1。slot6片尾由海克斯光學C44換致死宣告，入庫用最終快照。無鞋；海克斯「秘术冲拳」無exact名唔入augment。",
+        "stats": "",
+        "gameplay": "零CD機關槍暴擊坦克",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（千變萬化之賈克修/無盡飢渴/好戰者鎧甲/奪魄之鐮/無盡之刃/致死宣告全嚴格過門檻，t1600同t1580一致）。計分板t100s右隊第1行KDA 3/1/0同右上對上，t1600同行72/12/1。slot6片尾由海克斯光學C44換致死宣告，入庫用最終快照。無鞋；海克斯「秘术冲拳」無exact名唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "riven-hubris-portal-hud",
+      "championId": "Riven",
+      "category": "AD",
+      "tier": null,
+      "title": "光速QQQ雷玟・傲慢先行傳送門繞後（1/6核實）",
+      "archetype": "光速QQQ雷玟・傲慢先行傳送門繞後（1/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "傲慢",
+        "傳送門繞後"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/channel/UCax4aqtlSNa6zjbxaGD1BIQ",
+        "videoUrl": "https://www.youtube.com/watch?v=ol31J7ZggCM",
+        "videoId": "ol31J7ZggCM",
+        "videoTitle": "光速QQQ雷玟！傳送門繞後瞬間三連殺！海鬥4.0｜蟲蟲小祥#shorts",
+        "thumbnail": "https://i.ytimg.com/vi/ol31J7ZggCM/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到1/6（傲慢嚴格過門檻，5幀一致）；其餘長劍×2+十字鎬係組件認到但唔計core，2格空。無計分板（6.55秒直式Shorts），身份靠底欄頭像+技能+擊殺橫額。屬7等中段快照，唔好當完整出裝抄，下一件唔估。無鞋；海克斯無名稱證據唔入augment。 點玩：證據只核實到1件完成裝「傲慢」（55物理攻擊、18物理致命、10技能加速；「顯赫」擊殺時按擊殺英雄數暫時獲得物攻），另有長劍×2+十字鎬組件未成裝，唔估下一件。靠傳送門繞到敵方後排，光速QQQ貼身爆發，片中7等即打出三連殺；傲慢擊殺疊物攻令連殺越打越痛，適合敢繞後切入嘅打法。海克斯增益片中無名稱證據，未有記錄。屬中段快照，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 5,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到1/6（傲慢嚴格過門檻，5幀一致）；其餘長劍×2+十字鎬係組件認到但唔計core，2格空。無計分板（6.55秒直式Shorts），身份靠底欄頭像+技能+擊殺橫額。屬7等中段快照，唔好當完整出裝抄，下一件唔估。無鞋；海克斯無名稱證據唔入augment。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.747,
+            "margin": 0.292,
+            "timestampSec": 5
+          },
+          {
+            "id": null,
+            "score": 0.862,
+            "margin": 0.213,
+            "timestampSec": 5,
+            "note": "1036長劍組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.868,
+            "margin": 0.335,
+            "timestampSec": 5,
+            "note": "1037十字鎬組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.916,
+            "margin": 0.297,
+            "timestampSec": 5,
+            "note": "1036長劍組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.505,
+            "margin": 0.008,
+            "timestampSec": 5,
+            "note": "空格留空"
+          },
+          {
+            "id": null,
+            "score": 0.523,
+            "margin": 0.018,
+            "timestampSec": 5,
+            "note": "空格留空"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到1/6（傲慢嚴格過門檻，5幀一致）；其餘長劍×2+十字鎬係組件認到但唔計core，2格空。無計分板（6.55秒直式Shorts），身份靠底欄頭像+技能+擊殺橫額。屬7等中段快照，唔好當完整出裝抄，下一件唔估。無鞋；海克斯無名稱證據唔入augment。",
+        "stats": "",
+        "gameplay": "傲慢先行傳送門繞後",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD core認到1/6（傲慢嚴格過門檻，5幀一致）；其餘長劍×2+十字鎬係組件認到但唔計core，2格空。無計分板（6.55秒直式Shorts），身份靠底欄頭像+技能+擊殺橫額。屬7等中段快照，唔好當完整出裝抄，下一件唔估。無鞋；海克斯無名稱證據唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "rengar-hubris-crit-hud",
+      "championId": "Rengar",
+      "category": "AD",
+      "tier": null,
+      "title": "傲慢疊135層・暴擊一刀流雷葛爾（5/6核實）",
+      "archetype": "傲慢疊135層・暴擊一刀流雷葛爾（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AD雷葛爾",
+        "傲慢",
+        "暴擊流"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=h8jzIiBr5aM",
+        "videoId": "h8jzIiBr5aM",
+        "videoTitle": "大腕+暗影疾奔狮子狗！一刀3000！给对面展示血条消失术！",
+        "thumbnail": "https://i.ytimg.com/vi/h8jzIiBr5aM/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6333",
+          "3046",
+          "3036",
+          "126697",
+          "2517"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（死亡之舞/幻影之舞/多明尼克的問候/傲慢/無盡飢渴嚴格過門檻）。計分板t960s右隊第1行KDA 64/9/3同右上對上。傲慢用t780s最終格位證據（尾段135層遮圖示），無盡飢渴用t300s達標幀+同件連續性。slot6疑似無盡之刃長期~0.59未達門檻留空唔估。無鞋；海克斯暗影疾奔/閃現向前/大腕無exact名唔入augment。 點玩：傲慢（55物理攻擊、18物理致命，擊殺暫時加物攻）最早出，片尾135層、物攻880；無盡飢渴（65物理攻擊、5%全能吸血、20%韌性，額外物攻轉技能加速）第二件撐續航；多明尼克的問候（35%物理穿透、25%暴擊，巨人殺手打坦）；死亡之舞（60物理攻擊、50物防，傷害部分改流血，擊殺淨化回復）同幻影之舞（65%攻速、25%暴擊、鬼步）收尾，暴擊100%。草叢/大招跳入秒脆皮，靠傲慢疊層愈殺愈痛，死亡之舞同無盡飢渴回復頂反打。第6格未達門檻留空；全套冇鞋；片中三個符文數據庫未收錄未列入。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6333",
+        "3046",
+        "3036",
+        "126697",
+        "2517"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 960,
+        "note": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（死亡之舞/幻影之舞/多明尼克的問候/傲慢/無盡飢渴嚴格過門檻）。計分板t960s右隊第1行KDA 64/9/3同右上對上。傲慢用t780s最終格位證據（尾段135層遮圖示），無盡飢渴用t300s達標幀+同件連續性。slot6疑似無盡之刃長期~0.59未達門檻留空唔估。無鞋；海克斯暗影疾奔/閃現向前/大腕無exact名唔入augment。",
+        "slots": [
+          {
+            "id": "6333",
+            "score": 0.85,
+            "margin": 0.437,
+            "timestampSec": 960
+          },
+          {
+            "id": "3046",
+            "score": 0.729,
+            "margin": 0.306,
+            "timestampSec": 960
+          },
+          {
+            "id": "3036",
+            "score": 0.788,
+            "margin": 0.373,
+            "timestampSec": 960
+          },
+          {
+            "id": "126697",
+            "score": 0.798,
+            "margin": 0.405,
+            "timestampSec": 780,
+            "note": "最終格位證據；t960s 135層遮圖示跌至0.663"
+          },
+          {
+            "id": "2517",
+            "score": 0.717,
+            "margin": 0.216,
+            "timestampSec": 300,
+            "note": "達標幀+同件連續性（移格後~0.68）"
+          },
+          {
+            "id": null,
+            "score": 0.594,
+            "margin": 0.296,
+            "timestampSec": 960,
+            "note": "疑似3031無盡之刃未達門檻留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（死亡之舞/幻影之舞/多明尼克的問候/傲慢/無盡飢渴嚴格過門檻）。計分板t960s右隊第1行KDA 64/9/3同右上對上。傲慢用t780s最終格位證據（尾段135層遮圖示），無盡飢渴用t300s達標幀+同件連續性。slot6疑似無盡之刃長期~0.59未達門檻留空唔估。無鞋；海克斯暗影疾奔/閃現向前/大腕無exact名唔入augment。",
+        "stats": "",
+        "gameplay": "傲慢暴擊一刀流",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（死亡之舞/幻影之舞/多明尼克的問候/傲慢/無盡飢渴嚴格過門檻）。計分板t960s右隊第1行KDA 64/9/3同右上對上。傲慢用t780s最終格位證據（尾段135層遮圖示），無盡飢渴用t300s達標幀+同件連續性。slot6疑似無盡之刃長期~0.59未達門檻留空唔估。無鞋；海克斯暗影疾奔/閃現向前/大腕無exact名唔入augment。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "kayn-red-hubris-haste-hud",
+      "championId": "Kayn",
+      "category": "AD",
+      "tier": null,
+      "title": "傲慢疊107・紅凱技能急速一Q爆發流（5/6核實）",
+      "archetype": "傲慢疊107・紅凱技能急速一Q爆發流（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "AD慨影",
+        "紅凱",
+        "技能急速",
+        "傲慢"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "海鬥爽局錄像",
+        "creatorUrl": "https://www.youtube.com/channel/UC1Sg6njW9oAO50nWcltA9FA",
+        "videoUrl": "https://www.youtube.com/watch?v=s8kenqa5Zgc",
+        "videoId": "s8kenqa5Zgc",
+        "videoTitle": "单曲红人+纯粹主义术士红凯,一Q7000!直接秒杀!",
+        "thumbnail": "https://i.ytimg.com/vi/s8kenqa5Zgc/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6333",
+          "3036",
+          "2517",
+          "126697",
+          "6696"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "Upgrade_DeathDance",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌揀選確認t~215-222s，持有面板圖示確認"
+        }
+      ],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（死亡之舞/多明尼克的問候/無盡飢渴/傲慢/公理弧刃嚴格過門檻）。計分板KDA t640s 34/9/2、t790s 47/9/2同右上對上。傲慢用t640s證據（尾段107層遮圖示）。slot6圖示同bootstrap 2512獵魔弩箭唔同版、匹配0.487未達門檻，tooltip只作備註留空唔估。無鞋；augment只入exact名升級死亡之舞，其餘無exact名唔入。 點玩：死亡之舞將部分所受傷害改為流血、參與擊殺後淨化並回復，令紅凱入場唔易即刻被秒；多明尼克的問候俾35%物理穿透同25%暴擊率，打前排都痛；無盡飢渴將額外物攻轉化為技能加速，配合公理弧刃參與擊殺返還大絕冷卻，Q同大絕都轉得快；傲慢擊殺後暫時加物攻，疊起嚟（片尾107層）一Q傷害愈打愈誇張。等隊友開團先入場，靠技能急速連續Q回血同輸出，唔好第一個衝入去食晒控制。第6格未達門檻留空唔估。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6333",
+        "3036",
+        "2517",
+        "126697",
+        "6696"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row",
+        "timestampSec": 790,
+        "note": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（死亡之舞/多明尼克的問候/無盡飢渴/傲慢/公理弧刃嚴格過門檻）。計分板KDA t640s 34/9/2、t790s 47/9/2同右上對上。傲慢用t640s證據（尾段107層遮圖示）。slot6圖示同bootstrap 2512獵魔弩箭唔同版、匹配0.487未達門檻，tooltip只作備註留空唔估。無鞋；augment只入exact名升級死亡之舞，其餘無exact名唔入。",
+        "slots": [
+          {
+            "id": "6333",
+            "score": 0.727,
+            "margin": 0.314,
+            "timestampSec": 790
+          },
+          {
+            "id": "3036",
+            "score": 0.847,
+            "margin": 0.455,
+            "timestampSec": 790
+          },
+          {
+            "id": "2517",
+            "score": 0.86,
+            "margin": 0.405,
+            "timestampSec": 790
+          },
+          {
+            "id": "126697",
+            "score": 0.761,
+            "margin": 0.357,
+            "timestampSec": 640,
+            "note": "同格同裝；t790s 107層遮圖示跌至0.543"
+          },
+          {
+            "id": "6696",
+            "score": 0.837,
+            "margin": 0.434,
+            "timestampSec": 790
+          },
+          {
+            "id": null,
+            "score": 0.487,
+            "margin": 0.158,
+            "timestampSec": 790,
+            "note": "圖示與bootstrap 2512唔同版未達門檻留空；tooltip「猎魔人弩箭」只作備註唔計"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（死亡之舞/多明尼克的問候/無盡飢渴/傲慢/公理弧刃嚴格過門檻）。計分板KDA t640s 34/9/2、t790s 47/9/2同右上對上。傲慢用t640s證據（尾段107層遮圖示）。slot6圖示同bootstrap 2512獵魔弩箭唔同版、匹配0.487未達門檻，tooltip只作備註留空唔估。無鞋；augment只入exact名升級死亡之舞，其餘無exact名唔入。",
+        "stats": "",
+        "gameplay": "紅凱技能急速一Q爆發",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（死亡之舞/多明尼克的問候/無盡飢渴/傲慢/公理弧刃嚴格過門檻）。計分板KDA t640s 34/9/2、t790s 47/9/2同右上對上。傲慢用t640s證據（尾段107層遮圖示）。slot6圖示同bootstrap 2512獵魔弩箭唔同版、匹配0.487未達門檻，tooltip只作備註留空唔估。無鞋；augment只入exact名升級死亡之舞，其餘無exact名唔入。"
+      },
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "graves-fullcrit-c44-hud",
+      "championId": "Graves",
+      "category": "AD",
+      "tier": null,
+      "title": "百暴大穿・C44遠射男槍（6/6核實）",
+      "archetype": "百暴大穿・C44遠射男槍（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊葛雷夫",
+        "百暴",
+        "大穿甲",
+        "C44"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "不死斬劍聖",
+        "creatorUrl": "https://www.youtube.com/channel/UCvpw8eonFUI0ON-z25asr8Q",
+        "videoUrl": "https://www.youtube.com/watch?v=ABMVTQ6GB9E",
+        "videoId": "ABMVTQ6GB9E",
+        "videoTitle": "不死斩海斗男枪；依旧铛亲亲！",
+        "thumbnail": "https://i.ytimg.com/vi/ABMVTQ6GB9E/hqdefault.jpg",
+        "publishedAt": "2026-12-14"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3031",
+          "3036",
+          "6676",
+          "2523",
+          "6696",
+          "3008"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ShrinkEngine",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認t~255s，計分板側欄圖示確認"
+        },
+        {
+          "id": "GoldenSnowball",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "卡牌確認t712s，計分板側欄圖示確認"
+        }
+      ],
+      "mechanics": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到6/6（無盡之刃/多明尼克的問候/蒐集者/海克斯光學C44/公理弧刃/貪婪護脛全嚴格過門檻，t780s主證據，底欄多幀一致無尾段換裝）。計分板左隊最底行KDA 31/15/5同右上對上。augment縮小引擎/神聖雪球exact名+卡牌證據；其餘卡名無exact唔入。 點玩：六件全暴擊向——無盡之刃（75物攻、25%暴擊、30%暴擊傷害）打底，多明尼克的問候提供35%物理穿透+巨人殺手打坦，蒐集者處決低於5%生命目標兼擊殺加錢；海克斯光學C44距離越遠普攻傷害越高（最多+10%），擊殺後短暫加100攻擊距離，拉開距離點人最賺；公理弧刃在受你傷害的英雄死亡時返還部分大絕冷卻，團戰連續收頭更快再開大；貪婪護脛45跑速+4%全能吸血，參與擊殺疊吸血至10層越打越續航。海克斯縮小引擎+神聖雪球已核實；另有兩張卡名與站內資料不完全一致未收錄，唔好當已核實配置。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3031",
+        "3036",
+        "6676",
+        "2523",
+        "6696",
+        "3008"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row",
+        "timestampSec": 780,
+        "note": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到6/6（無盡之刃/多明尼克的問候/蒐集者/海克斯光學C44/公理弧刃/貪婪護脛全嚴格過門檻，t780s主證據，底欄多幀一致無尾段換裝）。計分板左隊最底行KDA 31/15/5同右上對上。augment縮小引擎/神聖雪球exact名+卡牌證據；其餘卡名無exact唔入。",
+        "slots": [
+          {
+            "id": "3031",
+            "score": 0.82,
+            "margin": 0.537,
+            "timestampSec": 780
+          },
+          {
+            "id": "3036",
+            "score": 0.845,
+            "margin": 0.427,
+            "timestampSec": 780
+          },
+          {
+            "id": "6676",
+            "score": 0.843,
+            "margin": 0.504,
+            "timestampSec": 780
+          },
+          {
+            "id": "2523",
+            "score": 0.858,
+            "margin": 0.387,
+            "timestampSec": 780
+          },
+          {
+            "id": "6696",
+            "score": 0.844,
+            "margin": 0.342,
+            "timestampSec": 780
+          },
+          {
+            "id": "3008",
+            "score": 0.78,
+            "margin": 0.227,
+            "timestampSec": 780
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到6/6（無盡之刃/多明尼克的問候/蒐集者/海克斯光學C44/公理弧刃/貪婪護脛全嚴格過門檻，t780s主證據，底欄多幀一致無尾段換裝）。計分板左隊最底行KDA 31/15/5同右上對上。augment縮小引擎/神聖雪球exact名+卡牌證據；其餘卡名無exact唔入。",
+        "stats": "",
+        "gameplay": "百暴大穿C44遠射",
+        "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到6/6（無盡之刃/多明尼克的問候/蒐集者/海克斯光學C44/公理弧刃/貪婪護脛全嚴格過門檻，t780s主證據，底欄多幀一致無尾段換裝）。計分板左隊最底行KDA 31/15/5同右上對上。augment縮小引擎/神聖雪球exact名+卡牌證據；其餘卡名無exact唔入。"
+      },
+      "updatedAt": "2026-12-18"
     }
   ],
   "channelFeed": [
