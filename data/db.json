@@ -16118,6 +16118,212 @@
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/等級/底欄cross-check）認到5/6（荊棘之甲/保衛者冰玉/鍍板鋼蓋/千變萬化之賈克修/原質馭帶）；餘下一格認到布甲1029組件，唔計core留空。海克斯畫面簡體「蛋白粉奶昔/激光治疗/祖母的辣椒油」未完全對應bootstrap，唔map。"
       },
       "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "maokai-rod-jaksho-tank-hud",
+      "championId": "Maokai",
+      "category": "坦克",
+      "tier": null,
+      "title": "坦克回復流・茂凱（4/6核實）",
+      "archetype": "坦克回復流・茂凱（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "坦克",
+        "回復"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=B8Vu8zfnRTY",
+        "videoId": "B8Vu8zfnRTY",
+        "videoTitle": "树天帝！！蛋白粉辣椒油死亡之环大树太吓人了！！！",
+        "thumbnail": "https://i.ytimg.com/vi/B8Vu8zfnRTY/hqdefault.jpg",
+        "publishedAt": "2026-12-01"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "6657",
+          "6665",
+          "3065",
+          "3075"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，20/11/45）認到4/6（時光之杖/千變萬化之賈克修/振奮盔甲/荊棘之甲），另鞋水星之靴3111（0.8590/margin0.3997）已核實；其餘2格未達門檻留空唔估。海克斯只有圖示無卡名，唔map。 點玩：時光之杖每60秒疊一層（上限10層）加生命/魔力/魔攻，施放技能回復所耗魔力25%；千變萬化之賈克修與英雄戰鬥5秒後增加30%額外物防與魔防；振奮盔甲令自身受到的治療與護盾效果增加25%；荊棘之甲受普攻時反傷並附加40%重創；水星之靴提供魔防、跑速與30%韌性。坦克站場、靠回復與雙抗拖長團戰（第3、6格未辨認，留空如實標示4/6）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6657",
+        "6665",
+        "3065",
+        "3075"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 248,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，20/11/45）認到4/6（時光之杖/千變萬化之賈克修/振奮盔甲/荊棘之甲），另鞋水星之靴3111（0.8590/margin0.3997）已核實；其餘2格未達門檻留空唔估。海克斯只有圖示無卡名，唔map。",
+        "slots": [
+          {
+            "id": "6657",
+            "score": 0.7774,
+            "margin": 0.2473,
+            "timestampSec": 248
+          },
+          {
+            "id": "6665",
+            "score": 0.8283,
+            "margin": 0.3049,
+            "timestampSec": 248
+          },
+          {
+            "id": null,
+            "score": 0.4748,
+            "margin": 0.0061,
+            "timestampSec": 240,
+            "note": "HUD灰色圖示未辨認（疑Mayhem專屬/強化授予道具）留空唔估"
+          },
+          {
+            "id": "3065",
+            "score": 0.8239,
+            "margin": 0.3382,
+            "timestampSec": 248
+          },
+          {
+            "id": "3075",
+            "score": 0.8534,
+            "margin": 0.4316,
+            "timestampSec": 248
+          },
+          {
+            "id": null,
+            "score": 0.6687,
+            "margin": 0.1449,
+            "timestampSec": 240,
+            "note": "最佳候選3068日炎聖盾未達門檻留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，20/11/45）認到4/6（時光之杖/千變萬化之賈克修/振奮盔甲/荊棘之甲），另鞋水星之靴3111（0.8590/margin0.3997）已核實；其餘2格未達門檻留空唔估。海克斯只有圖示無卡名，唔map。",
+        "stats": "",
+        "gameplay": "坦克站場回復拖團戰",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，20/11/45）認到4/6（時光之杖/千變萬化之賈克修/振奮盔甲/荊棘之甲），另鞋水星之靴3111（0.8590/margin0.3997）已核實；其餘2格未達門檻留空唔估。海克斯只有圖示無卡名，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "renekton-bork-terminus-hud",
+      "championId": "Renekton",
+      "category": "AD",
+      "tier": null,
+      "title": "特效普攻流・雷尼克頓（4/6核實）",
+      "archetype": "特效普攻流・雷尼克頓（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "普攻特效",
+        "攻速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=qdVbzm2c1zo",
+        "videoId": "qdVbzm2c1zo",
+        "videoTitle": "海斗鳄鱼很捞？双万瞄特效流直接无敌！！",
+        "thumbnail": "https://i.ytimg.com/vi/qdVbzm2c1zo/hqdefault.jpg",
+        "publishedAt": "2026-11-26"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "3153",
+          "3177",
+          "3047",
+          "3302"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，21/6/24）認到4/6（殞落王者之劍/保衛者之刃/鍍板鋼蓋鞋/臨界點）；第5格為死刑宣告3123組件唔計core，第6格未達門檻留空唔估。海克斯卡名簡體無一同bootstrap完全一致，唔map。 點玩：殞落王者之劍普攻造成等同目標當前生命比例的額外物理傷害、連續普攻三次緩速，並提供攻速與普攻吸血；臨界點普攻命中英雄在光明/黑暗模式間切換，光明加雙防、黑暗加物理與魔法穿透，另有額外魔法傷害命中效果；保衛者之刃提供物攻、生命與技能加速作起始裝；鍍板鋼蓋加物防與跑速並降低所受普攻傷害。攻速普攻持續觸發雙命中特效、貼身站擼（第5格最終仍為組件、第6格未達辨認門檻，留空）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3153",
+        "3177",
+        "3047",
+        "3302"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 20,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，21/6/24）認到4/6（殞落王者之劍/保衛者之刃/鍍板鋼蓋鞋/臨界點）；第5格為死刑宣告3123組件唔計core，第6格未達門檻留空唔估。海克斯卡名簡體無一同bootstrap完全一致，唔map。",
+        "slots": [
+          {
+            "id": "3153",
+            "score": 0.7916,
+            "margin": 0.2695,
+            "timestampSec": 20
+          },
+          {
+            "id": "3177",
+            "score": 0.8782,
+            "margin": 0.3658,
+            "timestampSec": 20
+          },
+          {
+            "id": "3047",
+            "score": 0.8516,
+            "margin": 0.4418,
+            "timestampSec": 20
+          },
+          {
+            "id": "3302",
+            "score": 0.812,
+            "margin": 0.2047,
+            "timestampSec": 20
+          },
+          {
+            "id": null,
+            "score": 0.8697,
+            "margin": 0.4124,
+            "timestampSec": 20,
+            "note": "認到3123死刑宣告組件唔計core留空"
+          },
+          {
+            "id": null,
+            "score": 0.6367,
+            "margin": 0.203,
+            "timestampSec": 266,
+            "note": "最佳候選3073實驗型海克斯板甲未達門檻留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，21/6/24）認到4/6（殞落王者之劍/保衛者之刃/鍍板鋼蓋鞋/臨界點）；第5格為死刑宣告3123組件唔計core，第6格未達門檻留空唔估。海克斯卡名簡體無一同bootstrap完全一致，唔map。",
+        "stats": "",
+        "gameplay": "攻速普攻雙命中特效貼身站擼",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，21/6/24）認到4/6（殞落王者之劍/保衛者之刃/鍍板鋼蓋鞋/臨界點）；第5格為死刑宣告3123組件唔計core，第6格未達門檻留空唔估。海克斯卡名簡體無一同bootstrap完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-19"
     }
   ],
   "channelFeed": [
