@@ -15278,6 +15278,846 @@
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段5（205-231s）底欄HUD認到5/6（破曉綻放之劍/鍍板鋼蓋/原質馭帶/千變萬化之賈克修/荊棘之甲）。slot2最佳候選蘭頓之兆0.586未達門檻留空唔估。本段無海克斯揀選畫面。"
       },
       "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "katarina-onhit-deathdance-overlay",
+      "championId": "Katarina",
+      "category": "AD",
+      "tier": null,
+      "title": "特效流公式裝・卡特蓮娜（overlay 5/6核實）",
+      "archetype": "特效流公式裝・卡特蓮娜（overlay 5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "特效流",
+        "海妖殺手",
+        "死亡之舞"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=aYtRn4VCW8U",
+        "videoId": "aYtRn4VCW8U",
+        "videoTitle": "海斗特效流卡特，全方面解析游龙技巧",
+        "thumbnail": "https://i.ytimg.com/vi/aYtRn4VCW8U/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "6333",
+          "3748",
+          "3302",
+          "3153"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到5/6（海妖殺手/死亡之舞/泰坦九頭蛇/臨界點/殞落王者之劍），證據係作者推薦配置overlay，唔係實戰HUD；無計分板，身份靠底欄頭像/技能欄。起始保衛者之刃3177、組件海神之斧3077後升級泰坦九頭蛇，唔計core；尾三件係作者按對局補位，入庫標明。海克斯推薦卡簡體名未完全對應bootstrap，唔map。 點玩：先出海妖殺手（每三下普攻額外物理傷害，隨目標已損失生命增加），海神之斧劈砍後合成死亡之舞（所受傷害部分改為流血，擊殺可淨化並回復）增加容錯；之後泰坦九頭蛇（600生命+劈砍範圍傷害）、臨界點（普攻魔法傷害+光明/黑暗模式切換穿透）、殞落王者之劍（普攻按目標當前生命造成額外物理傷害）補齊特效。尾三件按對局補位。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "6333",
+        "3748",
+        "3302",
+        "3153"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 51,
+        "note": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到5/6（海妖殺手/死亡之舞/泰坦九頭蛇/臨界點/殞落王者之劍），證據係作者推薦配置overlay，唔係實戰HUD；無計分板，身份靠底欄頭像/技能欄。起始保衛者之刃3177、組件海神之斧3077後升級泰坦九頭蛇，唔計core；尾三件係作者按對局補位，入庫標明。海克斯推薦卡簡體名未完全對應bootstrap，唔map。",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.899,
+            "margin": 0.487,
+            "timestampSec": 51
+          },
+          {
+            "id": "6333",
+            "score": 0.915,
+            "margin": 0.44,
+            "timestampSec": 51
+          },
+          {
+            "id": "3748",
+            "score": 0.932,
+            "margin": 0.446,
+            "timestampSec": 57
+          },
+          {
+            "id": "3302",
+            "score": 0.938,
+            "margin": 0.392,
+            "timestampSec": 57
+          },
+          {
+            "id": "3153",
+            "score": 0.903,
+            "margin": 0.416,
+            "timestampSec": 57
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "note": "overlay無第6件完成裝/鞋，留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到5/6（海妖殺手/死亡之舞/泰坦九頭蛇/臨界點/殞落王者之劍），證據係作者推薦配置overlay，唔係實戰HUD；無計分板，身份靠底欄頭像/技能欄。起始保衛者之刃3177、組件海神之斧3077後升級泰坦九頭蛇，唔計core；尾三件係作者按對局補位，入庫標明。海克斯推薦卡簡體名未完全對應bootstrap，唔map。",
+        "stats": "",
+        "gameplay": "特效流游龍",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到5/6（海妖殺手/死亡之舞/泰坦九頭蛇/臨界點/殞落王者之劍），證據係作者推薦配置overlay，唔係實戰HUD；無計分板，身份靠底欄頭像/技能欄。起始保衛者之刃3177、組件海神之斧3077後升級泰坦九頭蛇，唔計core；尾三件係作者按對局補位，入庫標明。海克斯推薦卡簡體名未完全對應bootstrap，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "thresh-jaksho-dominik-overlay",
+      "championId": "Thresh",
+      "category": "輔助",
+      "tier": null,
+      "title": "裝甲衝擊流・瑟雷西（overlay 2/6核實）",
+      "archetype": "裝甲衝擊流・瑟雷西（overlay 2/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "YouTuber實戰",
+        "坦克",
+        "物理防禦",
+        "物理穿透"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=X6oKxONpwqU",
+        "videoId": "X6oKxONpwqU",
+        "videoTitle": "海斗装甲冲击锤石，只出两件成品装其余全锻体！",
+        "thumbnail": "https://i.ytimg.com/vi/X6oKxONpwqU/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6665",
+          "3036"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到2/6成品（千變萬化之賈克修/多明尼克的問候），證據係作者推薦配置overlay，唔係實戰HUD；底欄被裁走、無計分板，身份靠數據panel+四殺banner頭像。其餘格認到刺藤胸甲3076+鎖子甲1031x3組件堆護甲，唔計core留空。海克斯畫面只見簡體「装甲冲击」inset卡，未完全對應bootstrap，唔map。 點玩：千變萬化之賈克修（350生命、45物理防禦、45魔法防禦；與英雄戰鬥5秒後增加30%額外物理/魔法防禦）配多明尼克的問候（35物理攻擊、35%物理穿透、25%暴擊率，巨人殺手對額外生命目標造成額外傷害）；其餘格畫面顯示刺藤胸甲（30物理防禦）+鎖子甲x3（每件40物理防禦）組件堆護甲。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6665",
+        "3036"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 72,
+        "note": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到2/6成品（千變萬化之賈克修/多明尼克的問候），證據係作者推薦配置overlay，唔係實戰HUD；底欄被裁走、無計分板，身份靠數據panel+四殺banner頭像。其餘格認到刺藤胸甲3076+鎖子甲1031x3組件堆護甲，唔計core留空。海克斯畫面只見簡體「装甲冲击」inset卡，未完全對應bootstrap，唔map。",
+        "slots": [
+          {
+            "id": "6665",
+            "score": 0.8422,
+            "margin": 0.2896,
+            "timestampSec": 72
+          },
+          {
+            "id": "3036",
+            "score": 0.8959,
+            "margin": 0.316,
+            "timestampSec": 72
+          },
+          {
+            "id": null,
+            "score": 0.8659,
+            "margin": 0.2654,
+            "timestampSec": 72,
+            "note": "認到3076刺藤胸甲組件唔計core留空"
+          },
+          {
+            "id": null,
+            "score": 0.94,
+            "margin": 0.2386,
+            "timestampSec": 72,
+            "note": "認到1031鎖子甲組件唔計core留空"
+          },
+          {
+            "id": null,
+            "score": 0.9389,
+            "margin": 0.2318,
+            "timestampSec": 72,
+            "note": "認到1031鎖子甲組件唔計core留空"
+          },
+          {
+            "id": null,
+            "score": 0.9451,
+            "margin": 0.2392,
+            "timestampSec": 72,
+            "note": "認到1031鎖子甲組件唔計core留空"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到2/6成品（千變萬化之賈克修/多明尼克的問候），證據係作者推薦配置overlay，唔係實戰HUD；底欄被裁走、無計分板，身份靠數據panel+四殺banner頭像。其餘格認到刺藤胸甲3076+鎖子甲1031x3組件堆護甲，唔計core留空。海克斯畫面只見簡體「装甲冲击」inset卡，未完全對應bootstrap，唔map。",
+        "stats": "",
+        "gameplay": "裝甲衝擊堆護甲",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到2/6成品（千變萬化之賈克修/多明尼克的問候），證據係作者推薦配置overlay，唔係實戰HUD；底欄被裁走、無計分板，身份靠數據panel+四殺banner頭像。其餘格認到刺藤胸甲3076+鎖子甲1031x3組件堆護甲，唔計core留空。海克斯畫面只見簡體「装甲冲击」inset卡，未完全對應bootstrap，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "aatrox-deathdance-sterak-hud",
+      "championId": "Aatrox",
+      "category": "AD",
+      "tier": null,
+      "title": "全能吸血護盾流・厄薩斯（6/6核實）",
+      "archetype": "全能吸血護盾流・厄薩斯（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "厄薩斯",
+        "全能吸血",
+        "護盾"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=khnuStLzI3w",
+        "videoId": "khnuStLzI3w",
+        "videoTitle": "130层扇巴掌剑魔！护盾无限刷，这一剑你顶得住吗？",
+        "thumbnail": "https://i.ytimg.com/vi/khnuStLzI3w/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6333",
+          "3143",
+          "126697",
+          "2517",
+          "3071",
+          "3053"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到6/6（死亡之舞/蘭頓之兆/傲慢/無盡飢渴/黑色切割者/史特拉克手套）；最終版無鞋（中段貪婪護脛已賣走換蘭頓之兆）。海克斯畫面簡體名無一同bootstrap完全一致，唔map。 點玩：死亡之舞把部分所受傷害改為3秒流血、參與擊殺可淨化並回復；史特拉克手套在生命被打至30%以下時給護盾，兩者疊出容錯。無盡飢渴提供全能吸血與韌性，額外物攻轉技能加速；黑色切割者物理傷害疊加降低目標物防；傲慢擊殺後暫時提升物攻；蘭頓之兆減少所受暴擊傷害並可主動緩速鄰近敵軍。技能與普攻持續輸出、靠吸血與護盾站場收割（最終無鞋）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6333",
+        "3143",
+        "126697",
+        "2517",
+        "3071",
+        "3053"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 1149,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到6/6（死亡之舞/蘭頓之兆/傲慢/無盡飢渴/黑色切割者/史特拉克手套）；最終版無鞋（中段貪婪護脛已賣走換蘭頓之兆）。海克斯畫面簡體名無一同bootstrap完全一致，唔map。",
+        "slots": [
+          {
+            "id": "6333",
+            "score": 0.8466,
+            "margin": 0.4061,
+            "timestampSec": 1149
+          },
+          {
+            "id": "3143",
+            "score": 0.8867,
+            "margin": 0.4077,
+            "timestampSec": 1149
+          },
+          {
+            "id": "126697",
+            "score": 0.9291,
+            "margin": 0.4276,
+            "timestampSec": 1149
+          },
+          {
+            "id": "2517",
+            "score": 0.8382,
+            "margin": 0.4486,
+            "timestampSec": 1149
+          },
+          {
+            "id": "3071",
+            "score": 0.9541,
+            "margin": 0.3933,
+            "timestampSec": 1149
+          },
+          {
+            "id": "3053",
+            "score": 0.8113,
+            "margin": 0.3018,
+            "timestampSec": 840
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到6/6（死亡之舞/蘭頓之兆/傲慢/無盡飢渴/黑色切割者/史特拉克手套）；最終版無鞋（中段貪婪護脛已賣走換蘭頓之兆）。海克斯畫面簡體名無一同bootstrap完全一致，唔map。",
+        "stats": "",
+        "gameplay": "吸血護盾站場收割",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到6/6（死亡之舞/蘭頓之兆/傲慢/無盡飢渴/黑色切割者/史特拉克手套）；最終版無鞋（中段貪婪護脛已賣走換蘭頓之兆）。海克斯畫面簡體名無一同bootstrap完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "ezreal-essencereaver-crit-hud",
+      "championId": "Ezreal",
+      "category": "AD",
+      "tier": null,
+      "title": "奪魄之鐮暴擊流・伊澤瑞爾（3/6核實）",
+      "archetype": "奪魄之鐮暴擊流・伊澤瑞爾（3/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊",
+        "物理穿透",
+        "普攻吸血"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=0BW8SZStX9I",
+        "videoId": "0BW8SZStX9I",
+        "videoTitle": "单曲EZ一Q6200！满血一枪秒，比无限大招还爽！",
+        "thumbnail": "https://i.ytimg.com/vi/0BW8SZStX9I/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3036",
+          "3508",
+          "3153"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到3/6（多明尼克的問候/奪魄之鐮/殞落王者之劍）；其餘3格圖示未達門檻留空唔估，boots未認到。海克斯畫面簡體名未完全對應bootstrap，唔map。 點玩：奪魄之鐮（50物理攻擊、20技能加速、25%暴擊率；使用技能後下一次普攻造成額外物理傷害並獲得魔力命中效果）配多明尼克的問候（35物理攻擊、35%物理穿透、25%暴擊率，巨人殺手對額外生命目標造成額外傷害）同殞落王者之劍（40物理攻擊、25%攻擊速度、10%普攻吸血，普攻造成當前生命比例額外物理傷害）；其餘3格未能辨認，留空待核實。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3036",
+        "3508",
+        "3153"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 2280,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到3/6（多明尼克的問候/奪魄之鐮/殞落王者之劍）；其餘3格圖示未達門檻留空唔估，boots未認到。海克斯畫面簡體名未完全對應bootstrap，唔map。",
+        "slots": [
+          {
+            "id": "3036",
+            "score": 0.8747,
+            "margin": 0.2566,
+            "timestampSec": 2280
+          },
+          {
+            "id": null,
+            "score": 0.6459,
+            "margin": 0.0084,
+            "timestampSec": 2280,
+            "note": "最佳候選3803未達門檻留空唔估"
+          },
+          {
+            "id": "3508",
+            "score": 0.8724,
+            "margin": 0.2256,
+            "timestampSec": 2280
+          },
+          {
+            "id": null,
+            "score": 0.597,
+            "margin": 0.0312,
+            "timestampSec": 2280,
+            "note": "最佳候選1029未達門檻留空唔估"
+          },
+          {
+            "id": "3153",
+            "score": 0.8522,
+            "margin": 0.2193,
+            "timestampSec": 2280
+          },
+          {
+            "id": null,
+            "score": 0.5325,
+            "margin": 0.0021,
+            "timestampSec": 2280,
+            "note": "最佳候選6617未達門檻留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到3/6（多明尼克的問候/奪魄之鐮/殞落王者之劍）；其餘3格圖示未達門檻留空唔估，boots未認到。海克斯畫面簡體名未完全對應bootstrap，唔map。",
+        "stats": "",
+        "gameplay": "奪魄暴擊Q輸出",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到3/6（多明尼克的問候/奪魄之鐮/殞落王者之劍）；其餘3格圖示未達門檻留空唔估，boots未認到。海克斯畫面簡體名未完全對應bootstrap，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "brand-blackfire-liandry-hud",
+      "championId": "Brand",
+      "category": "AP",
+      "tier": null,
+      "title": "迫擊炮火男・布蘭德（5/6核實）",
+      "archetype": "迫擊炮火男・布蘭德（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "持續傷害",
+        "燃燒",
+        "魔法穿透"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=2PG2nKrYRts",
+        "videoId": "2PG2nKrYRts",
+        "videoTitle": "迫击炮火男！“一个技能八种伤害？”沾上一点就烧到死！",
+        "thumbnail": "https://i.ytimg.com/vi/2PG2nKrYRts/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "2503",
+          "6653",
+          "3008",
+          "3135",
+          "4645"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "WarlockJuicebox",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "揀選畫面t300-325s，名稱同bootstrap完全一致（術士果汁盒）"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到5/6（黑焰火炬例外格0.6507/margin0.3281、黎安卓的折磨、貪婪護脛、虛空之杖、黯影之炎）；1格未達門檻留空唔估。海克斯「術士果汁盒」同bootstrap完全一致，有揀選畫面證據，入庫。 點玩：黑焰火炬（厄夜灼炎令技能造成額外魔法傷害，多名敵人同時燃燒時提升魔攻）疊黎安卓的折磨（技能燃燒敵人、每秒造成最大生命魔法傷害），虛空之杖提供40%魔法穿透，黯影之炎令低血量敵人承受的魔法/真實傷害暴擊；貪婪護脛疊滿10層全能吸血。技能持續點燃多人、保持距離風箏，殘血目標交由黯影之炎收尾。海克斯：術士果汁盒。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "6653",
+        "3008",
+        "3135",
+        "4645"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 1400,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到5/6（黑焰火炬例外格0.6507/margin0.3281、黎安卓的折磨、貪婪護脛、虛空之杖、黯影之炎）；1格未達門檻留空唔估。海克斯「術士果汁盒」同bootstrap完全一致，有揀選畫面證據，入庫。",
+        "slots": [
+          {
+            "id": "2503",
+            "score": 0.6507,
+            "margin": 0.3281,
+            "timestampSec": 1400
+          },
+          {
+            "id": "6653",
+            "score": 0.9103,
+            "margin": 0.4907,
+            "timestampSec": 1400
+          },
+          {
+            "id": "3008",
+            "score": 0.807,
+            "margin": 0.1852,
+            "timestampSec": 1400
+          },
+          {
+            "id": null,
+            "score": 0.4138,
+            "margin": 0.0202,
+            "timestampSec": 1400,
+            "note": "最佳候選3057未達門檻留空唔估"
+          },
+          {
+            "id": "3135",
+            "score": 0.9143,
+            "margin": 0.5139,
+            "timestampSec": 1400
+          },
+          {
+            "id": "4645",
+            "score": 0.8703,
+            "margin": 0.4444,
+            "timestampSec": 1400
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到5/6（黑焰火炬例外格0.6507/margin0.3281、黎安卓的折磨、貪婪護脛、虛空之杖、黯影之炎）；1格未達門檻留空唔估。海克斯「術士果汁盒」同bootstrap完全一致，有揀選畫面證據，入庫。",
+        "stats": "",
+        "gameplay": "持續燃燒風箏",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到5/6（黑焰火炬例外格0.6507/margin0.3281、黎安卓的折磨、貪婪護脛、虛空之杖、黯影之炎）；1格未達門檻留空唔估。海克斯「術士果汁盒」同bootstrap完全一致，有揀選畫面證據，入庫。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "gangplank-qq-crit-hud",
+      "championId": "Gangplank",
+      "category": "AD",
+      "tier": null,
+      "title": "QQ流船長・剛普朗克（6/6核實）",
+      "archetype": "QQ流船長・剛普朗克（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "暴擊",
+        "技能加速",
+        "全能吸血"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "大亂鬥錄像廳",
+        "creatorUrl": "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
+        "videoUrl": "https://www.youtube.com/watch?v=1zSd5NbHrms",
+        "videoId": "1zSd5NbHrms",
+        "videoTitle": "QQ流船长连桶都不玩了！一秒一枪，残血一Q直接回满！",
+        "thumbnail": "https://i.ytimg.com/vi/1zSd5NbHrms/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2517",
+          "6676",
+          "3508",
+          "3036",
+          "3031",
+          "3161"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行（英雄名/KDA/底欄cross-check）認到6/6（無盡飢渴/蒐集者/奪魄之鐮/多明尼克的問候/無盡之刃/精進之矛）；最終版賣鞋換第六件成裝，boots留空。海克斯畫面名同bootstrap無一完全一致，唔map。 點玩：無盡飢渴（65物攻、5%全能吸血、額外物攻轉技能加速）+奪魄之鐮（20技能加速、25%暴擊）+精進之矛（25基礎技能加速）堆技能加速，配合蒐集者（25%暴擊、低血處決）、多明尼克的問候（35%物穿、25%暴擊）、無盡之刃（75物攻、25%暴擊、30%暴擊傷害）打滿100%暴擊；靠Q高頻暴擊+全能吸血回血，不依賴連桶。最終賣掉鞋子換第六件成裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2517",
+        "6676",
+        "3508",
+        "3036",
+        "3031",
+        "3161"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 1310,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行（英雄名/KDA/底欄cross-check）認到6/6（無盡飢渴/蒐集者/奪魄之鐮/多明尼克的問候/無盡之刃/精進之矛）；最終版賣鞋換第六件成裝，boots留空。海克斯畫面名同bootstrap無一完全一致，唔map。",
+        "slots": [
+          {
+            "id": "2517",
+            "score": 0.799,
+            "margin": 0.201,
+            "timestampSec": 1310
+          },
+          {
+            "id": "6676",
+            "score": 0.907,
+            "margin": 0.387,
+            "timestampSec": 1310
+          },
+          {
+            "id": "3508",
+            "score": 0.95,
+            "margin": 0.281,
+            "timestampSec": 1310
+          },
+          {
+            "id": "3036",
+            "score": 0.896,
+            "margin": 0.432,
+            "timestampSec": 1310
+          },
+          {
+            "id": "3031",
+            "score": 0.904,
+            "margin": 0.492,
+            "timestampSec": 1310
+          },
+          {
+            "id": "3161",
+            "score": 0.942,
+            "margin": 0.404,
+            "timestampSec": 1310
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行（英雄名/KDA/底欄cross-check）認到6/6（無盡飢渴/蒐集者/奪魄之鐮/多明尼克的問候/無盡之刃/精進之矛）；最終版賣鞋換第六件成裝，boots留空。海克斯畫面名同bootstrap無一完全一致，唔map。",
+        "stats": "",
+        "gameplay": "一秒一槍Q回血",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行（英雄名/KDA/底欄cross-check）認到6/6（無盡飢渴/蒐集者/奪魄之鐮/多明尼克的問候/無盡之刃/精進之矛）；最終版賣鞋換第六件成裝，boots留空。海克斯畫面名同bootstrap無一完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "maokai-imperial-deathbloom-hud",
+      "championId": "Maokai",
+      "category": "坦克",
+      "tier": null,
+      "title": "帝王命令＋死墓之花・茂凱（2/6核實）",
+      "archetype": "帝王命令＋死墓之花・茂凱（2/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "帝王命令",
+        "死墓之花"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "不死斬劍聖",
+        "creatorUrl": "https://www.youtube.com/channel/UCvpw8eonFUI0ON-z25asr8Q",
+        "videoUrl": "https://www.youtube.com/watch?v=WkeemK8plhg",
+        "videoId": "WkeemK8plhg",
+        "videoTitle": "树界降临！无限儿子！无限捆绑！无限大招！大法师无限树！",
+        "thumbnail": "https://i.ytimg.com/vi/WkeemK8plhg/hqdefault.jpg",
+        "publishedAt": "2026-12-18"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4005",
+          "3137"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）最終版認到2/6（帝王命令/死墓之花）；其餘4格因冷卻數字/遮罩未達門檻留空唔估，唔係完整出裝表。中段視界專注/惡意尾段已換走，唔入最終版。海克斯揀選卡簡體名未完全對應bootstrap，唔map。 點玩：帝王命令（60魔攻、15技能加速；硬控場敵方英雄時標記7%易傷4秒，硬控技能獲20技能加速）配合茂凱捆綁/大招控場放大隊伍傷害；死墓之花（75魔攻、30%魔法穿透、20技能加速；受你傷害嘅英雄3秒內死亡時治療新星擴散）補穿透同收割回覆。其餘4格未達認證門檻，唔寫入點玩。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4005",
+        "3137"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 448,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）最終版認到2/6（帝王命令/死墓之花）；其餘4格因冷卻數字/遮罩未達門檻留空唔估，唔係完整出裝表。中段視界專注/惡意尾段已換走，唔入最終版。海克斯揀選卡簡體名未完全對應bootstrap，唔map。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.638,
+            "margin": 0.115,
+            "timestampSec": 455,
+            "note": "候選3070女神之淚組件未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.614,
+            "margin": 0.167,
+            "timestampSec": 468,
+            "note": "候選3146海克斯科技槍刃未達門檻留空唔估"
+          },
+          {
+            "id": "4005",
+            "score": 0.754,
+            "margin": 0.208,
+            "timestampSec": 136
+          },
+          {
+            "id": null,
+            "score": 0.66,
+            "margin": 0.035,
+            "timestampSec": 414,
+            "note": "候選3803/3113無法分辨、margin未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.658,
+            "margin": 0.12,
+            "timestampSec": 470,
+            "note": "候選6653黎安卓的折磨未達門檻留空唔估"
+          },
+          {
+            "id": "3137",
+            "score": 0.776,
+            "margin": 0.245,
+            "timestampSec": 448
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）最終版認到2/6（帝王命令/死墓之花）；其餘4格因冷卻數字/遮罩未達門檻留空唔估，唔係完整出裝表。中段視界專注/惡意尾段已換走，唔入最終版。海克斯揀選卡簡體名未完全對應bootstrap，唔map。",
+        "stats": "",
+        "gameplay": "控場易傷+穿透收割",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）最終版認到2/6（帝王命令/死墓之花）；其餘4格因冷卻數字/遮罩未達門檻留空唔估，唔係完整出裝表。中段視界專注/惡意尾段已換走，唔入最終版。海克斯揀選卡簡體名未完全對應bootstrap，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "rammus-protein-tank-hud",
+      "championId": "Rammus",
+      "category": "坦克",
+      "tier": null,
+      "title": "蛋白粉辣椒油坦克流・拉姆斯（5/6核實）",
+      "archetype": "蛋白粉辣椒油坦克流・拉姆斯（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "坦克",
+        "物理防禦",
+        "魔法防禦"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=_OknjKN-4Fk",
+        "videoId": "_OknjKN-4Fk",
+        "videoTitle": "蛋白粉龙龟无敌了！辣椒油蛋白粉一抗五两分多钟不死！",
+        "thumbnail": "https://i.ytimg.com/vi/_OknjKN-4Fk/hqdefault.jpg",
+        "publishedAt": "2026-12-02"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "3075",
+          "3112",
+          "3047",
+          "6665",
+          "2525"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/等級/底欄cross-check）認到5/6（荊棘之甲/保衛者冰玉/鍍板鋼蓋/千變萬化之賈克修/原質馭帶）；餘下一格認到布甲1029組件，唔計core留空。海克斯畫面簡體「蛋白粉奶昔/激光治疗/祖母的辣椒油」未完全對應bootstrap，唔map。 點玩：荊棘之甲（150生命、75物理防禦，受到普攻時反傷並附加重創）配千變萬化之賈克修（350生命、45物理防禦、45魔法防禦，戰鬥5秒後增加30%額外雙防）同原質馭帶（600生命、20技能加速，低血時觸發命脈治療並增加體型/跑速/韌性）；保衛者冰玉（50魔法攻擊、150生命、魔力回復）為起始成品，鍍板鋼蓋（25物理防禦、45跑速，降低普攻傷害）為鞋；餘下一格畫面為布甲組件（15物理防禦）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3075",
+        "3112",
+        "3047",
+        "6665",
+        "2525"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 280,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/等級/底欄cross-check）認到5/6（荊棘之甲/保衛者冰玉/鍍板鋼蓋/千變萬化之賈克修/原質馭帶）；餘下一格認到布甲1029組件，唔計core留空。海克斯畫面簡體「蛋白粉奶昔/激光治疗/祖母的辣椒油」未完全對應bootstrap，唔map。",
+        "slots": [
+          {
+            "id": "3075",
+            "score": 0.7799,
+            "margin": 0.2557,
+            "timestampSec": 280
+          },
+          {
+            "id": "3112",
+            "score": 0.9294,
+            "margin": 0.2599,
+            "timestampSec": 280
+          },
+          {
+            "id": "3047",
+            "score": 0.851,
+            "margin": 0.3999,
+            "timestampSec": 280
+          },
+          {
+            "id": null,
+            "score": 0.9023,
+            "margin": 0.2827,
+            "timestampSec": 280,
+            "note": "認到1029布甲組件唔計core留空"
+          },
+          {
+            "id": "6665",
+            "score": 0.7076,
+            "margin": 0.2196,
+            "timestampSec": 100
+          },
+          {
+            "id": "2525",
+            "score": 0.8127,
+            "margin": 0.2892,
+            "timestampSec": 280
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/等級/底欄cross-check）認到5/6（荊棘之甲/保衛者冰玉/鍍板鋼蓋/千變萬化之賈克修/原質馭帶）；餘下一格認到布甲1029組件，唔計core留空。海克斯畫面簡體「蛋白粉奶昔/激光治疗/祖母的辣椒油」未完全對應bootstrap，唔map。",
+        "stats": "",
+        "gameplay": "一抗五坦克站場",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/等級/底欄cross-check）認到5/6（荊棘之甲/保衛者冰玉/鍍板鋼蓋/千變萬化之賈克修/原質馭帶）；餘下一格認到布甲1029組件，唔計core留空。海克斯畫面簡體「蛋白粉奶昔/激光治疗/祖母的辣椒油」未完全對應bootstrap，唔map。"
+      },
+      "updatedAt": "2026-12-19"
     }
   ],
   "channelFeed": [
