@@ -16324,6 +16324,1134 @@
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，21/6/24）認到4/6（殞落王者之劍/保衛者之刃/鍍板鋼蓋鞋/臨界點）；第5格為死刑宣告3123組件唔計core，第6格未達門檻留空唔估。海克斯卡名簡體無一同bootstrap完全一致，唔map。"
       },
       "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "urgot-heartsteel-tank-hurricane-hud",
+      "championId": "Urgot",
+      "category": "坦克",
+      "tier": null,
+      "title": "心鋼雙抗坦克・烏爾加特颶風分裂箭流（6/6核實）",
+      "archetype": "心鋼雙抗坦克・烏爾加特颶風分裂箭流（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "YouTuber實戰",
+        "坦克",
+        "心鋼"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "好狠的綠光",
+        "creatorUrl": "https://www.youtube.com/channel/UCYNB0H8Q0GU0jmPtEUv27zQ",
+        "videoUrl": "https://www.youtube.com/watch?v=dk5Y5gHxNW4",
+        "videoId": "dk5Y5gHxNW4",
+        "videoTitle": "踢踏舞无休回复厄加特毁了海克斯乱斗！！移速3000多还能回血对面两个头都疼的一！！",
+        "thumbnail": "https://i.ytimg.com/vi/dk5Y5gHxNW4/hqdefault.jpg",
+        "publishedAt": "2026-12-19"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3075",
+          "3143",
+          "6665",
+          "3085",
+          "3084",
+          "3111"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check（雄心之鋼241層吻合）認到6/6（荊棘之甲/蘭頓之兆/千變萬化之賈克修/芮蘭颶風箭/雄心之鋼/水星之靴）。海克斯卡名簡體無一同bootstrap完全一致，唔map。 點玩：雄心之鋼靠近敵方英雄後普攻疊最大生命；荊棘之甲受普攻反傷並附加40%重創，蘭頓之兆減暴擊傷害並可啟動緩速鄰近敵軍，千變萬化之賈克修戰鬥5秒後加30%額外雙抗；芮蘭颶風箭令普攻射出分裂箭附加命中效果；水星之靴提供跑速、魔防與30%韌性。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3075",
+        "3143",
+        "6665",
+        "3085",
+        "3084",
+        "3111"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 483,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check（雄心之鋼241層吻合）認到6/6（荊棘之甲/蘭頓之兆/千變萬化之賈克修/芮蘭颶風箭/雄心之鋼/水星之靴）。海克斯卡名簡體無一同bootstrap完全一致，唔map。",
+        "slots": [
+          {
+            "id": "3075",
+            "score": 0.7052,
+            "margin": 0.4708,
+            "timestampSec": 483
+          },
+          {
+            "id": "3143",
+            "score": 0.7821,
+            "margin": 0.4675,
+            "timestampSec": 483
+          },
+          {
+            "id": "6665",
+            "score": 0.8402,
+            "margin": 0.3723,
+            "timestampSec": 483
+          },
+          {
+            "id": "3085",
+            "score": 0.7076,
+            "margin": 0.2047,
+            "timestampSec": 483
+          },
+          {
+            "id": "3084",
+            "score": 0.771,
+            "margin": 0.2309,
+            "timestampSec": 483
+          },
+          {
+            "id": "3111",
+            "score": 0.7144,
+            "margin": 0.46,
+            "timestampSec": 483
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check（雄心之鋼241層吻合）認到6/6（荊棘之甲/蘭頓之兆/千變萬化之賈克修/芮蘭颶風箭/雄心之鋼/水星之靴）。海克斯卡名簡體無一同bootstrap完全一致，唔map。",
+        "stats": "",
+        "gameplay": "心鋼雙抗坦克貼身輸出",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check（雄心之鋼241層吻合）認到6/6（荊棘之甲/蘭頓之兆/千變萬化之賈克修/芮蘭颶風箭/雄心之鋼/水星之靴）。海克斯卡名簡體無一同bootstrap完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "belveth-third-times-as-hud",
+      "championId": "Belveth",
+      "category": "AD",
+      "tier": null,
+      "title": "三度傷害攻速流・貝爾薇斯（6/6核實）",
+      "archetype": "三度傷害攻速流・貝爾薇斯（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "攻速",
+        "命中特效"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=tt6DLL4UbFI",
+        "videoId": "tt6DLL4UbFI",
+        "videoTitle": "New Aram Mayhem Augments - The Best Synergies Part 2!",
+        "thumbnail": "https://i.ytimg.com/vi/tt6DLL4UbFI/hqdefault.jpg",
+        "publishedAt": "2026-11-10"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "6672",
+          "3006",
+          "6673",
+          "3124",
+          "3153",
+          "3078"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ThirdTimesTheHarm",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        },
+        {
+          "id": "ARAM_DoubleTap",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0:30-2:26）底欄HUD認到6/6（海妖殺手/狂戰士護脛/不朽盾弓/鬼索的狂暴之刃/殞落王者之劍/三相之力），格3以同段清晰幀判定。海克斯tooltip：三度傷害、雙重命中。 點玩：海妖殺手、鬼索的狂暴之刃與殞落王者之劍堆攻速命中特效，不朽盾弓低血保命，三相之力補移速與普攻強化，狂戰士護脛加攻速。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3006",
+        "6673",
+        "3124",
+        "3153",
+        "3078"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 146,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0:30-2:26）底欄HUD認到6/6（海妖殺手/狂戰士護脛/不朽盾弓/鬼索的狂暴之刃/殞落王者之劍/三相之力），格3以同段清晰幀判定。海克斯tooltip：三度傷害、雙重命中。",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.857,
+            "margin": 0.493,
+            "timestampSec": 135
+          },
+          {
+            "id": "3006",
+            "score": 0.865,
+            "margin": 0.366,
+            "timestampSec": 135
+          },
+          {
+            "id": "6673",
+            "score": 0.814,
+            "margin": 0.3,
+            "timestampSec": 50
+          },
+          {
+            "id": "3124",
+            "score": 0.913,
+            "margin": 0.43,
+            "timestampSec": 135
+          },
+          {
+            "id": "3153",
+            "score": 0.838,
+            "margin": 0.341,
+            "timestampSec": 146
+          },
+          {
+            "id": "3078",
+            "score": 0.85,
+            "margin": 0.504,
+            "timestampSec": 146
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0:30-2:26）底欄HUD認到6/6（海妖殺手/狂戰士護脛/不朽盾弓/鬼索的狂暴之刃/殞落王者之劍/三相之力），格3以同段清晰幀判定。海克斯tooltip：三度傷害、雙重命中。",
+        "stats": "",
+        "gameplay": "攻速命中特效近戰狂砍",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0:30-2:26）底欄HUD認到6/6（海妖殺手/狂戰士護脛/不朽盾弓/鬼索的狂暴之刃/殞落王者之劍/三相之力），格3以同段清晰幀判定。海克斯tooltip：三度傷害、雙重命中。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "jinx-third-times-crit-hud",
+      "championId": "Jinx",
+      "category": "AD",
+      "tier": null,
+      "title": "三度傷害暴擊流・吉茵珂絲（5/6核實）",
+      "archetype": "三度傷害暴擊流・吉茵珂絲（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "暴擊",
+        "攻速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=tt6DLL4UbFI",
+        "videoId": "tt6DLL4UbFI",
+        "videoTitle": "New Aram Mayhem Augments - The Best Synergies Part 2!",
+        "thumbnail": "https://i.ytimg.com/vi/tt6DLL4UbFI/hqdefault.jpg",
+        "publishedAt": "2026-11-10"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3032",
+          "3085",
+          "3006",
+          "3031",
+          "3036"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "ThirdTimesTheHarm",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        },
+        {
+          "id": "ARAM_DualWield",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段2（2:26-3:52）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯tooltip：三度傷害、雙刀流。 點玩：雲陶狂箭普攻疊暴擊率並加攻速，芮蘭颶風箭分裂箭打團，無盡之刃加暴擊傷害，多明尼克的問候穿甲打坦（格2空格未滿裝，如實標示5/6）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "3085",
+        "3006",
+        "3031",
+        "3036"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 212,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段2（2:26-3:52）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯tooltip：三度傷害、雙刀流。",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.829,
+            "margin": 0.344,
+            "timestampSec": 212
+          },
+          {
+            "id": null,
+            "score": 0.373,
+            "margin": 0.005,
+            "timestampSec": 212,
+            "note": "空格留空唔估"
+          },
+          {
+            "id": "3085",
+            "score": 0.852,
+            "margin": 0.326,
+            "timestampSec": 212
+          },
+          {
+            "id": "3006",
+            "score": 0.881,
+            "margin": 0.35,
+            "timestampSec": 212
+          },
+          {
+            "id": "3031",
+            "score": 0.775,
+            "margin": 0.364,
+            "timestampSec": 212
+          },
+          {
+            "id": "3036",
+            "score": 0.891,
+            "margin": 0.38,
+            "timestampSec": 212
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段2（2:26-3:52）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯tooltip：三度傷害、雙刀流。",
+        "stats": "",
+        "gameplay": "攻速暴擊穿甲團戰輸出",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段2（2:26-3:52）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯tooltip：三度傷害、雙刀流。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "tahmkench-riftmaker-tankap-hud",
+      "championId": "TahmKench",
+      "category": "坦克",
+      "tier": null,
+      "title": "峽谷製造者坦法流・貪啃奇（4/6核實）",
+      "archetype": "峽谷製造者坦法流・貪啃奇（4/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "坦克",
+        "AP"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=tt6DLL4UbFI",
+        "videoId": "tt6DLL4UbFI",
+        "videoTitle": "New Aram Mayhem Augments - The Best Synergies Part 2!",
+        "thumbnail": "https://i.ytimg.com/vi/tt6DLL4UbFI/hqdefault.jpg",
+        "publishedAt": "2026-11-10"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "4633",
+          "3111",
+          "6665",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "WeaponOfDestiny",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        },
+        {
+          "id": "ARAM_Quest_SteelYourHeart",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段3（3:54-5:40）底欄HUD認到4/6（峽谷製造者/水星之靴/千變萬化之賈克修/死亡之帽），格1/2未辨認留空。海克斯tooltip/標題：命定武器、心鋼起來。 點玩：峽谷製造者戰鬥中疊全能吸血與增傷，千變萬化之賈克修加雙抗，死亡之帽大幅加魔攻，水星之靴減控（另2格未辨認，如實標示4/6）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4633",
+        "3111",
+        "6665",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 336,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段3（3:54-5:40）底欄HUD認到4/6（峽谷製造者/水星之靴/千變萬化之賈克修/死亡之帽），格1/2未辨認留空。海克斯tooltip/標題：命定武器、心鋼起來。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.471,
+            "margin": 0.018,
+            "timestampSec": 336,
+            "note": "紅心圖示+疊層未辨認（疑命定武器化）留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.465,
+            "margin": 0.003,
+            "timestampSec": 336,
+            "note": "冷卻藍罩遮擋未辨認留空唔估"
+          },
+          {
+            "id": "4633",
+            "score": 0.701,
+            "margin": 0.191,
+            "timestampSec": 336
+          },
+          {
+            "id": "3111",
+            "score": 0.826,
+            "margin": 0.384,
+            "timestampSec": 336
+          },
+          {
+            "id": "6665",
+            "score": 0.709,
+            "margin": 0.319,
+            "timestampSec": 336
+          },
+          {
+            "id": "3089",
+            "score": 0.861,
+            "margin": 0.411,
+            "timestampSec": 336
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段3（3:54-5:40）底欄HUD認到4/6（峽谷製造者/水星之靴/千變萬化之賈克修/死亡之帽），格1/2未辨認留空。海克斯tooltip/標題：命定武器、心鋼起來。",
+        "stats": "",
+        "gameplay": "坦克站場AP持續傷害",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段3（3:54-5:40）底欄HUD認到4/6（峽谷製造者/水星之靴/千變萬化之賈克修/死亡之帽），格1/2未辨認留空。海克斯tooltip/標題：命定武器、心鋼起來。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "lucian-jeweled-crit-synergy-hud",
+      "championId": "Lucian",
+      "category": "AD",
+      "tier": null,
+      "title": "寶石暴擊穿甲流・路西恩（6/6核實）",
+      "archetype": "寶石暴擊穿甲流・路西恩（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "暴擊",
+        "穿甲"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=tt6DLL4UbFI",
+        "videoId": "tt6DLL4UbFI",
+        "videoTitle": "New Aram Mayhem Augments - The Best Synergies Part 2!",
+        "thumbnail": "https://i.ytimg.com/vi/tt6DLL4UbFI/hqdefault.jpg",
+        "publishedAt": "2026-11-10"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3031",
+          "3006",
+          "6676",
+          "6694",
+          "2517",
+          "3072"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "JeweledBracelet",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        },
+        {
+          "id": "ARAM_JeweledGauntlet",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段4b（6:18-6:26）底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴/嗜血者）。海克斯tooltip：寶石手鍊、寶石手套。 點玩：寶石手鍊/寶石手套令技能可暴擊，配無盡之刃暴擊傷害與蒐集者處決收割，席利妲咒怨穿透緩速，無盡飢渴與嗜血者吸血續航。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3031",
+        "3006",
+        "6676",
+        "6694",
+        "2517",
+        "3072"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 380,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段4b（6:18-6:26）底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴/嗜血者）。海克斯tooltip：寶石手鍊、寶石手套。",
+        "slots": [
+          {
+            "id": "3031",
+            "score": 0.82,
+            "margin": 0.407,
+            "timestampSec": 380
+          },
+          {
+            "id": "3006",
+            "score": 0.89,
+            "margin": 0.371,
+            "timestampSec": 380
+          },
+          {
+            "id": "6676",
+            "score": 0.778,
+            "margin": 0.215,
+            "timestampSec": 380
+          },
+          {
+            "id": "6694",
+            "score": 0.803,
+            "margin": 0.323,
+            "timestampSec": 380
+          },
+          {
+            "id": "2517",
+            "score": 0.717,
+            "margin": 0.263,
+            "timestampSec": 380
+          },
+          {
+            "id": "3072",
+            "score": 0.867,
+            "margin": 0.296,
+            "timestampSec": 380
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段4b（6:18-6:26）底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴/嗜血者）。海克斯tooltip：寶石手鍊、寶石手套。",
+        "stats": "",
+        "gameplay": "技能暴擊收割",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段4b（6:18-6:26）底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴/嗜血者）。海克斯tooltip：寶石手鍊、寶石手套。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "twitch-ultra-hydra-crit-hud",
+      "championId": "Twitch",
+      "category": "AD",
+      "tier": null,
+      "title": "究極九頭蛇暴擊流・圖奇（5/6核實）",
+      "archetype": "究極九頭蛇暴擊流・圖奇（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "暴擊",
+        "攻速"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=tt6DLL4UbFI",
+        "videoId": "tt6DLL4UbFI",
+        "videoTitle": "New Aram Mayhem Augments - The Best Synergies Part 2!",
+        "thumbnail": "https://i.ytimg.com/vi/tt6DLL4UbFI/hqdefault.jpg",
+        "publishedAt": "2026-11-10"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3032",
+          "3085",
+          "3006",
+          "3031",
+          "3036"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "Quest_UltraHydra",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段5（6:28-7:28）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯標題：究極九頭蛇。 點玩：雲陶狂箭疊暴擊率加攻速，芮蘭颶風箭分裂箭，無盡之刃暴擊傷害，多明尼克的問候穿甲（格2空格未滿裝，如實標示5/6）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "3085",
+        "3006",
+        "3031",
+        "3036"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 420,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段5（6:28-7:28）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯標題：究極九頭蛇。",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.83,
+            "margin": 0.392,
+            "timestampSec": 420
+          },
+          {
+            "id": null,
+            "score": 0.318,
+            "margin": 0.003,
+            "timestampSec": 420,
+            "note": "空格留空唔估"
+          },
+          {
+            "id": "3085",
+            "score": 0.851,
+            "margin": 0.371,
+            "timestampSec": 420
+          },
+          {
+            "id": "3006",
+            "score": 0.889,
+            "margin": 0.392,
+            "timestampSec": 420
+          },
+          {
+            "id": "3031",
+            "score": 0.788,
+            "margin": 0.464,
+            "timestampSec": 420
+          },
+          {
+            "id": "3036",
+            "score": 0.898,
+            "margin": 0.438,
+            "timestampSec": 420
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段5（6:28-7:28）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯標題：究極九頭蛇。",
+        "stats": "",
+        "gameplay": "攻速暴擊穿甲團戰輸出",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段5（6:28-7:28）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯標題：究極九頭蛇。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "lucian-jeweled-bracelet-hud",
+      "championId": "Lucian",
+      "category": "AD",
+      "tier": null,
+      "title": "寶石手鍊技能暴擊流・路西恩（6/6核實）",
+      "archetype": "寶石手鍊技能暴擊流・路西恩（6/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "暴擊",
+        "技能暴擊"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=2b7MBfsGMo4",
+        "videoId": "2b7MBfsGMo4",
+        "videoTitle": "New Aram Mayhem Augments - Lucian with Jeweled Bracelet!",
+        "thumbnail": "https://i.ytimg.com/vi/2b7MBfsGMo4/hqdefault.jpg",
+        "publishedAt": "2026-10-29"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3031",
+          "3006",
+          "6676",
+          "6694",
+          "2517",
+          "3072"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "JeweledBracelet",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        },
+        {
+          "id": "ARAM_Vulnerability",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        },
+        {
+          "id": "ARAM_JeweledGauntlet",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴例外格/嗜血者）。海克斯畫面文字：寶石手鍊、見縫插針、寶石手套。 點玩：靠寶石手鍊/寶石手套令技能（尤其R）可暴擊，配無盡之刃與蒐集者收割，席利妲咒怨穿透緩速，無盡飢渴與嗜血者吸血續航，E調位持續掃射。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3031",
+        "3006",
+        "6676",
+        "6694",
+        "2517",
+        "3072"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 2,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴例外格/嗜血者）。海克斯畫面文字：寶石手鍊、見縫插針、寶石手套。",
+        "slots": [
+          {
+            "id": "3031",
+            "score": 0.769,
+            "margin": 0.351,
+            "timestampSec": 2
+          },
+          {
+            "id": "3006",
+            "score": 0.888,
+            "margin": 0.416,
+            "timestampSec": 2
+          },
+          {
+            "id": "6676",
+            "score": 0.757,
+            "margin": 0.214,
+            "timestampSec": 2
+          },
+          {
+            "id": "6694",
+            "score": 0.794,
+            "margin": 0.281,
+            "timestampSec": 2
+          },
+          {
+            "id": "2517",
+            "score": 0.689,
+            "margin": 0.271,
+            "timestampSec": 2
+          },
+          {
+            "id": "3072",
+            "score": 0.849,
+            "margin": 0.244,
+            "timestampSec": 2
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴例外格/嗜血者）。海克斯畫面文字：寶石手鍊、見縫插針、寶石手套。",
+        "stats": "",
+        "gameplay": "技能暴擊收割",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴例外格/嗜血者）。海克斯畫面文字：寶石手鍊、見縫插針、寶石手套。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "kogmaw-tickle-onhit-hud",
+      "championId": "KogMaw",
+      "category": "AD",
+      "tier": null,
+      "title": "搔癢怪獸攻速命中流・寇格魔（5/6核實）",
+      "archetype": "搔癢怪獸攻速命中流・寇格魔（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "攻速",
+        "On-Hit"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=YshoobFFSM4",
+        "videoId": "YshoobFFSM4",
+        "videoTitle": "Ticklemonster Kog'Maw!",
+        "thumbnail": "https://i.ytimg.com/vi/YshoobFFSM4/hqdefault.jpg",
+        "publishedAt": "2026-10-21"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3153",
+          "3006",
+          "3124",
+          "3085",
+          "6672"
+        ],
+        "situational": []
+      },
+      "augments": [
+        {
+          "id": "TickleMonster",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片卡名/tooltip"
+        }
+      ],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0-75秒）底欄HUD認到5/6（殞落王者之劍/狂戰士護脛/鬼索的狂暴之刃/芮蘭颶風箭/海妖殺手），格6組件留空。海克斯tooltip：搔癢怪獸。 點玩：搔癢怪獸將AD轉攻速，配殞落王者之劍、鬼索的狂暴之刃、芮蘭颶風箭與海妖殺手全On-Hit攻速裝，分裂箭打團（格6只有組件未滿裝）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3153",
+        "3006",
+        "3124",
+        "3085",
+        "6672"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 60,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0-75秒）底欄HUD認到5/6（殞落王者之劍/狂戰士護脛/鬼索的狂暴之刃/芮蘭颶風箭/海妖殺手），格6組件留空。海克斯tooltip：搔癢怪獸。",
+        "slots": [
+          {
+            "id": "3153",
+            "score": 0.857,
+            "margin": 0.306,
+            "timestampSec": 60
+          },
+          {
+            "id": "3006",
+            "score": 0.891,
+            "margin": 0.37,
+            "timestampSec": 60
+          },
+          {
+            "id": "3124",
+            "score": 0.916,
+            "margin": 0.418,
+            "timestampSec": 60
+          },
+          {
+            "id": "3085",
+            "score": 0.846,
+            "margin": 0.312,
+            "timestampSec": 60
+          },
+          {
+            "id": "6672",
+            "score": 0.854,
+            "margin": 0.421,
+            "timestampSec": 60
+          },
+          {
+            "id": null,
+            "score": 0.913,
+            "margin": 0.403,
+            "timestampSec": 60,
+            "note": "認到1043反曲弓組件唔計core留空"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0-75秒）底欄HUD認到5/6（殞落王者之劍/狂戰士護脛/鬼索的狂暴之刃/芮蘭颶風箭/海妖殺手），格6組件留空。海克斯tooltip：搔癢怪獸。",
+        "stats": "",
+        "gameplay": "攻速On-Hit企定狂噴",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0-75秒）底欄HUD認到5/6（殞落王者之劍/狂戰士護脛/鬼索的狂暴之刃/芮蘭颶風箭/海妖殺手），格6組件留空。海克斯tooltip：搔癢怪獸。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "belveth-trinity-onhit-hud",
+      "championId": "Belveth",
+      "category": "AD",
+      "tier": null,
+      "title": "三相鬼索攻速命中流・貝爾薇斯（5/6核實）",
+      "archetype": "三相鬼索攻速命中流・貝爾薇斯（5/6核實）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "攻速",
+        "On-Hit"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=YshoobFFSM4",
+        "videoId": "YshoobFFSM4",
+        "videoTitle": "Ticklemonster Kog'Maw!",
+        "thumbnail": "https://i.ytimg.com/vi/YshoobFFSM4/hqdefault.jpg",
+        "publishedAt": "2026-10-21"
+      },
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "6672",
+          "3047",
+          "3078",
+          "3153",
+          "3124"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：合輯段2（76-121秒）底欄HUD認到5/6（海妖殺手/鍍板鋼蓋/三相之力/殞落王者之劍/鬼索的狂暴之刃），格6空格留空。海克斯無卡名證據唔map。 點玩：海妖殺手、三相之力、殞落王者之劍與鬼索的狂暴之刃攻速命中疊層，鍍板鋼蓋減普攻傷害（格6空格未滿裝）。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3047",
+        "3078",
+        "3153",
+        "3124"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 102,
+        "note": "2026-12-19 AI認裝（YouTube自動）：合輯段2（76-121秒）底欄HUD認到5/6（海妖殺手/鍍板鋼蓋/三相之力/殞落王者之劍/鬼索的狂暴之刃），格6空格留空。海克斯無卡名證據唔map。",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.798,
+            "margin": 0.399,
+            "timestampSec": 102
+          },
+          {
+            "id": "3047",
+            "score": 0.869,
+            "margin": 0.41,
+            "timestampSec": 102
+          },
+          {
+            "id": "3078",
+            "score": 0.853,
+            "margin": 0.43,
+            "timestampSec": 102
+          },
+          {
+            "id": "3153",
+            "score": 0.853,
+            "margin": 0.315,
+            "timestampSec": 102
+          },
+          {
+            "id": "3124",
+            "score": 0.801,
+            "margin": 0.383,
+            "timestampSec": 102
+          },
+          {
+            "id": null,
+            "score": 0.491,
+            "margin": 0.111,
+            "timestampSec": 102,
+            "note": "空格留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：合輯段2（76-121秒）底欄HUD認到5/6（海妖殺手/鍍板鋼蓋/三相之力/殞落王者之劍/鬼索的狂暴之刃），格6空格留空。海克斯無卡名證據唔map。",
+        "stats": "",
+        "gameplay": "攻速命中疊層近戰狂砍",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段2（76-121秒）底欄HUD認到5/6（海妖殺手/鍍板鋼蓋/三相之力/殞落王者之劍/鬼索的狂暴之刃），格6空格留空。海克斯無卡名證據唔map。"
+      },
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "zeri-yuntal-demo-hud",
+      "championId": "Zeri",
+      "category": "AD",
+      "tier": null,
+      "title": "無限攻速機制示範・單件雲陶狂箭婕莉（部分Verified 1/6）",
+      "archetype": "無限攻速機制示範・單件雲陶狂箭婕莉（部分Verified 1/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "部分Verified",
+        "機制示範"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "Hextech Lab",
+        "creatorUrl": "https://www.youtube.com/channel/UCCgDLmcdCZVDduZUZ-9W04A",
+        "videoUrl": "https://www.youtube.com/watch?v=KmiFAvJSYKI",
+        "videoId": "KmiFAvJSYKI",
+        "videoTitle": "What happens if Zeri gets Infinite Attack Speed?",
+        "thumbnail": "https://i.ytimg.com/vi/KmiFAvJSYKI/hqdefault.jpg",
+        "publishedAt": "2026-10-22"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3032"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到1/6（雲陶狂箭），其餘5格空格、無鞋。海克斯英文卡名同bootstrap繁體名無完全一致，唔map。 點玩：雲陶狂箭提供物攻與攻速，普攻永久疊暴擊率最高25%，對英雄普攻再加攻速。本片只有這一件裝備，僅記錄單件與機制示範關係，不構成完整出裝。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "scoreboard-template-match-own-row+bottom-hud-final",
+        "timestampSec": 50,
+        "note": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到1/6（雲陶狂箭），其餘5格空格、無鞋。海克斯英文卡名同bootstrap繁體名無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.9206,
+            "margin": 0.5726,
+            "timestampSec": 50
+          },
+          {
+            "id": null,
+            "score": 0.5735,
+            "margin": 0.0356,
+            "timestampSec": 50,
+            "note": "空格留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.495,
+            "margin": 0.0317,
+            "timestampSec": 50,
+            "note": "空格留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.5852,
+            "margin": 0.0228,
+            "timestampSec": 50,
+            "note": "空格留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.562,
+            "margin": 0.0131,
+            "timestampSec": 50,
+            "note": "空格留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.483,
+            "margin": 0.0318,
+            "timestampSec": 50,
+            "note": "空格留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到1/6（雲陶狂箭），其餘5格空格、無鞋。海克斯英文卡名同bootstrap繁體名無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "機制示範單件裝",
+        "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到1/6（雲陶狂箭），其餘5格空格、無鞋。海克斯英文卡名同bootstrap繁體名無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-19"
     }
   ],
   "channelFeed": [
