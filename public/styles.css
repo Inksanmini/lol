@@ -3163,3 +3163,395 @@ body {
   .opgg-item-table th { padding: 0.6rem 0.8rem 0.2rem; }
   .opgg-item-table td { padding: 0.2rem 0.8rem 0.7rem; }
 }
+
+/* ==========================================================================
+   Visual Polish v4 — Hextech Obsidian & Gold (attractive, calm, user-friendly)
+   ========================================================================== */
+:root {
+  --bg-page: hsl(222, 26%, 6.5%);
+  --bg-header: hsla(222, 28%, 8%, 0.86);
+  --bg-subnav: hsla(222, 24%, 10%, 0.72);
+  --surface-card: hsl(222, 22%, 11%);
+  --surface-row: hsl(222, 20%, 13.5%);
+  --surface-elevated: hsl(222, 19%, 16%);
+  --surface-hover: hsl(220, 20%, 19%);
+  --border-subtle: hsla(214, 30%, 92%, 0.075);
+  --border-strong: hsla(214, 30%, 92%, 0.14);
+  --gold-accent: hsl(42, 88%, 62%);
+  --gold-soft: hsla(42, 86%, 58%, 0.13);
+  --shadow-card: 0 10px 30px -12px hsla(222, 60%, 2%, 0.75);
+}
+
+/* Rich ambient background (subtle cyan + warm Hextech gold top glow) */
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 68% 42% at 14% -6%, hsla(42, 78%, 48%, 0.09), transparent 62%),
+    radial-gradient(ellipse 62% 40% at 86% -4%, hsla(194, 86%, 46%, 0.09), transparent 60%),
+    linear-gradient(180deg, hsl(222, 28%, 7%) 0%, hsl(222, 24%, 6%) 100%);
+  background-attachment: fixed;
+}
+
+/* Sleek glass sticky header */
+.topbar {
+  background: var(--bg-header);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid hsla(42, 60%, 60%, 0.18);
+  box-shadow: 0 8px 28px -12px hsla(222, 70%, 2%, 0.8);
+}
+
+.topbar-inner {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  gap: 0.85rem;
+}
+
+.brand-logo {
+  background: linear-gradient(135deg, hsl(44, 92%, 58%), hsl(30, 88%, 45%));
+  color: hsl(222, 35%, 10%);
+  border-radius: 10px;
+  padding: 0.24rem 0.68rem;
+  font-size: 1.38rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px -4px hsla(38, 90%, 48%, 0.45), inset 0 1px 0 hsla(50, 100%, 88%, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px -4px hsla(38, 90%, 50%, 0.6);
+}
+
+.brand-meta h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Refined global search bar */
+.global-search-input {
+  background: hsla(222, 26%, 6%, 0.72);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding-top: 0.48rem;
+  padding-bottom: 0.48rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.global-search-input:focus {
+  background: hsla(222, 26%, 8%, 0.95);
+  border-color: hsla(42, 86%, 60%, 0.6);
+  box-shadow: 0 0 0 3px hsla(42, 86%, 58%, 0.14);
+}
+
+/* Subnav bar tighter & cleaner */
+.subnav-bar {
+  background: var(--bg-subnav);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.subnav-inner {
+  padding-top: 0.34rem;
+  padding-bottom: 0.36rem;
+  gap: 0.32rem;
+}
+
+.subnav-tab {
+  font-size: 0.82rem;
+  padding: 0.34rem 0.82rem;
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all 0.16s ease;
+}
+
+.subnav-tab:hover {
+  color: var(--text-primary);
+  background: hsla(215, 30%, 90%, 0.05);
+  border-color: var(--border-strong);
+}
+
+.subnav-tab.active {
+  background: linear-gradient(135deg, hsla(42, 86%, 56%, 0.18), hsla(32, 80%, 48%, 0.1));
+  border-color: hsla(42, 84%, 62%, 0.55);
+  color: var(--gold-accent);
+  box-shadow: inset 0 1px 0 hsla(46, 95%, 78%, 0.22);
+}
+
+.featured-chip {
+  padding: 0.18rem 0.55rem 0.18rem 0.22rem;
+  font-size: 0.74rem;
+  background: hsla(222, 20%, 14%, 0.7);
+  border-color: var(--border-subtle);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.featured-chip:hover {
+  transform: translateY(-1px);
+  border-color: hsla(42, 82%, 62%, 0.45);
+  background: var(--surface-elevated);
+}
+
+/* Buttons polish */
+.btn {
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, hsl(172, 74%, 40%), hsl(184, 72%, 31%));
+  border-color: hsla(172, 76%, 62%, 0.45);
+  box-shadow: 0 4px 14px -5px hsla(174, 80%, 40%, 0.55), inset 0 1px 0 hsla(172, 90%, 82%, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 18px -4px hsla(174, 80%, 44%, 0.65), inset 0 1px 0 hsla(172, 90%, 86%, 0.35);
+}
+
+/* Slimmer howto bar */
+.howto-wrap { margin-top: 0.55rem; }
+.howto-box {
+  background: hsla(222, 22%, 11%, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+.howto-box > summary {
+  padding: 0.38rem 0.8rem;
+  color: var(--text-secondary);
+  transition: color 0.15s ease;
+}
+.howto-box > summary:hover { color: var(--gold-accent); }
+
+/* 6 Role cards: sleeker, lower profile, crisp hover lift */
+.allocation-wrap { margin-top: 0.55rem; margin-bottom: 0.65rem; }
+.allocation-grid { gap: 0.55rem; }
+.alloc-card {
+  padding: 0.58rem 0.78rem;
+  border-radius: 14px;
+  background: linear-gradient(165deg, hsla(222, 22%, 14%, 0.9), hsla(222, 22%, 10%, 0.95));
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 hsla(214, 40%, 96%, 0.05), 0 6px 18px -12px hsla(222, 60%, 2%, 0.75);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.alloc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 hsla(214, 40%, 96%, 0.08), 0 10px 24px -12px hsla(222, 60%, 2%, 0.85);
+}
+
+.alloc-card.active {
+  border-color: hsla(42, 86%, 62%, 0.65);
+  box-shadow: 0 0 0 1px hsla(42, 86%, 62%, 0.25), 0 10px 24px -10px hsla(42, 70%, 25%, 0.45);
+}
+
+/* Champion sidebar & tiles — calm, scannable grid */
+.opgg-champ-sidebar {
+  background: linear-gradient(180deg, hsla(222, 22%, 11.5%, 0.96), hsla(222, 24%, 9.5%, 0.98));
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 hsla(214, 40%, 96%, 0.05);
+}
+
+.champ-tile {
+  border-radius: 13px;
+  padding: 1.2rem 0.28rem 0.45rem;
+  background: hsla(222, 20%, 13%, 0.8);
+  border: 1px solid hsla(214, 30%, 90%, 0.055);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.champ-tile:hover {
+  transform: translateY(-2px);
+  background: hsla(222, 20%, 17%, 0.95);
+  border-color: hsla(42, 72%, 60%, 0.4);
+  box-shadow: 0 8px 18px -10px hsla(222, 60%, 2%, 0.85);
+}
+
+.champ-tile.selected {
+  background: linear-gradient(180deg, hsla(42, 82%, 52%, 0.17), hsla(42, 72%, 40%, 0.08));
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 1px hsla(42, 86%, 62%, 0.3), 0 8px 20px -10px hsla(42, 80%, 28%, 0.45);
+}
+
+.champ-avatar-wrap {
+  box-shadow: 0 4px 10px -4px hsla(222, 60%, 2%, 0.85);
+  border: 1px solid hsla(214, 30%, 92%, 0.1);
+}
+
+/* Video count chip on champion portrait: sleek dark glass */
+.champ-video-dot {
+  background: hsla(222, 32%, 8%, 0.86);
+  color: hsl(42, 90%, 68%);
+  border: 1px solid hsla(42, 80%, 60%, 0.4);
+  backdrop-filter: blur(4px);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 5px;
+  line-height: 1.45;
+}
+
+/* Tone down Unverified badge ONLY inside dense champion tiles so the wall stays calm & readable
+   (label remains 100% visible per BUILD_RULES; Verified green/cyan badges pop first!) */
+.tile-badges .unverified-badge {
+  background: hsla(268, 32%, 22%, 0.82);
+  color: hsl(268, 55%, 84%);
+  border: 1px solid hsla(268, 45%, 64%, 0.32);
+  box-shadow: none;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.tile-badges .verified-badge {
+  box-shadow: 0 1px 6px hsla(145, 70%, 30%, 0.4);
+}
+
+.tile-badges .partial-badge,
+.tile-badges .overlay-badge {
+  box-shadow: 0 1px 6px hsla(190, 70%, 30%, 0.35);
+}
+
+/* Build Stage & Cards — cohesive Hextech obsidian glass */
+.opgg-header-card,
+.opgg-card {
+  background: linear-gradient(180deg, hsla(222, 22%, 12%, 0.96), hsla(222, 24%, 9.8%, 0.98));
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 hsla(214, 40%, 96%, 0.055);
+}
+
+.opgg-header-card {
+  overflow: hidden;
+}
+
+.opgg-header-splash {
+  opacity: 0.46;
+  filter: saturate(1.08);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.38) 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.38) 58%, transparent 100%);
+}
+
+/* Build variant tabs: warm Hextech gold active state (matches overall theme) */
+.opgg-build-tabs {
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem 0;
+  background: hsla(222, 26%, 7.5%, 0.48);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.opgg-build-tab {
+  border-radius: 10px 10px 0 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.58rem 0.85rem;
+  background: hsla(222, 20%, 14%, 0.45);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.opgg-build-tab:hover {
+  background: hsla(222, 20%, 18%, 0.7);
+}
+
+.opgg-build-tab.active {
+  background: linear-gradient(180deg, hsla(42, 82%, 56%, 0.14), hsla(42, 72%, 44%, 0.04));
+  border-bottom-color: var(--gold-accent);
+}
+
+.b-tab-title {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+/* Soften destructive delete button so it doesn't compete with primary CTAs */
+.btn-danger-ghost,
+.opgg-header-actions .btn[data-delete-build],
+.opgg-header-card button[style*="danger"] {
+  opacity: 0.72;
+}
+.btn-danger-ghost:hover,
+.opgg-header-actions .btn[data-delete-build]:hover {
+  opacity: 1;
+}
+
+/* Card headers & augment rows */
+.opgg-card-header {
+  border-bottom: 1px solid var(--border-subtle);
+  background: hsla(222, 24%, 14%, 0.35);
+  padding: 0.72rem 1rem;
+}
+
+.opgg-card-header h3 {
+  font-size: 0.94rem;
+  letter-spacing: 0.01em;
+}
+
+.aug-row {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: hsla(222, 22%, 14%, 0.58);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.aug-row:hover {
+  transform: translateX(2px);
+  border-color: hsla(42, 72%, 60%, 0.35);
+  background: hsla(222, 22%, 17%, 0.78);
+}
+
+.aug-row-rate,
+.item-price,
+.champ-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estimate warning banner slightly refined */
+.estimate-banner,
+.opgg-estimate-banner {
+  border-radius: 12px;
+  border-color: hsla(42, 82%, 58%, 0.35);
+  background: hsla(42, 60%, 14%, 0.25);
+}
+
+/* Item table hover & cleaner dividers */
+.opgg-item-table tr {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.opgg-item-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Feed & Tier List cards consistent elevation */
+.feed-card {
+  background: linear-gradient(180deg, hsla(222, 22%, 12.5%, 0.96), hsla(222, 24%, 10%, 0.98));
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.feed-card:hover {
+  transform: translateY(-3px);
+  border-color: hsla(42, 76%, 60%, 0.4);
+  box-shadow: 0 14px 28px -12px hsla(222, 60%, 2%, 0.88);
+}
+
+/* Subtle horizontal scroll affordance on mobile strips */
+@media (max-width: 760px) {
+  .subnav-tabs,
+  .featured-strip,
+  .topbar-actions {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+    padding-right: 1.25rem;
+  }
+  .opgg-build-tabs {
+    padding: 0.4rem 0.55rem 0;
+  }
+}
