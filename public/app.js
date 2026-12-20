@@ -79,6 +79,7 @@
     augSearchQuery: "",
     augRarityFilter: "ALL",
     hexdata: null, // external Hexdata augment stats // 'ALL' | 'prismatic' | 'gold' | 'silver'
+    champAugRarity: "prismatic", // inline augment panel filter on Build page
 
     selectedChampionId: "TahmKench",
     selectedBuildId: null,
@@ -1094,6 +1095,8 @@
 
         ${explicitAugsHtml}
 
+        ${championAugmentsPanelHtml(champ)}
+
         ${championRealDataHtml(champ)}
 
         ${
@@ -1516,6 +1519,8 @@
         </div>
       </div>
 
+      ${championAugmentsPanelHtml(champ)}
+
       ${mainstreamBelowAiHtml(champ, activeBuild)}
 
       ${championRealDataHtml(champ)}
@@ -1777,6 +1782,104 @@
 
   // Build頁：AI核實出裝下面嘅主流配對（真實數據，唔係AI分析）。
   // 條件：呢套build嘅海克斯喺Hexdata有通用出裝(>=3件)；適配英雄包唔包呢個英雄都顯示，
+  // 該英雄海克斯強化（真實數據 Hexdata）：直接在英雄出裝頁按稀有度切換（預設稜彩），唔使轉去第二頁
+  function championAugmentsPanelHtml(champ) {
+    if (!champ) return "";
+    if (!state.hexdata) {
+      return `<div class="opgg-card champ-aug-panel"><div class="opgg-card-header"><h3><span>海克斯強化配對</span><span class="en-sub">Prismatic / Gold / Silver</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
+    }
+    const heroKey = String(champ.id).toLowerCase();
+    const byNum = new Map((state.augments || []).map((a) => [a.numId, a]));
+    const matched = [];
+    for (const hex of state.hexdata.augments || []) {
+      const th = (hex.topHeroes || []).find((h) => h.heroKey === heroKey);
+      if (!th) continue;
+      const aug = byNum.get(hex.hexdataId);
+      const rarity = aug?.rarity || "unknown";
+      matched.push({ hex, th, aug, rarity });
+    }
+    if (!matched.length) return "";
+    matched.sort((a, b) => (b.th.hexScore || 0) - (a.th.hexScore || 0));
+
+    const counts = { ALL: matched.length, prismatic: 0, gold: 0, silver: 0 };
+    for (const m of matched) {
+      if (m.rarity === "prismatic" || m.rarity === "gold" || m.rarity === "silver") {
+        counts[m.rarity]++;
+      }
+    }
+
+    let activeRarity = state.champAugRarity || "prismatic";
+    if (activeRarity !== "ALL" && counts[activeRarity] === 0) activeRarity = "ALL";
+    const list = activeRarity === "ALL" ? matched : matched.filter((m) => m.rarity === activeRarity);
+
+    const pills = [
+      { key: "prismatic", label: "稜彩", count: counts.prismatic },
+      { key: "gold", label: "黃金", count: counts.gold },
+      { key: "silver", label: "白銀", count: counts.silver },
+      { key: "ALL", label: "全部", count: counts.ALL },
+    ]
+      .filter((p) => p.key === "ALL" || p.count > 0)
+      .map(
+        (p) =>
+          `<button type="button" class="champ-aug-tab rarity-tab-${p.key} ${activeRarity === p.key ? "active" : ""}" data-champ-aug-rarity="${p.key}">${p.label} <span class="champ-aug-cnt">${p.count}</span></button>`
+      )
+      .join("");
+
+    const cards = list
+      .map(({ hex, th, aug, rarity }) => {
+        const name = aug?.name || hex.nameZh;
+        const iconHtml = aug?.icon
+          ? renderImg(aug.icon, name, 'loading="lazy" width="38" height="38"')
+          : `<span class="champ-aug-icon-fallback">${rarity === "prismatic" ? "稜" : rarity === "gold" ? "金" : "銀"}</span>`;
+        const rarityLabel = TIER_LABELS[rarity] || "未知";
+        const hints =
+          th.itemHints && th.itemHints.length
+            ? `<div class="champ-aug-hints">優先裝：${th.itemHints.map((z) => escapeHtml(hexItemByZh(z)?.name || z)).join(" · ")}</div>`
+            : "";
+        return `
+          <div class="champ-aug-card rarity-border-${escapeHtml(rarity)}">
+            <div class="champ-aug-icon">${iconHtml}</div>
+            <div class="champ-aug-body">
+              <div class="champ-aug-top">
+                <strong class="champ-aug-name">${escapeHtml(name)}</strong>
+                <span class="aug-rarity-pill rarity-${escapeHtml(rarity)}">${escapeHtml(rarityLabel)}</span>
+                <span class="champ-aug-score">HexScore <b>${th.hexScore}</b></span>
+              </div>
+              <div class="champ-aug-stats">
+                <span>搭配勝率 <b>${th.winrate}%</b></span>
+                <span>樣本 ${Number(th.samples || 0).toLocaleString()}</span>
+                <a href="${escapeHtml(hex.url)}" target="_blank" rel="noopener noreferrer">Hexdata ↗</a>
+              </div>
+              ${hints}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="opgg-card champ-aug-panel" aria-label="${escapeHtml(champ.name)} 海克斯強化推薦">
+        <div class="opgg-card-header champ-aug-header">
+          <div class="champ-aug-title-row">
+            <h3>
+              <span>${escapeHtml(champ.name)} 海克斯強化推薦</span>
+              <span class="en-sub">Augments (免轉頁即睇)</span>
+            </h3>
+            <span class="mainstream-not-ai">真實數據</span>
+          </div>
+          <div class="champ-aug-controls">
+            <div class="champ-aug-tabs" role="tablist">${pills}</div>
+            <button type="button" class="btn btn-sm btn-subtle champ-aug-all-btn" data-go-augments="1">全部 235 海克斯 →</button>
+          </div>
+        </div>
+        <div class="opgg-card-body">
+          <div class="champ-aug-grid">${cards || `<div class="aug-best-note">呢個稀有度暫無數據，試下切換「全部」。</div>`}</div>
+          <div class="aug-best-note" style="margin-top:0.55rem;">外部實戰數據（Hexdata Patch ${escapeHtml(state.hexdata.patch || "")} · ${escapeHtml(state.hexdata.dataDate || "")}），按 HexScore 排序。</div>
+        </div>
+      </div>
+    `;
+  }
+
   // 包就標明配對英雄嘅樣本/勝率/HexScore，唔包就標範本英雄。冇match就乜都唔show。
   function mainstreamBelowAiHtml(champ, build){
     if(!state.hexdata || !build) return "";
@@ -2740,6 +2843,23 @@
         return;
       }
 
+      const goAug = e.target.closest("[data-go-augments]");
+      if (goAug) {
+        switchView("augments");
+        return;
+      }
+
+      const openLeg = e.target.closest("#btn-open-legend");
+      if (openLeg) {
+        document.getElementById("modal-legend")?.classList.remove("hidden");
+        return;
+      }
+
+      if (e.target.closest("#btn-close-legend") || e.target.closest("#btn-done-legend") || e.target.id === "modal-legend") {
+        document.getElementById("modal-legend")?.classList.add("hidden");
+        return;
+      }
+
       const feedImp = e.target.closest("[data-import-feed-url]");
       if (feedImp) {
         openImportModal(null, feedImp.getAttribute("data-import-feed-url"));
@@ -2749,6 +2869,13 @@
 
     // Build Stage Interactions
     els.buildStage.addEventListener("click", async (e) => {
+      const augTab = e.target.closest("[data-champ-aug-rarity]");
+      if (augTab) {
+        state.champAugRarity = augTab.getAttribute("data-champ-aug-rarity") || "prismatic";
+        renderBuildStage();
+        return;
+      }
+
       const bTab = e.target.closest("[data-select-build]");
       if (bTab) {
         state.selectedBuildId = bTab.getAttribute("data-select-build");

@@ -3555,3 +3555,447 @@ body {
     padding: 0.4rem 0.55rem 0;
   }
 }
+
+/* ==========================================================================
+   Pro App Shell v5 — Remove clutter, inline Prismatic/Gold/Silver Augments,
+   sharp esports-grade web app aesthetic
+   ========================================================================== */
+
+/* 1. Remove the 6 big role cards from prime top space (users search by name) */
+#allocation-overview {
+  display: none !important;
+}
+
+/* 2. Sharp architectural dark background (replaces plain HTML look) */
+body {
+  background-color: hsl(222, 28%, 6%);
+  background-image:
+    radial-gradient(ellipse 65% 38% at 15% -5%, hsla(42, 82%, 48%, 0.08), transparent 62%),
+    radial-gradient(ellipse 60% 35% at 85% -4%, hsla(192, 88%, 48%, 0.08), transparent 60%),
+    radial-gradient(hsla(214, 30%, 92%, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed;
+}
+
+/* 3. Clean App-Shell Subnav: underline tabs + right legend button */
+.subnav-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: 40px;
+}
+
+.subnav-tabs {
+  gap: 0.15rem;
+  border-bottom: none;
+}
+
+.subnav-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.62rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+}
+
+.subnav-tab:hover {
+  background: transparent;
+  color: var(--text-primary);
+  border-bottom-color: hsla(214, 30%, 90%, 0.2);
+}
+
+.subnav-tab.active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gold-accent);
+  border-bottom-color: var(--gold-accent);
+}
+
+.subnav-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  background: hsla(222, 20%, 15%, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.6rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.subnav-legend-btn:hover {
+  color: var(--gold-accent);
+  border-color: hsla(42, 82%, 62%, 0.45);
+  background: hsla(42, 60%, 18%, 0.2);
+}
+
+/* Legend modal list */
+.legend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  line-height: 1.45;
+  padding: 0.42rem 0.6rem;
+  background: hsla(222, 22%, 14%, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+/* 4. Workspace starts straight at top — crisp geometry */
+.opgg-workspace {
+  margin-top: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.opgg-champ-sidebar,
+.opgg-header-card,
+.opgg-card,
+.feed-card {
+  border-radius: 12px;
+}
+
+.btn {
+  border-radius: 7px;
+}
+
+/* Streamline sidebar: search input stands out cleanly; role/A-Z compact */
+.opgg-champ-sidebar .sidebar-top {
+  padding: 0.72rem 0.78rem 0.58rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.opgg-champ-sidebar .search-box {
+  border-radius: 8px;
+  border: 1px solid hsla(42, 60%, 60%, 0.28);
+  background: hsla(222, 28%, 6%, 0.85);
+}
+
+.opgg-champ-sidebar .search-box:focus-within {
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 2px hsla(42, 86%, 58%, 0.16);
+}
+
+.opgg-role-btn {
+  border-radius: 6px;
+  font-size: 0.71rem;
+  padding: 0.26rem 0.18rem;
+  background: transparent;
+  border-color: var(--border-subtle);
+}
+
+.alpha-btn {
+  border-radius: 5px;
+  font-size: 0.66rem;
+  padding: 0.16rem 0.36rem;
+}
+
+.champ-tile {
+  border-radius: 9px;
+}
+
+/* 5. Inline per-champion Augments Panel (Prismatic / Gold / Silver) */
+.champ-aug-panel .champ-aug-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.champ-aug-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.champ-aug-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.champ-aug-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: hsla(222, 28%, 7%, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+
+.champ-aug-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.26rem 0.62rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.champ-aug-tab:hover {
+  color: var(--text-primary);
+  background: hsla(214, 30%, 92%, 0.06);
+}
+
+.champ-aug-tab.active {
+  background: hsla(222, 20%, 20%, 0.95);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 hsla(214, 40%, 96%, 0.08);
+}
+
+.champ-aug-tab.rarity-tab-prismatic.active {
+  background: linear-gradient(135deg, hsla(190, 82%, 44%, 0.28), hsla(42, 82%, 52%, 0.22));
+  color: hsl(188, 92%, 78%);
+  border: 1px solid hsla(190, 82%, 62%, 0.4);
+}
+
+.champ-aug-tab.rarity-tab-gold.active {
+  background: hsla(42, 82%, 52%, 0.2);
+  color: hsl(42, 92%, 72%);
+  border: 1px solid hsla(42, 82%, 60%, 0.4);
+}
+
+.champ-aug-tab.rarity-tab-silver.active {
+  background: hsla(210, 22%, 62%, 0.2);
+  color: hsl(210, 30%, 88%);
+  border: 1px solid hsla(210, 24%, 72%, 0.35);
+}
+
+.champ-aug-cnt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.champ-aug-all-btn {
+  font-size: 0.74rem;
+  padding: 0.28rem 0.62rem;
+}
+
+.champ-aug-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 0.55rem;
+}
+
+.champ-aug-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.62rem 0.72rem;
+  background: hsla(222, 22%, 14%, 0.62);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 9px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.champ-aug-card:hover {
+  transform: translateY(-1px);
+  background: hsla(222, 22%, 17%, 0.82);
+}
+
+.champ-aug-card.rarity-border-prismatic {
+  border-left-color: hsl(188, 88%, 62%);
+  background: linear-gradient(135deg, hsla(192, 65%, 22%, 0.22), hsla(222, 22%, 13.5%, 0.75));
+}
+
+.champ-aug-card.rarity-border-gold {
+  border-left-color: hsl(42, 88%, 60%);
+}
+
+.champ-aug-card.rarity-border-silver {
+  border-left-color: hsl(210, 22%, 68%);
+}
+
+.champ-aug-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 0 0 38px;
+  background: hsla(222, 28%, 8%, 0.85);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.champ-aug-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.champ-aug-icon-fallback {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.champ-aug-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.champ-aug-top {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.champ-aug-name {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.champ-aug-score {
+  margin-left: auto;
+  font-size: 0.71rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.champ-aug-score b {
+  color: var(--gold-accent);
+  font-family: var(--font-mono);
+}
+
+.champ-aug-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.22rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.champ-aug-stats b {
+  color: hsl(152, 68%, 62%);
+}
+
+.champ-aug-stats a {
+  margin-left: auto;
+  font-size: 0.7rem;
+}
+
+.champ-aug-hints {
+  margin-top: 0.26rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 6. Minimal professional footer */
+.app-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: hsla(222, 28%, 6%, 0.75);
+  margin-top: 2rem;
+}
+
+.app-footer-inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1rem var(--page-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.app-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--gold-accent);
+  letter-spacing: 0.06em;
+}
+
+.app-footer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive tweaks for new subnav grid */
+@media (max-width: 1100px) {
+  .subnav-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.5rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.3rem;
+  }
+  .featured-strip {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .subnav-legend-btn {
+    order: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .subnav-tab {
+    padding: 0.5rem 0.62rem;
+    font-size: 0.78rem;
+  }
+  .champ-aug-grid {
+    grid-template-columns: 1fr;
+  }
+  .champ-aug-score {
+    margin-left: 0;
+  }
+}
+
+/* Smooth fade on right edge of featured strip so chips never hard-clip */
+.featured-strip {
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+  padding-right: 1rem;
+}

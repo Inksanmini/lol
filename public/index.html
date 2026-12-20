@@ -102,23 +102,38 @@
 
         <!-- Quick Featured Off-Meta Chips -->
         <div id="featured-strip" class="featured-strip" aria-label="熱門邪道流派快速跳轉"></div>
+        <button id="btn-open-legend" class="subnav-legend-btn" type="button" title="查看驗證徽章說明">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>徽章說明</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- 點樣睇 -->
-  <section class="howto-wrap" aria-label="點樣睇 HEXTEC">
-    <details class="howto-box">
-      <summary>點樣睇 HEXTEC？徽章意思一覽</summary>
-      <ul>
-        <li><span class="verified-badge">已Verified n/6</span> AI 逐格認到 n 格裝備（≥4 格），n 越大越可信，6/6 最完整，排最前</li>
-        <li><span class="partial-badge">部分Verified n/6</span> 認到 1–3 格，未認到留空，唔好當全套</li>
-        <li><span class="unverified-badge">未AI核實</span> 未經 AI 認裝，只作參考，排最後，要撳原片自己確認</li>
-        <li><span class="unidentified-badge">無法辨認</span> 睇過 HUD 但認唔到</li>
-        <li>完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係影片冇提，唔好估；合輯片有分段時間，撳連結跳去嗰段；未肯定影片只顯示認到嘅資訊，冇估算裝備</li>
-      </ul>
-    </details>
-  </section>
+  <!-- Modal: 徽章說明 (compact access instead of full-width stacked box) -->
+  <div id="modal-legend" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-legend-title">
+    <div class="modal-dialog" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 id="modal-legend-title">徽章意思一覽（BUILD_RULES 驗證規則）</h3>
+        <button id="btn-close-legend" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="legend-list">
+          <li><span class="verified-badge">已Verified n/6</span> AI 逐格認到 n 格裝備（≥4 格），n 越大越可信，6/6 最完整，排最前</li>
+          <li><span class="partial-badge">部分Verified n/6</span> 認到 1–3 格，未認到留空，唔好當全套</li>
+          <li><span class="overlay-badge">overlay出裝表</span> 來源係影片內嵌出裝表（非遊戲 HUD 逐格認裝）</li>
+          <li><span class="unverified-badge">未AI核實</span> 未經 AI 認裝，只作參考，排最後，要撳原片自己確認</li>
+          <li><span class="unidentified-badge">無法辨認</span> 睇過 HUD 但認唔到</li>
+        </ul>
+        <p style="margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55;">
+          完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係影片冇提，唔好估；合輯片有分段時間，撳連結跳去嗰段。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為外部 Hexdata 實戰真實數據。
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-done-legend" class="btn btn-primary btn-sm" type="button">明白</button>
+      </div>
+    </div>
+  </div>
 
 
 
@@ -380,6 +395,20 @@
       </div>
     </div>
   </div>
+
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <div class="app-footer-brand">
+        <span class="footer-logo">HEXTEC</span>
+        <span>海克斯大亂鬥非主流出裝圖鑑 · ARAM: Mayhem</span>
+      </div>
+      <div class="app-footer-meta">
+        <span>外部數據來源：Hexdata（真實對戰統計）</span>
+        <span>·</span>
+        <span>裝備與頭像來自 Riot Data Dragon</span>
+      </div>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
