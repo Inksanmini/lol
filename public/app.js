@@ -833,7 +833,7 @@
           .map((l) => {
             const hit = lvlPick[l] === sk;
             if (!hit) return `<td></td>`;
-            const cls = sk === "R" ? "sm-ult" : "sm-active";
+            const cls = sk === "R" ? "sm-ult skill-R" : `sm-active skill-${sk}`;
             return `<td class="${cls}">${sk}</td>`;
           })
           .join("");
