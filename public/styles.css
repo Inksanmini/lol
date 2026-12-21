@@ -4120,3 +4120,803 @@ body {
     gap: 0.55rem;
   }
 }
+
+/* ==========================================================================
+   Pro Esports Design System v6 — Mobalytics × OP.GG Inspired
+   Unified Cobalt + Hextech Gold Palette, Cinematic Hero Banner,
+   Clean Champion Picker, Color-Coded Skill Matrix, Zero Visual Noise
+   ========================================================================== */
+:root {
+  --bg-page: #0c0f17;
+  --bg-header: rgba(14, 18, 28, 0.92);
+  --bg-subnav: rgba(17, 22, 34, 0.88);
+  --surface-card: #141926;
+  --surface-row: #192030;
+  --surface-elevated: #1f273b;
+  --surface-hover: #252f46;
+
+  --text-primary: #eef2f9;
+  --text-secondary: #9aa7bd;
+  --text-muted: #66738c;
+
+  /* Unified OP.GG Cobalt + Mobalytics Hextech Gold */
+  --opgg-blue: #5383e8;
+  --opgg-blue-strong: #4171d6;
+  --opgg-blue-soft: rgba(83, 131, 232, 0.14);
+  --gold-accent: #e0b354;
+  --gold-soft: rgba(224, 179, 84, 0.13);
+
+  --border-subtle: rgba(148, 174, 224, 0.085);
+  --border-strong: rgba(148, 174, 224, 0.16);
+  --shadow-card: 0 10px 28px -14px rgba(2, 5, 14, 0.82);
+}
+
+/* Deep clean Mobalytics navy canvas — no noisy dot grid */
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(83, 131, 232, 0.12), transparent 65%),
+    radial-gradient(ellipse 45% 30% at 12% 0%, rgba(224, 179, 84, 0.055), transparent 60%);
+  background-size: 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* --- 1. Topbar: Crisp Esports App Header --- */
+.topbar {
+  background: var(--bg-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px rgba(3, 6, 15, 0.55);
+}
+
+.topbar-inner {
+  padding-top: 0.52rem;
+  padding-bottom: 0.52rem;
+  gap: 1rem;
+}
+
+/* Sharp geometric emblem + typographic wordmark (replaces chunky orange box) */
+.brand-group {
+  gap: 0.7rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.1rem 0;
+  box-shadow: none;
+  color: var(--gold-accent);
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.brand-logo:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 0.92;
+}
+
+.brand-emblem {
+  color: var(--gold-accent);
+  filter: drop-shadow(0 0 8px rgba(224, 179, 84, 0.35));
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.logo-hex {
+  color: #ffffff;
+}
+
+.logo-gg {
+  color: var(--opgg-blue);
+}
+
+.brand-meta {
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 0.7rem;
+}
+
+.brand-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-meta h1 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.brand-title-line .patch-pill {
+  background: rgba(83, 131, 232, 0.16);
+  color: #8eb2ff;
+  border: 1px solid rgba(83, 131, 232, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.06rem 0.42rem;
+  border-radius: 4px;
+}
+
+/* Command-bar Global Search (OP.GG style) */
+.global-search-wrap {
+  max-width: 460px;
+}
+
+.global-search-input {
+  background: #0b0e16;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  padding-top: 0.46rem;
+  padding-bottom: 0.46rem;
+}
+
+.global-search-input:focus {
+  background: #0e1320;
+  border-color: var(--opgg-blue);
+  box-shadow: 0 0 0 3px rgba(83, 131, 232, 0.18);
+}
+
+/* Declutter topbar actions: hide verbose sync timestamp text on bar */
+.sync-status-text {
+  display: none;
+}
+
+.topbar-actions {
+  gap: 0.4rem;
+}
+
+/* Unified Buttons: OP.GG Cobalt primary + crisp Slate secondary (no clashing teal!) */
+.btn {
+  background: var(--surface-row);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  box-shadow: none;
+}
+
+.btn:hover {
+  background: var(--surface-elevated);
+  border-color: rgba(148, 174, 224, 0.28);
+  transform: none;
+}
+
+.btn-subtle {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.btn-subtle:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #5c8df0 0%, #4171d6 100%);
+  border: 1px solid rgba(130, 172, 255, 0.4);
+  color: #ffffff;
+  box-shadow: 0 2px 10px -2px rgba(65, 113, 214, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #6897f5 0%, #4a7be0 100%);
+  border-color: rgba(154, 190, 255, 0.55);
+  box-shadow: 0 4px 14px -2px rgba(65, 113, 214, 0.65);
+}
+
+.btn-lcu {
+  background: rgba(25, 32, 48, 0.9);
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+
+/* --- 2. Subnav: Clean OP.GG Navigation Bar (no cramped featured chips) --- */
+.subnav-bar {
+  background: var(--bg-subnav);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 42px;
+}
+
+.featured-strip {
+  display: none !important;
+}
+
+.subnav-tabs {
+  gap: 0.25rem;
+}
+
+.subnav-tab {
+  padding: 0.66rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+}
+
+.subnav-tab:hover {
+  color: var(--text-primary);
+  border-bottom-color: rgba(148, 174, 224, 0.25);
+}
+
+.subnav-tab.active {
+  color: #ffffff;
+  border-bottom-color: var(--opgg-blue);
+}
+
+.subnav-badge {
+  background: rgba(148, 174, 224, 0.12);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.05rem 0.42rem;
+  border-radius: 4px;
+}
+
+.subnav-tab.active .subnav-badge {
+  background: rgba(83, 131, 232, 0.22);
+  color: #93b8ff;
+}
+
+.subnav-legend-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: 6px;
+  font-size: 0.74rem;
+  padding: 0.26rem 0.6rem;
+}
+
+.subnav-legend-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* --- 3. Workspace Grid & Sleek OP.GG Champion Picker --- */
+@media (min-width: 1200px) {
+  body[data-view="builds"] .opgg-workspace {
+    grid-template-columns: 316px minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  body[data-view="builds"] .opgg-champ-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.42rem;
+    padding: 0.65rem;
+  }
+
+  body[data-view="builds"] .champ-avatar-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 7px;
+  }
+}
+
+.opgg-champ-sidebar {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.opgg-champ-sidebar .sidebar-top {
+  padding: 0.75rem 0.75rem 0.6rem;
+  background: rgba(11, 14, 22, 0.45);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.opgg-champ-sidebar .sidebar-title-row h2 {
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+
+.opgg-champ-sidebar .search-box {
+  background: #0b0e16;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+}
+
+.opgg-champ-sidebar .search-box:focus-within {
+  border-color: var(--opgg-blue);
+  box-shadow: 0 0 0 2px rgba(83, 131, 232, 0.2);
+}
+
+/* Compact single-row role bar (scrollable if tight) + hide A-Z clutter on desktop */
+body[data-view="builds"] .opgg-role-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.25rem;
+  padding-bottom: 1px;
+}
+body[data-view="builds"] .opgg-role-bar::-webkit-scrollbar { display: none; }
+
+body[data-view="builds"] .opgg-role-btn {
+  flex: 0 0 auto;
+  padding: 0.24rem 0.5rem;
+  font-size: 0.71rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+}
+
+body[data-view="builds"] .opgg-role-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body[data-view="builds"] .opgg-role-btn.active {
+  background: var(--opgg-blue-soft);
+  border-color: rgba(83, 131, 232, 0.45);
+  color: #9dc0ff;
+}
+
+body[data-view="builds"] .alpha-bar {
+  display: none;
+}
+
+.video-only-toggle {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+/* Clean, refined Champion Tiles — portrait is the hero */
+.champ-tile {
+  background: #181e2d;
+  border: 1px solid rgba(148, 174, 224, 0.06);
+  border-radius: 8px;
+  padding: 1.05rem 0.2rem 0.38rem;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+
+.champ-tile:hover {
+  background: #1f273b;
+  border-color: rgba(83, 131, 232, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.85);
+}
+
+.champ-tile.selected {
+  background: linear-gradient(180deg, rgba(83, 131, 232, 0.22), rgba(83, 131, 232, 0.07));
+  border-color: var(--opgg-blue);
+  box-shadow: 0 0 0 1px rgba(83, 131, 232, 0.35);
+}
+
+.champ-avatar-wrap {
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.champ-tile:hover .champ-avatar-wrap img {
+  transform: scale(1.06);
+  transition: transform 0.18s ease;
+}
+
+.champ-name-zh {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.26rem;
+}
+
+.champ-name-en {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+/* Ultra-clean micro-badges on tiles (keeps BUILD_RULES clarity, zero sticker-wall noise) */
+.tile-badges {
+  top: 3px;
+  left: 3px;
+  right: 3px;
+}
+
+.tile-badges > span {
+  font-size: 0.52rem;
+  padding: 0 4px;
+  line-height: 1.35;
+  border-radius: 3px;
+}
+
+.tile-badges .unverified-badge {
+  background: rgba(114, 78, 178, 0.22);
+  color: #b79ce8;
+  border: 1px solid rgba(154, 118, 224, 0.28);
+}
+
+.champ-video-dot {
+  background: rgba(10, 13, 21, 0.88);
+  color: var(--gold-accent);
+  border: 1px solid rgba(224, 179, 84, 0.38);
+  font-size: 0.56rem;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* --- 4. Cinematic Champion Hero Banner (Mobalytics × OP.GG style) --- */
+.opgg-header-card {
+  background: #131826;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.opgg-header-splash {
+  opacity: 0.56;
+  background-position: 75% 22%;
+  filter: saturate(1.1) contrast(1.04);
+  mask-image: linear-gradient(265deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.08) 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(265deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.08) 78%, transparent 100%);
+}
+
+.opgg-header-overlay {
+  background: linear-gradient(180deg, rgba(13, 17, 28, 0.22) 0%, rgba(13, 17, 28, 0.72) 72%, #131826 100%);
+}
+
+.opgg-header-top {
+  padding: 1.25rem 1.25rem 1.05rem;
+  align-items: center;
+}
+
+.opgg-portrait-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  border: 2px solid rgba(224, 179, 84, 0.65);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.opgg-portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.opgg-title-block h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.opgg-en-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.opgg-epithet {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Segmented Build Variant Tabs at bottom of Hero */
+.opgg-build-tabs {
+  background: rgba(10, 13, 21, 0.72);
+  border-top: 1px solid var(--border-subtle);
+  padding: 0 1rem;
+  gap: 0.35rem;
+}
+
+.opgg-build-tab {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.68rem 0.9rem;
+  min-width: 220px;
+  max-width: 330px;
+}
+
+.opgg-build-tab:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.opgg-build-tab.active {
+  background: linear-gradient(180deg, rgba(83, 131, 232, 0.12), rgba(83, 131, 232, 0.02));
+  border-bottom: 2px solid var(--opgg-blue);
+}
+
+.b-tab-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.25rem;
+}
+
+/* --- 5. Pro Esports Data Cards (OP.GG × Mobalytics) --- */
+.opgg-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.opgg-card-header {
+  background: rgba(25, 32, 48, 0.55);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.68rem 1rem;
+}
+
+/* Mobalytics-style crisp vertical accent bar on card headings */
+.opgg-card-header h3 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding-left: 0.55rem;
+  border-left: 3px solid var(--opgg-blue);
+}
+
+.opgg-card-header .en-sub {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Color-coded Skill Order Matrix (OP.GG / Mobalytics Signature!) */
+.skill-matrix {
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+}
+
+.skill-matrix th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  background: transparent;
+  padding: 0.2rem 0;
+}
+
+.skill-matrix td {
+  background: #0f131f;
+  border: 1px solid rgba(148, 174, 224, 0.06);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  height: 26px;
+}
+
+.skill-matrix td.sm-label {
+  background: #1a2133;
+  border-color: var(--border-strong);
+}
+
+.skill-matrix td.sm-active.skill-Q,
+.skill-matrix td.sm-label.skill-Q { color: #93c5fd; }
+.skill-matrix td.sm-active.skill-Q {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  border-color: rgba(147, 197, 253, 0.5);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+}
+
+.skill-matrix td.sm-active.skill-W,
+.skill-matrix td.sm-label.skill-W { color: #6ee7b7; }
+.skill-matrix td.sm-active.skill-W {
+  background: linear-gradient(180deg, #10b981, #059669);
+  border-color: rgba(110, 231, 183, 0.5);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.45);
+}
+
+.skill-matrix td.sm-active.skill-E,
+.skill-matrix td.sm-label.skill-E { color: #fcd34d; }
+.skill-matrix td.sm-active.skill-E {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  border-color: rgba(252, 211, 77, 0.5);
+  color: #11131a;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.45);
+}
+
+.skill-matrix td.sm-ult.skill-R,
+.skill-matrix td.sm-label.skill-R { color: #fda4af; }
+.skill-matrix td.sm-ult.skill-R {
+  background: linear-gradient(180deg, #e11d48, #be123c);
+  border-color: rgba(253, 164, 175, 0.55);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.5);
+}
+
+/* Item Build Progression Slots (OP.GG clean frame) */
+.opgg-item-table th {
+  background: rgba(11, 14, 22, 0.35);
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+}
+
+.item-slot {
+  background: #0f1420;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.36rem 0.36rem 0.32rem;
+  transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.item-slot:hover,
+.item-slot.inspected {
+  border-color: var(--opgg-blue);
+  background: #171f33;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -6px rgba(83, 131, 232, 0.45);
+}
+
+.item-slot img {
+  border-radius: 6px;
+}
+
+.item-price {
+  color: var(--gold-accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Augment rows & Inline Prismatic Panel */
+.aug-row {
+  background: #181e2d;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.aug-row:hover {
+  background: #1e2639;
+  border-color: rgba(83, 131, 232, 0.4);
+  transform: none;
+}
+
+.champ-aug-panel .opgg-card-header h3 {
+  border-left-color: var(--gold-accent);
+}
+
+.champ-aug-card {
+  background: #171d2c;
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  border-radius: 8px;
+}
+
+.champ-aug-card:hover {
+  background: #1d2538;
+  border-color: var(--border-strong);
+}
+
+.champ-aug-card.rarity-border-prismatic {
+  border-left-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), #171d2c 62%);
+}
+
+.champ-aug-card.rarity-border-gold {
+  border-left-color: var(--gold-accent);
+  background: linear-gradient(135deg, rgba(224, 179, 84, 0.08), #171d2c 62%);
+}
+
+/* Estimate warning banner — subtle amber strip instead of loud dashed box */
+.estimate-banner,
+.opgg-estimate-banner {
+  border: 1px solid rgba(224, 179, 84, 0.25);
+  border-left: 3px solid var(--gold-accent);
+  border-radius: 8px;
+  background: rgba(224, 179, 84, 0.07);
+}
+
+/* Tier list & Feed views consistent dark navy styling */
+.tierlist-table th {
+  background: #101420;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.feed-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.feed-card:hover {
+  border-color: rgba(83, 131, 232, 0.45);
+}
+
+/* Mobile polish */
+@media (max-width: 760px) {
+  .brand-meta {
+    border-left: none;
+    padding-left: 0;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .opgg-portrait-box {
+    width: 56px;
+    height: 56px;
+  }
+  .opgg-title-block h2 {
+    font-size: 1.2rem;
+  }
+  .opgg-header-top {
+    padding: 0.9rem 0.9rem 0.75rem;
+  }
+}
+
+/* Fix subnav single-row alignment (overrides v3 flex-direction: column) */
+.subnav-inner {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.subnav-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.subnav-legend-btn {
+  flex: 0 0 auto;
+}
+
+/* Ensure all 7 role filter pills fit cleanly without clipping */
+body[data-view="builds"] .opgg-role-bar {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 0.22rem;
+}
+
+body[data-view="builds"] .opgg-role-btn {
+  padding: 0.2rem 0.42rem;
+  font-size: 0.69rem;
+}
