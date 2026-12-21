@@ -4920,3 +4920,13 @@ body[data-view="builds"] .opgg-role-btn {
   padding: 0.2rem 0.42rem;
   font-size: 0.69rem;
 }
+
+/* Left champion column (builds view): no Verify badges — verified status
+   is stated in the detail area only, to avoid clutter (user 2026-12-21).
+   Champion wall in other views keeps its tile badges. */
+body[data-view="builds"] .opgg-champ-sidebar .tile-badges {
+  display: none;
+}
+body[data-view="builds"] .opgg-champ-sidebar .champ-tile {
+  padding-top: 0.6rem;
+}
