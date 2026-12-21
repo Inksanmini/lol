@@ -3999,3 +3999,124 @@ body {
   mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
   padding-right: 1rem;
 }
+
+/* ==========================================================================
+   Compact Mechanics & YouTube Source Strip (video box ~92% smaller area)
+   ========================================================================== */
+.opgg-card:has(.mechanics-video-grid) .opgg-card-header {
+  padding: 0.44rem 0.85rem;
+}
+
+.opgg-card:has(.mechanics-video-grid) .opgg-card-header h3 {
+  font-size: 0.84rem;
+}
+
+.opgg-card:has(.mechanics-video-grid) .opgg-card-body {
+  padding: 0.6rem 0.85rem;
+}
+
+.mechanics-video-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.mechanics-copy {
+  font-size: 0.79rem;
+  line-height: 1.48;
+  margin: 0 0 0.35rem;
+  color: var(--text-secondary);
+}
+
+.opgg-card:has(.mechanics-video-grid) .patch-pill {
+  font-size: 0.66rem;
+  padding: 0.08rem 0.4rem;
+}
+
+/* Compact horizontal YouTube source strip */
+.source-video-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.36rem 0.5rem 0.36rem 0.36rem;
+  border-radius: 8px;
+  border-color: var(--border-subtle);
+  background: hsla(222, 24%, 13%, 0.72);
+}
+
+.source-video-card .video-media-box {
+  width: 112px;
+  height: 63px;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 112px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.source-video-card .play-circle {
+  width: 26px;
+  height: 26px;
+  box-shadow: 0 3px 10px hsla(0, 0%, 0%, 0.55);
+}
+
+.source-video-card .play-circle svg {
+  width: 12px;
+  height: 12px;
+}
+
+.source-video-meta {
+  padding: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.source-video-meta > div:first-child {
+  font-size: 0.68rem !important;
+  margin-bottom: 0.14rem !important;
+  gap: 0.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.source-video-meta > div:nth-child(2) {
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.3rem !important;
+  line-height: 1.3 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.source-video-meta .btn {
+  font-size: 0.68rem;
+  padding: 0.18rem 0.48rem;
+  line-height: 1.25;
+}
+
+/* When user actively plays inline video, expand back to watchable 16:9 */
+.source-video-card:has(iframe) {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+
+.source-video-card:has(iframe) .video-media-box {
+  width: 100%;
+  height: auto;
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+
+.source-video-card:has(iframe) .source-video-meta {
+  padding: 0.5rem 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .mechanics-video-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+}
