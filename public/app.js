@@ -1229,7 +1229,56 @@
       .map((iid) => renderItemSlot(iid))
       .join("");
 
-    const coreIds = activeBuild.items?.core || [];
+    // Smart display-time item order (does NOT alter data/db.json or hudEvidence.slots):
+    // Starter -> #1 Rush/Core -> Tier-2 Boots -> Mid-game Core -> Late-game Pen/Deathcap/Jak'Sho
+    const sortItemsLogicalOrder = (rawIds) => {
+      const STARTER = new Set(["3112", "2051", "3177", "1054", "1055", "1056", "1082", "1083", "3070"]);
+      const BASIC_BOOTS = new Set(["1001", "2422"]);
+      const T2_BOOTS = new Set(["3006", "3008", "3009", "3020", "3047", "3111", "3117", "3158", "3010", "3013", "3170", "3171", "3172", "3173", "3174", "3175", "3176"]);
+      const RUSH = new Set([
+        "3084", "6657", "3118", "6697", "6676", "4646", "3100", "3508", "3153", "6672", "3087",
+        "2503", "6655", "4628", "6696", "6692", "3142", "3078", "6610", "6631", "6698", "3748",
+        "3074", "4633", "3115", "6617", "6620", "3504", "3003", "3004", "3124", "3091", "6694",
+        "6691", "3161", "6630", "3071", "6632", "4005", "3190", "6621", "2501", "3083"
+      ]);
+      const LATE = new Set(["3026", "3072", "3157", "3102", "2504"]);
+      const VERY_LATE = new Set(["3089", "3135", "3036", "3033", "6665"]);
+      const isBoot = (id) => {
+        if (!id) return false;
+        const s = String(id);
+        return T2_BOOTS.has(s) || (state.items[s]?.tags?.includes("Boots") && !BASIC_BOOTS.has(s));
+      };
+      const nonNull = rawIds.filter(Boolean);
+      const nulls = rawIds.filter((x) => !x);
+      const starters = [];
+      const basicBoots = [];
+      const t2Boots = [];
+      const rest = [];
+      nonNull.forEach((id, idx) => {
+        const s = String(id);
+        if (STARTER.has(s)) starters.push({ id, idx });
+        else if (BASIC_BOOTS.has(s)) basicBoots.push({ id, idx });
+        else if (isBoot(s)) t2Boots.push({ id, idx });
+        else {
+          const st = RUSH.has(s) ? 2 : VERY_LATE.has(s) ? 5 : LATE.has(s) ? 4 : 3;
+          rest.push({ id, idx, st });
+        }
+      });
+      rest.sort((a, b) => a.st - b.st || a.idx - b.idx);
+      const out = [...starters.map((x) => x.id), ...basicBoots.map((x) => x.id)];
+      if (rest.length > 0) {
+        out.push(rest[0].id);
+        out.push(...t2Boots.map((x) => x.id));
+        out.push(...rest.slice(1).map((x) => x.id));
+      } else {
+        out.push(...t2Boots.map((x) => x.id));
+      }
+      return [...out, ...nulls];
+    };
+
+    const rawCoreIds = activeBuild.items?.core || [];
+    const coreIds = sortItemsLogicalOrder(rawCoreIds);
+    const itemsWereReordered = JSON.stringify(rawCoreIds) !== JSON.stringify(coreIds);
     const detectedBootsId =
       activeBuild.items?.boots ||
       coreIds.find((id) => ["3020", "3006", "3008", "3158", "3111", "3009", "3047"].includes(id)) ||
@@ -1424,7 +1473,7 @@
             <span>出裝順序與配置表</span>
             <span class="en-sub">Item Builds (${escapeHtml(activeBuild.archetype || "")})</span>
           </h3>
-          <span style="font-size: 0.75rem; color: var(--text-muted);">點擊任意裝備圖示可於下方檢視完整數值</span>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">${itemsWereReordered ? "已按常規出裝邏輯排序（原片裝備格次序可能不同）· " : ""}點擊任意裝備圖示可於下方檢視完整數值</span>
         </div>
 
         <table class="opgg-item-table">
