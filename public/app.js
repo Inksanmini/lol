@@ -1086,7 +1086,7 @@
               <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
                 <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部已驗證套路</button>
                 <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
-                  + 匯入 ${escapeHtml(champ.name)} 新影片套路
+                  + 投稿 ${escapeHtml(champ.name)} 新套路
                 </button>
               </div>
             </div>
@@ -1399,7 +1399,7 @@
               <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部排行表</button>
               <button type="button" class="btn btn-sm" data-copy-build="${escapeHtml(activeBuild.id)}">複製出裝</button>
               <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
-                + 匯入 ${escapeHtml(champ.name)} 新影片套路
+                + 投稿 ${escapeHtml(champ.name)} 新套路
               </button>
               ${canDelete ? `<button type="button" class="btn btn-sm btn-subtle" data-delete-build="${escapeHtml(activeBuild.id)}" style="color: var(--danger);">刪除</button>` : ""}
             </div>
@@ -1413,8 +1413,8 @@
 
       ${buildRemarkHtml(activeBuild)}
 
-      <!-- Row 1: Hextech Augments Table + Summoner Spells & 1-15 Skill Matrix -->
-      <div class="opgg-grid-2col">
+      <!-- Row 1: Hextech Augments Table (+ Summoner Spells & Skill Matrix only when data exists) -->
+      <div class="${sumIconsHtml || prio.length === 3 ? "opgg-grid-2col" : "opgg-grid-1col"}">
         <div class="opgg-card">
           <div class="opgg-card-header">
             <h3>
@@ -1431,7 +1431,9 @@
           </div>
         </div>
 
-        <div class="opgg-card">
+        ${
+          sumIconsHtml || prio.length === 3
+            ? `<div class="opgg-card">
           <div class="opgg-card-header">
             <h3>
               <span>召喚師技能 &amp; 技能點法</span>
@@ -1443,25 +1445,29 @@
               <div class="summoners-row">
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">推薦召喚師技能</div>
-                  <div class="sum-icons">${sumIconsHtml || "<span>真實數據冇召喚師技能，唔估</span>"}</div>
+                  <div class="sum-icons">${sumIconsHtml || `<span style="font-size:0.76rem;color:var(--text-muted);">原片未提及</span>`}</div>
                 </div>
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; text-align: right;">主副點優先級</div>
-                  <div class="skill-prio-badges">${prioHtml || "<span>真實數據冇技能點法，唔估</span>"}</div>
+                  <div class="skill-prio-badges">${prioHtml || `<span style="font-size:0.76rem;color:var(--text-muted);">原片未提及</span>`}</div>
                 </div>
               </div>
 
-              <div>
+              ${
+                prio.length === 3
+                  ? `<div>
                 <div style="font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">
-                  ${prio.length === 3
-                    ? escapeHtml(activeBuild.skillOrder || `主 ${prio[0]} 副 ${prio[1]}，有 R 點 R`)
-                    : `技能點法真實數據冇呢項，唔估；出裝見下方真實數據 ×${realDataSetsFor(champ.id).length || 3}`}
+                  ${escapeHtml(activeBuild.skillOrder || `主 ${prio[0]} 副 ${prio[1]}，有 R 點 R`)}
                 </div>
                 ${buildSkillMatrixHtml(prio)}
-              </div>
+              </div>`
+                  : ""
+              }
             </div>
           </div>
-        </div>
+        </div>`
+            : ""
+        }
       </div>
 
       ${evidenceHtml}
@@ -1478,16 +1484,20 @@
 
         <table class="opgg-item-table">
           <tbody>
-            <tr>
+            ${
+              starterHtml || detectedBootsId
+                ? `<tr>
               <th>起手與鞋類<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Starter &amp; Boots</span></th>
               <td>
                 <div style="display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;">
-                  <div class="opgg-inline-items">${starterHtml}</div>
-                  <span style="color: var(--border-strong);">|</span>
-                  <div class="opgg-inline-items">${renderItemSlot(detectedBootsId)}</div>
+                  ${starterHtml ? `<div class="opgg-inline-items">${starterHtml}</div>` : ""}
+                  ${starterHtml && detectedBootsId ? `<span style="color: var(--border-strong);">|</span>` : ""}
+                  ${detectedBootsId ? `<div class="opgg-inline-items">${renderItemSlot(detectedBootsId)}</div>` : ""}
                 </div>
               </td>
-            </tr>
+            </tr>`
+                : ""
+            }
             <tr>
               <th>核心三件套<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Core Build</span></th>
               <td>
@@ -1631,7 +1641,7 @@
               <div class="tl-champ-cell">
                 ${renderImg(champ.avatar, champ.name, 'loading="lazy" width="36" height="36"')}
                 <div>
-                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)} ${buildBadgeHtml(b, "dc-badge-inline")}</div>
+                  <div style="font-weight: 800; color: var(--text-primary);">${escapeHtml(champ.name)}</div>
                   <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(champ.nameEn || champ.id)}</div>
                 </div>
               </div>
@@ -1655,7 +1665,7 @@
           <div class="tierlist-toolbar" style="width: 100%;">
             <h3>
               <span>海克斯大亂鬥非主流出裝排行總覽</span>
-              <span class="en-sub">HEX.GG Build Tier List</span>
+              <span class="en-sub">HEXTEC Build Tier List (${filteredBuilds.length})</span>
             </h3>
             <div class="tier-filter-pills">
               ${["ALL", ...CATEGORIES]
@@ -1680,8 +1690,8 @@
               <tr>
                 <th>#</th>
                 <th>英雄 (中文 / English)</th>
-                <th>分配定位</th>
-                <th>Tier</th>
+                <th>定位</th>
+                <th>驗證狀態</th>
                 <th>YouTuber / Reels 邪道流派</th>
                 <th>核心出裝</th>
                 <th>核心海克斯</th>
@@ -1795,18 +1805,17 @@
             </div>
             <div class="feed-body">
               <div class="feed-meta">
-                ${videoStatusBadgeHtml(v)}
                 <a href="${escapeHtml(safeExternalUrl(v.channelUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(v.channelName)}</a>
                 <span>${escapeHtml(v.publishedAt || "")} ${v.isShorts ? "· Shorts" : ""}</span>
               </div>
               <h3 class="feed-title">${escapeHtml(v.title)}</h3>
               ${v.detectionNote ? `<p class="segment-label">⚠ ${escapeHtml(v.detectionNote)}</p>` : ""}
-              <p class="feed-snippet">${escapeHtml(v.descriptionSnippet || "點擊下方一鍵解析為英雄出裝套路，或前往觀看原片。")}</p>
+              <p class="feed-snippet">${escapeHtml(v.descriptionSnippet || "點擊下方投稿此片，或前往觀看原片。")}</p>
               <div class="feed-actions">
                 ${
                   existingBuild
                     ? `<button type="button" class="btn btn-sm btn-primary" data-jump-champ="${escapeHtml(existingBuild.championId)}" data-jump-build="${escapeHtml(existingBuild.id)}">查看已收錄出裝</button>`
-                    : `<button type="button" class="btn btn-sm btn-primary" data-import-feed-url="${escapeHtml(v.videoUrl)}">一鍵轉為英雄出裝</button>`
+                    : `<button type="button" class="btn btn-sm btn-primary" data-import-feed-url="${escapeHtml(v.videoUrl)}">${state.isStaticMode ? "投稿此片" : "一鍵轉為英雄出裝"}</button>`
                 }
                 <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">觀看原片 ↗</a>
               </div>
@@ -2726,6 +2735,37 @@
     renderTierListStage();
   }
 
+  function updateUrlHash() {
+    try {
+      const target =
+        state.activeView === "builds" && state.selectedChampionId
+          ? `#champ=${encodeURIComponent(state.selectedChampionId)}`
+          : `#view=${encodeURIComponent(state.activeView)}`;
+      if (window.location.hash !== target) {
+        history.replaceState(null, "", target);
+      }
+    } catch (_) {}
+  }
+
+  function applyHashRoute() {
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    if (!raw) return;
+    const params = new URLSearchParams(raw);
+    const view = params.get("view");
+    const champParam = params.get("champ");
+    if (champParam) {
+      const lower = champParam.toLowerCase();
+      const hit = state.champions.find((c) => c.id.toLowerCase() === lower || (c.nameEn || "").toLowerCase() === lower || c.name === champParam);
+      if (hit) {
+        selectChampion(hit.id);
+        return;
+      }
+    }
+    if (view && ["builds", "augments", "tierlist", "feed"].includes(view)) {
+      switchView(view);
+    }
+  }
+
   function selectChampion(champId, buildId = null) {
     const champ = state.champMap.get(champId);
     if (!champ) return;
@@ -2735,6 +2775,7 @@
     state.inspectedItemId = null;
     state.playingVideoBuildId = null;
     switchView("builds");
+    updateUrlHash();
     renderFeaturedStrip();
     renderChampionGrid();
     renderBuildStage();
@@ -2764,6 +2805,7 @@
     els.tierlistStage.classList.toggle("hidden", mode !== "tierlist");
     if (els.viewAugments) els.viewAugments.classList.toggle("hidden", mode !== "augments");
     els.viewFeed.classList.toggle("hidden", mode !== "feed");
+    updateUrlHash();
   }
 
   /* ==========================================================================
@@ -2771,7 +2813,7 @@
      ========================================================================== */
 
   function bindEvents() {
-    els.brandHomeBtn.addEventListener("click", () => switchView("tierlist"));
+    els.brandHomeBtn.addEventListener("click", () => switchView("builds"));
     els.tabBuilds.addEventListener("click", () => switchView("builds"));
     if (els.tabAugments) els.tabAugments.addEventListener("click", () => switchView("augments"));
     const msReset=()=>{ state.mainstreamShown=30; renderAugmentsView(); };
@@ -3317,30 +3359,46 @@
     // Mode 1: Single-file inline bundle (for Google Sites "Embed Code")
     if (window.__HEX_INLINE_BOOTSTRAP__) {
       state.isStaticMode = true;
+      document.body.classList.add("is-static-mode");
       applyBootstrapData(window.__HEX_INLINE_BOOTSTRAP__, false);
+      applyHashRoute();
       return;
     }
 
-    // Mode 2: Live Node/Express backend (./api/bootstrap) with automatic fallback to Mode 3: GitHub Pages (./data/bootstrap.json)
-    try {
-      const res = await fetch("./api/bootstrap");
-      if (!res.ok) throw new Error(`API status ${res.status}`);
-      const contentType = res.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) throw new Error("Not JSON API");
-      const data = await res.json();
-      state.isStaticMode = false;
-      applyBootstrapData(data, false);
-    } catch (_) {
+    // Mode 2: Live Node/Express backend (./api/bootstrap) on localhost; skip noisy 404 probe on GitHub Pages
+    const isKnownStaticHost = /\.github\.io$/i.test(window.location.hostname) || window.location.protocol === "file:";
+    if (!isKnownStaticHost) {
       try {
+        const res = await fetch("./api/bootstrap");
+        if (!res.ok) throw new Error(`API status ${res.status}`);
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) throw new Error("Not JSON API");
+        const data = await res.json();
+        state.isStaticMode = false;
+        document.body.classList.remove("is-static-mode");
+        applyBootstrapData(data, false);
+        applyHashRoute();
+      } catch (_) {
         state.isStaticMode = true;
+      }
+    } else {
+      state.isStaticMode = true;
+    }
+
+    if (state.isStaticMode) {
+      document.body.classList.add("is-static-mode");
+      try {
         const staticRes = await fetch("./data/bootstrap.json");
         if (!staticRes.ok) throw new Error(`HTTP ${staticRes.status}`);
         const staticData = await staticRes.json();
         applyBootstrapData(staticData, false);
+        applyHashRoute();
       } catch (err) {
         showToast(`資料載入失敗：${err.message}`);
       }
     }
+
+    window.addEventListener("hashchange", applyHashRoute);
 
     // Auto-resume LoL Client link-up if user enabled it previously
     if (localStorage.getItem("HEXTECH_LCU_AUTO_LINK") === "1") {
