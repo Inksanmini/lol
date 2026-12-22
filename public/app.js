@@ -407,7 +407,7 @@
     const prefix = kind === "overlay" ? "overlay出裝表" : kind === "screenshot" ? "截圖" : "HUD";
     const cls = kind === "overlay" ? "overlay-badge" : "partial-badge";
     const label = kind === "overlay" ? `overlay部分 ${n}/6` : `部分Verified ${n}/6`;
-    return `<span class="${cls} ${extraClass}" title="${prefix} 認到 ${n}/6 格裝備，未齊，未認到嘅格留空唔估">${label}</span>`;
+    return `<span class="${cls} ${extraClass}" title="${prefix} 已辨識 ${n}/6 件裝備，其餘欄位請參考原片">${label}</span>`;
   }
 
   function buildBadgeHtml(build, extraClass = "") {
@@ -425,52 +425,52 @@
       const label = n >= 6 ? "✓ overlay出裝表 6/6" : `overlay出裝表 ${n}/6`;
       const title =
         n >= 6
-          ? "overlay 出裝表證據（非實戰 HUD）：作者推薦配置 6/6 格"
-          : `overlay 出裝表證據（非實戰 HUD）：認到 ${n}/6 格，未認到嘅格留空唔估`;
+          ? "創作者於影片中附上的推薦出裝表（6/6 件）"
+          : `創作者出裝表已辨識 ${n}/6 件裝備，其餘欄位請參考原片`;
       return `<span class="overlay-badge ${extraClass}" title="${title}">${label}</span>`;
     }
-    const prefix = kind === "screenshot" ? "截圖計分板" : "HUD";
+    const prefix = kind === "screenshot" ? "截圖計分板" : "實戰畫面";
     const label = n >= 6 ? `✓ 已Verified 6/6` : `已Verified ${n}/6`;
     const title =
       n >= 6
-        ? `已Verified：${prefix} 成功認到 6/6 格裝備`
-        : `已Verified：${prefix} 認到 ${n}/6 格裝備（≥4 格），未認到嘅格留空唔估，唔係 6/6`;
+        ? `已Verified：從${prefix}確認完整 6/6 件裝備`
+        : `已Verified：從${prefix}確認 ${n}/6 件裝備，其餘欄位請參考原片`;
     return `<span class="verified-badge ${extraClass}" title="${title}">${label}</span>`;
   }
 
   function unverifiedBadgeHtml(extraClass = "") {
-    return `<span class="unverified-badge ${extraClass}" title="未AI核實：仲未睇過 HUD，未能肯定 6 格裝備，只作 YouTube 參考">未AI核實</span>`;
+    return `<span class="unverified-badge ${extraClass}" title="尚未經遊戲畫面核實裝備，建議點擊原片確認">未AI核實</span>`;
   }
 
   // Wrong-source / mechanism-reference builds: kept for reference value
   // (user decision), but prominently remarked — the source video does
   // not evidence this champion's build.
   const WRONG_SOURCE_BUILDS = {
-    "leesin-shield-enchanter-support": "機制 reference：來源片主角係弗拉迪米爾，唔係李星",
-    "jarvan-aery-flag-support": "來源待核實：來源片係 AP 狗熊，冇嘉文四世輔助證據",
-    "malphite-double-ult-ap-nuke": "機制 reference：來源片冇墨菲特",
-    "ryze-dual-silver-1000ap-tank": "機制 reference：來源係通用模式教學，冇雷茲出裝證據",
-    "tahmkench-phase-dusk-bees": "召喚峽谷參考：來源係召喚峽谷攻略，唔係海克斯大亂鬥"
+    "leesin-shield-enchanter-support": "機制參考：來源片主角為弗拉迪米爾",
+    "jarvan-aery-flag-support": "來源待核實：來源片為 AP 弗力貝爾",
+    "malphite-double-ult-ap-nuke": "機制參考：來源片未包含墨菲特",
+    "ryze-dual-silver-1000ap-tank": "機制參考：來源為通用模式教學",
+    "tahmkench-phase-dusk-bees": "召喚峽谷參考：來源為召喚峽谷攻略，非海克斯大亂鬥"
   };
 
   function buildRemarkHtml(build) {
     const wrong = WRONG_SOURCE_BUILDS[build.id];
     if (wrong) {
-      return `<div class="estimate-box wrong-source-box"><div class="estimate-head"><span class="estimate-badge">${escapeHtml(wrong.split("：")[0])}</span><span>${escapeHtml(wrong)}；下面裝備／起手／情境裝／召喚師／技能序全部係未肯定估算，唔係影片確認實裝，請以原片為準。</span></div></div>`;
+      return `<div class="estimate-box wrong-source-box"><div class="estimate-head"><span class="estimate-badge">${escapeHtml(wrong.split("：")[0])}</span><span>${escapeHtml(wrong)}，下方配置僅供參考，請以原片為準。</span></div></div>`;
     }
     if (!isHudVerified(build) && !isPartialHud(build)) {
-      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">未肯定估算</span><span>呢套未經 HUD 核實：裝備／起手／情境裝／召喚師／技能序全部係估算參考，唔係影片確認實裝，請以原片為準。</span></div></div>`;
+      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">尚未核實</span><span>此套路尚未經實戰畫面核實，下方配置僅供參考，請以原片為準。</span></div></div>`;
     }
     const n = recognizedSlotCount(build);
     if (n < 6) {
       const label = n >= 4 ? `已Verified ${n}/6` : `部分Verified ${n}/6`;
-      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">${label}</span><span>HUD 認到 ${n}/6 格，下面只顯示認到嘅裝備；未認到嘅格留空唔估，唔係完整六神裝。</span></div></div>`;
+      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">${label}</span><span>此套路目前顯示已確認的 ${n}/6 件核心裝備，完整六神裝請參考原片。</span></div></div>`;
     }
     return "";
   }
 
   function unidentifiedBadgeHtml(extraClass = "") {
-    return `<span class="unidentified-badge ${extraClass}" title="無法辨認：已經睇過 HUD，但分類不到 6 格裝備，只作 YouTube 參考">無法辨認</span>`;
+    return `<span class="unidentified-badge ${extraClass}" title="原片畫面模糊或遮擋，暫無法自動讀取裝備">無法辨認</span>`;
   }
 
   // Video HUD status: verified build > already watched but could not
@@ -1198,7 +1198,7 @@
         const rawDesc = augRef.synergy || aug.description || "";
         const effectDesc = rawDesc && !/^海克斯大亂鬥強化裝置（.*）$/.test(rawDesc.trim())
           ? rawDesc
-          : "效果資料未有（數據庫只有名稱，唔作效果）";
+          : "暫無效果詳情";
         const rate = typeof augRef.rate === "number" ? augRef.rate : null;
         return `
           <div class="aug-row">
@@ -1543,7 +1543,22 @@
         <div class="opgg-card-body">
           <div class="mechanics-video-grid">
             <div>
-              <p class="mechanics-copy">${escapeHtml(activeBuild.mechanics)}</p>
+              <p class="mechanics-copy">${escapeHtml((() => {
+                let txt = String(activeBuild.mechanics || "").trim();
+                // Strip internal AI recognition log prefix when a player-facing "點玩：" section exists
+                const idx = txt.indexOf("點玩：");
+                if (idx !== -1) {
+                  txt = txt.slice(idx + 3).trim();
+                } else {
+                  txt = txt
+                    .replace(/^\d{4}-\d{2}-\d{2}\s*AI認裝[^：]*：/u, "")
+                    .replace(/[^。；\n]*(?:未達門檻|留空唔估|唔map|bootstrap|唔估|唔好當完整六神裝抄)[^。；\n]*[。；]?/gu, "")
+                    .trim();
+                }
+                // Clean trailing internal slot-warning jargon if present
+                txt = txt.replace(/[；。]?\s*slot\d+未辨認[^。]*[。]?/gu, "").trim();
+                return txt || "點擊右側影片查看實戰玩法與連招示範。";
+              })())}</p>
               ${activeBuild.updatedAt ? `<div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.4rem;">更新：${escapeHtml(activeBuild.updatedAt)}</div>` : ""}
               <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
                 ${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}
@@ -1963,47 +1978,45 @@
       <div class="opgg-card-header"><h3><span>主流數據配對</span><span class="en-sub">Mainstream Real Data</span></h3>
       <span class="mainstream-not-ai">真實數據</span></div>
       <div class="opgg-card-body">${blocks.join("")}
-      <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係外部主流實戰統計。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+      <div class="aug-best-note">外部實戰主流統計 · 來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
     </div>`;
   }
 
   // 每英雄真實數據 2-3 套：Hexdata 適配海克斯 (HexScore) + 該英雄自己實戰最常出裝備。
-  // 所有英雄都有 (173/173)，search 邊個都唔會空白。AI 出裝行先，呢度喺機制解析之下。
   function realDataSetsFor(champId){ return (state.hexdata?.championSets||{})[String(champId).toLowerCase()]||[]; }
-  // 本站未有符文證據時：用 Hexdata 真實數據推薦符文（標明真實數據，唔當本站證據）
   function realDataAugmentsHtml(champ){
     if(!state.hexdata) return `<span>真實數據載入中…</span>`;
     const sets=realDataSetsFor(champ.id);
-    if(!sets.length) return `<span>未有真實數據符文，唔估</span>`;
+    if(!sets.length) return `<span>暫無實戰符文統計</span>`;
     const augByNum=new Map([...state.augMap.values()].map(a=>[a.numId,a]));
     const rows=sets.map(b=>{const aug=augByNum.get(b.augmentHexdataId);return `<div class="aug-row"><div class="aug-row-main"><div class="aug-row-title"><strong>${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong><span class="patch-pill">真實數據</span></div><div class="aug-row-desc">${b.hexScore?`HexScore ${b.hexScore} · `:""}${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}% · <a href="${escapeHtml(b.augmentUrl)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div></div></div>`;}).join("");
-    return `<div class="aug-best-note">本站未有符文證據，下面係 ${escapeHtml(champ.name)} 真實數據最夾海克斯（Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}）：</div>${rows}`;
+    return `<div class="aug-best-note">${escapeHtml(champ.name)} 實戰高契合海克斯（Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}）：</div>${rows}`;
   }
   function championRealDataHtml(champ){
     if(!state.hexdata) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
     const sets=(state.hexdata.championSets||{})[champ.id.toLowerCase()]||[];
-    if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估。</div></div></div>`;
+    if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">暫無足夠樣本的實戰出裝統計。</div></div></div>`;
     const augByNum=new Map([...state.augMap.values()].map(a=>[a.numId,a]));
     const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
     const rows=sets.map((b,i)=>{const aug=augByNum.get(b.augmentHexdataId);return `<div class="mainstream-below-block">
       <div class="aug-best-note"><strong>真實數據 ${i+1} · ${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong>${b.hexScore?` · HexScore ${b.hexScore}`:""} · ${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}% · <a href="${escapeHtml(b.augmentUrl)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div>
       <div class="aug-build-items">${b.items.map(chip).join("")}${b.boots?chip(b.boots):""}</div></div>`;}).join("");
-    const only=sets.length<3?`<div class="aug-best-note">只有${sets.length}套真實數據（其餘海克斯樣本/件數不足，唔估）。</div>`:"";
+    const only=sets.length<3?`<div class="aug-best-note">目前共收錄 ${sets.length} 套足夠樣本的實戰主流配置。</div>`:"";
     return `<div class="opgg-card mainstream-below-ai">
       <div class="opgg-card-header"><h3><span>${escapeHtml(champ.name)} 真實數據出裝 ×${sets.length}</span><span class="en-sub">Real Data Builds</span></h3>
       <span class="mainstream-not-ai">真實數據</span></div>
       <div class="opgg-card-body">${rows}${only}
-      <div class="aug-best-note">按 HexScore 揀 ${escapeHtml(champ.name)} 最夾海克斯，裝備係該英雄抽呢個海克斯時實戰最常出嘅大件（順序按平均出裝次序）。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+      <div class="aug-best-note">按 HexScore 排序的實戰主流大件組合（依平均出裝次序）· 來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
     </div>`;
   }
   function commonBuildHtml(bucket){
     const builds=(bucket.hex?.commonBuilds||(bucket.hex?.commonBuild?[bucket.hex.commonBuild]:[])).filter(b=>b.items?.length>=3);
     if(!builds.length)
-      return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流）</div><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估、唔AI砌。</div></div>`;
+      return `<div class="aug-common"><div class="aug-best-label">通用出裝（實戰主流）</div><div class="aug-no-build">目前樣本不足，暫無主流通用出裝統計。</div></div>`;
     const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
     const rows=builds.map((cb,i)=>`<div class="aug-common-build"><div class="aug-best-note"><strong>通用出 ${i+1} · 範本：${escapeHtml(cb.heroName)}</strong> · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div></div>`).join("");
-    const only=builds.length<3?`<div class="aug-best-note">只有${builds.length}套真實數據（其餘範本樣本/件數不足，唔估）。</div>`:"";
-    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（真實數據主流 · 唔係AI）</div>${rows}${only}<div class="aug-best-note">裝備按真實出場率揀，順序按平均出裝次序。來源：Hexdata 實戰數據 Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
+    const only=builds.length<3?`<div class="aug-best-note">目前共收錄 ${builds.length} 套足夠樣本的通用主流配置。</div>`:"";
+    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（實戰主流）</div>${rows}${only}<div class="aug-best-note">依實戰出場率與平均出裝次序整理 · 來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
   }
   function hexHeroesHtml(bucket){
     const heroes=bucket.hex?.topHeroes||[]; if(!heroes.length) return "";
@@ -2141,7 +2154,7 @@
         slots.push(
           it
             ? `<span class="aug-build-item" title="${escapeHtml(it.name)}">${renderImg(it.icon, it.name, 'loading="lazy" width="40" height="40"')}<small>${escapeHtml(it.name)}</small></span>`
-            : `<span class="aug-build-item is-empty" title="未認到，留空唔估"><span class="aug-build-empty">？</span><small>未認到</small></span>`
+            : `<span class="aug-build-item is-empty" title="詳見原片"><span class="aug-build-empty">？</span><small>詳見原片</small></span>`
         );
       }
       return slots.join("");
@@ -2153,7 +2166,7 @@
         const bestHtml = best
           ? `
             <div class="aug-best-build">
-              <div class="aug-best-label">${isHudVerified(best.build) || isPartialHud(best.build) ? "抽中就照出 · 整套出裝" : "整套出裝（未AI核實，只作參考）"} ${buildBadgeHtml(best.build)}</div>
+              <div class="aug-best-label">${isHudVerified(best.build) || isPartialHud(best.build) ? "抽中就照出 · 整套出裝" : "整套出裝（僅供參考）"} ${buildBadgeHtml(best.build)}</div>
               <button type="button" class="aug-best-main" data-jump-champ="${escapeHtml(best.champ.id)}" data-jump-build="${escapeHtml(best.build.id)}">
                 ${renderImg(best.champ.avatar, best.champ.name, 'loading="lazy" width="40" height="40"')}
                 <span class="aug-best-info">
@@ -2165,7 +2178,7 @@
               <div class="aug-build-items">${itemIconsHtml(best.build)}</div>
               ${best.note && best.note !== best.build.title ? `<div class="aug-best-note">${escapeHtml(best.note)}</div>` : ""}
             </div>`
-          : `<div class="aug-no-build">未有已核實出裝 — 只有影片提及，唔估裝備，撳下面原片自己睇。</div>`;
+          : `<div class="aug-no-build">暫無已收錄的示範出裝，可參考上方實戰主流出裝或下方推薦英雄。</div>`;
         const othersHtml = others.length
           ? `<div class="aug-dir-champs"><div class="aug-others-label">其他夾呢個海克斯嘅出裝／影片</div>${others
               .map(
