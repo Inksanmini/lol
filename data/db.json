@@ -20063,6 +20063,1192 @@
         "sourceNote": "2026-12-21 AI認裝（YouTube自動）：底欄HUD認到6/6（惡意/史提克彈簧刀/死亡之帽/黯影之炎/虛空之杖/無盡之刃），無鞋格，十二幀一致。海克斯卡面同bootstrap無完全一致，唔map。"
       },
       "updatedAt": "2026-12-21"
+    },
+    {
+      "id": "teemo-blackfire-deathcap-hud",
+      "championId": "Teemo",
+      "category": "AP",
+      "tier": null,
+      "title": "黑焰火炬死亡之帽・提摩法強五件（已Verified 5/6）",
+      "archetype": "黑焰火炬死亡之帽・提摩法強五件（已Verified 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "提摩",
+        "視界專注",
+        "黑焰火炬",
+        "死亡之帽",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=XTfH22fqbuA",
+        "videoId": "XTfH22fqbuA",
+        "videoTitle": "海鬥单曲红人配終極唤醒，1200法強提莫一Q秒滿血天使！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/XTfH22fqbuA/hqdefault.jpg",
+        "publishedAt": "2026-12-21"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4628",
+          "2503",
+          "3137",
+          "4645",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到5/6（視界專注/黑焰火炬/死墓之花/黯影之炎/死亡之帽），slot5疊層數字遮擋未達門檻留空，無鞋格。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：視界專注600距離外技能傷害揭露位置；黑焰火炬傷害性技能燃燒、每位受燃燒敵軍提升魔攻；死墓之花30%魔法穿透、受你傷害英雄死亡時治療新星擴散；黯影之炎魔法傷害對低血敵軍可暴擊增傷；死亡之帽總魔法攻擊提升30%。五件全魔法攻擊組合；slot5未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4628",
+        "2503",
+        "3137",
+        "4645",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 117,
+        "note": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到5/6（視界專注/黑焰火炬/死墓之花/黯影之炎/死亡之帽），slot5疊層數字遮擋未達門檻留空，無鞋格。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "4628",
+            "score": 0.7426,
+            "margin": 0.2368,
+            "timestampSec": 117
+          },
+          {
+            "id": "2503",
+            "score": 0.7299,
+            "margin": 0.2161,
+            "timestampSec": 119
+          },
+          {
+            "id": "3137",
+            "score": 0.7282,
+            "margin": 0.1904,
+            "timestampSec": 107
+          },
+          {
+            "id": "4645",
+            "score": 0.7956,
+            "margin": 0.2942,
+            "timestampSec": 113
+          },
+          {
+            "id": null,
+            "score": 0.6163,
+            "margin": 0.0595,
+            "timestampSec": 111,
+            "note": "白色疊層數字遮擋未達門檻留空唔估"
+          },
+          {
+            "id": "3089",
+            "score": 0.7759,
+            "margin": 0.2586,
+            "timestampSec": 108
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到5/6（視界專注/黑焰火炬/死墓之花/黯影之炎/死亡之帽），slot5疊層數字遮擋未達門檻留空，無鞋格。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到5/6（視界專注/黑焰火炬/死墓之花/黯影之炎/死亡之帽），slot5疊層數字遮擋未達門檻留空，無鞋格。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "pantheon-infinity-essence-hud",
+      "championId": "Pantheon",
+      "category": "AD",
+      "tier": null,
+      "title": "無盡之刃奪魄之鐮・潘森暴擊五件（已Verified 5/6）",
+      "archetype": "無盡之刃奪魄之鐮・潘森暴擊五件（已Verified 5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "潘森",
+        "無盡之刃",
+        "死亡之舞",
+        "奪魄之鐮",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=HyqD2k5dcBc",
+        "videoId": "HyqD2k5dcBc",
+        "videoTitle": "遊戲時间卡2的次方就能刷Q？潘森黑科技与海鬥甩鍋大法！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/HyqD2k5dcBc/hqdefault.jpg",
+        "publishedAt": "2026-12-21"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3135",
+          "3031",
+          "6333",
+          "123430",
+          "3508"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：尾段實戰底欄HUD認到5/6（虛空之杖/無盡之刃/死亡之舞/殞落之祭/奪魄之鐮），slot1 margin未達門檻留空，無鞋格；前段機制講解唔入庫。 點玩：虛空之杖40%魔法穿透；無盡之刃暴擊傷害；死亡之舞部分傷害改流血、參與擊殺淨化回復；殞落之祭施放技能累加暴擊率並有機率賦予護盾；奪魄之鐮技能後普攻額外物理傷害並回復魔力。物理暴擊加魔法攻擊混合組合；slot1未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3135",
+        "3031",
+        "6333",
+        "123430",
+        "3508"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 62,
+        "note": "2026-12-22 AI認裝（YouTube自動）：尾段實戰底欄HUD認到5/6（虛空之杖/無盡之刃/死亡之舞/殞落之祭/奪魄之鐮），slot1 margin未達門檻留空，無鞋格；前段機制講解唔入庫。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.7373,
+            "margin": 0.0986,
+            "timestampSec": 62,
+            "note": "候選2517 margin未達門檻留空唔估"
+          },
+          {
+            "id": "3135",
+            "score": 0.8254,
+            "margin": 0.221,
+            "timestampSec": 61
+          },
+          {
+            "id": "3031",
+            "score": 0.7437,
+            "margin": 0.2279,
+            "timestampSec": 58
+          },
+          {
+            "id": "6333",
+            "score": 0.8746,
+            "margin": 0.2506,
+            "timestampSec": 62
+          },
+          {
+            "id": "123430",
+            "score": 0.8181,
+            "margin": 0.1992,
+            "timestampSec": 44
+          },
+          {
+            "id": "3508",
+            "score": 0.8871,
+            "margin": 0.2381,
+            "timestampSec": 51
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：尾段實戰底欄HUD認到5/6（虛空之杖/無盡之刃/死亡之舞/殞落之祭/奪魄之鐮），slot1 margin未達門檻留空，無鞋格；前段機制講解唔入庫。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：尾段實戰底欄HUD認到5/6（虛空之杖/無盡之刃/死亡之舞/殞落之祭/奪魄之鐮），slot1 margin未達門檻留空，無鞋格；前段機制講解唔入庫。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "wukong-nashor-deathcap-hud",
+      "championId": "MonkeyKing",
+      "category": "AP",
+      "tier": null,
+      "title": "納什之牙死亡之帽・悟空法攻四件（已Verified 4/6）",
+      "archetype": "納什之牙死亡之帽・悟空法攻四件（已Verified 4/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "悟空",
+        "納什之牙",
+        "暮夜與黎明",
+        "死亡之帽",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=p3o8QaLeNy4",
+        "videoId": "p3o8QaLeNy4",
+        "videoTitle": "海鬥祕術衝拳配小蜜蜂，猴子無限分身直接卡掉帧！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/p3o8QaLeNy4/hqdefault.jpg",
+        "publishedAt": "2026-12-21"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3135",
+          "3115",
+          "2510",
+          "3089"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到4/6（虛空之杖/納什之牙/暮夜與黎明/死亡之帽），slot3/slot4未達門檻留空，最終段無鞋。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：虛空之杖40%魔法穿透；納什之牙普攻附加魔法傷害；暮夜與黎明技能後普攻附加魔法傷害、治療自身並額外附加命中效果；死亡之帽總魔法攻擊提升30%。四件全魔法攻擊組合；slot3/slot4未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3135",
+        "3115",
+        "2510",
+        "3089"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 174,
+        "note": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到4/6（虛空之杖/納什之牙/暮夜與黎明/死亡之帽），slot3/slot4未達門檻留空，最終段無鞋。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "3135",
+            "score": 0.8149,
+            "margin": 0.2251,
+            "timestampSec": 174
+          },
+          {
+            "id": "3115",
+            "score": 0.8683,
+            "margin": 0.2398,
+            "timestampSec": 155
+          },
+          {
+            "id": null,
+            "score": 0.6788,
+            "margin": 0.1378,
+            "timestampSec": 155,
+            "note": "候選4628未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.6727,
+            "margin": 0.0536,
+            "timestampSec": 174,
+            "note": "候選3803組件未達門檻留空唔計core"
+          },
+          {
+            "id": "2510",
+            "score": 0.7241,
+            "margin": 0.1605,
+            "timestampSec": 147
+          },
+          {
+            "id": "3089",
+            "score": 0.7251,
+            "margin": 0.1843,
+            "timestampSec": 175
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到4/6（虛空之杖/納什之牙/暮夜與黎明/死亡之帽），slot3/slot4未達門檻留空，最終段無鞋。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到4/6（虛空之杖/納什之牙/暮夜與黎明/死亡之帽），slot3/slot4未達門檻留空，最終段無鞋。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "jinx-statikk-axiom-hud",
+      "championId": "Jinx",
+      "category": "AD",
+      "tier": null,
+      "title": "電流旋風劍公理弧刃・吉茵珂絲兩件核實（部分Verified 2/6）",
+      "archetype": "電流旋風劍公理弧刃・吉茵珂絲兩件核實（部分Verified 2/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "吉茵珂絲",
+        "電流旋風劍",
+        "公理弧刃",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=3MZOafVJKWY",
+        "videoId": "3MZOafVJKWY",
+        "videoTitle": "海鬥王冠配狂妄金克絲，5874攻擊力一發大招瞬秒滿血！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/3MZOafVJKWY/hqdefault.jpg",
+        "publishedAt": "2026-12-21"
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6699",
+          "6696"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到2/6（電流旋風劍/公理弧刃），其餘四格未達門檻留空。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：電流旋風劍充能普攻造成當前生命%額外物理傷害並賦予物理致命；公理弧刃受你傷害英雄3秒內死亡時返還大絕部分冷卻。兩件物理攻擊＋致命組合；其餘四格未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6699",
+        "6696"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 100,
+        "note": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到2/6（電流旋風劍/公理弧刃），其餘四格未達門檻留空。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.6671,
+            "margin": 0.103,
+            "timestampSec": 103,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.6055,
+            "margin": 0.0205,
+            "timestampSec": 77,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "6699",
+            "score": 0.8286,
+            "margin": 0.2447,
+            "timestampSec": 100
+          },
+          {
+            "id": null,
+            "score": 0.6094,
+            "margin": 0.065,
+            "timestampSec": 89,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.6031,
+            "margin": 0.0943,
+            "timestampSec": 85,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "6696",
+            "score": 0.8066,
+            "margin": 0.2304,
+            "timestampSec": 95
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到2/6（電流旋風劍/公理弧刃），其餘四格未達門檻留空。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到2/6（電流旋風劍/公理弧刃），其餘四格未達門檻留空。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "ashe-nashor-lich-malignance-overlay",
+      "championId": "Ashe",
+      "category": "AP",
+      "tier": null,
+      "title": "納什巫妖惡意・艾希大絕加速六件（overlay出裝表6/6）",
+      "archetype": "納什巫妖惡意・艾希大絕加速六件（overlay出裝表6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "艾希",
+        "納什之牙",
+        "巫妖之禍",
+        "帝王命令",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=0CNZNihrXv0",
+        "videoId": "0CNZNihrXv0",
+        "videoTitle": "海鬥寒冰没拿到大法師，4套替代思路照样连放大招！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/0CNZNihrXv0/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 20,
+          "end": 74,
+          "label": "艾希思路一"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3115",
+          "3100",
+          "3118",
+          "4005",
+          "3073",
+          "2512"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（納什之牙/巫妖之禍/惡意/帝王命令/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第一段。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：納什之牙普攻附加魔法傷害；巫妖之禍技能後普攻附加魔法傷害；惡意增加大絕技能加速；帝王命令硬控標記易傷；實驗型海克斯板甲增加大絕技能加速、施放大絕後攻速跑速提升；獵魔弩箭提供大絕技能加速、施放大絕後3次普攻攻速提升。大絕加速為核心嘅法攻普攻組合。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3115",
+        "3100",
+        "3118",
+        "4005",
+        "3073",
+        "2512"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 61,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（納什之牙/巫妖之禍/惡意/帝王命令/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第一段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "3115",
+            "score": 0.9414,
+            "margin": 0.4174,
+            "timestampSec": 61
+          },
+          {
+            "id": "3100",
+            "score": 0.9547,
+            "margin": 0.4463,
+            "timestampSec": 61
+          },
+          {
+            "id": "3118",
+            "score": 0.902,
+            "margin": 0.5712,
+            "timestampSec": 61
+          },
+          {
+            "id": "4005",
+            "score": 0.9133,
+            "margin": 0.5944,
+            "timestampSec": 61
+          },
+          {
+            "id": "3073",
+            "score": 0.9061,
+            "margin": 0.6403,
+            "timestampSec": 61
+          },
+          {
+            "id": "2512",
+            "score": 0.8086,
+            "margin": 0.5498,
+            "timestampSec": 61
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（納什之牙/巫妖之禍/惡意/帝王命令/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第一段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（納什之牙/巫妖之禍/惡意/帝王命令/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第一段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "ashe-kraken-bork-nashor-overlay",
+      "championId": "Ashe",
+      "category": "AP",
+      "tier": null,
+      "title": "海妖破敗納什巫妖・艾希六件（overlay出裝表6/6）",
+      "archetype": "海妖破敗納什巫妖・艾希六件（overlay出裝表6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "艾希",
+        "海妖殺手",
+        "殞落王者之劍",
+        "納什之牙",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=0CNZNihrXv0",
+        "videoId": "0CNZNihrXv0",
+        "videoTitle": "海鬥寒冰没拿到大法師，4套替代思路照样连放大招！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/0CNZNihrXv0/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 74,
+          "end": 100,
+          "label": "艾希思路二"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6672",
+          "3153",
+          "3115",
+          "3100",
+          "3073",
+          "2512"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（海妖殺手/殞落王者之劍/納什之牙/巫妖之禍/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第二段。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：海妖殺手每三下普攻額外物理傷害；殞落王者之劍普攻按目標生命比例額外物理傷害、三下緩速；納什之牙普攻附加魔法傷害；巫妖之禍技能後普攻附加魔法傷害；實驗型海克斯板甲同獵魔弩箭提供大絕技能加速。物理特效加法攻普攻混合組合。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6672",
+        "3153",
+        "3115",
+        "3100",
+        "3073",
+        "2512"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 94,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（海妖殺手/殞落王者之劍/納什之牙/巫妖之禍/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第二段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "6672",
+            "score": 0.9262,
+            "margin": 0.6676,
+            "timestampSec": 94
+          },
+          {
+            "id": "3153",
+            "score": 0.8941,
+            "margin": 0.5217,
+            "timestampSec": 94
+          },
+          {
+            "id": "3115",
+            "score": 0.9493,
+            "margin": 0.4239,
+            "timestampSec": 94
+          },
+          {
+            "id": "3100",
+            "score": 0.9522,
+            "margin": 0.4401,
+            "timestampSec": 94
+          },
+          {
+            "id": "3073",
+            "score": 0.8972,
+            "margin": 0.6269,
+            "timestampSec": 94
+          },
+          {
+            "id": "2512",
+            "score": 0.8602,
+            "margin": 0.5716,
+            "timestampSec": 94
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（海妖殺手/殞落王者之劍/納什之牙/巫妖之禍/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第二段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（海妖殺手/殞落王者之劍/納什之牙/巫妖之禍/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第二段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "ashe-hubris-muramana-axiom-overlay",
+      "championId": "Ashe",
+      "category": "AD",
+      "tier": null,
+      "title": "傲慢無盡飢渴魔劍公理・艾希五件（overlay出裝表5/6）",
+      "archetype": "傲慢無盡飢渴魔劍公理・艾希五件（overlay出裝表5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "艾希",
+        "傲慢",
+        "無盡飢渴",
+        "公理弧刃",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=0CNZNihrXv0",
+        "videoId": "0CNZNihrXv0",
+        "videoTitle": "海鬥寒冰没拿到大法師，4套替代思路照样连放大招！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/0CNZNihrXv0/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 100,
+          "end": 134,
+          "label": "艾希思路三"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "2517",
+          "3004",
+          "6696",
+          "4005"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到5/6（傲慢/無盡飢渴/魔劍正宗/公理弧刃/帝王命令），第六件未展示留空，作者推薦配置，唔係實戰HUD；四段思路第三段。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：傲慢擊殺暫時獲得物攻；無盡飢渴全能吸血、額外物攻轉技能加速；魔劍正宗按最大魔力增加物攻；公理弧刃受你傷害英雄死亡時返還大絕部分冷卻；帝王命令硬控標記易傷。物攻加技能加速組合；第六件未展示，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "2517",
+        "3004",
+        "6696",
+        "4005"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 120,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到5/6（傲慢/無盡飢渴/魔劍正宗/公理弧刃/帝王命令），第六件未展示留空，作者推薦配置，唔係實戰HUD；四段思路第三段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.9573,
+            "margin": 0.5052,
+            "timestampSec": 120
+          },
+          {
+            "id": "2517",
+            "score": 0.8824,
+            "margin": 0.6542,
+            "timestampSec": 120
+          },
+          {
+            "id": "3004",
+            "score": 0.9561,
+            "margin": 0.495,
+            "timestampSec": 120
+          },
+          {
+            "id": "6696",
+            "score": 0.922,
+            "margin": 0.5146,
+            "timestampSec": 120
+          },
+          {
+            "id": "4005",
+            "score": 0.9264,
+            "margin": 0.5837,
+            "timestampSec": 120
+          },
+          {
+            "id": null,
+            "score": 0.293,
+            "margin": 0.0348,
+            "timestampSec": 120,
+            "note": "第六件未展示留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到5/6（傲慢/無盡飢渴/魔劍正宗/公理弧刃/帝王命令），第六件未展示留空，作者推薦配置，唔係實戰HUD；四段思路第三段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到5/6（傲慢/無盡飢渴/魔劍正宗/公理弧刃/帝王命令），第六件未展示留空，作者推薦配置，唔係實戰HUD；四段思路第三段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "ashe-statikk-twilight-malignance-overlay",
+      "championId": "Ashe",
+      "category": "AP",
+      "tier": null,
+      "title": "電刀暮夜惡意死墓視界・艾希六件（overlay出裝表6/6）",
+      "archetype": "電刀暮夜惡意死墓視界・艾希六件（overlay出裝表6/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "艾希",
+        "史提克彈簧刀",
+        "暮夜與黎明",
+        "惡意",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=0CNZNihrXv0",
+        "videoId": "0CNZNihrXv0",
+        "videoTitle": "海鬥寒冰没拿到大法師，4套替代思路照样连放大招！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/0CNZNihrXv0/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 134,
+          "end": 169,
+          "label": "艾希思路四"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3087",
+          "2510",
+          "3118",
+          "4005",
+          "3137",
+          "4628"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（史提克彈簧刀/暮夜與黎明/惡意/帝王命令/死墓之花/視界專注），作者推薦配置，唔係實戰HUD；四段思路第四段。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：史提克彈簧刀充能普攻連鎖閃電；暮夜與黎明技能後普攻附加魔法傷害、治療並額外附加命中效果；惡意增加大絕技能加速；帝王命令硬控標記易傷；死墓之花30%魔法穿透；視界專注技能加速、遠距離技能傷害揭露位置。法攻加連鎖閃電組合。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3087",
+        "2510",
+        "3118",
+        "4005",
+        "3137",
+        "4628"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 158,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（史提克彈簧刀/暮夜與黎明/惡意/帝王命令/死墓之花/視界專注），作者推薦配置，唔係實戰HUD；四段思路第四段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "3087",
+            "score": 0.9556,
+            "margin": 0.5444,
+            "timestampSec": 158
+          },
+          {
+            "id": "2510",
+            "score": 0.9315,
+            "margin": 0.5166,
+            "timestampSec": 158
+          },
+          {
+            "id": "3118",
+            "score": 0.9015,
+            "margin": 0.5886,
+            "timestampSec": 158
+          },
+          {
+            "id": "4005",
+            "score": 0.9374,
+            "margin": 0.5994,
+            "timestampSec": 158
+          },
+          {
+            "id": "3137",
+            "score": 0.9172,
+            "margin": 0.6174,
+            "timestampSec": 158
+          },
+          {
+            "id": "4628",
+            "score": 0.8998,
+            "margin": 0.6006,
+            "timestampSec": 158
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（史提克彈簧刀/暮夜與黎明/惡意/帝王命令/死墓之花/視界專注），作者推薦配置，唔係實戰HUD；四段思路第四段。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（史提克彈簧刀/暮夜與黎明/惡意/帝王命令/死墓之花/視界專注），作者推薦配置，唔係實戰HUD；四段思路第四段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "sivir-hunter-infinity-overlay",
+      "championId": "Sivir",
+      "category": "AD",
+      "tier": null,
+      "title": "獵魔弩箭無盡之刃・希維爾傷害套（overlay出裝表5/6）",
+      "archetype": "獵魔弩箭無盡之刃・希維爾傷害套（overlay出裝表5/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "希維爾",
+        "獵魔弩箭",
+        "無盡之刃",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=H9L6Jc5j3u4",
+        "videoId": "H9L6Jc5j3u4",
+        "videoTitle": "海鬥金輪法王輪子媽，術士配終極唤醒滿屏飛盤無限Q！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/H9L6Jc5j3u4/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 64,
+          "end": 68,
+          "label": "希維爾傷害套"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2512",
+          "3036",
+          "3031",
+          "2517",
+          "123430"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表傷害套認到5/6（獵魔弩箭/多明尼克的問候/無盡之刃/無盡飢渴/殞落之祭），slot3圖示同icon集對唔上留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：獵魔弩箭提供大絕技能加速、施放大絕後3次普攻攻速提升；多明尼克的問候物理穿透、對額外生命高英雄增傷；無盡之刃暴擊傷害；無盡飢渴全能吸血、額外物攻轉技能加速；殞落之祭施放技能累加暴擊率。攻速暴擊加物理穿透組合；slot3未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2512",
+        "3036",
+        "3031",
+        "2517",
+        "123430"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 66,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表傷害套認到5/6（獵魔弩箭/多明尼克的問候/無盡之刃/無盡飢渴/殞落之祭），slot3圖示同icon集對唔上留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": "2512",
+            "score": 0.7495,
+            "margin": 0.4322,
+            "timestampSec": 66
+          },
+          {
+            "id": "3036",
+            "score": 0.7447,
+            "margin": 0.3945,
+            "timestampSec": 66
+          },
+          {
+            "id": null,
+            "score": 0.4381,
+            "margin": 0.0466,
+            "timestampSec": 66,
+            "note": "圖示同icon集對唔上未達門檻留空唔估"
+          },
+          {
+            "id": "3031",
+            "score": 0.7692,
+            "margin": 0.4705,
+            "timestampSec": 66
+          },
+          {
+            "id": "2517",
+            "score": 0.8129,
+            "margin": 0.4054,
+            "timestampSec": 66
+          },
+          {
+            "id": "123430",
+            "score": 0.7024,
+            "margin": 0.3264,
+            "timestampSec": 66
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表傷害套認到5/6（獵魔弩箭/多明尼克的問候/無盡之刃/無盡飢渴/殞落之祭），slot3圖示同icon集對唔上留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表傷害套認到5/6（獵魔弩箭/多明尼克的問候/無盡之刃/無盡飢渴/殞落之祭），slot3圖示同icon集對唔上留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "sivir-lich-wake-overlay",
+      "championId": "Sivir",
+      "category": "AP",
+      "tier": null,
+      "title": "巫妖之禍・希維爾術士喚醒套（overlay出裝表部分Verified 1/6）",
+      "archetype": "巫妖之禍・希維爾術士喚醒套（overlay出裝表部分Verified 1/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "希維爾",
+        "巫妖之禍",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=H9L6Jc5j3u4",
+        "videoId": "H9L6Jc5j3u4",
+        "videoTitle": "海鬥金輪法王輪子媽，術士配終極唤醒滿屏飛盤無限Q！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/H9L6Jc5j3u4/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 60,
+          "end": 68,
+          "label": "希維爾術士喚醒套"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3100"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表術士喚醒套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：巫妖之禍技能後下一次普攻附加魔法傷害。其餘格未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3100"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 62,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表術士喚醒套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.3282,
+            "margin": 0.0098,
+            "timestampSec": 62,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.372,
+            "margin": 0.0002,
+            "timestampSec": 62,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.6281,
+            "margin": 0.3243,
+            "timestampSec": 62,
+            "note": "score<0.65未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.569,
+            "margin": 0.1497,
+            "timestampSec": 62,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3100",
+            "score": 0.8374,
+            "margin": 0.2233,
+            "timestampSec": 62
+          },
+          {
+            "id": null,
+            "score": 0.6218,
+            "margin": 0.1851,
+            "timestampSec": 62,
+            "note": "score<0.65未達門檻留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表術士喚醒套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表術士喚醒套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
+    },
+    {
+      "id": "sivir-lich-archmage-overlay",
+      "championId": "Sivir",
+      "category": "AP",
+      "tier": null,
+      "title": "巫妖之禍・希維爾大法術士套（overlay出裝表部分Verified 1/6）",
+      "archetype": "巫妖之禍・希維爾大法術士套（overlay出裝表部分Verified 1/6）",
+      "patch": "26.24",
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "希維爾",
+        "巫妖之禍",
+        "YouTuber實戰"
+      ],
+      "summoners": [],
+      "skillPriority": [],
+      "source": {
+        "platform": "YouTube",
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "videoUrl": "https://www.youtube.com/watch?v=H9L6Jc5j3u4",
+        "videoId": "H9L6Jc5j3u4",
+        "videoTitle": "海鬥金輪法王輪子媽，術士配終極唤醒滿屏飛盤無限Q！ #英雄联盟 #lol #遊戲 #海克斯大亂鬥",
+        "thumbnail": "https://i.ytimg.com/vi/H9L6Jc5j3u4/hqdefault.jpg",
+        "publishedAt": "2026-12-21",
+        "segment": {
+          "start": 88,
+          "end": 93,
+          "label": "希維爾大法術士套"
+        }
+      },
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3100"
+        ],
+        "situational": []
+      },
+      "augments": [],
+      "mechanics": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表大法術士套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。 點玩：巫妖之禍技能後下一次普攻附加魔法傷害。其餘格未辨認，唔好當完整六神裝抄。",
+      "skillOrder": "",
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3100"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 90,
+        "note": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表大法術士套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.3374,
+            "margin": 0.049,
+            "timestampSec": 90,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.3649,
+            "margin": 0.0114,
+            "timestampSec": 90,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.5607,
+            "margin": 0.2581,
+            "timestampSec": 90,
+            "note": "score<0.65未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.4104,
+            "margin": 0.0158,
+            "timestampSec": 90,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3100",
+            "score": 0.7562,
+            "margin": 0.1985,
+            "timestampSec": 90
+          },
+          {
+            "id": null,
+            "score": 0.5147,
+            "margin": 0.0886,
+            "timestampSec": 90,
+            "note": "score<0.65未達門檻留空唔估"
+          }
+        ]
+      },
+      "evidence": {
+        "class": "A",
+        "items": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表大法術士套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。",
+        "stats": "",
+        "gameplay": "",
+        "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表大法術士套只認到1/6（巫妖之禍），其餘五格未達門檻留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。"
+      },
+      "updatedAt": "2026-12-22"
     }
   ],
   "channelFeed": [
