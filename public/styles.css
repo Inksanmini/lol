@@ -4930,3 +4930,181 @@ body[data-view="builds"] .opgg-champ-sidebar .tile-badges {
 body[data-view="builds"] .opgg-champ-sidebar .champ-tile {
   padding-top: 0.6rem;
 }
+
+/* ==========================================================================
+   Production Polish v7 — Full-Site QA Fixes (Tier List, Augments, Feed,
+   Static Mode Parity, Empty-State Cleanup, Real-Data Row Density)
+   ========================================================================== */
+
+/* 1. Tier List tab: hide 173-champ wall so Tier List is immediately at top! */
+body[data-view="tierlist"] .opgg-champ-sidebar {
+  display: none !important;
+}
+
+body[data-view="tierlist"] .opgg-workspace {
+  display: block;
+}
+
+.opgg-tier-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.opgg-tier-table {
+  width: 100%;
+  min-width: 760px;
+}
+
+.opgg-tier-table tbody tr {
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.opgg-tier-table tbody tr:hover {
+  background: rgba(83, 131, 232, 0.08);
+}
+
+/* 2. Static GitHub Pages mode: hide local-Express-only admin buttons */
+body.is-static-mode #btn-sync-now,
+body.is-static-mode #btn-feed-refresh,
+body.is-static-mode #btn-feed-add-channel {
+  display: none !important;
+}
+
+/* 3. Clean 1-column row when build has no summoners/skill order */
+.opgg-grid-1col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+/* 4. Subtle right fade hint on build variant tabs */
+.opgg-build-tabs {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+  padding-right: 1.5rem;
+}
+
+/* 5. Tighten Real Data Builds & Mainstream item rows (OP.GG density) */
+.mainstream-below-ai .aug-build-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.mainstream-below-ai .aug-build-item {
+  width: 84px;
+  padding: 0.4rem 0.3rem;
+  background: #0f1420;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.mainstream-below-ai .aug-build-item img {
+  border-radius: 5px;
+}
+
+.mainstream-below-ai .aug-build-item small {
+  font-size: 0.67rem;
+  line-height: 1.28;
+  color: var(--text-secondary);
+}
+
+.mainstream-below-block {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mainstream-below-block:last-of-type {
+  border-bottom: none;
+}
+
+/* 6. Augments Tab (主流區) — unify with Mobalytics x OP.GG v6 palette */
+.ms-searchbar {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.ms-searchbar .search-box {
+  background: #0b0e16;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+}
+
+.ms-searchbar .search-box:focus-within {
+  border-color: var(--opgg-blue);
+  box-shadow: 0 0 0 2px rgba(83, 131, 232, 0.2);
+}
+
+.ms-rarity-bar {
+  display: inline-flex !important;
+  grid-template-columns: none !important;
+  gap: 0.3rem;
+  background: #0b0e16;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+
+.ms-rarity-bar .opgg-role-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 0.32rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.ms-rarity-bar .opgg-role-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ms-rarity-bar .opgg-role-btn.active {
+  background: var(--opgg-blue-soft);
+  color: #9dc0ff;
+  border: 1px solid rgba(83, 131, 232, 0.45);
+}
+
+.fated-wrap {
+  padding: 0;
+  margin-bottom: 0.85rem;
+}
+
+.fated-box {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--gold-accent);
+  border-radius: 10px;
+}
+
+.fated-box > summary {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aug-dir-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.aug-dir-card:hover {
+  border-color: rgba(83, 131, 232, 0.35);
+}
