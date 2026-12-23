@@ -8,6 +8,11 @@
  * (hextec.pages.dev) must not show any of those sources: no creator names,
  * no video/channel links or thumbnails, no Hexdata name/links, and the
  * served data files must not carry those fields either.
+ * Owner decision (2026-12-23 17:12): also no GitHub submission button or
+ * any github/Inksanmini reference, and no overlay info at all (labels,
+ * evidence wording, or the overlay builds' X/6 count). Overlay builds and
+ * their items stay; their badge shows 已Verified/部分Verified with no count.
+ * The GitHub/main edition keeps everything.
  *
  * Usage: node scripts/build_cloudflare_public.js [srcDir=public] [outDir=dist-cloudflare]
  * The transform is deterministic and fails loudly if a forbidden source
@@ -49,7 +54,11 @@ function scrubText(s) {
   let out = s;
   for (const name of creatorNames) out = out.split(name).join("玩家");
   out = out
-    .replace(/https?:\/\/[^\s"'<>]*(?:youtube\.com|youtu\.be|ytimg\.com|hexdata\.com\.cn)[^\s"'<>]*/gi, "")
+    .replace(/https?:\/\/[^\s"'<>]*(?:youtube\.com|youtu\.be|ytimg\.com|hexdata\.com\.cn|github\.com|githubusercontent\.com)[^\s"'<>]*/gi, "")
+    .replace(/（[^）]*overlay[^）]*）/gi, "")
+    .replace(/\([^)]*overlay[^)]*\)/gi, "")
+    .replace(/[^。；\n]*overlay[^。；\n]*[。；]?/gi, "")
+    .replace(/github[^，。；\s]*/gi, "")
     .replace(/YouTuber\s*實戰/g, "實戰")
     .replace(/YouTuber\s*邪道/g, "邪道")
     .replace(/YouTube\s*自動/g, "自動")
@@ -95,9 +104,35 @@ bootstrap.channelFeed = [];
 for (const b of bootstrap.builds || []) {
   if (b.source?.publishedAt) b.publishedAt = b.source.publishedAt;
   delete b.source;
+  if (typeof b.id === "string") b.id = b.id.replace(/-overlay(?=-|$)/g, "-table");
+  if (b.hudEvidence?.method) {
+    b.hudEvidence.method = String(b.hudEvidence.method).replace(/overlay/gi, "table");
+  }
+  if (String(b.hudEvidence?.method || "").includes("table")) {
+    // overlay builds: no X/6 count anywhere in their served text either
+    const stripCount = (v) => {
+      if (typeof v === "string") {
+        return v
+          .replace(/（[^）]*\d\/6[^）]*）/g, "")
+          .replace(/\([^)]*\d\/6[^)]*\)/g, "")
+          .replace(/\d\/6/g, "");
+      }
+      if (Array.isArray(v)) return v.map(stripCount);
+      if (v && typeof v === "object") {
+        const o = {};
+        for (const [k, val] of Object.entries(v)) o[k] = stripCount(val);
+        return o;
+      }
+      return v;
+    };
+    for (const k of ["title", "archetype", "mechanics", "evidence", "tags"]) {
+      if (b[k] !== undefined) b[k] = stripCount(b[k]);
+    }
+    if (b.hudEvidence?.note) b.hudEvidence.note = stripCount(b.hudEvidence.note);
+  }
   if (Array.isArray(b.tags)) {
     b.tags = b.tags.filter(
-      (t) => !creatorNames.has(t) && !/youtube/i.test(t)
+      (t) => t && !creatorNames.has(t) && !/youtube|overlay|github/i.test(t)
     );
   }
   if (b.evidence?.sourceNote) {
@@ -183,7 +218,7 @@ index = replaceAll(index, [
   ["<span>追蹤頻道 (<span id=\"channels-count\">10</span>)</span>",
    "<span>更新 (<span id=\"channels-count\">0</span>)</span>"],
   ["<span>YouTuber 頻道動態</span>", "<span>最新動態</span>"],
-  ["來源係影片內嵌出裝表（非遊戲 HUD 逐格認裝）", "內嵌出裝表證據（非遊戲 HUD 逐格認裝）"],
+  [/[ \t]*<li><span class="overlay-badge">[\s\S]*?<\/li>\n/, ""],
   ["未經 AI 認裝，只作參考，排最後，要撳原片自己確認", "未經 AI 認裝，只作參考，排最後"],
   ["完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係影片冇提，唔好估；合輯片有分段時間，撳連結跳去嗰段。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為外部 Hexdata 實戰真實數據。",
    "完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係未有記錄，唔好估。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為實戰真實數據。"],
@@ -211,6 +246,10 @@ index = replaceAll(index, [
    "套路資料持續更新，按英雄定位分配至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助。"],
   ["新增追蹤 YouTube 頻道（輸入頻道網址或 @Handle）", "新增"],
   ['placeholder="例如：https://www.youtube.com/@寧靜的小貓咪 或 @頻道名稱"', 'placeholder=""'],
+  // no GitHub submission / repo links; Copy-to-Discord stays
+  [/[ \t]*<button id="submit-github"[\s\S]*?<\/button>\n/, ""],
+  ["冇 GitHub 帳號可以用 copy 去 Discord 投稿。", "用 Copy 去 Discord 投稿就得。"],
+  [/[ \t]*<div><b>步驟 1：<\/b>[\s\S]*?<\/div>\n/, ""],
   // submission modal: generic link wording
   ["用戶投稿：YouTube / Shorts / IG Reels 非主流出裝", "用戶投稿：非主流出裝"],
   ['placeholder="貼影片 link（youtube.com / youtu.be / instagram.com）"',
@@ -224,6 +263,52 @@ fs.writeFileSync(indexPath, index);
 const appPath = path.join(outDir, "app.js");
 let app = fs.readFileSync(appPath, "utf8");
 app = replaceAll(app, [
+  // overlay info hidden: badge/remark show no overlay label and no X/6 count
+  ['if (method.includes("overlay")) return "overlay";',
+   'if (method.includes("table")) return "table";'],
+  [`    const prefix = kind === "overlay" ? "overlay出裝表" : kind === "screenshot" ? "截圖" : "HUD";
+    const cls = kind === "overlay" ? "overlay-badge" : "partial-badge";
+    const label = kind === "overlay" ? \`overlay部分 \${n}/6\` : \`部分Verified \${n}/6\`;
+    return \`<span class="\${cls} \${extraClass}" title="\${prefix} 認到 \${n}/6 格裝備，未齊，未認到嘅格留空唔估">\${label}</span>\`;`,
+   `    const prefix = kind === "screenshot" ? "截圖" : "HUD";
+    const cls = kind === "table" ? "table-badge" : "partial-badge";
+    const label = kind === "table" ? "部分Verified" : \`部分Verified \${n}/6\`;
+    const title = kind === "table" ? "部分Verified：未齊，未認到嘅格留空唔估" : \`\${prefix} 認到 \${n}/6 格裝備，未齊，未認到嘅格留空唔估\`;
+    return \`<span class="\${cls} \${extraClass}" title="\${title}">\${label}</span>\`;`],
+  [`    if (kind === "overlay") {
+      const label = n >= 6 ? "✓ overlay出裝表 6/6" : \`overlay出裝表 \${n}/6\`;
+      const title =
+        n >= 6
+          ? "overlay 出裝表證據（非實戰 HUD）：作者推薦配置 6/6 格"
+          : \`overlay 出裝表證據（非實戰 HUD）：認到 \${n}/6 格，未認到嘅格留空唔估\`;
+      return \`<span class="overlay-badge \${extraClass}" title="\${title}">\${label}</span>\`;
+    }`,
+   `    if (kind === "table") {
+      return \`<span class="table-badge \${extraClass}" title="已Verified：推薦配置，未認到嘅格留空唔估">✓ 已Verified</span>\`;
+    }`],
+  [`    const n = recognizedSlotCount(build);
+    if (n < 6) {
+      const label = n >= 4 ? \`已Verified \${n}/6\` : \`部分Verified \${n}/6\`;`,
+   `    const n = recognizedSlotCount(build);
+    if (evidenceSourceKind(build) === "table") {
+      if (n < 6) return \`<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">\${n >= 4 ? "已Verified" : "部分Verified"}</span><span>下面只顯示認到嘅裝備；未認到嘅格留空唔估，唔係完整六神裝。</span></div></div>\`;
+      return "";
+    }
+    if (n < 6) {
+      const label = n >= 4 ? \`已Verified \${n}/6\` : \`部分Verified \${n}/6\`;`],
+  ["opgg-header-overlay", "opgg-header-shade"],
+  ["video-play-overlay", "video-play-shade"],
+  ["generic support overlay builds", "generic support builds"],
+  // no GitHub submission handler / references; Copy-to-Discord stays
+  [/[ \t]*document\.getElementById\("submit-github"\)\.addEventListener\("click", \(\) => \{[\s\S]*?\n    \}\);\n/, ""],
+  ["hosted on GitHub Pages / Google Sites without Express API", "hosted statically without Express API"],
+  ["Static GitHub Pages", "Static hosting"],
+  ["for GitHub Pages / Google Sites static hosting", "for static hosting"],
+  ["建議使用 GitHub Pages 部署", "建議使用靜態部署"],
+  ["skip noisy 404 probe on GitHub Pages", "skip noisy 404 probe on static hosting"],
+  ["Prefilled GitHub Issue\n  // (label 投稿待核實) or copy text for Discord.", "Copy text for Discord."],
+  ['const isKnownStaticHost = /\\.github\\.io$/i.test(window.location.hostname) || window.location.protocol === "file:";',
+   'const isKnownStaticHost = window.location.protocol === "file:" || !/^(localhost|127\\.0\\.0\\.1)$/.test(window.location.hostname);'],
   // identifiers / data paths
   ["./data/hexdata-augments.json", "./data/realdata-augments.json"],
   ["state.hexdata", "state.realData"],
@@ -255,7 +340,6 @@ app = replaceAll(app, [
   ["機制 reference：來源係通用模式教學，冇雷茲出裝證據", "機制 reference：通用模式教學，冇雷茲出裝證據"],
   ["召喚峽谷參考：來源係召喚峽谷攻略，唔係海克斯大亂鬥", "召喚峽谷參考：召喚峽谷攻略，唔係海克斯大亂鬥"],
   ["唔係影片確認實裝，請以原片為準", "唔係已確認實裝"],
-  ["overlay 出裝表證據（非實戰 HUD）：作者推薦配置 6/6 格", "overlay 出裝表證據（非實戰 HUD）：推薦配置 6/6 格"],
   // champion grid / search / counters
   ["${catBuilds.length} 影片套路", "${catBuilds.length} 套路"],
   ["`${vCount} 套影片記錄`", "`${vCount} 套記錄`"],
@@ -391,6 +475,11 @@ const stylesPath = path.join(outDir, "styles.css");
 if (fs.existsSync(stylesPath)) {
   let styles = fs.readFileSync(stylesPath, "utf8");
   styles = replaceAll(styles, [
+    ["opgg-header-overlay", "opgg-header-shade"],
+    ["video-play-overlay", "video-play-shade"],
+    ["overlay-badge", "table-badge"],
+    ["Static GitHub Pages mode", "Static hosting mode"],
+    ["Distinct visual badge for Overlay Build Table evidence (non-HUD)", "Distinct visual badge for build-table evidence"],
     ["wrong-source-box", "wrong-ref-box"],
     ["source-video-card", "build-media-card"],
     ["source-video-meta", "build-media-meta"],
@@ -402,6 +491,7 @@ if (fs.existsSync(stylesPath)) {
 // ---- verification: nothing source-identifying may survive
 const forbidden = [
   /youtube/i, /youtu\.be/i, /ytimg/i, /hexdata/i,
+  /github/i, /insanmini/i, /overlay/i,
   /來源/, /原片/, /頻道/, /創作者/,
   /aramgg/i, /lazyelo/i, /weaponofdestinygame/i,
   ...[...creatorNames].map(
@@ -422,6 +512,15 @@ const failures = [];
     }
   }
 })(outDir);
+{
+  const distBootstrap = readJson(bootstrapPath);
+  for (const b of distBootstrap.builds || []) {
+    if (!String(b.hudEvidence?.method || "").includes("table")) continue;
+    const text = [b.title, b.archetype, b.mechanics, b.hudEvidence?.note]
+      .filter(Boolean).join(" ");
+    if (/\d\/6/.test(text)) failures.push(`bootstrap.json: table build ${b.id} still shows X/6`);
+  }
+}
 if (failures.length) {
   console.error("Cloudflare public build FAILED source check:");
   for (const f of failures) console.error("  " + f);
@@ -429,5 +528,5 @@ if (failures.length) {
 }
 console.log(
   `Cloudflare public build OK -> ${outDir} ` +
-  `(${(bootstrap.builds || []).length} builds, sources stripped)`
+  `(${(bootstrap.builds || []).length} builds, sources/github/overlay stripped)`
 );
