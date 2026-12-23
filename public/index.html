@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HEXTEC 海克斯大亂鬥非主流出裝｜戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助 YouTuber 出裝網</title>
+  <title>HEXTEC 海克斯大亂鬥非主流出裝｜戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助出裝網</title>
   <meta
     name="description"
-    content="《英雄聯盟》海克斯大亂鬥（ARAM: Mayhem）非主流出裝與海克斯強化影片圖鑑。支援全 173 位英雄中英文搜尋、戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助六大類，並持續從寧靜的小貓咪等 YouTuber 與 Reels 自動更新套路。"
+    content="《英雄聯盟》海克斯大亂鬥（ARAM: Mayhem）非主流出裝與海克斯強化圖鑑。支援全 173 位英雄中英文搜尋、戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助六大類，套路持續更新。"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,7 +67,7 @@
           <span class="lcu-dot"></span>
           <span id="lcu-btn-label">連結 LoL</span>
         </button>
-        <button id="btn-sync-now" class="btn btn-subtle btn-sm" type="button" title="立即從追蹤頻道抓取最新影片與套路">
+        <button id="btn-sync-now" class="btn btn-subtle btn-sm" type="button" title="重新載入最新套路資料">
           <svg id="icon-sync" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
@@ -76,8 +76,8 @@
           </svg>
           <span>同步更新</span>
         </button>
-        <button id="btn-open-channels" class="btn btn-sm" type="button">
-          <span>追蹤頻道 (<span id="channels-count">10</span>)</span>
+        <button id="btn-open-channels" class="btn btn-sm" type="button" style="display:none" aria-hidden="true" tabindex="-1">
+          <span>更新 (<span id="channels-count">0</span>)</span>
         </button>
         <button id="btn-open-import" class="btn btn-primary btn-sm" type="button">
           <span>+ 投稿出裝</span>
@@ -100,8 +100,8 @@
             <span>套路排行總覽 (Tier List)</span>
             <span id="badge-builds-count" class="subnav-badge">0</span>
           </button>
-          <button id="tab-mode-feed" class="subnav-tab" type="button">
-            <span>YouTuber 頻道動態</span>
+          <button id="tab-mode-feed" class="subnav-tab" type="button" style="display:none" aria-hidden="true" tabindex="-1">
+            <span>最新動態</span>
             <span id="badge-feed-count" class="subnav-badge">0</span>
           </button>
         </nav>
@@ -127,12 +127,12 @@
         <ul class="legend-list">
           <li><span class="verified-badge">已Verified n/6</span> AI 逐格認到 n 格裝備（≥4 格），n 越大越可信，6/6 最完整，排最前</li>
           <li><span class="partial-badge">部分Verified n/6</span> 認到 1–3 格，未認到留空，唔好當全套</li>
-          <li><span class="overlay-badge">overlay出裝表</span> 來源係影片內嵌出裝表（非遊戲 HUD 逐格認裝）</li>
-          <li><span class="unverified-badge">未AI核實</span> 未經 AI 認裝，只作參考，排最後，要撳原片自己確認</li>
+          <li><span class="overlay-badge">overlay出裝表</span> 內嵌出裝表證據（非遊戲 HUD 逐格認裝）</li>
+          <li><span class="unverified-badge">未AI核實</span> 未經 AI 認裝，只作參考，排最後</li>
           <li><span class="unidentified-badge">無法辨認</span> 睇過 HUD 但認唔到</li>
         </ul>
         <p style="margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55;">
-          完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係影片冇提，唔好估；合輯片有分段時間，撳連結跳去嗰段。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為外部 Hexdata 實戰真實數據。
+          完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係未有記錄，唔好估。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為實戰真實數據。
         </p>
       </div>
       <div class="modal-footer">
@@ -219,9 +219,9 @@
             <button type="button" class="alpha-btn" data-alpha="S-U">S-U</button>
             <button type="button" class="alpha-btn" data-alpha="V-Z">V-Z</button>
           </div>
-          <label class="video-only-toggle">
+          <label class="video-only-toggle" style="display:none" aria-hidden="true">
             <input type="checkbox" id="chk-video-only" />
-            <span>僅顯示 YouTuber 影片套路</span>
+            <span>僅顯示收錄套路</span>
           </label>
         </div>
       </div>
@@ -242,7 +242,7 @@
       <div>
         <h2>海克斯強化推薦（主流區）</h2>
         <p style="margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--text-secondary);">
-          收錄全部 235 個海克斯真實數據（來源：Hexdata Patch 16.24），按實戰出場率與 HexScore 整理通用出裝、本站已核實示範與推薦英雄；未有數據不估算。
+          收錄全部 235 個海克斯真實數據（Patch 16.24），按實戰出場率與綜合評分整理通用出裝、本站已核實示範與推薦英雄；未有數據不估算。
         </p>
       </div>
     </div>
@@ -279,7 +279,7 @@
   <section class="fated-wrap" aria-label="命定武器主流">
     <details class="howto-box fated-box">
       <summary>命定武器主流 ⚔ 第一件點揀？邊啲英雄最夾？（點擊展開速查表）</summary>
-      <p class="fated-note">黃金階增幅：第一件傳說裝鎖定做命定武器，參與擊殺（敵人死前 3 秒內有造成傷害）就永久成長，唔可以賣。揀增幅前唔好急住合過渡大件；先買散件＋鞋，確認拎到先合主流第一件。下面係外部數據主流（有來源標明），唔係本站 AI 核實出裝；本站證據另外列。</p>
+      <p class="fated-note">黃金階增幅：第一件傳說裝鎖定做命定武器，參與擊殺（敵人死前 3 秒內有造成傷害）就永久成長，唔可以賣。揀增幅前唔好急住合過渡大件；先買散件＋鞋，確認拎到先合主流第一件。下面係主流數據，唔係本站 AI 核實出裝；本站證據另外列。</p>
       <div class="fated-table-wrap"><table class="fated-table">
         <thead><tr><th>定位</th><th>主流第一件（命定）</th><th>點解</th></tr></thead>
         <tbody>
@@ -293,28 +293,27 @@
           <tr><td>慎選</td><td>傲慢／死墓之花</td><td>詞條多＋技能加速稀釋成長，除非極缺加速</td></tr>
         </tbody>
       </table></div>
-      <p class="fated-note"><strong>最夾英雄（外部數據）：</strong>26.24 S 級，圖奇、克黎思妲、葵恩、貝蕾亞、葛雷夫、夜曲、庫奇、塔隆最強（射手佔多數）；另一快照勝率前列：易大師、凱爾、菲歐拉、關、扎亨。數據會隨版本變，唔好當本站核實。</p>
-      <p class="fated-note"><strong>本站證據：</strong>吉茵珂絲命定武器套（已Verified 5/6，命定格未辨認留空唔估）；頻道片標題證據：命定＋牙仙子女槍、命定＋牙仙子劍聖、命定 AP 諾手（未入庫核實，喺英雄頁未肯定影片睇原片）。未有證據嘅英雄／命定裝唔估。</p>
-      <p class="fated-src">來源：<a href="https://aramgg.com/zh-TW/blog/weapon-of-destiny-first-item-guide" target="_blank" rel="noopener noreferrer">aramgg 命定武器第一件梯度榜（26.23）</a> · <a href="https://lazyelo.com/aram-mayhem/augments/weapon-of-destiny" target="_blank" rel="noopener noreferrer">LazyElo Weapon of Destiny（26.24）</a> · <a href="https://weaponofdestinygame.wiki/champions/best-champions" target="_blank" rel="noopener noreferrer">勝率快照整理（26.23）</a></p>
+      <p class="fated-note"><strong>最夾英雄（真實數據）：</strong>26.24 S 級，圖奇、克黎思妲、葵恩、貝蕾亞、葛雷夫、夜曲、庫奇、塔隆最強（射手佔多數）；另一快照勝率前列：易大師、凱爾、菲歐拉、關、扎亨。數據會隨版本變，唔好當本站核實。</p>
+      <p class="fated-note"><strong>本站證據：</strong>吉茵珂絲命定武器套（已Verified 5/6，命定格未辨認留空唔估）；其他命定套路未入庫核實。未有證據嘅英雄／命定裝唔估。</p>
     </details>
   </section>
     <div id="augments-dir-grid" class="aug-dir-grid"></div>
   </section>
-  <!-- Secondary View: Live Synced YouTuber / Shorts / Reels Feed -->
-  <section id="view-feed" class="feed-view hidden" aria-label="追蹤頻道最新海克斯大亂鬥影片動態">
+  <!-- Secondary View -->
+  <section id="view-feed" class="feed-view hidden" aria-label="最新動態">
     <div class="feed-header-bar">
       <div>
-        <h2>網上追蹤頻道最新動態（YouTube / Shorts）</h2>
+        <h2>最新動態</h2>
         <p id="feed-schedule-desc" style="margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--text-secondary);">
-          系統每 12 小時自動從網上追蹤頻道（如「寧靜的小貓咪」、「蟲蟲小祥」、「好狠的綠光」等）抓取最新海克斯大亂鬥影片與 Shorts，並按英雄定位分類至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助。
+          套路資料持續更新，按英雄定位分類至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助。
         </p>
       </div>
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <button id="btn-feed-add-channel" class="btn btn-sm" type="button">+ 新增追蹤頻道</button>
+        <button id="btn-feed-add-channel" class="btn btn-sm" type="button">+ 新增</button>
         <button id="btn-feed-refresh" class="btn btn-primary btn-sm" type="button">立即重新抓取</button>
       </div>
     </div>
-    <div id="feed-channels-strip" class="feed-channels-strip" aria-label="追蹤頻道篩選與狀態"></div>
+    <div id="feed-channels-strip" class="feed-channels-strip" aria-label="篩選與狀態"></div>
     <div id="feed-grid" class="feed-grid"></div>
   </section>
 
@@ -322,13 +321,13 @@
   <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="modal-import-title">用戶投稿：YouTube / Shorts / IG Reels 非主流出裝</h3>
+        <h3 id="modal-import-title">用戶投稿：非主流出裝</h3>
         <button id="btn-close-import" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
       </div>
       <div class="modal-body">
         <p class="submit-note">投稿會入「待核實隊列」，唔會即時出現喺網站。AI 逐格核實 + 站長批准先上 live，假出裝唔入。冇 GitHub 帳號可以用 copy 去 Discord 投稿。</p>
         <div class="submit-form">
-          <input id="submit-url" type="url" inputmode="url" placeholder="貼影片 link（youtube.com / youtu.be / instagram.com）" autocomplete="off">
+          <input id="submit-url" type="url" inputmode="url" placeholder="貼出裝 link" autocomplete="off">
           <input id="submit-champion" type="text" placeholder="英雄（可選，例：賽勒斯 Sylas）" autocomplete="off">
           <input id="submit-note" type="text" placeholder="備註（可選，例：3:20 嗰套）" autocomplete="off">
           <p id="submit-msg" class="submit-msg" role="status"></p>
@@ -342,25 +341,25 @@
     </div>
   </div>
 
-  <!-- Modal 2: Tracked YouTube Channels Manager -->
-  <div id="modal-channels" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-channels-title">
+  <!-- Modal 2 -->
+  <div id="modal-channels" class="modal-backdrop hidden" style="display:none" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-channels-title">
     <div class="modal-dialog" style="max-width: 660px;">
       <div class="modal-header">
-        <h3 id="modal-channels-title">網上持續更新（每 12 小時）・追蹤頻道管理</h3>
+        <h3 id="modal-channels-title">持續更新</h3>
         <button id="btn-close-channels" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
       </div>
       <div class="modal-body">
         <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary);">
-          系統每 12 小時自動透過 YouTube RSS 追蹤以下頻道的新上傳影片與 Shorts 動態，自動辨識中英文英雄、裝備與海克斯強化並按英雄定位分配至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助（亦支援 GitHub Actions 每 12 小時自動同步）。
+          套路資料持續更新，按英雄定位分配至戰士 / 法師 / 刺客 / 射手 / 坦克 / 輔助。
         </p>
         <div class="form-field">
-          <label for="new-channel-input">新增追蹤 YouTube 頻道（輸入頻道網址或 @Handle）</label>
+          <label for="new-channel-input">新增</label>
           <div class="url-parse-bar">
             <input
               id="new-channel-input"
               class="input-control"
               type="text"
-              placeholder="例如：https://www.youtube.com/@寧靜的小貓咪 或 @頻道名稱"
+              placeholder=""
             />
             <button id="btn-add-channel" class="btn btn-primary" type="button">新增並同步</button>
           </div>
@@ -409,9 +408,7 @@
         <span>海克斯大亂鬥非主流出裝圖鑑 · ARAM: Mayhem</span>
       </div>
       <div class="app-footer-meta">
-        <span>外部數據來源：Hexdata（真實對戰統計）</span>
-        <span>·</span>
-        <span>裝備與頭像來自 Riot Data Dragon</span>
+        <span>真實對戰統計 · ARAM: Mayhem</span>
       </div>
     </div>
   </footer>

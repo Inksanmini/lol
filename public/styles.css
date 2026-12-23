@@ -1533,7 +1533,7 @@ a:hover {
   color: var(--text-primary);
 }
 
-.source-video-card {
+.build-media-card {
   background: var(--surface-row);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -1582,7 +1582,7 @@ a:hover {
   transform: scale(1.08);
 }
 
-.source-video-meta {
+.build-media-meta {
   padding: 0.75rem 0.9rem;
 }
 
@@ -2959,8 +2959,8 @@ body {
 .estimate-item img { border-radius: 7px; filter: saturate(0.75); }
 
 /* Wrong-source / mechanism-reference remark (stronger than estimate) */
-.wrong-source-box { border-color: hsla(0, 85%, 60%, 0.65); background: hsla(0, 85%, 60%, 0.08); }
-.wrong-source-box .estimate-badge { color: hsl(0, 90%, 68%); border-color: hsla(0, 85%, 60%, 0.65); }
+.wrong-ref-box { border-color: hsla(0, 85%, 60%, 0.65); background: hsla(0, 85%, 60%, 0.08); }
+.wrong-ref-box .estimate-badge { color: hsl(0, 90%, 68%); border-color: hsla(0, 85%, 60%, 0.65); }
 .rarity-unknown { background: hsla(222, 18%, 45%, 0.35); color: hsl(222, 20%, 78%); }
 .champ-uncertain-dot { background: hsla(38, 90%, 45%, 0.9); }
 .champ-tile.has-unverified { padding-top: 1.35rem; }
@@ -4000,9 +4000,7 @@ body {
   padding-right: 1rem;
 }
 
-/* ==========================================================================
-   Compact Mechanics & YouTube Source Strip (video box ~92% smaller area)
-   ========================================================================== */
+
 .opgg-card:has(.mechanics-video-grid) .opgg-card-header {
   padding: 0.44rem 0.85rem;
 }
@@ -4033,8 +4031,8 @@ body {
   padding: 0.08rem 0.4rem;
 }
 
-/* Compact horizontal YouTube source strip */
-.source-video-card {
+
+.build-media-card {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -4044,7 +4042,7 @@ body {
   background: hsla(222, 24%, 13%, 0.72);
 }
 
-.source-video-card .video-media-box {
+.build-media-card .video-media-box {
   width: 112px;
   height: 63px;
   aspect-ratio: 16 / 9;
@@ -4053,24 +4051,24 @@ body {
   overflow: hidden;
 }
 
-.source-video-card .play-circle {
+.build-media-card .play-circle {
   width: 26px;
   height: 26px;
   box-shadow: 0 3px 10px hsla(0, 0%, 0%, 0.55);
 }
 
-.source-video-card .play-circle svg {
+.build-media-card .play-circle svg {
   width: 12px;
   height: 12px;
 }
 
-.source-video-meta {
+.build-media-meta {
   padding: 0;
   min-width: 0;
   flex: 1 1 auto;
 }
 
-.source-video-meta > div:first-child {
+.build-media-meta > div:first-child {
   font-size: 0.68rem !important;
   margin-bottom: 0.14rem !important;
   gap: 0.35rem;
@@ -4079,7 +4077,7 @@ body {
   text-overflow: ellipsis;
 }
 
-.source-video-meta > div:nth-child(2) {
+.build-media-meta > div:nth-child(2) {
   font-size: 0.75rem !important;
   font-weight: 600 !important;
   margin-bottom: 0.3rem !important;
@@ -4090,27 +4088,27 @@ body {
   overflow: hidden;
 }
 
-.source-video-meta .btn {
+.build-media-meta .btn {
   font-size: 0.68rem;
   padding: 0.18rem 0.48rem;
   line-height: 1.25;
 }
 
 /* When user actively plays inline video, expand back to watchable 16:9 */
-.source-video-card:has(iframe) {
+.build-media-card:has(iframe) {
   flex-direction: column;
   align-items: stretch;
   padding: 0;
 }
 
-.source-video-card:has(iframe) .video-media-box {
+.build-media-card:has(iframe) .video-media-box {
   width: 100%;
   height: auto;
   flex: 1 1 auto;
   border-radius: 0;
 }
 
-.source-video-card:has(iframe) .source-video-meta {
+.build-media-card:has(iframe) .build-media-meta {
   padding: 0.5rem 0.65rem;
 }
 

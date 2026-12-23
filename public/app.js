@@ -78,7 +78,7 @@
     feedChannelFilter: "ALL", // 'ALL' | 'BUILDS_ONLY' | channelId
     augSearchQuery: "",
     augRarityFilter: "ALL",
-    hexdata: null, // external Hexdata augment stats // 'ALL' | 'prismatic' | 'gold' | 'silver'
+    realData: null, // real-match augment stats // 'ALL' | 'prismatic' | 'gold' | 'silver'
     champAugRarity: "prismatic", // inline augment panel filter on Build page
 
     selectedChampionId: "TahmKench",
@@ -87,7 +87,7 @@
     playingVideoBuildId: null,
 
     draft: {
-      sourceMeta: null,
+      draftMeta: null,
       starter: ["3112", "1001"],
       core: ["3084", "4633", "3020", "3089", "3100", "4645"],
       augments: []
@@ -216,7 +216,7 @@
     return String(raw || "")
       .trim()
       .replace(/^http:\/\//i, "https://")
-      .replace(/^https:\/\/i[0-9]\.ytimg\.com\//i, "https://i.ytimg.com/");
+;
   }
 
   function makeSvgPlaceholder(label) {
@@ -312,8 +312,8 @@
         (a, b) =>
           hudRank(a) - hudRank(b) ||
           recognizedSlotCount(b) - recognizedSlotCount(a) ||
-          String(b.source?.publishedAt || "").localeCompare(
-            String(a.source?.publishedAt || "")
+          String(b.publishedAt || "").localeCompare(
+            String(a.publishedAt || "")
           )
       );
   }
@@ -394,7 +394,7 @@
     return n >= 1 && n <= 3;
   }
 
-  function evidenceSourceKind(build) {
+  function evidenceKind(build) {
     const method = String(build?.hudEvidence?.method || "").toLowerCase();
     if (method.includes("overlay")) return "overlay";
     if (method.includes("screenshot")) return "screenshot";
@@ -403,7 +403,7 @@
 
   function partialBadgeHtml(build, extraClass = "") {
     const n = recognizedSlotCount(build);
-    const kind = evidenceSourceKind(build);
+    const kind = evidenceKind(build);
     const prefix = kind === "overlay" ? "overlay出裝表" : kind === "screenshot" ? "截圖" : "HUD";
     const cls = kind === "overlay" ? "overlay-badge" : "partial-badge";
     const label = kind === "overlay" ? `overlay部分 ${n}/6` : `部分Verified ${n}/6`;
@@ -420,12 +420,12 @@
 
   function verifiedBadgeHtml(extraClass = "", build = null) {
     const n = build ? recognizedSlotCount(build) : 6;
-    const kind = build ? evidenceSourceKind(build) : "hud";
+    const kind = build ? evidenceKind(build) : "hud";
     if (kind === "overlay") {
       const label = n >= 6 ? "✓ overlay出裝表 6/6" : `overlay出裝表 ${n}/6`;
       const title =
         n >= 6
-          ? "overlay 出裝表證據（非實戰 HUD）：作者推薦配置 6/6 格"
+          ? "overlay 出裝表證據（非實戰 HUD）：推薦配置 6/6 格"
           : `overlay 出裝表證據（非實戰 HUD）：認到 ${n}/6 格，未認到嘅格留空唔估`;
       return `<span class="overlay-badge ${extraClass}" title="${title}">${label}</span>`;
     }
@@ -439,27 +439,27 @@
   }
 
   function unverifiedBadgeHtml(extraClass = "") {
-    return `<span class="unverified-badge ${extraClass}" title="未AI核實：仲未睇過 HUD，未能肯定 6 格裝備，只作 YouTube 參考">未AI核實</span>`;
+    return `<span class="unverified-badge ${extraClass}" title="未AI核實：仲未睇過 HUD，未能肯定 6 格裝備，只作參考">未AI核實</span>`;
   }
 
   // Wrong-source / mechanism-reference builds: kept for reference value
   // (user decision), but prominently remarked — the source video does
   // not evidence this champion's build.
-  const WRONG_SOURCE_BUILDS = {
-    "leesin-shield-enchanter-support": "機制 reference：來源片主角係弗拉迪米爾，唔係李星",
-    "jarvan-aery-flag-support": "來源待核實：來源片係 AP 狗熊，冇嘉文四世輔助證據",
-    "malphite-double-ult-ap-nuke": "機制 reference：來源片冇墨菲特",
-    "ryze-dual-silver-1000ap-tank": "機制 reference：來源係通用模式教學，冇雷茲出裝證據",
-    "tahmkench-phase-dusk-bees": "召喚峽谷參考：來源係召喚峽谷攻略，唔係海克斯大亂鬥"
+  const WRONG_REF_BUILDS = {
+    "leesin-shield-enchanter-support": "機制 reference：主角係弗拉迪米爾，唔係李星",
+    "jarvan-aery-flag-support": "待核實：係 AP 狗熊，冇嘉文四世輔助證據",
+    "malphite-double-ult-ap-nuke": "機制 reference：冇墨菲特證據",
+    "ryze-dual-silver-1000ap-tank": "機制 reference：通用模式教學，冇雷茲出裝證據",
+    "tahmkench-phase-dusk-bees": "召喚峽谷參考：召喚峽谷攻略，唔係海克斯大亂鬥"
   };
 
   function buildRemarkHtml(build) {
-    const wrong = WRONG_SOURCE_BUILDS[build.id];
+    const wrong = WRONG_REF_BUILDS[build.id];
     if (wrong) {
-      return `<div class="estimate-box wrong-source-box"><div class="estimate-head"><span class="estimate-badge">${escapeHtml(wrong.split("：")[0])}</span><span>${escapeHtml(wrong)}；下面裝備／起手／情境裝／召喚師／技能序全部係未肯定估算，唔係影片確認實裝，請以原片為準。</span></div></div>`;
+      return `<div class="estimate-box wrong-ref-box"><div class="estimate-head"><span class="estimate-badge">${escapeHtml(wrong.split("：")[0])}</span><span>${escapeHtml(wrong)}；下面裝備／起手／情境裝／召喚師／技能序全部係未肯定估算，唔係已確認實裝。</span></div></div>`;
     }
     if (!isHudVerified(build) && !isPartialHud(build)) {
-      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">未肯定估算</span><span>呢套未經 HUD 核實：裝備／起手／情境裝／召喚師／技能序全部係估算參考，唔係影片確認實裝，請以原片為準。</span></div></div>`;
+      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">未肯定估算</span><span>呢套未經 HUD 核實：裝備／起手／情境裝／召喚師／技能序全部係估算參考，唔係已確認實裝。</span></div></div>`;
     }
     const n = recognizedSlotCount(build);
     if (n < 6) {
@@ -470,7 +470,7 @@
   }
 
   function unidentifiedBadgeHtml(extraClass = "") {
-    return `<span class="unidentified-badge ${extraClass}" title="無法辨認：已經睇過 HUD，但分類不到 6 格裝備，只作 YouTube 參考">無法辨認</span>`;
+    return `<span class="unidentified-badge ${extraClass}" title="無法辨認：已經睇過 HUD，但分類不到 6 格裝備，只作參考">無法辨認</span>`;
   }
 
   // Video HUD status: verified build > already watched but could not
@@ -480,7 +480,7 @@
     // by its best-evidenced build (>=4 verified > 1-3 partial > rest).
     return (
       state.builds
-        .filter((b) => b.source?.videoId && b.source.videoId === video.videoId)
+        .filter((b) => b.videoId && b.videoId === video.videoId)
         .sort(
           (a, b) =>
             hudRank(a) - hudRank(b) ||
@@ -545,7 +545,7 @@
     if (getChampionCategories(champ).some((cat) => cat.toLowerCase() === q)) return true;
     for (const b of getSavedBuildsForChampion(champ.id)) {
       if (b.title.toLowerCase().includes(q)) return true;
-      if ((b.source?.creator || "").toLowerCase().includes(q)) return true;
+      if ((b.creator || "").toLowerCase().includes(q)) return true;
       if ((b.tags || []).some((t) => t.toLowerCase().includes(q))) return true;
       for (const iid of b.items?.core || []) {
         const it = state.items[iid];
@@ -605,8 +605,8 @@
 
     renderAll();
     populateImportChampSelect();
-    if (!state.hexdata) {
-      fetch("./data/hexdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.hexdata=d; renderAugmentsView(); renderBuildStage(); renderChampionGrid();} }).catch(()=>{});
+    if (!state.realData) {
+      fetch("./data/realdata-augments.json").then(r=>r.ok?r.json():null).then(d=>{ if(d){state.realData=d; renderAugmentsView(); renderBuildStage(); renderChampionGrid();} }).catch(()=>{});
     }
   }
 
@@ -637,7 +637,7 @@
           rank(a) - rank(b) ||
           recognizedSlotCount(b) - recognizedSlotCount(a) ||
           Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
-          String(b.source?.publishedAt || "").localeCompare(String(a.source?.publishedAt || ""))
+          String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))
       )
       .slice(0, 6);
 
@@ -692,7 +692,7 @@
               <span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span>
               <span>${escapeHtml(meta.label.replace(/^[A-Z]+\s*/, ""))}</span>
             </span>
-            <span class="alloc-counts">${catBuilds.length} 影片套路 · ${catChamps.length} 英雄</span>
+            <span class="alloc-counts">${catBuilds.length} 套路 · ${catChamps.length} 英雄</span>
           </div>
           <div class="alloc-bar-track">
             <div class="alloc-bar-fill ${meta.fillClass}" style="width: ${pct}%;"></div>
@@ -708,9 +708,8 @@
     for (const b of state.builds) {
       buildsCountByChamp.set(b.championId, (buildsCountByChamp.get(b.championId) || 0) + 1);
     }
-    // Uncertain-video champions also count as YouTuber video套路 for
-    // filtering/sorting, even without a build (no build table shown).
-    const buildSourceIds = new Set(state.builds.map((b) => b.source?.videoId).filter(Boolean));
+        // filtering/sorting, even without a build (no build table shown).
+    const buildSourceIds = new Set(state.builds.map((b) => b.videoId).filter(Boolean));
     const uncertainCountByChamp = new Map();
     for (const v of state.channelFeed || []) {
       if (buildSourceIds.has(v.videoId)) continue;
@@ -780,7 +779,7 @@
             type="button"
             class="champ-tile ${vCount > 0 || uCount > 0 || rdCount > 0 ? "has-video" : "no-record"} ${isSelected ? "selected" : ""} ${hasVerified ? "has-verified" : ""} ${partialBuild ? "has-partial" : ""} ${showUnverified ? "has-unverified" : ""}"
             data-champ-id="${escapeHtml(c.id)}"
-            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套影片記錄` : rdCount > 0 ? `${rdCount} 套真實數據` : "真實數據載入中"}）"
+            title="${escapeHtml(c.name)} / ${escapeHtml(c.nameEn)}（${vCount > 0 ? `${vCount} 套記錄` : rdCount > 0 ? `${rdCount} 套真實數據` : "真實數據載入中"}）"
           >
             ${hasVerified || partialBuild || showUnverified ? `<span class="tile-badges">${hasVerified ? verifiedBadgeHtml("", verifiedBuild) : ""}${partialBuild ? partialBadgeHtml(partialBuild) : ""}${showUnverified ? unverifiedBadgeHtml() : ""}</span>` : ""}
             <div class="champ-avatar-wrap">
@@ -945,7 +944,7 @@
       <div class="estimate-box">
         <div class="estimate-head">
           <span class="estimate-badge">未AI核實</span>
-          <span>裝備未經 AI 圖像核實，唔顯示估算裝備，請 refer 原片</span>
+          <span>裝備未經 AI 圖像核實，唔顯示估算裝備，唔顯示估算裝備</span>
         </div>
         ${augHtml}
       </div>`;
@@ -957,8 +956,8 @@
       <div class="opgg-card">
         <div class="opgg-card-header">
           <h3>
-            <span>未肯定出裝影片（${videos.length} 部）</span>
-            <span class="en-sub">裝備未經 AI 核實，唔顯示估算裝備，只顯示認到嘅資訊，請 refer YouTube 原片</span>
+            <span>未肯定出裝（${videos.length} 套）</span>
+            <span class="en-sub">裝備未經 AI 核實，唔顯示估算裝備，只顯示認到嘅資訊</span>
           </h3>
         </div>
         <div class="opgg-card-body">
@@ -982,7 +981,7 @@
                       ${v.detectionNote ? `<p class="segment-label">⚠ ${escapeHtml(v.detectionNote)}</p>` : ""}
                       ${estimateItemsHtml(v)}
                       <div class="feed-actions">
-                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
+                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">查看${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
                       </div>
                     </div>
                   </article>
@@ -1006,8 +1005,7 @@
       state.selectedBuildId = null;
       const resolvedSplash = resolveImgSrc(champ.splash);
       const rawSplash = normalizeRawImgUrl(champ.splash);
-      const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`海克斯大亂鬥 ${champ.name} ${champ.nameEn} 套路`)}`;
-      const relatedVideos = getUncertainVideoRefs(champ);
+            const relatedVideos = getUncertainVideoRefs(champ);
       const explicitAugMap = new Map();
       for (const v of relatedVideos) {
         for (const aid of v.detectedAugmentIds || []) {
@@ -1026,7 +1024,7 @@
               <div class="opgg-card-header">
                 <h3>
                   <span>已確認海克斯強化推薦（${explicitAugEntries.length} 項）</span>
-                  <span class="en-sub">僅顯示影片明確提及之海克斯強化，未額外推測裝備或 AD/AP 定位</span>
+                  <span class="en-sub">僅顯示明確提及之海克斯強化，未額外推測裝備或 AD/AP 定位</span>
                 </h3>
               </div>
               <div class="opgg-card-body">
@@ -1042,12 +1040,12 @@
                             <div class="aug-row-title">
                               <strong>${escapeHtml(aug.name)}</strong>
                               <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
-                              <span class="patch-pill">來自 @${escapeHtml(video.channelName)} 實戰片</span>
+                              <span class="patch-pill">實戰記錄</span>
                             </div>
                             <div class="aug-row-desc">${escapeHtml(aug.description || video.title)}</div>
                           </div>
                           <div class="aug-row-rate" style="min-width: 112px;">
-                            <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(video.videoUrl))}" target="_blank" rel="noopener noreferrer">睇原片 ↗</a>
+                            <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(video.videoUrl))}" target="_blank" rel="noopener noreferrer">查看 ↗</a>
                           </div>
                         </div>
                       `
@@ -1108,16 +1106,13 @@
                 <p>
                   為確保資料 100% 準確不誤導，系統不會胡亂推測裝備或 AD/AP 定位。${
                     relatedVideos.length > 0
-                      ? "下方已列出追蹤頻道抓取到的實戰影片，可直接觀看原片參考！"
-                      : "你可以直接去 YouTube 搜尋最新實戰影片，或貼上連結手動整理收錄！"
+                      ? "下方已列出相關記錄，可作參考。"
+                      : "歡迎投稿你嘅套路，核實後收錄。"
                   }
                 </p>
                 <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem;">
-                  <a class="btn btn-sm" href="${escapeHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer">
-                    去 YouTube 搜尋「${escapeHtml(champ.name)} 海克斯大亂鬥」↗
-                  </a>
                   <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
-                    + 貼上影片連結新增 ${escapeHtml(champ.name)} 套路
+                    + 投稿新增 ${escapeHtml(champ.name)} 套路
                   </button>
                 </div>
               </div>
@@ -1152,8 +1147,8 @@
               ${buildBadgeHtml(b, "dc-badge-inline")}
               <span class="cat-pill cat-${escapeHtml(bCat)}">${escapeHtml(bCat)}</span>
               ${b.category ? `<span class="cat-pill cat-${escapeHtml(b.category)}">${escapeHtml(b.category)}流</span>` : ""}
-              <span>${b.isTemplate ? "通用推薦" : `@${escapeHtml(b.source?.creator || "YouTuber")}`}</span>
-              ${WRONG_SOURCE_BUILDS[b.id] ? `<span class="estimate-badge">${escapeHtml(WRONG_SOURCE_BUILDS[b.id].split("：")[0])}</span>` : ""}
+              <span>${b.isTemplate ? "通用推薦" : "本站套路"}</span>
+              ${WRONG_REF_BUILDS[b.id] ? `<span class="estimate-badge">${escapeHtml(WRONG_REF_BUILDS[b.id].split("：")[0])}</span>` : ""}
             </div>
             <div class="b-tab-title">${escapeHtml(b.title)}</div>
           </button>
@@ -1318,7 +1313,7 @@
       .join("");
 
     // Video & Mechanics
-    const src = activeBuild.source || {};
+    const src = activeBuild || {};
     const videoId = /^[a-zA-Z0-9_-]{11}$/.test(src.videoId || "") ? src.videoId : "";
     const isPlaying = state.playingVideoBuildId === activeBuild.id && videoId;
     const canDelete = Boolean(activeBuild.customCreated || (!state.isStaticMode && activeBuild.autoSynced));
@@ -1327,7 +1322,7 @@
       ? `
         <div class="video-media-box">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}?autoplay=1&rel=0"
+            src=""
             title="${escapeHtml(src.videoTitle || activeBuild.title)}"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -1341,7 +1336,7 @@
           ${
             videoId
               ? `
-                <button type="button" class="video-play-overlay" data-play-video="${escapeHtml(activeBuild.id)}" aria-label="播放原片">
+                <button type="button" class="video-play-overlay" data-play-video="${escapeHtml(activeBuild.id)}" aria-label="播放">
                   <div class="play-circle">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                   </div>
@@ -1361,10 +1356,10 @@
     const evRows = [
       ["屬性數字", ev.stats],
       ["玩法重點", ev.gameplay],
-      ["來源備註", ev.sourceNote]
+      ["證據備註", ev.note]
     ].filter(([, v]) => v);
     const evidenceHtml = evRows.length
-      ? `<div class="opgg-card"><div class="opgg-card-header"><h3><span>影片證據欄</span><span class="en-sub">Evidenced Info Only</span></h3></div><div class="opgg-card-body">${evRows.map(([k, v]) => `<p style="margin:0.35rem 0;"><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</p>`).join("")}</div></div>`
+      ? `<div class="opgg-card"><div class="opgg-card-header"><h3><span>證據欄</span><span class="en-sub">Evidenced Info Only</span></h3></div><div class="opgg-card-body">${evRows.map(([k, v]) => `<p style="margin:0.35rem 0;"><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</p>`).join("")}</div></div>`
       : "";
     const augmentOnlyNote = ev.class === "B"
       ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">呢套冇裝備證據，只有推薦符文證據；下面符文欄係主要參考，裝備表只作未核實參考。</p>`
@@ -1445,11 +1440,11 @@
               <div class="summoners-row">
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px;">推薦召喚師技能</div>
-                  <div class="sum-icons">${sumIconsHtml || `<span style="font-size:0.76rem;color:var(--text-muted);">原片未提及</span>`}</div>
+                  <div class="sum-icons">${sumIconsHtml || `<span style="font-size:0.76rem;color:var(--text-muted);">未有記錄</span>`}</div>
                 </div>
                 <div>
                   <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; text-align: right;">主副點優先級</div>
-                  <div class="skill-prio-badges">${prioHtml || `<span style="font-size:0.76rem;color:var(--text-muted);">原片未提及</span>`}</div>
+                  <div class="skill-prio-badges">${prioHtml || `<span style="font-size:0.76rem;color:var(--text-muted);">未有記錄</span>`}</div>
                 </div>
               </div>
 
@@ -1479,7 +1474,7 @@
             <span>出裝順序與配置表</span>
             <span class="en-sub">Item Builds (${escapeHtml(activeBuild.archetype || "")})</span>
           </h3>
-          <span style="font-size: 0.75rem; color: var(--text-muted);">${itemsWereReordered ? "已按常規出裝邏輯排序（原片裝備格次序可能不同）· " : ""}點擊任意裝備圖示可於下方檢視完整數值</span>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">${itemsWereReordered ? "已按常規出裝邏輯排序 · " : ""}點擊任意裝備圖示可於下方檢視完整數值</span>
         </div>
 
         <table class="opgg-item-table">
@@ -1536,8 +1531,8 @@
       <div class="opgg-card">
         <div class="opgg-card-header">
           <h3>
-            <span>邪道套路機制解析 &amp; 實戰影片來源</span>
-            <span class="en-sub">Mechanics &amp; Creator Reel</span>
+            <span>邪道套路機制解析</span>
+            <span class="en-sub">Mechanics</span>
           </h3>
         </div>
         <div class="opgg-card-body">
@@ -1550,11 +1545,11 @@
               </div>
             </div>
 
-            <div class="source-video-card">
+            <div class="build-media-card">
               ${mediaBoxHtml}
-              <div class="source-video-meta">
+              <div class="build-media-meta">
                 <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.25rem;">
-                  <span>創作者：<a href="${escapeHtml(safeExternalUrl(src.creatorUrl || src.videoUrl))}" target="_blank" rel="noopener noreferrer">@${escapeHtml(src.creator || "YouTuber")}</a> ${buildBadgeHtml(activeBuild)}</span>
+                  <span>本站收錄 ${buildBadgeHtml(activeBuild)}</span>
                   <span>${escapeHtml(src.publishedAt || "")}</span>
                 </div>
                 <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 0.55rem; line-height: 1.38;">
@@ -1563,12 +1558,12 @@
                 <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
                   ${
                     videoId && !isPlaying
-                      ? `<button type="button" class="btn btn-sm btn-primary" data-play-video="${escapeHtml(activeBuild.id)}">▶ 站內播放原片</button>`
+                      ? `<button type="button" class="btn btn-sm btn-primary" data-play-video="${escapeHtml(activeBuild.id)}">▶ 播放</button>`
                       : ""
                   }
                   ${
                     src.videoUrl && safeExternalUrl(src.videoUrl) !== "#"
-                      ? `<a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(src.videoUrl))}" target="_blank" rel="noopener noreferrer">${activeBuild.isTemplate ? "於 YouTube 搜尋此英雄套路 ↗" : `前往 ${escapeHtml(src.platform || "YouTube")} 觀看 ↗`}</a>`
+                      ? `<a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(src.videoUrl))}" target="_blank" rel="noopener noreferrer">查看 ↗</a>`
                       : ""
                   }
                 </div>
@@ -1587,7 +1582,7 @@
       ${renderUncertainVideoRefsHtml(
         getUncertainVideoRefs(
           champ,
-          new Set(effBuilds.map((b) => b.source?.videoId).filter(Boolean))
+          new Set(effBuilds.map((b) => b.videoId).filter(Boolean))
         )
       )}
     `;
@@ -1608,7 +1603,7 @@
     });
 
     const rank = hudRank;
-    filteredBuilds.sort((a, b) => rank(a) - rank(b) || recognizedSlotCount(b) - recognizedSlotCount(a) || String(b.source?.publishedAt || "").localeCompare(String(a.source?.publishedAt || "")));
+    filteredBuilds.sort((a, b) => rank(a) - rank(b) || recognizedSlotCount(b) - recognizedSlotCount(a) || String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
 
     const rowsHtml = filteredBuilds
       .map((b, idx) => {
@@ -1650,7 +1645,7 @@
             <td>${buildBadgeHtml(b)}</td>
             <td>
               <div style="font-weight: 700; color: var(--text-primary);">${escapeHtml(b.title)}</div>
-              <div style="font-size: 0.72rem; color: var(--text-muted);">@${escapeHtml(b.source?.creator || "YouTuber")} · ${escapeHtml(b.source?.platform || "YouTube")}</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(b.archetype || b.category || "")}</div>
             </td>
             <td><div class="tl-mini-icons">${miniItems}</div></td>
             <td><div class="tl-mini-icons">${miniAugs}</div></td>
@@ -1692,7 +1687,7 @@
                 <th>英雄 (中文 / English)</th>
                 <th>定位</th>
                 <th>驗證狀態</th>
-                <th>YouTuber / Reels 邪道流派</th>
+                <th>邪道流派</th>
                 <th>核心出裝</th>
                 <th>核心海克斯</th>
               </tr>
@@ -1707,7 +1702,7 @@
   }
 
   /* ==========================================================================
-     Creator Feed View (網上追蹤頻道最新動態 — 每 12 小時自動更新)
+     Feed View
      ========================================================================== */
 
   function renderFeedView() {
@@ -1764,7 +1759,7 @@
     if (allFeed.length === 0) {
       els.feedGrid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
-          正在同步 YouTube 頻道最新海克斯大亂鬥影片...
+          暫無最新動態。
         </div>
       `;
       return;
@@ -1779,7 +1774,7 @@
     if (filteredFeed.length === 0) {
       els.feedGrid.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
-          此篩選條件下暫無最新影片動態
+          此篩選條件下暫無最新動態
         </div>
       `;
       return;
@@ -1787,7 +1782,7 @@
 
     els.feedGrid.innerHTML = sortVideosByVerifiedThenDate(filteredFeed)
       .map((v) => {
-        const existingBuild = state.builds.find((b) => b.source?.videoId && b.source.videoId === v.videoId);
+        const existingBuild = state.builds.find((b) => b.videoId && b.videoId === v.videoId);
         const champ = v.detectedChampionId ? state.champMap.get(v.detectedChampionId) : null;
         return `
           <article class="feed-card is-${videoHudStatus(v)}">
@@ -1810,14 +1805,14 @@
               </div>
               <h3 class="feed-title">${escapeHtml(v.title)}</h3>
               ${v.detectionNote ? `<p class="segment-label">⚠ ${escapeHtml(v.detectionNote)}</p>` : ""}
-              <p class="feed-snippet">${escapeHtml(v.descriptionSnippet || "點擊下方投稿此片，或前往觀看原片。")}</p>
+              <p class="feed-snippet">${escapeHtml(v.descriptionSnippet || "點擊下方投稿。")}</p>
               <div class="feed-actions">
                 ${
                   existingBuild
                     ? `<button type="button" class="btn btn-sm btn-primary" data-jump-champ="${escapeHtml(existingBuild.championId)}" data-jump-build="${escapeHtml(existingBuild.id)}">查看已收錄出裝</button>`
-                    : `<button type="button" class="btn btn-sm btn-primary" data-import-feed-url="${escapeHtml(v.videoUrl)}">${state.isStaticMode ? "投稿此片" : "一鍵轉為英雄出裝"}</button>`
+                    : `<button type="button" class="btn btn-sm btn-primary" data-import-feed-url="${escapeHtml(v.videoUrl)}">${state.isStaticMode ? "投稿" : "一鍵轉為英雄出裝"}</button>`
                 }
-                <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">觀看原片 ↗</a>
+                <a class="btn btn-sm" href="${escapeHtml(safeExternalUrl(v.videoUrl))}" target="_blank" rel="noopener noreferrer">查看 ↗</a>
               </div>
             </div>
           </article>
@@ -1831,33 +1826,29 @@
      ========================================================================== */
 
 
-  // Hexdata simplified item names -> our item names (traditional)
-  const HEX_ITEM_ZH = {"亡者的板甲":"死者肩甲","公理圆弧":"公理弧刃","兰德里的折磨":"黎安卓的折磨","冰脉护手":"冰脈護手","凛冬之临":"凜冬之臨","原生质护带":"原質馭帶","基克的聚合":"吉克聚合","多米尼克领主的致意":"多明尼克的問候","大天使之杖":"大天使之杖","女妖面纱":"女妖面紗","巫妖之祸":"巫妖之禍","幽梦之灵":"妖夢鬼刀","放血者的诅咒":"放血者詛咒","无尽之刃":"無盡之刃","无穷饥渴":"無盡飢渴","无终恨意":"無終恨意","时光之杖":"時光之杖","明朗之靴":"愛歐尼亞之靴","暴食胫甲":"貪婪護脛","末日寒冬":"末日寒冬","歌之权冠":"歌謠之冠","死亡之舞":"死亡之舞","毁坏仪式":"毀壞儀式","沃格勒特的巫师帽":"烏莉特巫師帽","流水法杖":"流水法杖","深渊面具":"深淵面具","灭世者的死亡之帽":"死亡之帽","炽天使之拥":"熾天使之擁","炽热香炉":"熾熱香爐","狂妄":"傲慢","狂徒铠甲":"狂徒鎧甲","狂战士胫甲":"狂戰士護脛","班德尔音管":"班德爾笛子","电震涡流剑":"電流旋風劍","界弓":"界弓","破舰者":"破艦者","终极九头蛇":"終極九頭蛇","花晓之剑":"花曉之劍","虚空献祭":"虛空獻祭","裂隙制造者":"峽谷製造者","败魔":"敗魔","赛瑞尔达的怨恨":"賽瑞達的怨恨","轻灵之靴":"輕靈之靴","金铲铲":"黃金鍋鏟","霸王血铠":"狂霸血甲","骑士之誓":"騎士誓願","魔切":"魔宗","黄昏与黎明":"黃昏與黎明","黎明核心":"破曉之核","黯炎火炬":"黑焰火炬"};
+    const HEX_ITEM_ZH = {"亡者的板甲":"死者肩甲","公理圆弧":"公理弧刃","兰德里的折磨":"黎安卓的折磨","冰脉护手":"冰脈護手","凛冬之临":"凜冬之臨","原生质护带":"原質馭帶","基克的聚合":"吉克聚合","多米尼克领主的致意":"多明尼克的問候","大天使之杖":"大天使之杖","女妖面纱":"女妖面紗","巫妖之祸":"巫妖之禍","幽梦之灵":"妖夢鬼刀","放血者的诅咒":"放血者詛咒","无尽之刃":"無盡之刃","无穷饥渴":"無盡飢渴","无终恨意":"無終恨意","时光之杖":"時光之杖","明朗之靴":"愛歐尼亞之靴","暴食胫甲":"貪婪護脛","末日寒冬":"末日寒冬","歌之权冠":"歌謠之冠","死亡之舞":"死亡之舞","毁坏仪式":"毀壞儀式","沃格勒特的巫师帽":"烏莉特巫師帽","流水法杖":"流水法杖","深渊面具":"深淵面具","灭世者的死亡之帽":"死亡之帽","炽天使之拥":"熾天使之擁","炽热香炉":"熾熱香爐","狂妄":"傲慢","狂徒铠甲":"狂徒鎧甲","狂战士胫甲":"狂戰士護脛","班德尔音管":"班德爾笛子","电震涡流剑":"電流旋風劍","界弓":"界弓","破舰者":"破艦者","终极九头蛇":"終極九頭蛇","花晓之剑":"花曉之劍","虚空献祭":"虛空獻祭","裂隙制造者":"峽谷製造者","败魔":"敗魔","赛瑞尔达的怨恨":"賽瑞達的怨恨","轻灵之靴":"輕靈之靴","金铲铲":"黃金鍋鏟","霸王血铠":"狂霸血甲","骑士之誓":"騎士誓願","魔切":"魔宗","黄昏与黎明":"黃昏與黎明","黎明核心":"破曉之核","黯炎火炬":"黑焰火炬"};
   function hexItemByZh(zh){ const name=HEX_ITEM_ZH[zh]||zh; return Object.values(state.items).find(i=>i.name===name)||null; }
-  // 通用出裝（真實數據主流，唔係AI）：Hexdata hero-augment-items 實戰逐件統計，
-  // 範本英雄 = 樣本充足適配英雄中 HexScore 最高者，裝備 = 嗰個英雄抽呢個海克斯時
+    // 範本英雄 = 樣本充足適配英雄中 綜合評分 最高者，裝備 = 嗰個英雄抽呢個海克斯時
   // 真實最常出嘅大件（連場次/出場率/勝率），唔跨英雄溝、唔AI砌。最少3件先顯示。
 
   // Build頁：AI核實出裝下面嘅主流配對（真實數據，唔係AI分析）。
-  // 條件：呢套build嘅海克斯喺Hexdata有通用出裝(>=3件)；適配英雄包唔包呢個英雄都顯示，
-  // 該英雄海克斯強化（真實數據 Hexdata）：直接在英雄出裝頁按稀有度切換（預設稜彩），唔使轉去第二頁
-  function championAugmentsPanelHtml(champ) {
+      function championAugmentsPanelHtml(champ) {
     if (!champ) return "";
-    if (!state.hexdata) {
-      return `<div class="opgg-card champ-aug-panel"><div class="opgg-card-header"><h3><span>海克斯強化配對</span><span class="en-sub">Prismatic / Gold / Silver</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
+    if (!state.realData) {
+      return `<div class="opgg-card champ-aug-panel"><div class="opgg-card-header"><h3><span>海克斯強化配對</span><span class="en-sub">Prismatic / Gold / Silver</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入真實數據中…</div></div></div>`;
     }
     const heroKey = String(champ.id).toLowerCase();
     const byNum = new Map((state.augments || []).map((a) => [a.numId, a]));
     const matched = [];
-    for (const hex of state.hexdata.augments || []) {
+    for (const hex of state.realData.augments || []) {
       const th = (hex.topHeroes || []).find((h) => h.heroKey === heroKey);
       if (!th) continue;
-      const aug = byNum.get(hex.hexdataId);
+      const aug = byNum.get(hex.dataId);
       const rarity = aug?.rarity || "unknown";
       matched.push({ hex, th, aug, rarity });
     }
     if (!matched.length) return "";
-    matched.sort((a, b) => (b.th.hexScore || 0) - (a.th.hexScore || 0));
+    matched.sort((a, b) => (b.th.rating || 0) - (a.th.rating || 0));
 
     const counts = { ALL: matched.length, prismatic: 0, gold: 0, silver: 0 };
     for (const m of matched) {
@@ -1901,12 +1892,11 @@
               <div class="champ-aug-top">
                 <strong class="champ-aug-name">${escapeHtml(name)}</strong>
                 <span class="aug-rarity-pill rarity-${escapeHtml(rarity)}">${escapeHtml(rarityLabel)}</span>
-                <span class="champ-aug-score">HexScore <b>${th.hexScore}</b></span>
+                <span class="champ-aug-score">綜合評分 <b>${th.rating}</b></span>
               </div>
               <div class="champ-aug-stats">
                 <span>搭配勝率 <b>${th.winrate}%</b></span>
                 <span>樣本 ${Number(th.samples || 0).toLocaleString()}</span>
-                <a href="${escapeHtml(hex.url)}" target="_blank" rel="noopener noreferrer">Hexdata ↗</a>
               </div>
               ${hints}
             </div>
@@ -1932,16 +1922,16 @@
         </div>
         <div class="opgg-card-body">
           <div class="champ-aug-grid">${cards || `<div class="aug-best-note">呢個稀有度暫無數據，試下切換「全部」。</div>`}</div>
-          <div class="aug-best-note" style="margin-top:0.55rem;">外部實戰數據（Hexdata Patch ${escapeHtml(state.hexdata.patch || "")} · ${escapeHtml(state.hexdata.dataDate || "")}），按 HexScore 排序。</div>
+          <div class="aug-best-note" style="margin-top:0.55rem;">實戰真實數據（Patch ${escapeHtml(state.realData.patch || "")} · ${escapeHtml(state.realData.dataDate || "")}），按綜合評分排序。</div>
         </div>
       </div>
     `;
   }
 
-  // 包就標明配對英雄嘅樣本/勝率/HexScore，唔包就標範本英雄。冇match就乜都唔show。
+  // 包就標明配對英雄嘅樣本/勝率/綜合評分，唔包就標範本英雄。冇match就乜都唔show。
   function mainstreamBelowAiHtml(champ, build){
-    if(!state.hexdata || !build) return "";
-    const hexByNum=new Map(state.hexdata.augments.map(h=>[h.hexdataId,h]));
+    if(!state.realData || !build) return "";
+    const hexByNum=new Map(state.realData.augments.map(h=>[h.dataId,h]));
     const blocks=[];
     for(const ar of build.augments||[]){
       const aug=state.augMap.get(ar.id); if(!aug) continue;
@@ -1953,9 +1943,9 @@
       const cb=builds.find(b=>b.heroKey===heroKey)||builds[0];
       const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
       blocks.push(`<div class="mainstream-below-block">
-        <div class="aug-best-note"><strong>${escapeHtml(aug.name)}</strong> · Hexdata評分 ${hex.score} · 勝率 ${hex.winrate}%${matchedHero?` · <strong>配對英雄：${escapeHtml(champ.name)}</strong> 樣本 ${matchedHero.samples.toLocaleString()} · 搭配勝率 ${matchedHero.winrate}% · HexScore ${matchedHero.hexScore}`:` · 範本英雄：${escapeHtml(cb.heroName)}`}</div>
+        <div class="aug-best-note"><strong>${escapeHtml(aug.name)}</strong> · 評分 ${hex.score} · 勝率 ${hex.winrate}%${matchedHero?` · <strong>配對英雄：${escapeHtml(champ.name)}</strong> 樣本 ${matchedHero.samples.toLocaleString()} · 搭配勝率 ${matchedHero.winrate}% · 綜合評分 ${matchedHero.rating}`:` · 範本英雄：${escapeHtml(cb.heroName)}`}</div>
         <div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div>
-        <div class="aug-best-note">範本：${escapeHtml(cb.heroName)} · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""} · <a href="${escapeHtml(hex.url)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div>
+        <div class="aug-best-note">範本：${escapeHtml(cb.heroName)} · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.rating?` · 綜合評分 ${cb.rating}`:""}</div>
       </div>`);
     }
     if(!blocks.length) return "";
@@ -1963,53 +1953,51 @@
       <div class="opgg-card-header"><h3><span>主流數據配對</span><span class="en-sub">Mainstream Real Data</span></h3>
       <span class="mainstream-not-ai">真實數據</span></div>
       <div class="opgg-card-body">${blocks.join("")}
-      <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係外部主流實戰統計。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+      <div class="aug-best-note">上面係本站AI認圖核實出裝；呢度係主流實戰統計（Patch ${escapeHtml(state.realData.patch||"")} · ${escapeHtml(state.realData.dataDate||"")}。</div></div>
     </div>`;
   }
 
-  // 每英雄真實數據 2-3 套：Hexdata 適配海克斯 (HexScore) + 該英雄自己實戰最常出裝備。
-  // 所有英雄都有 (173/173)，search 邊個都唔會空白。AI 出裝行先，呢度喺機制解析之下。
-  function realDataSetsFor(champId){ return (state.hexdata?.championSets||{})[String(champId).toLowerCase()]||[]; }
-  // 本站未有符文證據時：用 Hexdata 真實數據推薦符文（標明真實數據，唔當本站證據）
-  function realDataAugmentsHtml(champ){
-    if(!state.hexdata) return `<span>真實數據載入中…</span>`;
+    // 所有英雄都有 (173/173)，search 邊個都唔會空白。AI 出裝行先，呢度喺機制解析之下。
+  function realDataSetsFor(champId){ return (state.realData?.championSets||{})[String(champId).toLowerCase()]||[]; }
+    function realDataAugmentsHtml(champ){
+    if(!state.realData) return `<span>真實數據載入中…</span>`;
     const sets=realDataSetsFor(champ.id);
     if(!sets.length) return `<span>未有真實數據符文，唔估</span>`;
     const augByNum=new Map([...state.augMap.values()].map(a=>[a.numId,a]));
-    const rows=sets.map(b=>{const aug=augByNum.get(b.augmentHexdataId);return `<div class="aug-row"><div class="aug-row-main"><div class="aug-row-title"><strong>${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong><span class="patch-pill">真實數據</span></div><div class="aug-row-desc">${b.hexScore?`HexScore ${b.hexScore} · `:""}${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}% · <a href="${escapeHtml(b.augmentUrl)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div></div></div>`;}).join("");
-    return `<div class="aug-best-note">本站未有符文證據，下面係 ${escapeHtml(champ.name)} 真實數據最夾海克斯（Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}）：</div>${rows}`;
+    const rows=sets.map(b=>{const aug=augByNum.get(b.augmentDataId);return `<div class="aug-row"><div class="aug-row-main"><div class="aug-row-title"><strong>${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong><span class="patch-pill">真實數據</span></div><div class="aug-row-desc">${b.rating?`綜合評分 ${b.rating} · `:""}${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}%</div></div></div>`;}).join("");
+    return `<div class="aug-best-note">本站未有符文證據，下面係 ${escapeHtml(champ.name)} 真實數據最夾海克斯（Patch ${escapeHtml(state.realData.patch||"")} · ${escapeHtml(state.realData.dataDate||"")}）：</div>${rows}`;
   }
   function championRealDataHtml(champ){
-    if(!state.hexdata) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
-    const sets=(state.hexdata.championSets||{})[champ.id.toLowerCase()]||[];
-    if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估。</div></div></div>`;
+    if(!state.realData) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入真實數據中…</div></div></div>`;
+    const sets=(state.realData.championSets||{})[champ.id.toLowerCase()]||[];
+    if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">未有真實數據出裝（數據不足最少3件），唔估。</div></div></div>`;
     const augByNum=new Map([...state.augMap.values()].map(a=>[a.numId,a]));
     const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
-    const rows=sets.map((b,i)=>{const aug=augByNum.get(b.augmentHexdataId);return `<div class="mainstream-below-block">
-      <div class="aug-best-note"><strong>真實數據 ${i+1} · ${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong>${b.hexScore?` · HexScore ${b.hexScore}`:""} · ${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}% · <a href="${escapeHtml(b.augmentUrl)}" target="_blank" rel="noopener noreferrer">Hexdata原頁 ↗</a></div>
+    const rows=sets.map((b,i)=>{const aug=augByNum.get(b.augmentDataId);return `<div class="mainstream-below-block">
+      <div class="aug-best-note"><strong>真實數據 ${i+1} · ${escapeHtml(aug?aug.name:b.augmentNameZh)}</strong>${b.rating?` · 綜合評分 ${b.rating}`:""} · ${b.games.toLocaleString()} 場 · 勝率 ${b.winrate}%</div>
       <div class="aug-build-items">${b.items.map(chip).join("")}${b.boots?chip(b.boots):""}</div></div>`;}).join("");
     const only=sets.length<3?`<div class="aug-best-note">只有${sets.length}套真實數據（其餘海克斯樣本/件數不足，唔估）。</div>`:"";
     return `<div class="opgg-card mainstream-below-ai">
       <div class="opgg-card-header"><h3><span>${escapeHtml(champ.name)} 真實數據出裝 ×${sets.length}</span><span class="en-sub">Real Data Builds</span></h3>
       <span class="mainstream-not-ai">真實數據</span></div>
       <div class="opgg-card-body">${rows}${only}
-      <div class="aug-best-note">按 HexScore 揀 ${escapeHtml(champ.name)} 最夾海克斯，裝備係該英雄抽呢個海克斯時實戰最常出嘅大件（順序按平均出裝次序）。來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>
+      <div class="aug-best-note">按 綜合評分 揀 ${escapeHtml(champ.name)} 最夾海克斯，裝備係該英雄抽呢個海克斯時實戰最常出嘅大件（順序按平均出裝次序）（Patch ${escapeHtml(state.realData.patch||"")} · ${escapeHtml(state.realData.dataDate||"")}。</div></div>
     </div>`;
   }
   function commonBuildHtml(bucket){
     const builds=(bucket.hex?.commonBuilds||(bucket.hex?.commonBuild?[bucket.hex.commonBuild]:[])).filter(b=>b.items?.length>=3);
     if(!builds.length)
-      return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流）</div><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估、唔AI砌。</div></div>`;
+      return `<div class="aug-common"><div class="aug-best-label">通用出裝（真實數據主流）</div><div class="aug-no-build">未有真實數據出裝（數據不足最少3件），唔估、唔AI砌。</div></div>`;
     const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
-    const rows=builds.map((cb,i)=>`<div class="aug-common-build"><div class="aug-best-note"><strong>通用出 ${i+1} · 範本：${escapeHtml(cb.heroName)}</strong> · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div></div>`).join("");
+    const rows=builds.map((cb,i)=>`<div class="aug-common-build"><div class="aug-best-note"><strong>通用出 ${i+1} · 範本：${escapeHtml(cb.heroName)}</strong> · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.rating?` · 綜合評分 ${cb.rating}`:""}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div></div>`).join("");
     const only=builds.length<3?`<div class="aug-best-note">只有${builds.length}套真實數據（其餘範本樣本/件數不足，唔估）。</div>`:"";
-    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（真實數據主流 · 唔係AI）</div>${rows}${only}<div class="aug-best-note">裝備按真實出場率揀，順序按平均出裝次序。來源：Hexdata 實戰數據 Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
+    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（真實數據主流 · 唔係AI）</div>${rows}${only}<div class="aug-best-note">裝備按真實出場率揀，順序按平均出裝次序（Patch ${escapeHtml(state.realData.patch||"")} · ${escapeHtml(state.realData.dataDate||"")}。</div></div>`;
   }
   function hexHeroesHtml(bucket){
     const heroes=bucket.hex?.topHeroes||[]; if(!heroes.length) return "";
     const rows=heroes.map(h=>{ const c=[...state.champMap.values()].find(x=>x.id.toLowerCase()===h.heroKey);
-      return `<button type="button" class="aug-champ-row" ${c?`data-jump-champ="${escapeHtml(c.id)}"`:""}>${c?renderImg(c.avatar,c.name,'loading="lazy" width="34" height="34"'):""}<div class="aug-champ-info"><div class="aug-champ-name"><span>${escapeHtml(c?c.name:h.nameZh)}</span><span class="patch-pill" style="margin-left:auto;">HexScore ${h.hexScore}</span></div><div class="aug-champ-note">搭配勝率 ${h.winrate}% · 樣本 ${h.samples.toLocaleString()}${h.itemHints?` · 優先：${h.itemHints.map(z=>escapeHtml(hexItemByZh(z)?.name||z)).join("、")}`:""}</div></div></button>`;}).join("");
-    return `<div class="aug-dir-champs"><div class="aug-others-label">推薦英雄（外部數據：Hexdata）</div>${rows}</div>`;
+      return `<button type="button" class="aug-champ-row" ${c?`data-jump-champ="${escapeHtml(c.id)}"`:""}>${c?renderImg(c.avatar,c.name,'loading="lazy" width="34" height="34"'):""}<div class="aug-champ-info"><div class="aug-champ-name"><span>${escapeHtml(c?c.name:h.nameZh)}</span><span class="patch-pill" style="margin-left:auto;">綜合評分 ${h.rating}</span></div><div class="aug-champ-note">搭配勝率 ${h.winrate}% · 樣本 ${h.samples.toLocaleString()}${h.itemHints?` · 優先：${h.itemHints.map(z=>escapeHtml(hexItemByZh(z)?.name||z)).join("、")}`:""}</div></div></button>`;}).join("");
+    return `<div class="aug-dir-champs"><div class="aug-others-label">推薦英雄（真實數據）</div>${rows}</div>`;
   }
   function buildAugmentIndex() {
     const byAug = new Map();
@@ -2044,8 +2032,7 @@
       }
     }
 
-    // 2. Real tracked YouTube videos where BOTH champion & augment were explicitly mentioned
-    for (const v of state.channelFeed || []) {
+        for (const v of state.channelFeed || []) {
       if (!v.detectedChampionId || !Array.isArray(v.detectedAugmentIds) || v.detectedAugmentIds.length === 0) continue;
       const champ = state.champMap.get(v.detectedChampionId);
       if (!champ) continue;
@@ -2059,7 +2046,7 @@
           build: null,
           buildId: null,
           category: v.detectedCategory || null,
-          badge: `@${v.channelName} 實戰片`,
+          badge: "實戰記錄",
           note: v.title,
           verifiedFull: false
         });
@@ -2067,7 +2054,7 @@
     }
 
     // 抽中就照出：每張卡置頂整體最夾嘅完整出裝。
-    // 排序只用證據強度：已Verified(>=4/6) > 部分Verified(1-3/6) > 未AI核實 > 只影片提及。
+    // 排序只用證據強度：已Verified(>=4/6) > 部分Verified(1-3/6) > 未AI核實 > 未入庫核實。
     const recRank = (r) => (r.build ? hudRank(r.build) : 3);
     for (const bucket of byAug.values()) {
       bucket.recs.sort((a, b) => {
@@ -2079,11 +2066,10 @@
       });
       bucket.best = bucket.recs.find((r) => r.build) || null;
     }
-    // External Hexdata layer: all 235 augments, matched by numId
-    if (state.hexdata) {
+        if (state.realData) {
       const byNum = new Map(state.augments.map(a => [a.numId, a]));
-      for (const hex of state.hexdata.augments) {
-        const aug = byNum.get(hex.hexdataId); if (!aug) continue;
+      for (const hex of state.realData.augments) {
+        const aug = byNum.get(hex.dataId); if (!aug) continue;
         const bucket = ensure(aug.id); if (bucket) bucket.hex = hex;
       }
     }
@@ -2165,9 +2151,9 @@
               <div class="aug-build-items">${itemIconsHtml(best.build)}</div>
               ${best.note && best.note !== best.build.title ? `<div class="aug-best-note">${escapeHtml(best.note)}</div>` : ""}
             </div>`
-          : `<div class="aug-no-build">未有已核實出裝 — 只有影片提及，唔估裝備，撳下面原片自己睇。</div>`;
+          : `<div class="aug-no-build">未有已核實出裝，唔估裝備。</div>`;
         const othersHtml = others.length
-          ? `<div class="aug-dir-champs"><div class="aug-others-label">其他夾呢個海克斯嘅出裝／影片</div>${others
+          ? `<div class="aug-dir-champs"><div class="aug-others-label">其他夾呢個海克斯嘅出裝</div>${others
               .map(
                 (r) => `
               <button type="button" class="aug-champ-row" data-jump-champ="${escapeHtml(r.champ.id)}" ${r.buildId ? `data-jump-build="${escapeHtml(r.buildId)}"` : ""}>
@@ -2175,7 +2161,7 @@
                 <div class="aug-champ-info">
                   <div class="aug-champ-name"><span>${escapeHtml(r.build ? r.build.title : r.note)}</span>
                     <span class="patch-pill" style="margin-left:auto;">${r.build ? escapeHtml(r.badge) : escapeHtml(r.badge)}</span></div>
-                  <div class="aug-champ-note">${escapeHtml(r.champ.name)}${r.build ? ` · ${(r.build.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ")}` : " · 只影片提及，未入庫核實"}</div>
+                  <div class="aug-champ-note">${escapeHtml(r.champ.name)}${r.build ? ` · ${(r.build.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ")}` : " · 未入庫核實"}</div>
                 </div>
               </button>`
               )
@@ -2190,7 +2176,7 @@
                   <strong>${escapeHtml(aug.name)}</strong>
                   <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "gold")}">${escapeHtml(TIER_LABELS[aug.rarity] || "黃金")}</span>
                   <span class="patch-pill">${best ? "有整套出裝" : "未有已核實出裝"}</span>
-                  ${hex ? `<span class="patch-pill">Hexdata 評分 ${hex.score} · 勝率 ${hex.winrate}%</span>` : ""}
+                  ${hex ? `<span class="patch-pill">評分 ${hex.score} · 勝率 ${hex.winrate}%</span>` : ""}
                 </div>
                 <div class="aug-dir-desc">${escapeHtml(aug.description || "")}</div>
               </div>
@@ -2199,7 +2185,7 @@
             ${bestHtml}
             ${hexHeroesHtml({aug, recs, best, hex})}
             ${othersHtml}
-            ${hex ? `<div class="aug-best-note">外部數據：<a href="${escapeHtml(hex.url)}" target="_blank" rel="noopener noreferrer">Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")} ↗</a>（評分/勝率/推薦英雄）</div>` : ""}
+            ${hex ? `<div class="aug-best-note">真實數據（Patch ${escapeHtml(state.realData.patch||"")} · ${escapeHtml(state.realData.dataDate||"")}）：評分／勝率／推薦英雄</div>` : ""}
           </article>
         `;
       })
@@ -2247,7 +2233,7 @@
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 4px;">
-              ${vCount > 0 ? `<span class="patch-pill">${vCount} 影片套路</span>` : ""}
+              ${vCount > 0 ? `<span class="patch-pill">${vCount} 套路</span>` : ""}
               ${cats.map((cat) => `<span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)}</span>`).join("")}
             </div>
           </button>
@@ -2282,7 +2268,7 @@
 
   function renderDraftSelectedItems() {
     if (state.draft.core.length === 0) {
-      els.importSelectedItems.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">未偵測到明確裝備 — 請從下方手動點擊影片實際出裝（最多 6 件）</span>`;
+      els.importSelectedItems.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">未偵測到明確裝備 — 請從下方手動點擊實際出裝（最多 6 件）</span>`;
       return;
     }
     els.importSelectedItems.innerHTML = state.draft.core
@@ -2325,7 +2311,7 @@
 
   function renderDraftSelectedAugments() {
     if (state.draft.augments.length === 0) {
-      els.importSelectedAugments.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入影片實際使用的海克斯強化（最多 4 個）</span>`;
+      els.importSelectedAugments.innerHTML = `<span style="font-size: 0.76rem; color: var(--text-muted); padding: 4px;">請從下方點擊加入實際使用的海克斯強化（最多 4 個）</span>`;
       return;
     }
     els.importSelectedAugments.innerHTML = state.draft.augments
@@ -2375,21 +2361,14 @@
   async function parseUrlClientSide(url, extraNotes) {
     const m =
       url.match(/[?&]v=([a-zA-Z0-9_-]{11})/) ||
-      url.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) ||
       url.match(/\/shorts\/([a-zA-Z0-9_-]{11})/) ||
       url.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
     const videoId = m ? m[1] : "";
-    let platform = /instagram\.com/i.test(url)
-      ? "IG Reels"
-      : /tiktok\.com/i.test(url)
-        ? "TikTok"
-        : url.includes("/shorts/")
-          ? "YouTube Shorts"
-          : "YouTube";
+    let platform = "投稿";
     let videoTitle = "";
-    let creator = "社群創作者";
+    let creator = "投稿者";
     let creatorUrl = url;
-    let thumbnail = videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "";
+    let thumbnail = "";
 
     try {
       const oeRes = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(url)}`);
@@ -2460,14 +2439,14 @@
       championId: matchedChamp.id,
       category,
       title: cleanTitle || `${matchedChamp.name} ${category} 套路`,
-      archetype: "實戰影片套路（請核對下方裝備）",
-      mechanics: (extraNotes || videoTitle || `來自 ${creator} 的海克斯大亂鬥套路`).trim(),
+      archetype: "實戰套路（請核對下方裝備）",
+      mechanics: (extraNotes || videoTitle || `海克斯大亂鬥套路`).trim(),
       items: {
         starter: [],
         core: detectedItems
       },
       augments: detectedAugs,
-      source: {
+      meta: {
         platform,
         creator,
         creatorUrl,
@@ -2484,7 +2463,7 @@
     const url = els.importUrlInput.value.trim();
     const extraNotes = els.importNotesInput.value.trim();
     if (!url) {
-      showToast("請先貼上 YouTube / Shorts / IG Reels 影片連結");
+      showToast("請先貼上出裝連結");
       els.importUrlInput.focus();
       return;
     }
@@ -2506,14 +2485,14 @@
         d = data.draft;
       }
 
-      state.draft.sourceMeta = d.source;
+      state.draft.draftMeta = d.meta;
       state.draft.starter = d.items.starter;
       state.draft.core = d.items.core;
       state.draft.augments = d.augments;
 
       els.importChampSelect.value = d.championId;
       els.importCategorySelect.value = d.category || "AP";
-      els.importCreatorInput.value = d.source.creator || "";
+      els.importCreatorInput.value = d.meta.creator || "";
       els.importTitleInput.value = d.title || "";
       els.importArchetypeInput.value = d.archetype || "";
       els.importMechanicsInput.value = d.mechanics || "";
@@ -2545,7 +2524,7 @@
     }
 
     const url = els.importUrlInput.value.trim();
-    const creator = els.importCreatorInput.value.trim() || state.draft.sourceMeta?.creator || "社群創作者";
+    const creator = els.importCreatorInput.value.trim() || state.draft.draftMeta?.creator || "投稿者";
     const champ = state.champMap.get(championId);
 
     const payload = {
@@ -2555,11 +2534,11 @@
       title,
       archetype: els.importArchetypeInput.value.trim() || `${category} 社群邪道套路`,
       patch: state.seasonPatch,
-      tags: [creator, `${category}${champ ? champ.name : ""}`, state.draft.sourceMeta?.platform || "YouTube/Reels"].filter(Boolean),
-      source: {
-        ...(state.draft.sourceMeta || {}),
+      tags: [`${category}${champ ? champ.name : ""}`].filter(Boolean),
+      meta: {
+        ...(state.draft.draftMeta || {}),
         creator,
-        videoUrl: url || state.draft.sourceMeta?.videoUrl || ""
+        videoUrl: url || state.draft.draftMeta?.videoUrl || ""
       },
       items: {
         starter: state.draft.starter,
@@ -2620,7 +2599,7 @@
 
   function renderChannelsModalList() {
     if (state.channels.length === 0) {
-      els.channelsList.innerHTML = `<div style="color: var(--text-muted); font-size: 0.82rem;">尚未追蹤任何頻道。</div>`;
+      els.channelsList.innerHTML = `<div style="color: var(--text-muted); font-size: 0.82rem;">暫無記錄。</div>`;
       return;
     }
 
@@ -2636,17 +2615,17 @@
               </div>
               <div class="channel-meta">
                 <strong><a href="${escapeHtml(safeExternalUrl(ch.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(ch.name)}</a></strong>
-                <span>${escapeHtml(ch.focus || ch.handle || "")} · ${statusOk ? "每12小時 RSS 追蹤中" : escapeHtml(ch.lastStatus)}</span>
+                <span>${escapeHtml(ch.focus || ch.handle || "")} · ${statusOk ? "持續更新中" : escapeHtml(ch.lastStatus)}</span>
               </div>
             </div>
             ${
               state.isStaticMode
-                ? `<span class="patch-pill">GitHub Actions 每12小時同步</span>`
+                ? `<span class="patch-pill">持續更新</span>`
                 : `
                   <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <label style="font-size: 0.76rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
                       <input type="checkbox" data-toggle-channel="${escapeHtml(ch.id)}" ${ch.autoImportBuilds ? "checked" : ""} />
-                      自動匯入新套路
+                      自動匯入
                     </label>
                     <button type="button" class="btn btn-sm btn-subtle" data-remove-channel="${escapeHtml(ch.id)}" style="color: var(--danger);">移除</button>
                   </div>
@@ -2661,7 +2640,7 @@
   async function handleManualSync() {
     els.btnSyncNow.disabled = true;
     els.iconSync.classList.add("spin");
-    els.syncStatusLabel.textContent = "正在同步 YouTube 最新套路...";
+    els.syncStatusLabel.textContent = "正在載入最新套路...";
     try {
       if (state.isStaticMode) {
         if (window.__HEX_INLINE_BOOTSTRAP__) {
@@ -2672,7 +2651,7 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         applyBootstrapData(data, true);
-        showToast(`已載入最新雲端資料（共 ${state.channelFeed.length} 部頻道影片，GitHub Actions 每 12 小時自動更新）`);
+        showToast(`已載入最新資料（共 ${state.builds.length} 套套路）`);
         return;
       }
 
@@ -2682,7 +2661,7 @@
       applyBootstrapData(data, true);
       const s = data.summary || {};
       const extra = s.autoBuildsCreated > 0 ? `，新增 ${s.autoBuildsCreated} 套英雄出裝` : "";
-      showToast(`網上同步完成！共追蹤 ${state.channelFeed.length} 部最新影片${extra}`);
+      showToast(`同步完成！共 ${state.builds.length} 套套路${extra}`);
     } catch (err) {
       showToast(`同步失敗：${err.message}`);
     } finally {
@@ -2695,11 +2674,11 @@
   async function handleAddChannel() {
     const val = els.newChannelInput.value.trim();
     if (!val) {
-      showToast("請輸入 YouTube 頻道網址或 @Handle");
+      showToast("請輸入網址");
       return;
     }
     if (state.isStaticMode) {
-      showToast("靜態網頁模式下，請於專案 server/seedData.js 加入頻道，GitHub Actions 會每 12 小時自動追蹤！");
+      showToast("靜態網頁模式下唔支援呢個操作。");
       return;
     }
     els.btnAddChannel.disabled = true;
@@ -2711,13 +2690,13 @@
         body: JSON.stringify({ urlOrHandle: val })
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "新增頻道失敗");
+      if (!data.ok) throw new Error(data.error || "新增失敗");
       els.newChannelInput.value = "";
       applyBootstrapData(data, true);
       renderChannelsModalList();
-      showToast(`已追蹤頻道【${data.channel.name}】並完成同步！`);
+      showToast(`已完成同步！`);
     } catch (err) {
-      showToast(`無法新增頻道：${err.message}`);
+      showToast(`無法新增：${err.message}`);
     } finally {
       els.btnAddChannel.disabled = false;
       els.btnAddChannel.textContent = "新增並同步";
@@ -3005,7 +2984,7 @@
         if (b && champ) {
           const coreNames = (b.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ");
           const augNames = (b.augments || []).map((a) => state.augMap.get(a.id)?.name || a.id).join(" / ");
-          const text = `【HEX.GG 海克斯大亂鬥非主流出裝】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
+          const text = `【HEX.GG 海克斯大亂鬥非主流出裝】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}`;
           try {
             await navigator.clipboard.writeText(text);
             showToast("已複製中英文英雄出裝與海克斯懶人包！");
@@ -3070,7 +3049,7 @@
           state.channels = data.channels;
           renderHeaderCounters();
           renderChannelsModalList();
-          showToast("已移除追蹤頻道");
+          showToast("已移除");
         }
       }
     });
@@ -3338,8 +3317,8 @@
     fetch("./data/hud-checked.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((hc) => {
-        if (hc?.checkedVideoIds) {
-          state.hudCheckedIds = new Set(hc.checkedVideoIds);
+        if (hc?.checkedIds) {
+          state.hudCheckedIds = new Set(hc.checkedIds);
           renderAll();
         }
       })
@@ -3436,15 +3415,13 @@
     const champEl = document.getElementById("submit-champion");
     const noteEl = document.getElementById("submit-note");
     const msgEl = document.getElementById("submit-msg");
-    const ALLOWED = ["youtube.com", "youtu.be", "instagram.com"];
-    function validate() {
+        function validate() {
       const raw = urlEl.value.trim();
-      if (!raw) { msgEl.textContent = "請先貼影片 link。"; return null; }
+      if (!raw) { msgEl.textContent = "請先貼出裝 link。"; return null; }
       let u;
       try { u = new URL(raw); } catch (_) { msgEl.textContent = "Link 格式唔啱，請貼完整網址。"; return null; }
-      const host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
-      if (!ALLOWED.includes(host)) {
-        msgEl.textContent = "只接受 YouTube / Shorts / IG Reels link（youtube.com、youtu.be、instagram.com）。";
+      if (!["http:", "https:"].includes(u.protocol)) {
+        msgEl.textContent = "只接受 http / https link。";
         return null;
       }
       msgEl.textContent = "";
@@ -3454,7 +3431,7 @@
       const v = validate(); if (!v) return;
       const title = `[投稿待核實] ${v.champion || "出裝投稿"} ${v.url}`;
       const body = [
-        "## 影片 link", v.url, "",
+        "## 出裝 link", v.url, "",
         "## 英雄", v.champion || "（未填）", "",
         "## 備註", v.note || "（未填）", "",
         "---", "投稿入待核實隊列，AI 核實 + 站長批准先上 live。",
@@ -3468,7 +3445,7 @@
     });
     document.getElementById("submit-copy").addEventListener("click", async () => {
       const v = validate(); if (!v) return;
-      const text = `[HEXTEC 投稿待核實]\n影片：${v.url}\n英雄：${v.champion || "（未填）"}\n備註：${v.note || "（未填）"}`;
+      const text = `[HEXTEC 投稿待核實]\n連結：${v.url}\n英雄：${v.champion || "（未填）"}\n備註：${v.note || "（未填）"}`;
       try {
         await navigator.clipboard.writeText(text);
         msgEl.textContent = "已 copy，貼去 Discord 就得。";
