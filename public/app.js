@@ -574,8 +574,24 @@
     if (data.autoSyncIntervalMinutes) state.autoSyncIntervalMinutes = data.autoSyncIntervalMinutes;
     if (data.champions) {
       state.champions = data.champions;
-      state.champMap = new Map(data.champions.map((c) => [c.id, c]));
-      state.champKeyMap = new Map(data.champions.map((c) => [String(c.key), c]));
+      // 通用輔助套路區: generic support overlay builds are not tied to a
+      // single champion (demo heroes differ per segment), so they live
+      // under a pseudo-champion in the 輔助 category instead of being
+      // falsely attributed to e.g. Soraka/Lulu.
+      if ((data.builds || []).some((b) => b.championId === "GenericSupport") &&
+          !state.champions.some((c) => c.id === "GenericSupport")) {
+        state.champions = [...state.champions, {
+          id: "GenericSupport", key: "generic-support",
+          name: "通用輔助", nameEn: "Generic Support",
+          title: "通用輔助套路（唔綁單一英雄）", titleEn: "Generic support builds",
+          tags: ["Support"], primaryCategory: "輔助", baseCategories: ["輔助"],
+          avatar: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6621.png",
+          splash: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6621.png",
+          aliases: ["通用輔助", "輔助套路"]
+        }];
+      }
+      state.champMap = new Map(state.champions.map((c) => [c.id, c]));
+      state.champKeyMap = new Map(state.champions.map((c) => [String(c.key), c]));
     }
     if (data.items) state.items = data.items;
     if (data.augments) {
@@ -1842,7 +1858,7 @@
   // 條件：呢套build嘅海克斯喺Hexdata有通用出裝(>=3件)；適配英雄包唔包呢個英雄都顯示，
   // 該英雄海克斯強化（真實數據 Hexdata）：直接在英雄出裝頁按稀有度切換（預設稜彩），唔使轉去第二頁
   function championAugmentsPanelHtml(champ) {
-    if (!champ) return "";
+    if (!champ || champ.id === "GenericSupport") return "";
     if (!state.hexdata) {
       return `<div class="opgg-card champ-aug-panel"><div class="opgg-card-header"><h3><span>海克斯強化配對</span><span class="en-sub">Prismatic / Gold / Silver</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
     }
@@ -1972,6 +1988,7 @@
   function realDataSetsFor(champId){ return (state.hexdata?.championSets||{})[String(champId).toLowerCase()]||[]; }
   // 本站未有符文證據時：用 Hexdata 真實數據推薦符文（標明真實數據，唔當本站證據）
   function realDataAugmentsHtml(champ){
+    if(champ.id==="GenericSupport") return `<span>通用輔助套路，唔綁單一英雄，未有符文證據唔估</span>`;
     if(!state.hexdata) return `<span>真實數據載入中…</span>`;
     const sets=realDataSetsFor(champ.id);
     if(!sets.length) return `<span>未有真實數據符文，唔估</span>`;
@@ -1980,6 +1997,7 @@
     return `<div class="aug-best-note">本站未有符文證據，下面係 ${escapeHtml(champ.name)} 真實數據最夾海克斯（Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}）：</div>${rows}`;
   }
   function championRealDataHtml(champ){
+    if(champ.id==="GenericSupport") return "";
     if(!state.hexdata) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
     const sets=(state.hexdata.championSets||{})[champ.id.toLowerCase()]||[];
     if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">未有真實數據出裝（來源俾唔到最少3件），唔估。</div></div></div>`;

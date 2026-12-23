@@ -20,6 +20,8 @@ const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
 const gamedata = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gamedata.json"), "utf-8"));
 
 const validChampIds = new Set(gamedata.champions.map((c) => c.id));
+// 通用輔助套路區: generic support overlay builds not tied to one champion.
+validChampIds.add("GenericSupport");
 const validItemIds = new Set(Object.keys(gamedata.items));
 const rejectedVids = new Set(db.rejectedVideoIds || []);
 const tombVids = new Set((db.tombstones && db.tombstones.videoIds) || []);
