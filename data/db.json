@@ -19206,6 +19206,872 @@
       },
       "updatedAt": "2026-12-23",
       "generic": true
+    },
+    {
+      "id": "samira-malmortius-deathdance-hud-1224",
+      "championId": "Samira",
+      "category": "AD",
+      "title": "魔提斯死亡之舞無盡飢渴・煞蜜拉三件（部分Verified 3/6）",
+      "archetype": "魔提斯死亡之舞無盡飢渴・煞蜜拉三件（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "煞蜜拉",
+        "魔提斯深淵",
+        "死亡之舞",
+        "無盡飢渴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3156",
+          "6333",
+          "2517"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD實裝，core 3件部分Verified 3/6；slot1起始裝、slot6組件唔計core，slot2未達門檻留空唔估。當時最高解像度576x1024。點玩：魔提斯深淵低血魔法護盾加全能吸血，死亡之舞流血延傷，無盡飢渴全能吸血加韌性。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD實裝，core 3件部分Verified 3/6；slot1起始裝、slot6組件唔計core，slot2未達門檻留空唔估。當時最高解像度576x1024。點玩：魔提斯深淵低血魔法護盾加全能吸血，死亡之舞流血延傷，無盡飢渴全能吸血加韌性。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD實裝，core 3件部分Verified 3/6；slot1起始裝、slot6組件唔計core，slot2未達門檻留空唔估。當時最高解像度576x1024。點玩：魔提斯深淵低血魔法護盾加全能吸血，死亡之舞流血延傷，無盡飢渴全能吸血加韌性。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/TOWICmmFEv0/hqdefault.jpg",
+        "videoId": "TOWICmmFEv0",
+        "videoTitle": "海斗大法师莎弥拉，EW互刷收获意想不到的惊喜",
+        "videoUrl": "https://www.youtube.com/watch?v=TOWICmmFEv0"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3156",
+        "6333",
+        "2517"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 6,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD實裝，core 3件部分Verified 3/6；slot1起始裝、slot6組件唔計core，slot2未達門檻留空唔估。當時最高解像度576x1024。點玩：魔提斯深淵低血魔法護盾加全能吸血，死亡之舞流血延傷，無盡飢渴全能吸血加韌性。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.8668,
+            "margin": 0.1954,
+            "timestampSec": 2,
+            "note": "3177保衛者之刃起始裝認到，唔計入core"
+          },
+          {
+            "id": null,
+            "score": 0.6485,
+            "margin": 0.0216,
+            "timestampSec": 85,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3156",
+            "score": 0.8669,
+            "margin": 0.2683,
+            "timestampSec": 3
+          },
+          {
+            "id": "6333",
+            "score": 0.8788,
+            "margin": 0.2484,
+            "timestampSec": 6
+          },
+          {
+            "id": "2517",
+            "score": 0.7665,
+            "margin": 0.1505,
+            "timestampSec": 3
+          },
+          {
+            "id": null,
+            "score": 0.851,
+            "margin": 0.2154,
+            "timestampSec": 3,
+            "note": "3133考菲爾德的戰槌組件認到，唔計入core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "volibear-spiritvisage-navori-riftmaker-hud-1224",
+      "championId": "Volibear",
+      "category": "AP",
+      "title": "振奮那歐峽谷貪婪護脛・弗力貝爾四格（已Verified 4/6，core三件加鞋）",
+      "archetype": "振奮那歐峽谷貪婪護脛・弗力貝爾四格（已Verified 4/6，core三件加鞋）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "弗力貝爾",
+        "振奮盔甲",
+        "那歐閃刃",
+        "峽谷製造者",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3065",
+          "6675",
+          "4633",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD最終段，core 3件部分Verified 3/6，鞋貪婪護脛另計；slot1冷卻遮擋、slot6組件唔計core。點玩：振奮盔甲治療護盾加成，那歐閃刃普攻減CD，峽谷製造者持續戰鬥增傷全能吸血。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD最終段，core 3件部分Verified 3/6，鞋貪婪護脛另計；slot1冷卻遮擋、slot6組件唔計core。點玩：振奮盔甲治療護盾加成，那歐閃刃普攻減CD，峽谷製造者持續戰鬥增傷全能吸血。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD最終段，core 3件部分Verified 3/6，鞋貪婪護脛另計；slot1冷卻遮擋、slot6組件唔計core。點玩：振奮盔甲治療護盾加成，那歐閃刃普攻減CD，峽谷製造者持續戰鬥增傷全能吸血。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/En0hPf6bsTM/hqdefault.jpg",
+        "videoId": "En0hPf6bsTM",
+        "videoTitle": "都说巨魔是数值怪，今天熊哥来教育一下",
+        "videoUrl": "https://www.youtube.com/watch?v=En0hPf6bsTM",
+        "segment": {
+          "start": 82,
+          "end": 109,
+          "label": "最終段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3065",
+        "6675",
+        "4633",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 83,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD最終段，core 3件部分Verified 3/6，鞋貪婪護脛另計；slot1冷卻遮擋、slot6組件唔計core。點玩：振奮盔甲治療護盾加成，那歐閃刃普攻減CD，峽谷製造者持續戰鬥增傷全能吸血。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.5907,
+            "margin": 0.03,
+            "timestampSec": 83,
+            "note": "冷卻倒數遮擋未達門檻留空唔估"
+          },
+          {
+            "id": "3065",
+            "score": 0.7657,
+            "margin": 0.196,
+            "timestampSec": 83
+          },
+          {
+            "id": "6675",
+            "score": 0.8161,
+            "margin": 0.2379,
+            "timestampSec": 83
+          },
+          {
+            "id": "4633",
+            "score": 0.8445,
+            "margin": 0.1922,
+            "timestampSec": 83
+          },
+          {
+            "id": "3008",
+            "score": 0.8797,
+            "margin": 0.2355,
+            "timestampSec": 83,
+            "note": "貪婪護脛鞋，另計boots"
+          },
+          {
+            "id": null,
+            "score": 0.8616,
+            "margin": 0.3018,
+            "timestampSec": 83,
+            "note": "3108惡魔法典組件認到，唔計入core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "sona-jaksho-tank-hud-1224",
+      "championId": "Sona",
+      "category": "輔助",
+      "title": "賈克修振奮自然冰霜法穿・坦輔索娜五件（已Verified 5/6）",
+      "archetype": "賈克修振奮自然冰霜法穿・坦輔索娜五件（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "索娜",
+        "千變萬化之賈克修",
+        "冰霜之心",
+        "虛空之杖",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6665",
+          "3065",
+          "4401",
+          "3110",
+          "3135"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD中段滿裝，已Verified 5/6，slot2未達門檻留空唔估。點玩：賈克修戰鬥疊雙防，振奮加自然之力魔防，冰霜之心減攻速，虛空之杖法穿。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD中段滿裝，已Verified 5/6，slot2未達門檻留空唔估。點玩：賈克修戰鬥疊雙防，振奮加自然之力魔防，冰霜之心減攻速，虛空之杖法穿。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD中段滿裝，已Verified 5/6，slot2未達門檻留空唔估。點玩：賈克修戰鬥疊雙防，振奮加自然之力魔防，冰霜之心減攻速，虛空之杖法穿。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/_8k-vgi9-B0/hqdefault.jpg",
+        "videoId": "_8k-vgi9-B0",
+        "videoTitle": "海斗4.0蝴蝶搭配蛋白粉奶昔，琴女QA瞬秒脆皮",
+        "videoUrl": "https://www.youtube.com/watch?v=_8k-vgi9-B0",
+        "segment": {
+          "start": 50,
+          "end": 116,
+          "label": "中段滿裝"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6665",
+        "3065",
+        "4401",
+        "3110",
+        "3135"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 97,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD中段滿裝，已Verified 5/6，slot2未達門檻留空唔估。點玩：賈克修戰鬥疊雙防，振奮加自然之力魔防，冰霜之心減攻速，虛空之杖法穿。",
+        "slots": [
+          {
+            "id": "6665",
+            "score": 0.7722,
+            "margin": 0.1585,
+            "timestampSec": 97
+          },
+          {
+            "id": null,
+            "score": 0.536,
+            "margin": 0.0102,
+            "timestampSec": 97,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3065",
+            "score": 0.7069,
+            "margin": 0.2168,
+            "timestampSec": 97
+          },
+          {
+            "id": "4401",
+            "score": 0.7153,
+            "margin": 0.2009,
+            "timestampSec": 97
+          },
+          {
+            "id": "3110",
+            "score": 0.8362,
+            "margin": 0.2434,
+            "timestampSec": 97
+          },
+          {
+            "id": "3135",
+            "score": 0.7464,
+            "margin": 0.2514,
+            "timestampSec": 97
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "sona-jaksho-shadowflame-hud-1224",
+      "championId": "Sona",
+      "category": "輔助",
+      "title": "賈克修法穿冰霜影焰・索娜尾段四件（已Verified 4/6）",
+      "archetype": "賈克修法穿冰霜影焰・索娜尾段四件（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "索娜",
+        "千變萬化之賈克修",
+        "冰霜之心",
+        "黯影之炎",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6665",
+          "3135",
+          "3110",
+          "4645"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 4/6，slot2/slot4未達門檻留空唔估，唔跨段拼。點玩：賈克修雙防，虛空之杖法穿，冰霜之心減攻速，黯影之炎斬殺增傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 4/6，slot2/slot4未達門檻留空唔估，唔跨段拼。點玩：賈克修雙防，虛空之杖法穿，冰霜之心減攻速，黯影之炎斬殺增傷。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 4/6，slot2/slot4未達門檻留空唔估，唔跨段拼。點玩：賈克修雙防，虛空之杖法穿，冰霜之心減攻速，黯影之炎斬殺增傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/_8k-vgi9-B0/hqdefault.jpg",
+        "videoId": "_8k-vgi9-B0",
+        "videoTitle": "海斗4.0蝴蝶搭配蛋白粉奶昔，琴女QA瞬秒脆皮",
+        "videoUrl": "https://www.youtube.com/watch?v=_8k-vgi9-B0",
+        "segment": {
+          "start": 116,
+          "end": 134,
+          "label": "尾段換裝"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6665",
+        "3135",
+        "3110",
+        "4645"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 119,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 4/6，slot2/slot4未達門檻留空唔估，唔跨段拼。點玩：賈克修雙防，虛空之杖法穿，冰霜之心減攻速，黯影之炎斬殺增傷。",
+        "slots": [
+          {
+            "id": "6665",
+            "score": 0.7153,
+            "margin": 0.249,
+            "timestampSec": 119
+          },
+          {
+            "id": null,
+            "score": 0.6308,
+            "margin": 0.1229,
+            "timestampSec": 119,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3135",
+            "score": 0.7579,
+            "margin": 0.2411,
+            "timestampSec": 119
+          },
+          {
+            "id": null,
+            "score": 0.6804,
+            "margin": 0.1755,
+            "timestampSec": 119,
+            "note": "未達門檻留空唔估，唔借中段分數"
+          },
+          {
+            "id": "3110",
+            "score": 0.8213,
+            "margin": 0.2531,
+            "timestampSec": 119
+          },
+          {
+            "id": "4645",
+            "score": 0.7744,
+            "margin": 0.247,
+            "timestampSec": 119
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "corki-mortal-hunger-hud-1224",
+      "championId": "Corki",
+      "category": "AD",
+      "title": "致死宣告無盡飢渴巨蛇電流・暴擊庫奇四件（已Verified 4/6）",
+      "archetype": "致死宣告無盡飢渴巨蛇電流・暴擊庫奇四件（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "庫奇",
+        "致死宣告",
+        "無盡飢渴",
+        "電流旋風劍",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3033",
+          "2517",
+          "6695",
+          "6699"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段，已Verified 4/6，slot1未達門檻留空，slot6組件唔計core。點玩：致死宣告穿甲重創，無盡飢渴全能吸血，巨蛇鋒牙破盾，電流旋風劍技能觸發充能。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段，已Verified 4/6，slot1未達門檻留空，slot6組件唔計core。點玩：致死宣告穿甲重創，無盡飢渴全能吸血，巨蛇鋒牙破盾，電流旋風劍技能觸發充能。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段，已Verified 4/6，slot1未達門檻留空，slot6組件唔計core。點玩：致死宣告穿甲重創，無盡飢渴全能吸血，巨蛇鋒牙破盾，電流旋風劍技能觸發充能。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/aXgEh-Bq6_0/hqdefault.jpg",
+        "videoId": "aXgEh-Bq6_0",
+        "videoTitle": "海斗单个珠光平平无奇，双珠光瞬间秒杀",
+        "videoUrl": "https://www.youtube.com/watch?v=aXgEh-Bq6_0"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3033",
+        "2517",
+        "6695",
+        "6699"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 118,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段，已Verified 4/6，slot1未達門檻留空，slot6組件唔計core。點玩：致死宣告穿甲重創，無盡飢渴全能吸血，巨蛇鋒牙破盾，電流旋風劍技能觸發充能。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.6991,
+            "margin": 0.1656,
+            "timestampSec": 118,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3033",
+            "score": 0.8077,
+            "margin": 0.2743,
+            "timestampSec": 118
+          },
+          {
+            "id": "2517",
+            "score": 0.7432,
+            "margin": 0.167,
+            "timestampSec": 118
+          },
+          {
+            "id": "6695",
+            "score": 0.7439,
+            "margin": 0.1977,
+            "timestampSec": 118
+          },
+          {
+            "id": "6699",
+            "score": 0.8315,
+            "margin": 0.2415,
+            "timestampSec": 118
+          },
+          {
+            "id": null,
+            "score": 0.9121,
+            "margin": 0.2066,
+            "timestampSec": 118,
+            "note": "1036長劍組件認到，唔計入core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "zyra-heal-overlay-1224",
+      "championId": "Zyra",
+      "category": "輔助",
+      "title": "大天使花曉低語・奶人流枷蘿六件（overlay已Verified 6/6）",
+      "archetype": "大天使花曉低語・奶人流枷蘿六件（overlay已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "枷蘿",
+        "破曉綻放之劍",
+        "月之石再生裝置",
+        "治療護盾",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3003",
+          "124011",
+          "2526",
+          "6617",
+          "6616",
+          "6621"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：overlay出裝表「固定出裝顺序」，作者推薦配置，唔係底欄HUD實裝，已Verified 6/6。點玩：大天使加低語疊魔力，破曉綻放之劍、月之石、流水之杖、破曉之核圍繞治療護盾強度奶隊友。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：overlay出裝表「固定出裝顺序」，作者推薦配置，唔係底欄HUD實裝，已Verified 6/6。點玩：大天使加低語疊魔力，破曉綻放之劍、月之石、流水之杖、破曉之核圍繞治療護盾強度奶隊友。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：overlay出裝表「固定出裝顺序」，作者推薦配置，唔係底欄HUD實裝，已Verified 6/6。點玩：大天使加低語疊魔力，破曉綻放之劍、月之石、流水之杖、破曉之核圍繞治療護盾強度奶隊友。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/tECY1k_D0pg/hqdefault.jpg",
+        "videoId": "tECY1k_D0pg",
+        "videoTitle": "海斗邪修打法，虚幻武器奶人流婕拉",
+        "videoUrl": "https://www.youtube.com/watch?v=tECY1k_D0pg"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3003",
+        "124011",
+        "2526",
+        "6617",
+        "6616",
+        "6621"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 46,
+        "note": "2026-12-24 AI認裝（YouTube自動）：overlay出裝表「固定出裝顺序」，作者推薦配置，唔係底欄HUD實裝，已Verified 6/6。點玩：大天使加低語疊魔力，破曉綻放之劍、月之石、流水之杖、破曉之核圍繞治療護盾強度奶隊友。",
+        "slots": [
+          {
+            "id": "3003",
+            "score": 0.9079,
+            "margin": 0.3886,
+            "timestampSec": 46
+          },
+          {
+            "id": "124011",
+            "score": 0.9061,
+            "margin": 0.5351,
+            "timestampSec": 46
+          },
+          {
+            "id": "2526",
+            "score": 0.9116,
+            "margin": 0.358,
+            "timestampSec": 46
+          },
+          {
+            "id": "6617",
+            "score": 0.8626,
+            "margin": 0.4966,
+            "timestampSec": 46
+          },
+          {
+            "id": "6616",
+            "score": 0.937,
+            "margin": 0.3554,
+            "timestampSec": 46
+          },
+          {
+            "id": "6621",
+            "score": 0.9206,
+            "margin": 0.2645,
+            "timestampSec": 46
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "aatrox-hubris-crit-hud-1224",
+      "championId": "Aatrox",
+      "category": "AD",
+      "title": "傲慢電流旋風劍無盡・厄薩斯六件（已Verified 6/6）",
+      "archetype": "傲慢電流旋風劍無盡・厄薩斯六件（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "厄薩斯",
+        "傲慢",
+        "電流旋風劍",
+        "無盡之刃",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "6699",
+          "3031",
+          "2517",
+          "3036",
+          "6333"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD主套，已Verified 6/6，計分板本人行cross-check。點玩：傲慢擊殺疊物攻，電流旋風劍充能，無盡之刃暴擊，無盡飢渴吸血，多明尼克穿甲，死亡之舞流血延傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD主套，已Verified 6/6，計分板本人行cross-check。點玩：傲慢擊殺疊物攻，電流旋風劍充能，無盡之刃暴擊，無盡飢渴吸血，多明尼克穿甲，死亡之舞流血延傷。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD主套，已Verified 6/6，計分板本人行cross-check。點玩：傲慢擊殺疊物攻，電流旋風劍充能，無盡之刃暴擊，無盡飢渴吸血，多明尼克穿甲，死亡之舞流血延傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/D6iClSOLQkM/hqdefault.jpg",
+        "videoId": "D6iClSOLQkM",
+        "videoTitle": "海斗单取红人剑魔，一个小技能打出万血",
+        "videoUrl": "https://www.youtube.com/watch?v=D6iClSOLQkM"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6699",
+        "3031",
+        "2517",
+        "3036",
+        "6333"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 151,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD主套，已Verified 6/6，計分板本人行cross-check。點玩：傲慢擊殺疊物攻，電流旋風劍充能，無盡之刃暴擊，無盡飢渴吸血，多明尼克穿甲，死亡之舞流血延傷。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.7706,
+            "margin": 0.1883,
+            "timestampSec": 151
+          },
+          {
+            "id": "6699",
+            "score": 0.8524,
+            "margin": 0.2395,
+            "timestampSec": 151
+          },
+          {
+            "id": "3031",
+            "score": 0.7424,
+            "margin": 0.249,
+            "timestampSec": 151
+          },
+          {
+            "id": "2517",
+            "score": 0.7565,
+            "margin": 0.167,
+            "timestampSec": 151
+          },
+          {
+            "id": "3036",
+            "score": 0.8437,
+            "margin": 0.2858,
+            "timestampSec": 151
+          },
+          {
+            "id": "6333",
+            "score": 0.8597,
+            "margin": 0.2317,
+            "timestampSec": 151
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "aatrox-hubris-swap-hud-1224",
+      "championId": "Aatrox",
+      "category": "AD",
+      "title": "尾段換裝・厄薩斯五件（已Verified 5/6）",
+      "archetype": "尾段換裝・厄薩斯五件（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "厄薩斯",
+        "傲慢",
+        "無盡之刃",
+        "死亡之舞",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "3031",
+          "2517",
+          "3036",
+          "6333"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 5/6，slot2換走後未達門檻留空唔估，唔跨段拼。點玩同主套，slot2未知唔補。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 5/6，slot2換走後未達門檻留空唔估，唔跨段拼。點玩同主套，slot2未知唔補。",
+        "sourceNote": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 5/6，slot2換走後未達門檻留空唔估，唔跨段拼。點玩同主套，slot2未知唔補。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/D6iClSOLQkM/hqdefault.jpg",
+        "videoId": "D6iClSOLQkM",
+        "videoTitle": "海斗单取红人剑魔，一个小技能打出万血",
+        "videoUrl": "https://www.youtube.com/watch?v=D6iClSOLQkM",
+        "segment": {
+          "start": 154,
+          "end": 178,
+          "label": "尾段換裝"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3031",
+        "2517",
+        "3036",
+        "6333"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 162,
+        "note": "2026-12-24 AI認裝（YouTube自動）：底欄HUD尾段換裝，已Verified 5/6，slot2換走後未達門檻留空唔估，唔跨段拼。點玩同主套，slot2未知唔補。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.7017,
+            "margin": 0.207,
+            "timestampSec": 162
+          },
+          {
+            "id": null,
+            "score": 0.6474,
+            "margin": 0.1174,
+            "timestampSec": 162,
+            "note": "換裝後未達門檻留空唔估"
+          },
+          {
+            "id": "3031",
+            "score": 0.7367,
+            "margin": 0.2408,
+            "timestampSec": 162
+          },
+          {
+            "id": "2517",
+            "score": 0.752,
+            "margin": 0.1684,
+            "timestampSec": 166
+          },
+          {
+            "id": "3036",
+            "score": 0.8393,
+            "margin": 0.3073,
+            "timestampSec": 162
+          },
+          {
+            "id": "6333",
+            "score": 0.8544,
+            "margin": 0.2296,
+            "timestampSec": 162
+          }
+        ]
+      },
+      "updatedAt": "2026-12-24"
     }
   ],
   "channelFeed": [
