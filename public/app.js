@@ -1413,7 +1413,7 @@
 
             <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
               <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部排行表</button>
-              <button type="button" class="btn btn-sm" data-copy-build="${escapeHtml(activeBuild.id)}">複製出裝</button>
+              <button type="button" class="btn btn-sm" data-copy-build="${escapeHtml(activeBuild.id)}" title="自動產生精美出裝圖並複製到剪貼簿，可直接貼去 Discord / WhatsApp">🖼 複製出裝圖</button>
               <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
                 + 投稿 ${escapeHtml(champ.name)} 新套路
               </button>
@@ -3021,14 +3021,366 @@
         const eff = champ ? getEffectiveBuildsForChampion(champ) : [];
         const b = eff.find((x) => x.id === copyBtn.getAttribute("data-copy-build"));
         if (b && champ) {
-          const coreNames = (b.items?.core || []).map((id) => state.items[id]?.name || id).join(" → ");
-          const augNames = (b.augments || []).map((a) => state.augMap.get(a.id)?.name || a.id).join(" / ");
-          const text = `【HEX.GG 海克斯大亂鬥非主流出裝】${champ.name} (${champ.nameEn}) [${b.category}] - ${b.title}\n核心出裝：${coreNames}\n推薦海克斯：${augNames}\n來源：@${b.source?.creator || "YouTuber"} ${b.source?.videoUrl || ""}`;
+          const origHtml = copyBtn.innerHTML;
+          copyBtn.disabled = true;
+          copyBtn.textContent = "產生圖片中…";
+
+          const makeSharePngBlob = async () => {
+            const loadImg = (url) =>
+              new Promise((resolve) => {
+                if (!url) return resolve(null);
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                const timer = setTimeout(() => resolve(null), 3500);
+                img.onload = () => { clearTimeout(timer); resolve(img); };
+                img.onerror = () => { clearTimeout(timer); resolve(null); };
+                img.src = url;
+              });
+
+            const rrect = (ctx, x, y, w, h, r) => {
+              ctx.beginPath();
+              ctx.moveTo(x + r, y);
+              ctx.arcTo(x + w, y, x + w, y + h, r);
+              ctx.arcTo(x + w, y + h, x, y + h, r);
+              ctx.arcTo(x, y + h, x, y, r);
+              ctx.arcTo(x, y, x + w, y, r);
+              ctx.closePath();
+            };
+
+            // Logical LoL item order (same logic as Build Stage)
+            const sortCore = (rawIds) => {
+              const STARTER = new Set(["3112", "2051", "3177", "1054", "1055", "1056", "1082", "1083", "3070"]);
+              const BASIC_BOOTS = new Set(["1001", "2422"]);
+              const T2_BOOTS = new Set(["3006", "3008", "3009", "3020", "3047", "3111", "3117", "3158", "3010", "3013", "3170", "3171", "3172", "3173", "3174", "3175", "3176"]);
+              const RUSH = new Set([
+                "3084", "6657", "3118", "6697", "6676", "4646", "3100", "3508", "3153", "6672", "3087",
+                "2503", "6655", "4628", "6696", "6692", "3142", "3078", "6610", "6631", "6698", "3748",
+                "3074", "4633", "3115", "6617", "6620", "3504", "3003", "3004", "3124", "3091", "6694",
+                "6691", "3161", "6630", "3071", "6632", "4005", "3190", "6621", "2501", "3083"
+              ]);
+              const LATE = new Set(["3026", "3072", "3157", "3102", "2504"]);
+              const VERY_LATE = new Set(["3089", "3135", "3036", "3033", "6665"]);
+              const isBoot = (id) => id && (T2_BOOTS.has(String(id)) || (state.items[String(id)]?.tags?.includes("Boots") && !BASIC_BOOTS.has(String(id))));
+              const nonNull = rawIds.filter(Boolean);
+              const starters = [], basicBoots = [], t2Boots = [], rest = [];
+              nonNull.forEach((id, idx) => {
+                const s = String(id);
+                if (STARTER.has(s)) starters.push({ id, idx });
+                else if (BASIC_BOOTS.has(s)) basicBoots.push({ id, idx });
+                else if (isBoot(s)) t2Boots.push({ id, idx });
+                else rest.push({ id, idx, st: RUSH.has(s) ? 2 : VERY_LATE.has(s) ? 5 : LATE.has(s) ? 4 : 3 });
+              });
+              rest.sort((a, b2) => a.st - b2.st || a.idx - b2.idx);
+              const out = [...starters.map((x) => x.id), ...basicBoots.map((x) => x.id)];
+              if (rest.length > 0) {
+                out.push(rest[0].id, ...t2Boots.map((x) => x.id), ...rest.slice(1).map((x) => x.id));
+              } else {
+                out.push(...t2Boots.map((x) => x.id));
+              }
+              return out;
+            };
+
+            const coreIds = sortCore(b.items?.core || []).slice(0, 6);
+            const augObjs = (b.augments || [])
+              .map((a) => state.augMap.get(a.id) || { name: a.name || a.id, icon: "" })
+              .slice(0, 3);
+
+            // If build has no recorded augments, include top 3 Hexdata augments (marked Real Data)
+            let augLabelPrefix = "推薦海克斯";
+            let displayAugs = augObjs;
+            if (!displayAugs.length && state.hexdata) {
+              const sets = (state.hexdata.championSets || {})[String(champ.id).toLowerCase()] || [];
+              const byNum = new Map((state.augments || []).map((a) => [a.numId, a]));
+              displayAugs = sets.slice(0, 3).map((s) => {
+                const a = byNum.get(s.augmentHexdataId);
+                return { name: a?.name || s.augmentNameZh, icon: a?.icon || "" };
+              });
+              if (displayAugs.length) augLabelPrefix = "實戰高契合海克斯 (Hexdata)";
+            }
+
+            const dpr = 2;
+            const W = 960;
+            const H = displayAugs.length ? 430 : 356;
+            const canvas = document.createElement("canvas");
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            const ctx = canvas.getContext("2d");
+            ctx.scale(dpr, dpr);
+
+            // Load images in parallel (use direct DDragon URLs for CORS safety)
+            const rawSplash = champ.splash || `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${champ.id}_0.jpg`;
+            const rawAvatar = champ.avatar || "";
+            const [splashImg, avatarImg, ...itemImgs] = await Promise.all([
+              loadImg(rawSplash),
+              loadImg(rawAvatar),
+              ...coreIds.map((id) => loadImg(state.items[id]?.icon || "")),
+            ]);
+
+            // 1. Background canvas (Mobalytics deep navy + cobalt/gold glow)
+            ctx.fillStyle = "#0c101a";
+            ctx.fillRect(0, 0, W, H);
+
+            if (splashImg) {
+              ctx.save();
+              ctx.globalAlpha = 0.24;
+              const scale = Math.max(W / splashImg.width, H / splashImg.height);
+              const sw = splashImg.width * scale;
+              const sh = splashImg.height * scale;
+              ctx.drawImage(splashImg, W - sw * 0.85, (H - sh) * 0.2, sw, sh);
+              ctx.restore();
+            }
+
+            const bgGrad = ctx.createLinearGradient(0, 0, W, 0);
+            bgGrad.addColorStop(0, "rgba(12, 16, 26, 0.98)");
+            bgGrad.addColorStop(0.55, "rgba(12, 16, 26, 0.86)");
+            bgGrad.addColorStop(1, "rgba(12, 16, 26, 0.55)");
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            const topGlow = ctx.createRadialGradient(220, -20, 20, 220, -20, 420);
+            topGlow.addColorStop(0, "rgba(83, 131, 232, 0.22)");
+            topGlow.addColorStop(1, "rgba(83, 131, 232, 0)");
+            ctx.fillStyle = topGlow;
+            ctx.fillRect(0, 0, W, H);
+
+            // Outer hairline frame
+            rrect(ctx, 1, 1, W - 2, H - 2, 14);
+            ctx.strokeStyle = "rgba(148, 174, 224, 0.2)";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // 2. Top Brand Strip
+            ctx.font = '700 18px "Chakra Petch", "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText("HEX", 28, 36);
+            ctx.fillStyle = "#5383e8";
+            ctx.fillText("TEC", 66, 36);
+
+            ctx.font = '600 12px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#9aa7bd";
+            ctx.fillText(`海克斯大亂鬥出裝卡 · ${state.patch || "v26.24"}`, 114, 35);
+
+            // Verification badge top-right
+            const nSlots = recognizedSlotCount(b);
+            const isVer = isHudVerified(b);
+            const isPart = isPartialHud(b);
+            const kind = evidenceSourceKind(b);
+            let badgeText = "未AI核實";
+            let badgeBg = "rgba(124, 58, 237, 0.28)";
+            let badgeFg = "#d8b4fe";
+            let badgeBd = "rgba(167, 139, 250, 0.5)";
+            if (isVer || isPart) {
+              if (kind === "overlay") {
+                badgeText = nSlots >= 6 ? "✓ overlay出裝表 6/6" : `overlay出裝表 ${nSlots}/6`;
+                badgeBg = "rgba(14, 116, 144, 0.35)";
+                badgeFg = "#67e8f9";
+                badgeBd = "rgba(56, 189, 248, 0.55)";
+              } else {
+                badgeText = nSlots >= 6 ? "✓ 已Verified 6/6" : isVer ? `已Verified ${nSlots}/6` : `部分Verified ${nSlots}/6`;
+                badgeBg = "rgba(21, 128, 61, 0.35)";
+                badgeFg = "#86efac";
+                badgeBd = "rgba(74, 222, 128, 0.55)";
+              }
+            }
+            ctx.font = '700 12px "Noto Sans TC", sans-serif';
+            const bw = ctx.measureText(badgeText).width + 22;
+            rrect(ctx, W - 28 - bw, 17, bw, 26, 6);
+            ctx.fillStyle = badgeBg;
+            ctx.fill();
+            ctx.strokeStyle = badgeBd;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = badgeFg;
+            ctx.fillText(badgeText, W - 28 - bw + 11, 34);
+
+            // 3. Champion Hero Row
+            const px = 28, py = 58, ps = 74;
+            ctx.save();
+            rrect(ctx, px, py, ps, ps, 10);
+            ctx.clip();
+            if (avatarImg) {
+              ctx.drawImage(avatarImg, px - 3, py - 3, ps + 6, ps + 6);
+            } else {
+              ctx.fillStyle = "#1b2234";
+              ctx.fillRect(px, py, ps, ps);
+            }
+            ctx.restore();
+            rrect(ctx, px, py, ps, ps, 10);
+            ctx.strokeStyle = "rgba(224, 179, 84, 0.75)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.font = '800 28px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(champ.name, 118, 88);
+            const cnW = ctx.measureText(champ.name).width;
+
+            ctx.font = '600 16px "Chakra Petch", sans-serif';
+            ctx.fillStyle = "#9aa7bd";
+            ctx.fillText(champ.nameEn || champ.id, 118 + cnW + 10, 88);
+
+            // Build title & creator
+            ctx.font = '600 15px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#e0b354";
+            const maxTitleW = W - 150;
+            let titleStr = b.title || "";
+            while (titleStr.length > 8 && ctx.measureText(titleStr).width > maxTitleW) {
+              titleStr = titleStr.slice(0, -2) + "…";
+            }
+            ctx.fillText(titleStr, 118, 114);
+
+            ctx.font = '500 12px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#8896b0";
+            const creatorStr = b.source?.creator ? `創作者：@${b.source.creator}` : "HEXTEC 出裝圖鑑";
+            ctx.fillText(`${b.category ? `${b.category} 流派 · ` : ""}${creatorStr}`, 118, 134);
+
+            // 4. Item Progression Box
+            const boxX = 28, boxY = 154, boxW = W - 56, boxH = 152;
+            rrect(ctx, boxX, boxY, boxW, boxH, 10);
+            ctx.fillStyle = "rgba(20, 26, 40, 0.88)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(148, 174, 224, 0.14)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Section header inside box
+            ctx.fillStyle = "#5383e8";
+            ctx.fillRect(boxX + 16, boxY + 14, 3, 14);
+            ctx.font = '700 13px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#eef2f9";
+            ctx.fillText("完整出裝順序", boxX + 26, boxY + 26);
+
+            const slotW = 114;
+            const gap = 34;
+            const startX = boxX + 22;
+            const iconY = boxY + 42;
+            const iconSize = 68;
+
+            coreIds.forEach((iid, i) => {
+              const it = state.items[iid];
+              const cx = startX + i * (slotW + gap);
+              const ix = cx + (slotW - iconSize) / 2;
+
+              // Arrow between items
+              if (i < coreIds.length - 1) {
+                ctx.font = '700 18px sans-serif';
+                ctx.fillStyle = "rgba(148, 174, 224, 0.45)";
+                ctx.fillText("→", cx + slotW + 7, iconY + iconSize / 2 + 6);
+              }
+
+              // Item icon frame
+              ctx.save();
+              rrect(ctx, ix, iconY, iconSize, iconSize, 8);
+              ctx.clip();
+              if (itemImgs[i]) {
+                ctx.drawImage(itemImgs[i], ix, iconY, iconSize, iconSize);
+              } else {
+                ctx.fillStyle = "#141926";
+                ctx.fillRect(ix, iconY, iconSize, iconSize);
+              }
+              ctx.restore();
+              rrect(ctx, ix, iconY, iconSize, iconSize, 8);
+              ctx.strokeStyle = i < 3 ? "rgba(83, 131, 232, 0.55)" : "rgba(148, 174, 224, 0.25)";
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+
+              // Step badge #1..#6
+              rrect(ctx, ix - 4, iconY - 6, 22, 16, 4);
+              ctx.fillStyle = i < 3 ? "#4171d6" : "#1f273b";
+              ctx.fill();
+              ctx.font = '700 10px "JetBrains Mono", monospace';
+              ctx.fillStyle = "#ffffff";
+              ctx.textAlign = "center";
+              ctx.fillText(`#${i + 1}`, ix + 7, iconY + 5);
+
+              // Item name & gold
+              ctx.font = '600 12px "Noto Sans TC", sans-serif';
+              ctx.fillStyle = "#e6edf8";
+              let nm = it?.name || String(iid);
+              if (nm.length > 7) nm = nm.slice(0, 6) + "…";
+              ctx.fillText(nm, cx + slotW / 2, iconY + iconSize + 17);
+
+              if (it?.gold) {
+                ctx.font = '600 11px "JetBrains Mono", monospace';
+                ctx.fillStyle = "#e0b354";
+                ctx.fillText(`${it.gold}g`, cx + slotW / 2, iconY + iconSize + 33);
+              }
+              ctx.textAlign = "left";
+            });
+
+            // 5. Augments Strip (if available)
+            if (displayAugs.length) {
+              const ay = 322;
+              ctx.fillStyle = "#e0b354";
+              ctx.fillRect(28, ay + 4, 3, 14);
+              ctx.font = '700 13px "Noto Sans TC", sans-serif';
+              ctx.fillStyle = "#eef2f9";
+              ctx.fillText(augLabelPrefix, 38, ay + 16);
+
+              let ax = 28;
+              const chipY = ay + 28;
+              ctx.font = '600 13px "Noto Sans TC", sans-serif';
+              for (const aug of displayAugs) {
+                const label = `✦ ${aug.name}`;
+                const cw = Math.min(280, ctx.measureText(label).width + 26);
+                rrect(ctx, ax, chipY, cw, 32, 7);
+                ctx.fillStyle = "rgba(25, 32, 48, 0.9)";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(224, 179, 84, 0.35)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.fillStyle = "#f5d380";
+                ctx.fillText(label, ax + 12, chipY + 21);
+                ax += cw + 10;
+              }
+            }
+
+            // 6. Footer Watermark
+            ctx.font = '500 11px "JetBrains Mono", "Noto Sans TC", sans-serif';
+            ctx.fillStyle = "#66738c";
+            const shareUrl = `${window.location.origin}${window.location.pathname}#champ=${champ.id}`;
+            ctx.fillText(`HEXTEC · ${shareUrl.replace(/^https?:\/\//, "")}`, 28, H - 16);
+
+            return new Promise((resolve, reject) => {
+              canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Canvas toBlob failed"))), "image/png");
+            });
+          };
+
           try {
-            await navigator.clipboard.writeText(text);
-            showToast("已複製中英文英雄出裝與海克斯懶人包！");
-          } catch (_) {
-            showToast("已準備出裝摘要");
+            if (navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem !== "undefined") {
+              // Pass Promise directly into ClipboardItem to preserve user gesture in Safari/Chrome
+              await navigator.clipboard.write([new ClipboardItem({ "image/png": makeSharePngBlob() })]);
+              showToast(`已複製「${champ.name}」出裝圖！直接 Ctrl+V 貼去 Discord / WhatsApp 即可分享`);
+            } else {
+              const blob = await makeSharePngBlob();
+              const dlUrl = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = dlUrl;
+              a.download = `HEXTEC_${champ.id}.png`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
+              showToast(`此瀏覽器不支援直接複製圖片，已自動下載「${champ.name}」出裝圖！`);
+            }
+          } catch (err) {
+            try {
+              const blob = await makeSharePngBlob();
+              const dlUrl = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = dlUrl;
+              a.download = `HEXTEC_${champ.id}.png`;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
+              showToast(`已自動下載「${champ.name}」出裝圖（可直接拖入 Discord 分享）！`);
+            } catch (_) {
+              showToast("產生出裝圖失敗，請稍後再試");
+            }
+          } finally {
+            copyBtn.disabled = false;
+            copyBtn.innerHTML = origHtml;
           }
         }
         return;
