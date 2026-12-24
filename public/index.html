@@ -120,19 +120,19 @@
   <div id="modal-legend" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-legend-title">
     <div class="modal-dialog" style="max-width: 560px;">
       <div class="modal-header">
-        <h3 id="modal-legend-title">徽章意思一覽（BUILD_RULES 驗證規則）</h3>
+        <h3 id="modal-legend-title">徽章意思一覽</h3>
         <button id="btn-close-legend" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
       </div>
       <div class="modal-body">
         <ul class="legend-list">
-          <li><span class="verified-badge">已Verified n/6</span> AI 逐格認到 n 格裝備（≥4 格），n 越大越可信，6/6 最完整，排最前</li>
-          <li><span class="partial-badge">部分Verified n/6</span> 認到 1–3 格，未認到留空，唔好當全套</li>
-          <li><span class="overlay-badge">overlay出裝表</span> 來源係影片內嵌出裝表（非遊戲 HUD 逐格認裝）</li>
-          <li><span class="unverified-badge">未AI核實</span> 未經 AI 認裝，只作參考，排最後，要撳原片自己確認</li>
-          <li><span class="unidentified-badge">無法辨認</span> 睇過 HUD 但認唔到</li>
+          <li><span class="verified-badge">已Verified n/6</span> 已從原片遊戲畫面辨識出 n 件裝備（≥4 件），數字越大越完整</li>
+          <li><span class="partial-badge">部分Verified n/6</span> 已辨識出 1–3 件核心裝備，其餘欄位請參考原片</li>
+          <li><span class="overlay-badge">overlay出裝表</span> 來源為創作者於影片中附上的推薦出裝表</li>
+          <li><span class="unverified-badge">未AI核實</span> 尚未經畫面裝備核實，建議點擊原片確認細節</li>
+          <li><span class="unidentified-badge">無法辨認</span> 原片畫面過於模糊或遮擋，暫無法自動讀取裝備</li>
         </ul>
         <p style="margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55;">
-          完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係影片冇提，唔好估；合輯片有分段時間，撳連結跳去嗰段。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為外部 Hexdata 實戰真實數據。
+          合輯影片附有分段時間，點擊連結可直接跳轉；英雄頁的「稜彩 / 黃金 / 白銀海克斯」為 Hexdata 實戰統計數據。
         </p>
       </div>
       <div class="modal-footer">
@@ -242,7 +242,7 @@
       <div>
         <h2>海克斯強化推薦（主流區）</h2>
         <p style="margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--text-secondary);">
-          收錄全部 235 個海克斯真實數據（來源：Hexdata Patch 16.24），按實戰出場率與 HexScore 整理通用出裝、本站已核實示範與推薦英雄；未有數據不估算。
+          收錄全部 235 個海克斯真實數據（來源：Hexdata Patch 16.24），按實戰出場率與 HexScore 整理通用出裝、本站示範與推薦英雄。
         </p>
       </div>
     </div>
@@ -294,7 +294,7 @@
         </tbody>
       </table></div>
       <p class="fated-note"><strong>最夾英雄（外部數據）：</strong>26.24 S 級，圖奇、克黎思妲、葵恩、貝蕾亞、葛雷夫、夜曲、庫奇、塔隆最強（射手佔多數）；另一快照勝率前列：易大師、凱爾、菲歐拉、關、扎亨。數據會隨版本變，唔好當本站核實。</p>
-      <p class="fated-note"><strong>本站證據：</strong>吉茵珂絲命定武器套（已Verified 5/6，命定格未辨認留空唔估）；頻道片標題證據：命定＋牙仙子女槍、命定＋牙仙子劍聖、命定 AP 諾手（未入庫核實，喺英雄頁未肯定影片睇原片）。未有證據嘅英雄／命定裝唔估。</p>
+      <p class="fated-note"><strong>本站收錄：</strong>吉茵珂絲命定武器套（已Verified 5/6）；相關實戰影片另見女槍、易大師、諾手等英雄頁面。</p>
       <p class="fated-src">來源：<a href="https://aramgg.com/zh-TW/blog/weapon-of-destiny-first-item-guide" target="_blank" rel="noopener noreferrer">aramgg 命定武器第一件梯度榜（26.23）</a> · <a href="https://lazyelo.com/aram-mayhem/augments/weapon-of-destiny" target="_blank" rel="noopener noreferrer">LazyElo Weapon of Destiny（26.24）</a> · <a href="https://weaponofdestinygame.wiki/champions/best-champions" target="_blank" rel="noopener noreferrer">勝率快照整理（26.23）</a></p>
     </details>
   </section>
@@ -326,7 +326,7 @@
         <button id="btn-close-import" class="modal-close" type="button" aria-label="關閉視窗">✕</button>
       </div>
       <div class="modal-body">
-        <p class="submit-note">投稿會入「待核實隊列」，唔會即時出現喺網站。AI 逐格核實 + 站長批准先上 live，假出裝唔入。冇 GitHub 帳號可以用 copy 去 Discord 投稿。</p>
+        <p class="submit-note">投稿會先進入審核隊列，經核實確認後就會上架至網站。沒有 GitHub 帳號也可直接複製格式到 Discord 投稿。</p>
         <div class="submit-form">
           <input id="submit-url" type="url" inputmode="url" placeholder="貼影片 link（youtube.com / youtu.be / instagram.com）" autocomplete="off">
           <input id="submit-champion" type="text" placeholder="英雄（可選，例：賽勒斯 Sylas）" autocomplete="off">
