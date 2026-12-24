@@ -3081,40 +3081,33 @@
             };
 
             const coreIds = sortCore(b.items?.core || []).slice(0, 6);
-            const augObjs = (b.augments || [])
+            // Only list augments if the build actually has them ("if 有 augment 就 list out")
+            const displayAugs = (b.augments || [])
               .map((a) => state.augMap.get(a.id) || { name: a.name || a.id, icon: "" })
-              .slice(0, 3);
-
-            // If build has no recorded augments, include top 3 Hexdata augments (marked Real Data)
-            let augLabelPrefix = "推薦海克斯";
-            let displayAugs = augObjs;
-            if (!displayAugs.length && state.hexdata) {
-              const sets = (state.hexdata.championSets || {})[String(champ.id).toLowerCase()] || [];
-              const byNum = new Map((state.augments || []).map((a) => [a.numId, a]));
-              displayAugs = sets.slice(0, 3).map((s) => {
-                const a = byNum.get(s.augmentHexdataId);
-                return { name: a?.name || s.augmentNameZh, icon: a?.icon || "" };
-              });
-              if (displayAugs.length) augLabelPrefix = "實戰高契合海克斯 (Hexdata)";
-            }
+              .filter((a) => a && a.name)
+              .slice(0, 6);
 
             const dpr = 2;
             const W = 960;
-            const H = displayAugs.length ? 430 : 356;
+            const augRows = displayAugs.length > 3 ? 2 : displayAugs.length > 0 ? 1 : 0;
+            const H = augRows === 2 ? 474 : augRows === 1 ? 430 : 350;
             const canvas = document.createElement("canvas");
             canvas.width = W * dpr;
             canvas.height = H * dpr;
             const ctx = canvas.getContext("2d");
             ctx.scale(dpr, dpr);
 
-            // Load images in parallel (use direct DDragon URLs for CORS safety)
+            // Load images in parallel (use direct URLs for CORS safety)
             const rawSplash = champ.splash || `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${champ.id}_0.jpg`;
             const rawAvatar = champ.avatar || "";
-            const [splashImg, avatarImg, ...itemImgs] = await Promise.all([
+            const [splashImg, avatarImg, ...restImgs] = await Promise.all([
               loadImg(rawSplash),
               loadImg(rawAvatar),
               ...coreIds.map((id) => loadImg(state.items[id]?.icon || "")),
+              ...displayAugs.map((a) => loadImg(a.icon || "")),
             ]);
+            const itemImgs = restImgs.slice(0, coreIds.length);
+            const augImgs = restImgs.slice(coreIds.length);
 
             // 1. Background canvas (Mobalytics deep navy + cobalt/gold glow)
             ctx.fillStyle = "#0c101a";
@@ -3308,31 +3301,47 @@
               ctx.textAlign = "left";
             });
 
-            // 5. Augments Strip (if available)
+            // 5. Augments Strip (only if build has augments)
             if (displayAugs.length) {
               const ay = 322;
               ctx.fillStyle = "#e0b354";
               ctx.fillRect(28, ay + 4, 3, 14);
               ctx.font = '700 13px "Noto Sans TC", sans-serif';
               ctx.fillStyle = "#eef2f9";
-              ctx.fillText(augLabelPrefix, 38, ay + 16);
+              ctx.fillText("推薦海克斯", 38, ay + 16);
 
               let ax = 28;
-              const chipY = ay + 28;
+              let chipY = ay + 28;
               ctx.font = '600 13px "Noto Sans TC", sans-serif';
-              for (const aug of displayAugs) {
-                const label = `✦ ${aug.name}`;
-                const cw = Math.min(280, ctx.measureText(label).width + 26);
-                rrect(ctx, ax, chipY, cw, 32, 7);
-                ctx.fillStyle = "rgba(25, 32, 48, 0.9)";
+              displayAugs.forEach((aug, idx) => {
+                const aImg = augImgs[idx];
+                const label = aug.name;
+                const textW = ctx.measureText(label).width;
+                const cw = Math.min(290, textW + (aImg ? 48 : 34));
+                if (ax + cw > W - 28) {
+                  ax = 28;
+                  chipY += 42;
+                }
+                rrect(ctx, ax, chipY, cw, 34, 7);
+                ctx.fillStyle = "rgba(25, 32, 48, 0.92)";
                 ctx.fill();
-                ctx.strokeStyle = "rgba(224, 179, 84, 0.35)";
+                ctx.strokeStyle = "rgba(224, 179, 84, 0.38)";
                 ctx.lineWidth = 1;
                 ctx.stroke();
-                ctx.fillStyle = "#f5d380";
-                ctx.fillText(label, ax + 12, chipY + 21);
+                if (aImg) {
+                  ctx.save();
+                  rrect(ctx, ax + 6, chipY + 5, 24, 24, 5);
+                  ctx.clip();
+                  ctx.drawImage(aImg, ax + 6, chipY + 5, 24, 24);
+                  ctx.restore();
+                  ctx.fillStyle = "#f5d380";
+                  ctx.fillText(label, ax + 36, chipY + 22);
+                } else {
+                  ctx.fillStyle = "#f5d380";
+                  ctx.fillText(`✦ ${label}`, ax + 12, chipY + 22);
+                }
                 ax += cw + 10;
-              }
+              });
             }
 
             // 6. Footer Watermark
