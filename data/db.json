@@ -20072,6 +20072,769 @@
         ]
       },
       "updatedAt": "2026-12-24"
+    },
+    {
+      "id": "zyra-stormsurge-rylai-hud-1225",
+      "championId": "Zyra",
+      "category": "AP",
+      "title": "雷霆風暴瑞萊冰晶・枷蘿兩核加鞋（部分Verified 3/6）",
+      "archetype": "雷霆風暴瑞萊冰晶・枷蘿兩核加鞋（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "枷蘿",
+        "雷霆風暴",
+        "瑞萊的冰晶節杖",
+        "法師之靴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3020",
+        "core": [
+          "4646",
+          "3116",
+          "3020"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 2件+法師之靴，部分Verified 3/6；畫面裁切只見上排slot1-3，slot4-6全片不可見留空唔估，唔跨段拼。點玩：法師之靴法穿，雷霆風暴短時間打滿25%最大生命觸發暴風，瑞萊冰晶技能緩速30%。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 2件+法師之靴，部分Verified 3/6；畫面裁切只見上排slot1-3，slot4-6全片不可見留空唔估，唔跨段拼。點玩：法師之靴法穿，雷霆風暴短時間打滿25%最大生命觸發暴風，瑞萊冰晶技能緩速30%。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 2件+法師之靴，部分Verified 3/6；畫面裁切只見上排slot1-3，slot4-6全片不可見留空唔估，唔跨段拼。點玩：法師之靴法穿，雷霆風暴短時間打滿25%最大生命觸發暴風，瑞萊冰晶技能緩速30%。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/9HdZHhPt6zU/hqdefault.jpg",
+        "videoId": "9HdZHhPt6zU",
+        "videoTitle": "海斗虚幻武器配破败花晓，婕拉种花奶量输出双拉满！",
+        "videoUrl": "https://www.youtube.com/watch?v=9HdZHhPt6zU",
+        "segment": {
+          "start": 29,
+          "end": 71,
+          "label": "主段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4646",
+        "3116",
+        "3020"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 58,
+        "note": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 2件+法師之靴，部分Verified 3/6；畫面裁切只見上排slot1-3，slot4-6全片不可見留空唔估，唔跨段拼。點玩：法師之靴法穿，雷霆風暴短時間打滿25%最大生命觸發暴風，瑞萊冰晶技能緩速30%。",
+        "slots": [
+          {
+            "id": "3020",
+            "score": 0.7957,
+            "margin": 0.3947,
+            "timestampSec": 68,
+            "note": "法師之靴，另計boots"
+          },
+          {
+            "id": "4646",
+            "score": 0.7506,
+            "margin": 0.2246,
+            "timestampSec": 58
+          },
+          {
+            "id": "3116",
+            "score": 0.8278,
+            "margin": 0.2616,
+            "timestampSec": 42
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 58,
+            "note": "畫面裁切slot4-6全片不可見，留空唔估"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 58,
+            "note": "畫面裁切不可見"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 58,
+            "note": "畫面裁切不可見"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "mel-horizon-shadowflame-hud-1225",
+      "championId": "Mel",
+      "category": "AP",
+      "title": "視界專注黯影之炎死亡之帽惡意・梅爾四件（已Verified 4/6）",
+      "archetype": "視界專注黯影之炎死亡之帽惡意・梅爾四件（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "梅爾",
+        "視界專注",
+        "黯影之炎",
+        "死亡之帽",
+        "惡意",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4628",
+          "4645",
+          "3089",
+          "3118"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：底欄HUD最終配置，已Verified 4/6，slot1/slot6未達門檻留空唔估，計分板本人行cross-check。點玩：視界專注遠距技能揭露，黯影之炎低血暴擊增傷，死亡之帽總魔攻+30%，惡意大絕加速加燃燒地面減魔防。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：底欄HUD最終配置，已Verified 4/6，slot1/slot6未達門檻留空唔估，計分板本人行cross-check。點玩：視界專注遠距技能揭露，黯影之炎低血暴擊增傷，死亡之帽總魔攻+30%，惡意大絕加速加燃燒地面減魔防。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：底欄HUD最終配置，已Verified 4/6，slot1/slot6未達門檻留空唔估，計分板本人行cross-check。點玩：視界專注遠距技能揭露，黯影之炎低血暴擊增傷，死亡之帽總魔攻+30%，惡意大絕加速加燃燒地面減魔防。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/YD99GzzVlUM/hqdefault.jpg",
+        "videoId": "YD99GzzVlUM",
+        "videoTitle": "海斗大法师配尤里卡梅尔，WR无限互刷全图锁头斩杀！",
+        "videoUrl": "https://www.youtube.com/watch?v=YD99GzzVlUM"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4628",
+        "4645",
+        "3089",
+        "3118"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 144,
+        "note": "2026-12-25 AI認裝（YouTube自動）：底欄HUD最終配置，已Verified 4/6，slot1/slot6未達門檻留空唔估，計分板本人行cross-check。點玩：視界專注遠距技能揭露，黯影之炎低血暴擊增傷，死亡之帽總魔攻+30%，惡意大絕加速加燃燒地面減魔防。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.6082,
+            "margin": 0.0227,
+            "timestampSec": 168,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "4628",
+            "score": 0.7102,
+            "margin": 0.2481,
+            "timestampSec": 144
+          },
+          {
+            "id": "4645",
+            "score": 0.7787,
+            "margin": 0.2591,
+            "timestampSec": 144
+          },
+          {
+            "id": "3089",
+            "score": 0.7757,
+            "margin": 0.3231,
+            "timestampSec": 144
+          },
+          {
+            "id": "3118",
+            "score": 0.7264,
+            "margin": 0.2585,
+            "timestampSec": 144
+          },
+          {
+            "id": null,
+            "score": 0.6215,
+            "margin": 0.0746,
+            "timestampSec": 1,
+            "note": "未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "alistar-despair-spiritvisage-hud-1225",
+      "championId": "Alistar",
+      "category": "坦克",
+      "title": "無盡絕望振奮死墓花・亞歷斯塔三核加鞋（已Verified 4/6）",
+      "archetype": "無盡絕望振奮死墓花・亞歷斯塔三核加鞋（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "亞歷斯塔",
+        "無盡絕望",
+        "振奮盔甲",
+        "死墓之花",
+        "愛歐尼亞之靴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3158",
+        "core": [
+          "2502",
+          "3065",
+          "3137",
+          "3158"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 3件+愛歐尼亞之靴，已Verified 4/6；slot1圖示未入圖示庫留空，slot6組件唔計core，唔跨段拼。點玩：無盡絕望戰鬥周期傷害回血，振奮盔甲治療護盾加成，死墓之花法穿加擊殺治療新星。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 3件+愛歐尼亞之靴，已Verified 4/6；slot1圖示未入圖示庫留空，slot6組件唔計core，唔跨段拼。點玩：無盡絕望戰鬥周期傷害回血，振奮盔甲治療護盾加成，死墓之花法穿加擊殺治療新星。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 3件+愛歐尼亞之靴，已Verified 4/6；slot1圖示未入圖示庫留空，slot6組件唔計core，唔跨段拼。點玩：無盡絕望戰鬥周期傷害回血，振奮盔甲治療護盾加成，死墓之花法穿加擊殺治療新星。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/FSfp7IxwNOA/hqdefault.jpg",
+        "videoId": "FSfp7IxwNOA",
+        "videoTitle": "海斗大法师配贪欲束缚牛头，WQ无限互刷一脚回满血！",
+        "videoUrl": "https://www.youtube.com/watch?v=FSfp7IxwNOA"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2502",
+        "3065",
+        "3137",
+        "3158"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 24,
+        "note": "2026-12-25 AI認裝（YouTube自動）：底欄HUD主段，core 3件+愛歐尼亞之靴，已Verified 4/6；slot1圖示未入圖示庫留空，slot6組件唔計core，唔跨段拼。點玩：無盡絕望戰鬥周期傷害回血，振奮盔甲治療護盾加成，死墓之花法穿加擊殺治療新星。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.4209,
+            "margin": 0.0059,
+            "timestampSec": 24,
+            "note": "圖示唔喺198圖示庫，未達門檻留空唔估"
+          },
+          {
+            "id": "3158",
+            "score": 0.8017,
+            "margin": 0.3308,
+            "timestampSec": 24,
+            "note": "愛歐尼亞之靴，另計boots"
+          },
+          {
+            "id": "2502",
+            "score": 0.7674,
+            "margin": 0.2318,
+            "timestampSec": 24
+          },
+          {
+            "id": "3065",
+            "score": 0.7825,
+            "margin": 0.322,
+            "timestampSec": 24
+          },
+          {
+            "id": "3137",
+            "score": 0.7469,
+            "margin": 0.3151,
+            "timestampSec": 32
+          },
+          {
+            "id": null,
+            "score": 0.9438,
+            "margin": 0.2678,
+            "timestampSec": 24,
+            "note": "3803催化魔方組件認到，唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "yone-yuntal-fallen-overlay-1225",
+      "championId": "Yone",
+      "category": "AD",
+      "title": "雲陶狂箭殞落之祭・犽凝暴擊死舞四件（overlay已Verified 4/6）",
+      "archetype": "雲陶狂箭殞落之祭・犽凝暴擊死舞四件（overlay已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "犽凝",
+        "雲陶狂箭",
+        "殞落之祭",
+        "死亡之舞",
+        "無盡之刃",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3032",
+          "123430",
+          "6333",
+          "3031"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表4格，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6，slot5-6未展示留空。點玩：雲陶狂箭普攻疊暴擊率，殞落之祭技能疊暴擊率加護盾機率，死亡之舞流血延傷，無盡之刃暴擊傷害。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表4格，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6，slot5-6未展示留空。點玩：雲陶狂箭普攻疊暴擊率，殞落之祭技能疊暴擊率加護盾機率，死亡之舞流血延傷，無盡之刃暴擊傷害。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表4格，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6，slot5-6未展示留空。點玩：雲陶狂箭普攻疊暴擊率，殞落之祭技能疊暴擊率加護盾機率，死亡之舞流血延傷，無盡之刃暴擊傷害。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/RRoOc1iIrL8/hqdefault.jpg",
+        "videoId": "RRoOc1iIrL8",
+        "videoTitle": "海斗永恩不要无脑盾书，荒野剑无尽死舞更强！",
+        "videoUrl": "https://www.youtube.com/watch?v=RRoOc1iIrL8"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "123430",
+        "6333",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 95,
+        "note": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表4格，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6，slot5-6未展示留空。點玩：雲陶狂箭普攻疊暴擊率，殞落之祭技能疊暴擊率加護盾機率，死亡之舞流血延傷，無盡之刃暴擊傷害。",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.9143,
+            "margin": 0.5184,
+            "timestampSec": 95
+          },
+          {
+            "id": "123430",
+            "score": 0.9217,
+            "margin": 0.3668,
+            "timestampSec": 95
+          },
+          {
+            "id": "6333",
+            "score": 0.9223,
+            "margin": 0.4086,
+            "timestampSec": 95
+          },
+          {
+            "id": "3031",
+            "score": 0.8975,
+            "margin": 0.5421,
+            "timestampSec": 95
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 95,
+            "note": "overlay只展示4格，留空唔估"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 95,
+            "note": "overlay只展示4格"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "yone-yuntal-infinity-hud-1225",
+      "championId": "Yone",
+      "category": "AD",
+      "title": "雲陶狂箭無盡死舞・犽凝後期實裝三核加鞋（已Verified 4/6）",
+      "archetype": "雲陶狂箭無盡死舞・犽凝後期實裝三核加鞋（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "犽凝",
+        "雲陶狂箭",
+        "無盡之刃",
+        "死亡之舞",
+        "狂戰士護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3032",
+          "3031",
+          "6333",
+          "3006"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：底欄HUD後期實裝，core 3件+狂戰士護脛，已Verified 4/6；slot1/slot6未達門檻留空，唔同overlay套拼。點玩同overlay主套核心：雲陶疊暴擊，無盡暴傷，死舞延傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：底欄HUD後期實裝，core 3件+狂戰士護脛，已Verified 4/6；slot1/slot6未達門檻留空，唔同overlay套拼。點玩同overlay主套核心：雲陶疊暴擊，無盡暴傷，死舞延傷。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：底欄HUD後期實裝，core 3件+狂戰士護脛，已Verified 4/6；slot1/slot6未達門檻留空，唔同overlay套拼。點玩同overlay主套核心：雲陶疊暴擊，無盡暴傷，死舞延傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/RRoOc1iIrL8/hqdefault.jpg",
+        "videoId": "RRoOc1iIrL8",
+        "videoTitle": "海斗永恩不要无脑盾书，荒野剑无尽死舞更强！",
+        "videoUrl": "https://www.youtube.com/watch?v=RRoOc1iIrL8",
+        "segment": {
+          "start": 73,
+          "end": 129,
+          "label": "後期實裝"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "3031",
+        "6333",
+        "3006"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 99,
+        "note": "2026-12-25 AI認裝（YouTube自動）：底欄HUD後期實裝，core 3件+狂戰士護脛，已Verified 4/6；slot1/slot6未達門檻留空，唔同overlay套拼。點玩同overlay主套核心：雲陶疊暴擊，無盡暴傷，死舞延傷。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.6314,
+            "margin": 0.1126,
+            "timestampSec": 95,
+            "note": "兩態候選不一致，未達門檻留空唔估"
+          },
+          {
+            "id": "3032",
+            "score": 0.7011,
+            "margin": 0.1634,
+            "timestampSec": 99
+          },
+          {
+            "id": "3006",
+            "score": 0.8404,
+            "margin": 0.282,
+            "timestampSec": 99,
+            "note": "狂戰士護脛，另計boots"
+          },
+          {
+            "id": "3031",
+            "score": 0.7064,
+            "margin": 0.2568,
+            "timestampSec": 74
+          },
+          {
+            "id": "6333",
+            "score": 0.8403,
+            "margin": 0.2338,
+            "timestampSec": 74
+          },
+          {
+            "id": null,
+            "score": 0.7696,
+            "margin": 0.1275,
+            "timestampSec": 74,
+            "note": "margin未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "heimerdinger-malice-nashor-overlay-1225",
+      "championId": "Heimerdinger",
+      "category": "AP",
+      "title": "惡意死墓花納什巫妖・漢默丁格前期過渡四件（overlay已Verified 4/6）",
+      "archetype": "惡意死墓花納什巫妖・漢默丁格前期過渡四件（overlay已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "漢默丁格",
+        "惡意",
+        "死墓之花",
+        "納什之牙",
+        "巫妖之禍",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3118",
+          "3137",
+          "3115",
+          "3100"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表前期/過渡套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot1未認到留空，slot6組件唔計core。點玩：惡意大絕加速，死墓之花法穿，納什之牙普攻魔傷，巫妖之禍技能後普攻魔傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表前期/過渡套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot1未認到留空，slot6組件唔計core。點玩：惡意大絕加速，死墓之花法穿，納什之牙普攻魔傷，巫妖之禍技能後普攻魔傷。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表前期/過渡套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot1未認到留空，slot6組件唔計core。點玩：惡意大絕加速，死墓之花法穿，納什之牙普攻魔傷，巫妖之禍技能後普攻魔傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/eKmJf7dQBVg/hqdefault.jpg",
+        "videoId": "eKmJf7dQBVg",
+        "videoTitle": "新版海斗大法师大头，全图炮台一个人就是一个军队",
+        "videoUrl": "https://www.youtube.com/watch?v=eKmJf7dQBVg",
+        "segment": {
+          "start": 105,
+          "end": 108,
+          "label": "前期過渡套"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3118",
+        "3137",
+        "3115",
+        "3100"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 106,
+        "note": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表前期/過渡套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot1未認到留空，slot6組件唔計core。點玩：惡意大絕加速，死墓之花法穿，納什之牙普攻魔傷，巫妖之禍技能後普攻魔傷。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.2734,
+            "margin": 0.0036,
+            "timestampSec": 106,
+            "note": "圖示未入198圖示庫，未達門檻留空唔估"
+          },
+          {
+            "id": "3118",
+            "score": 0.7463,
+            "margin": 0.4733,
+            "timestampSec": 106
+          },
+          {
+            "id": "3137",
+            "score": 0.8231,
+            "margin": 0.5363,
+            "timestampSec": 106
+          },
+          {
+            "id": "3115",
+            "score": 0.774,
+            "margin": 0.4457,
+            "timestampSec": 106
+          },
+          {
+            "id": "3100",
+            "score": 0.8397,
+            "margin": 0.3028,
+            "timestampSec": 106
+          },
+          {
+            "id": null,
+            "score": 0.9391,
+            "margin": 0.3636,
+            "timestampSec": 106,
+            "note": "3070女神之淚組件認到，唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "heimerdinger-rod-blackfire-overlay-1225",
+      "championId": "Heimerdinger",
+      "category": "AP",
+      "title": "時光之杖死墓花黑焰黎安卓・漢默丁格最終四件（overlay已Verified 4/6）",
+      "archetype": "時光之杖死墓花黑焰黎安卓・漢默丁格最終四件（overlay已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "漢默丁格",
+        "時光之杖",
+        "死墓之花",
+        "黑焰火炬",
+        "黎安卓的折磨",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "6657",
+          "3137",
+          "2503",
+          "6653"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表最終套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot2/slot4未認到留空唔估。點玩：時光之杖疊層成長，死墓之花法穿，黑焰火炬技能持續燃燒增魔攻，黎安卓折磨最大生命燃燒。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表最終套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot2/slot4未認到留空唔估。點玩：時光之杖疊層成長，死墓之花法穿，黑焰火炬技能持續燃燒增魔攻，黎安卓折磨最大生命燃燒。",
+        "sourceNote": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表最終套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot2/slot4未認到留空唔估。點玩：時光之杖疊層成長，死墓之花法穿，黑焰火炬技能持續燃燒增魔攻，黎安卓折磨最大生命燃燒。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/eKmJf7dQBVg/hqdefault.jpg",
+        "videoId": "eKmJf7dQBVg",
+        "videoTitle": "新版海斗大法师大头，全图炮台一个人就是一个军队",
+        "videoUrl": "https://www.youtube.com/watch?v=eKmJf7dQBVg",
+        "segment": {
+          "start": 119,
+          "end": 123,
+          "label": "最終套"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6657",
+        "3137",
+        "2503",
+        "6653"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 120,
+        "note": "2026-12-25 AI認裝（YouTube自動）：overlay出裝表最終套，作者推薦配置，唔係底欄HUD實裝，已Verified 4/6；slot2/slot4未認到留空唔估。點玩：時光之杖疊層成長，死墓之花法穿，黑焰火炬技能持續燃燒增魔攻，黎安卓折磨最大生命燃燒。",
+        "slots": [
+          {
+            "id": "6657",
+            "score": 0.7279,
+            "margin": 0.4513,
+            "timestampSec": 120
+          },
+          {
+            "id": null,
+            "score": 0.4006,
+            "margin": 0.0191,
+            "timestampSec": 120,
+            "note": "圖示未入198圖示庫，未達門檻留空唔估"
+          },
+          {
+            "id": "3137",
+            "score": 0.8001,
+            "margin": 0.4967,
+            "timestampSec": 120
+          },
+          {
+            "id": null,
+            "score": 0.4587,
+            "margin": 0.0862,
+            "timestampSec": 120,
+            "note": "圖示未入198圖示庫，未達門檻留空唔估"
+          },
+          {
+            "id": "2503",
+            "score": 0.7915,
+            "margin": 0.4657,
+            "timestampSec": 120
+          },
+          {
+            "id": "6653",
+            "score": 0.7545,
+            "margin": 0.5287,
+            "timestampSec": 120
+          }
+        ]
+      },
+      "updatedAt": "2026-12-25"
     }
   ],
   "channelFeed": [
