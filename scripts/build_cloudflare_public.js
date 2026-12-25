@@ -258,6 +258,20 @@ index = replaceAll(index, [
   ["<span>外部數據來源：Hexdata（真實對戰統計）</span>\n        <span>·</span>\n        <span>裝備與頭像來自 Riot Data Dragon</span>",
    "<span>真實對戰統計 · ARAM: Mayhem</span>"],
 ]);
+
+// 2026-12-25 copy refresh: legend/augments/submit wording changed upstream,
+// so the exact-match pairs above no longer hit; cover the new wording.
+index = replaceAll(index, [
+  ["已從原片遊戲畫面辨識出 n 件裝備（≥4 件），數字越大越完整", "已從實戰遊戲畫面辨識出 n 件裝備（≥4 件），數字越大越完整"],
+  ["已辨識出 1–3 件核心裝備，其餘欄位請參考原片", "已辨識出 1–3 件核心裝備"],
+  ["尚未經畫面裝備核實，建議點擊原片確認細節", "尚未經畫面裝備核實"],
+  ["原片畫面過於模糊或遮擋，暫無法自動讀取裝備", "畫面過於模糊或遮擋，暫無法自動讀取裝備"],
+  ["合輯影片附有分段時間，點擊連結可直接跳轉；英雄頁的「稜彩 / 黃金 / 白銀海克斯」為 Hexdata 實戰統計數據。",
+   "英雄頁的「稜彩 / 黃金 / 白銀海克斯」為實戰統計數據。"],
+  ["收錄全部 235 個海克斯真實數據（來源：Hexdata Patch 16.24），按實戰出場率與 HexScore 整理通用出裝、本站示範與推薦英雄。",
+   "收錄全部 235 個海克斯真實數據（Patch 16.24），按實戰出場率與綜合評分整理通用出裝、本站示範與推薦英雄。"],
+  ["沒有 GitHub 帳號也可直接複製格式到 Discord 投稿。", "也可直接複製格式到 Discord 投稿。"],
+]);
 fs.writeFileSync(indexPath, index);
 
 const appPath = path.join(outDir, "app.js");
@@ -468,6 +482,48 @@ app = replaceAll(app, [
   // comments mentioning the stripped sources
   [/\/\/[^\n]*(?:YouTube|Hexdata)[^\n]*\n/g, ""],
   [/\/\*[^*]*(?:YouTube|Hexdata)[\s\S]*?\*\//g, ""],
+]);
+
+// 2026-12-25 copy refresh: badge/remark wording changed upstream.
+app = replaceAll(app, [
+  [`    const prefix = kind === "overlay" ? "overlay出裝表" : kind === "screenshot" ? "截圖" : "HUD";
+    const cls = kind === "overlay" ? "overlay-badge" : "partial-badge";
+    const label = kind === "overlay" ? \`overlay部分 \${n}/6\` : \`部分Verified \${n}/6\`;
+    return \`<span class="\${cls} \${extraClass}" title="\${prefix} 已辨識 \${n}/6 件裝備，其餘欄位請參考原片">\${label}</span>\`;`,
+   `    const prefix = kind === "screenshot" ? "截圖" : "HUD";
+    const cls = kind === "table" ? "table-badge" : "partial-badge";
+    const label = kind === "table" ? "部分Verified" : \`部分Verified \${n}/6\`;
+    const title = kind === "table" ? "部分Verified：未齊，未認到嘅格留空唔估" : \`\${prefix} 已辨識 \${n}/6 件裝備，未齊，未認到嘅格留空唔估\`;
+    return \`<span class="\${cls} \${extraClass}" title="\${title}">\${label}</span>\`;`],
+  [`    if (kind === "overlay") {
+      const label = n >= 6 ? "✓ overlay出裝表 6/6" : \`overlay出裝表 \${n}/6\`;
+      const title =
+        n >= 6
+          ? "創作者於影片中附上的推薦出裝表（6/6 件）"
+          : \`創作者出裝表已辨識 \${n}/6 件裝備，其餘欄位請參考原片\`;
+      return \`<span class="overlay-badge \${extraClass}" title="\${title}">\${label}</span>\`;
+    }`,
+   `    if (kind === "table") {
+      return \`<span class="table-badge \${extraClass}" title="已Verified：推薦配置，未認到嘅格留空唔估">✓ 已Verified</span>\`;
+    }`],
+  ["其餘欄位請參考原片", ""],
+  ["尚未經遊戲畫面核實裝備，建議點擊原片確認", "尚未經遊戲畫面核實裝備"],
+  ["機制參考：來源片主角為弗拉迪米爾", "機制參考：主角為弗拉迪米爾"],
+  ["來源待核實：來源片為 AP 弗力貝爾", "待核實：為 AP 弗力貝爾"],
+  ["機制參考：來源片未包含墨菲特", "機制參考：未包含墨菲特"],
+  ["機制參考：來源為通用模式教學", "機制參考：通用模式教學"],
+  ["召喚峽谷參考：來源為召喚峽谷攻略，非海克斯大亂鬥", "召喚峽谷參考：召喚峽谷攻略，非海克斯大亂鬥"],
+  ["，下方配置僅供參考，請以原片為準。", "，下方配置僅供參考。"],
+  ["完整六神裝請參考原片。", "未認到嘅格留空唔估。"],
+  ["原片畫面模糊或遮擋，暫無法自動讀取裝備", "畫面模糊或遮擋，暫無法自動讀取裝備"],
+  ["· 來源：Hexdata Patch", "· 真實數據 Patch"],
+  ["詳見原片", "詳見實戰畫面"],
+  [`              if (kind === "overlay") {
+                badgeText = nSlots >= 6 ? "✓ overlay出裝表 6/6" : \`overlay出裝表 \${nSlots}/6\`;`,
+   `              if (kind === "table") {
+                badgeText = isVer ? "✓ 已Verified" : "部分Verified";`],
+  ['const creatorStr = b.creator ? `創作者：@${b.source.creator}` : "HEXTEC 出裝圖鑑";',
+   'const creatorStr = "HEXTEC 出裝圖鑑";'],
 ]);
 fs.writeFileSync(appPath, app);
 
