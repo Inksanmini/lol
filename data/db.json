@@ -20835,6 +20835,1124 @@
         ]
       },
       "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "vladimir-rabadon-bloodmail-hud-1226",
+      "championId": "Vladimir",
+      "category": "AP",
+      "title": "死亡之帽狂霸血甲振奮無盡・弗拉迪米爾最終四件（已Verified 4/6）",
+      "archetype": "死亡之帽狂霸血甲振奮無盡・弗拉迪米爾最終四件（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "弗拉迪米爾",
+        "死亡之帽",
+        "狂霸血甲",
+        "振奮盔甲",
+        "無盡之刃",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3089",
+          "2501",
+          "3065",
+          "3031"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD最終段，已Verified 4/6，slot1/slot4 margin未達留空，唔跨段拼。點玩：死亡之帽總魔攻+30%，狂霸血甲以額外生命加物攻，振奮盔甲治療護盾加成，無盡之刃暴擊傷害。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD最終段，已Verified 4/6，slot1/slot4 margin未達留空，唔跨段拼。點玩：死亡之帽總魔攻+30%，狂霸血甲以額外生命加物攻，振奮盔甲治療護盾加成，無盡之刃暴擊傷害。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD最終段，已Verified 4/6，slot1/slot4 margin未達留空，唔跨段拼。點玩：死亡之帽總魔攻+30%，狂霸血甲以額外生命加物攻，振奮盔甲治療護盾加成，無盡之刃暴擊傷害。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/6J3VgEC-KfA/hqdefault.jpg",
+        "videoId": "6J3VgEC-KfA",
+        "videoTitle": "海斗4.0血天帝登场，解析三大成型公式，一发技能瞬秒满血",
+        "videoUrl": "https://www.youtube.com/watch?v=6J3VgEC-KfA",
+        "segment": {
+          "start": 275,
+          "end": 320,
+          "label": "最終段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3089",
+        "2501",
+        "3065",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 300,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD最終段，已Verified 4/6，slot1/slot4 margin未達留空，唔跨段拼。點玩：死亡之帽總魔攻+30%，狂霸血甲以額外生命加物攻，振奮盔甲治療護盾加成，無盡之刃暴擊傷害。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.7043,
+            "margin": 0.075,
+            "timestampSec": 300,
+            "note": "候選3084疊層遮擋margin未達，留空唔估"
+          },
+          {
+            "id": "3089",
+            "score": 0.8315,
+            "margin": 0.253,
+            "timestampSec": 300
+          },
+          {
+            "id": "2501",
+            "score": 0.7984,
+            "margin": 0.199,
+            "timestampSec": 300
+          },
+          {
+            "id": null,
+            "score": 0.7338,
+            "margin": 0.023,
+            "timestampSec": 300,
+            "note": "候選8010/3330近同分margin未達，留空唔估"
+          },
+          {
+            "id": "3065",
+            "score": 0.7856,
+            "margin": 0.187,
+            "timestampSec": 300
+          },
+          {
+            "id": "3031",
+            "score": 0.7364,
+            "margin": 0.179,
+            "timestampSec": 300
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "vladimir-protobelt-shadowflame-hud-1226",
+      "championId": "Vladimir",
+      "category": "AP",
+      "title": "火箭腰帶黯影之炎狂霸血甲死亡之帽・弗拉迪米爾四核加鞋（已Verified 5/6）",
+      "archetype": "火箭腰帶黯影之炎狂霸血甲死亡之帽・弗拉迪米爾四核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "弗拉迪米爾",
+        "海克斯科技火箭腰帶",
+        "黯影之炎",
+        "狂霸血甲",
+        "死亡之帽",
+        "貪婪護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3152",
+          "4645",
+          "2501",
+          "3089",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD另一場，已Verified 5/6（core4+鞋），slot4 margin未達留空，唔跨段拼。點玩：火箭腰帶衝刺飛彈，黯影之炎低血暴擊增傷，狂霸血甲生命轉物攻，死亡之帽總魔攻+30%。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD另一場，已Verified 5/6（core4+鞋），slot4 margin未達留空，唔跨段拼。點玩：火箭腰帶衝刺飛彈，黯影之炎低血暴擊增傷，狂霸血甲生命轉物攻，死亡之帽總魔攻+30%。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD另一場，已Verified 5/6（core4+鞋），slot4 margin未達留空，唔跨段拼。點玩：火箭腰帶衝刺飛彈，黯影之炎低血暴擊增傷，狂霸血甲生命轉物攻，死亡之帽總魔攻+30%。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/6J3VgEC-KfA/hqdefault.jpg",
+        "videoId": "6J3VgEC-KfA",
+        "videoTitle": "海斗4.0血天帝登场，解析三大成型公式，一发技能瞬秒满血",
+        "videoUrl": "https://www.youtube.com/watch?v=6J3VgEC-KfA",
+        "segment": {
+          "start": 84,
+          "end": 101,
+          "label": "另一場"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3152",
+        "4645",
+        "2501",
+        "3089",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 95,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD另一場，已Verified 5/6（core4+鞋），slot4 margin未達留空，唔跨段拼。點玩：火箭腰帶衝刺飛彈，黯影之炎低血暴擊增傷，狂霸血甲生命轉物攻，死亡之帽總魔攻+30%。",
+        "slots": [
+          {
+            "id": "3008",
+            "score": 0.907,
+            "margin": 0.201,
+            "timestampSec": 90,
+            "note": "貪婪護脛，另計boots"
+          },
+          {
+            "id": "3152",
+            "score": 0.7482,
+            "margin": 0.179,
+            "timestampSec": 95
+          },
+          {
+            "id": "4645",
+            "score": 0.8109,
+            "margin": 0.203,
+            "timestampSec": 95
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": 0.135,
+            "timestampSec": 95,
+            "note": "候選4633 margin未達，留空唔估"
+          },
+          {
+            "id": "2501",
+            "score": 0.7875,
+            "margin": 0.193,
+            "timestampSec": 95
+          },
+          {
+            "id": "3089",
+            "score": 0.8162,
+            "margin": 0.236,
+            "timestampSec": 95
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "qiyana-cosmic-nashor-hud-1226",
+      "championId": "Qiyana",
+      "category": "AP",
+      "title": "星河馳騁納什暮夜黯影死亡之帽死墓花・姬亞娜六件（已Verified 6/6）",
+      "archetype": "星河馳騁納什暮夜黯影死亡之帽死墓花・姬亞娜六件（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "姬亞娜",
+        "星河馳騁",
+        "納什之牙",
+        "暮夜與黎明",
+        "黯影之炎",
+        "死亡之帽",
+        "死墓之花",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "4629",
+          "3115",
+          "2510",
+          "4645",
+          "3089",
+          "3137"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 6/6，無鞋，兩段獨立達門檻。點玩：星河馳騁技能加速加跑速，納什之牙普攻魔傷，暮夜與黎明技能後普攻附加命中，黯影之炎低血暴擊，死亡之帽總魔攻+30%，死墓之花法穿。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 6/6，無鞋，兩段獨立達門檻。點玩：星河馳騁技能加速加跑速，納什之牙普攻魔傷，暮夜與黎明技能後普攻附加命中，黯影之炎低血暴擊，死亡之帽總魔攻+30%，死墓之花法穿。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 6/6，無鞋，兩段獨立達門檻。點玩：星河馳騁技能加速加跑速，納什之牙普攻魔傷，暮夜與黎明技能後普攻附加命中，黯影之炎低血暴擊，死亡之帽總魔攻+30%，死墓之花法穿。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/z8PnYLX0gXc/hqdefault.jpg",
+        "videoId": "z8PnYLX0gXc",
+        "videoTitle": "海斗小蜜蜂配虚幻武器，纯AP奇亚娜QW无限互刷秒后排！",
+        "videoUrl": "https://www.youtube.com/watch?v=z8PnYLX0gXc",
+        "segment": {
+          "start": 6,
+          "end": 16,
+          "label": "主段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4629",
+        "3115",
+        "2510",
+        "4645",
+        "3089",
+        "3137"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 6,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 6/6，無鞋，兩段獨立達門檻。點玩：星河馳騁技能加速加跑速，納什之牙普攻魔傷，暮夜與黎明技能後普攻附加命中，黯影之炎低血暴擊，死亡之帽總魔攻+30%，死墓之花法穿。",
+        "slots": [
+          {
+            "id": "4629",
+            "score": 0.8891,
+            "margin": 0.3397,
+            "timestampSec": 6
+          },
+          {
+            "id": "3115",
+            "score": 0.8744,
+            "margin": 0.298,
+            "timestampSec": 7
+          },
+          {
+            "id": "2510",
+            "score": 0.7845,
+            "margin": 0.2043,
+            "timestampSec": 9
+          },
+          {
+            "id": "4645",
+            "score": 0.8045,
+            "margin": 0.3042,
+            "timestampSec": 6
+          },
+          {
+            "id": "3089",
+            "score": 0.81,
+            "margin": 0.3326,
+            "timestampSec": 6
+          },
+          {
+            "id": "3137",
+            "score": 0.753,
+            "margin": 0.318,
+            "timestampSec": 6
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "pyke-hunger-imperial-hud-1226",
+      "championId": "Pyke",
+      "category": "AD",
+      "title": "無盡飢渴帝王命令死亡之舞・派克三件（部分Verified 3/6）",
+      "archetype": "無盡飢渴帝王命令死亡之舞・派克三件（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "計分板核實",
+        "派克",
+        "無盡飢渴",
+        "帝王命令",
+        "死亡之舞",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "2517",
+          "4005",
+          "6333"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check，部分Verified 3/6，slot2/slot3未達留空，slot1組件唔計。點玩：無盡飢渴技能後普攻回血，帝王命令友軍標記引爆，死亡之舞流血延傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check，部分Verified 3/6，slot2/slot3未達留空，slot1組件唔計。點玩：無盡飢渴技能後普攻回血，帝王命令友軍標記引爆，死亡之舞流血延傷。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check，部分Verified 3/6，slot2/slot3未達留空，slot1組件唔計。點玩：無盡飢渴技能後普攻回血，帝王命令友軍標記引爆，死亡之舞流血延傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/nj8UgTDDEZo/hqdefault.jpg",
+        "videoId": "nj8UgTDDEZo",
+        "videoTitle": "海斗大法师派克，WE无限互刷化身丝滑折磨王！",
+        "videoUrl": "https://www.youtube.com/watch?v=nj8UgTDDEZo"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2517",
+        "4005",
+        "6333"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 126,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check，部分Verified 3/6，slot2/slot3未達留空，slot1組件唔計。點玩：無盡飢渴技能後普攻回血，帝王命令友軍標記引爆，死亡之舞流血延傷。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.9653,
+            "margin": 0.2823,
+            "timestampSec": 3,
+            "note": "3803催化魔方組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.6883,
+            "margin": 0.0605,
+            "timestampSec": 127,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.628,
+            "margin": 0.0928,
+            "timestampSec": 136,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "2517",
+            "score": 0.7606,
+            "margin": 0.1861,
+            "timestampSec": 5
+          },
+          {
+            "id": "4005",
+            "score": 0.7842,
+            "margin": 0.3267,
+            "timestampSec": 0,
+            "note": "計分板本人行證據"
+          },
+          {
+            "id": "6333",
+            "score": 0.8665,
+            "margin": 0.2763,
+            "timestampSec": 126
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "renekton-hubris-fallen-hud-1226",
+      "championId": "Renekton",
+      "category": "AD",
+      "title": "傲慢殞落之祭死亡之舞多明尼克精進之矛・雷尼克頓五件（已Verified 5/6）",
+      "archetype": "傲慢殞落之祭死亡之舞多明尼克精進之矛・雷尼克頓五件（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "雷尼克頓",
+        "傲慢",
+        "殞落之祭",
+        "死亡之舞",
+        "多明尼克的問候",
+        "精進之矛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "123430",
+          "6333",
+          "3036",
+          "3161"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 5/6，slot5 margin未達留空。點玩：傲慢擊殺疊物攻，殞落之祭技能疊暴擊率，死亡之舞延傷，多明尼克物穿，精進之矛技能疊傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 5/6，slot5 margin未達留空。點玩：傲慢擊殺疊物攻，殞落之祭技能疊暴擊率，死亡之舞延傷，多明尼克物穿，精進之矛技能疊傷。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 5/6，slot5 margin未達留空。點玩：傲慢擊殺疊物攻，殞落之祭技能疊暴擊率，死亡之舞延傷，多明尼克物穿，精進之矛技能疊傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/BJdsV_rVelg/hqdefault.jpg",
+        "videoId": "BJdsV_rVelg",
+        "videoTitle": "海斗大法师配术师鳄鱼，QE无限互刷1秒EQ丝滑五杀！",
+        "videoUrl": "https://www.youtube.com/watch?v=BJdsV_rVelg",
+        "segment": {
+          "start": 60,
+          "end": 100,
+          "label": "主段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "123430",
+        "6333",
+        "3036",
+        "3161"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 89,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，已Verified 5/6，slot5 margin未達留空。點玩：傲慢擊殺疊物攻，殞落之祭技能疊暴擊率，死亡之舞延傷，多明尼克物穿，精進之矛技能疊傷。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.8581,
+            "margin": 0.2025,
+            "timestampSec": 89
+          },
+          {
+            "id": "123430",
+            "score": 0.768,
+            "margin": 0.1692,
+            "timestampSec": 89
+          },
+          {
+            "id": "6333",
+            "score": 0.8424,
+            "margin": 0.2142,
+            "timestampSec": 89
+          },
+          {
+            "id": "3036",
+            "score": 0.7783,
+            "margin": 0.2052,
+            "timestampSec": 89
+          },
+          {
+            "id": null,
+            "score": 0.7297,
+            "margin": 0.1141,
+            "timestampSec": 89,
+            "note": "候選2517 margin未達，留空唔估"
+          },
+          {
+            "id": "3161",
+            "score": 0.8023,
+            "margin": 0.2422,
+            "timestampSec": 89
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "mel-fallen-greaves-hud-1226",
+      "championId": "Mel",
+      "category": "AP",
+      "title": "殞落之祭貪婪護脛・梅爾一件加鞋（部分Verified 2/6）",
+      "archetype": "殞落之祭貪婪護脛・梅爾一件加鞋（部分Verified 2/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "梅爾",
+        "殞落之祭",
+        "貪婪護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "123430",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：殞落之祭技能疊暴擊率加護盾機率，貪婪護脛攻速。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：殞落之祭技能疊暴擊率加護盾機率，貪婪護脛攻速。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：殞落之祭技能疊暴擊率加護盾機率，貪婪護脛攻速。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/OzsZwhI8GaE/hqdefault.jpg",
+        "videoId": "OzsZwhI8GaE",
+        "videoTitle": "海斗4.0梅尔居家办公，选出大法师后期远程斩杀",
+        "videoUrl": "https://www.youtube.com/watch?v=OzsZwhI8GaE",
+        "segment": {
+          "start": 3,
+          "end": 8,
+          "label": "主段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "123430",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 4,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：殞落之祭技能疊暴擊率加護盾機率，貪婪護脛攻速。",
+        "slots": [
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 4,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 4,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.9536,
+            "margin": 0.2631,
+            "timestampSec": 4,
+            "note": "3803催化魔方組件認到，唔計core"
+          },
+          {
+            "id": "123430",
+            "score": 0.7624,
+            "margin": 0.1638,
+            "timestampSec": 4
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 4,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3008",
+            "score": 0.8625,
+            "margin": 0.1716,
+            "timestampSec": 8,
+            "note": "貪婪護脛，另計boots"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "generic-ad-toothfairy-overlay-1226",
+      "championId": "GenericAD",
+      "category": "AD",
+      "title": "電流旋風公理弧刃多明尼克無盡飢渴死亡之舞・通用AD五核加鞋（overlay已Verified 6/6）",
+      "archetype": "電流旋風公理弧刃多明尼克無盡飢渴死亡之舞・通用AD五核加鞋（overlay已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "通用AD",
+        "電流旋風劍",
+        "公理弧刃",
+        "多明尼克的問候",
+        "無盡飢渴",
+        "死亡之舞",
+        "貪婪護脛"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6699",
+          "6696",
+          "3036",
+          "2517",
+          "6333",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用AD overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：電流旋風充能普攻，公理弧刃擊殺返大絕冷卻，多明尼克物穿，無盡飢渴回血，死亡之舞延傷。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用AD overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：電流旋風充能普攻，公理弧刃擊殺返大絕冷卻，多明尼克物穿，無盡飢渴回血，死亡之舞延傷。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用AD overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：電流旋風充能普攻，公理弧刃擊殺返大絕冷卻，多明尼克物穿，無盡飢渴回血，死亡之舞延傷。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/CQOy1ysRgBY/hqdefault.jpg",
+        "videoId": "CQOy1ysRgBY",
+        "videoTitle": "海斗4.0牙仙子焚诀套路解析，全英雄适配吃透核心机制",
+        "videoUrl": "https://www.youtube.com/watch?v=CQOy1ysRgBY",
+        "segment": {
+          "start": 62,
+          "end": 74,
+          "label": "AD通用"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6699",
+        "6696",
+        "3036",
+        "2517",
+        "6333",
+        "3008"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 64,
+        "note": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用AD overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：電流旋風充能普攻，公理弧刃擊殺返大絕冷卻，多明尼克物穿，無盡飢渴回血，死亡之舞延傷。",
+        "slots": [
+          {
+            "id": "6699",
+            "score": 0.9695,
+            "margin": 0.47,
+            "timestampSec": 64
+          },
+          {
+            "id": "6696",
+            "score": 0.972,
+            "margin": 0.4246,
+            "timestampSec": 64
+          },
+          {
+            "id": "3036",
+            "score": 0.9793,
+            "margin": 0.503,
+            "timestampSec": 64
+          },
+          {
+            "id": "2517",
+            "score": 0.9652,
+            "margin": 0.4592,
+            "timestampSec": 64
+          },
+          {
+            "id": "6333",
+            "score": 0.9723,
+            "margin": 0.4634,
+            "timestampSec": 64
+          },
+          {
+            "id": "3008",
+            "score": 0.9832,
+            "margin": 0.3771,
+            "timestampSec": 64,
+            "note": "貪婪護脛，另計boots"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "generic-mage-toothfairy-overlay-1226",
+      "championId": "GenericMage",
+      "category": "AP",
+      "title": "黯影之炎雷霆風暴虛空死亡之帽・通用法師四核加鞋（overlay已Verified 5/6）",
+      "archetype": "黯影之炎雷霆風暴虛空死亡之帽・通用法師四核加鞋（overlay已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "通用法師",
+        "黯影之炎",
+        "雷霆風暴",
+        "虛空之杖",
+        "死亡之帽",
+        "法師之靴"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3020",
+        "core": [
+          "4645",
+          "4646",
+          "3135",
+          "3089",
+          "3020"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用法師 overlay出裝表，唔綁單一英雄，已Verified 5/6（core4+鞋），slot1組件唔計。點玩：黯影之炎低血暴擊，雷霆風暴爆發觸發風暴，虛空之杖法穿，死亡之帽總魔攻+30%。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用法師 overlay出裝表，唔綁單一英雄，已Verified 5/6（core4+鞋），slot1組件唔計。點玩：黯影之炎低血暴擊，雷霆風暴爆發觸發風暴，虛空之杖法穿，死亡之帽總魔攻+30%。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用法師 overlay出裝表，唔綁單一英雄，已Verified 5/6（core4+鞋），slot1組件唔計。點玩：黯影之炎低血暴擊，雷霆風暴爆發觸發風暴，虛空之杖法穿，死亡之帽總魔攻+30%。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/CQOy1ysRgBY/hqdefault.jpg",
+        "videoId": "CQOy1ysRgBY",
+        "videoTitle": "海斗4.0牙仙子焚诀套路解析，全英雄适配吃透核心机制",
+        "videoUrl": "https://www.youtube.com/watch?v=CQOy1ysRgBY",
+        "segment": {
+          "start": 94,
+          "end": 102,
+          "label": "法師通用"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "4645",
+        "4646",
+        "3135",
+        "3089",
+        "3020"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 94,
+        "note": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用法師 overlay出裝表，唔綁單一英雄，已Verified 5/6（core4+鞋），slot1組件唔計。點玩：黯影之炎低血暴擊，雷霆風暴爆發觸發風暴，虛空之杖法穿，死亡之帽總魔攻+30%。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.9439,
+            "margin": 0.4441,
+            "timestampSec": 94,
+            "note": "3145海克斯科技發電機組件認到，唔計core"
+          },
+          {
+            "id": "4645",
+            "score": 0.9706,
+            "margin": 0.5247,
+            "timestampSec": 94
+          },
+          {
+            "id": "3020",
+            "score": 0.9636,
+            "margin": 0.5442,
+            "timestampSec": 94,
+            "note": "法師之靴，另計boots"
+          },
+          {
+            "id": "4646",
+            "score": 0.9678,
+            "margin": 0.4458,
+            "timestampSec": 94
+          },
+          {
+            "id": "3135",
+            "score": 0.9791,
+            "margin": 0.4735,
+            "timestampSec": 94
+          },
+          {
+            "id": "3089",
+            "score": 0.9698,
+            "margin": 0.5514,
+            "timestampSec": 94
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "generic-marksman-toothfairy-overlay-1226",
+      "championId": "GenericMarksman",
+      "category": "AD",
+      "title": "蒐集者多明尼克無盡公理弧刃無盡飢渴・通用射手五核加鞋（overlay已Verified 6/6）",
+      "archetype": "蒐集者多明尼克無盡公理弧刃無盡飢渴・通用射手五核加鞋（overlay已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "通用射手",
+        "蒐集者",
+        "多明尼克的問候",
+        "無盡之刃",
+        "公理弧刃",
+        "無盡飢渴",
+        "貪婪護脛"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6676",
+          "3036",
+          "3031",
+          "6696",
+          "2517",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用射手 overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：蒐集者處決低血，多明尼克物穿，無盡之刃暴傷，公理弧刃返大絕冷卻，無盡飢渴回血。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用射手 overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：蒐集者處決低血，多明尼克物穿，無盡之刃暴傷，公理弧刃返大絕冷卻，無盡飢渴回血。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用射手 overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：蒐集者處決低血，多明尼克物穿，無盡之刃暴傷，公理弧刃返大絕冷卻，無盡飢渴回血。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/CQOy1ysRgBY/hqdefault.jpg",
+        "videoId": "CQOy1ysRgBY",
+        "videoTitle": "海斗4.0牙仙子焚诀套路解析，全英雄适配吃透核心机制",
+        "videoUrl": "https://www.youtube.com/watch?v=CQOy1ysRgBY",
+        "segment": {
+          "start": 131,
+          "end": 142,
+          "label": "射手通用"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6676",
+        "3036",
+        "3031",
+        "6696",
+        "2517",
+        "3008"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 134,
+        "note": "2026-12-26 AI認裝（YouTube自動）：牙仙子通用射手 overlay出裝表，唔綁單一英雄，已Verified 6/6（core5+鞋），起始裝唔計。點玩：蒐集者處決低血，多明尼克物穿，無盡之刃暴傷，公理弧刃返大絕冷卻，無盡飢渴回血。",
+        "slots": [
+          {
+            "id": "6676",
+            "score": 0.9668,
+            "margin": 0.447,
+            "timestampSec": 134
+          },
+          {
+            "id": "3036",
+            "score": 0.98,
+            "margin": 0.504,
+            "timestampSec": 134
+          },
+          {
+            "id": "3031",
+            "score": 0.9681,
+            "margin": 0.6206,
+            "timestampSec": 134
+          },
+          {
+            "id": "6696",
+            "score": 0.9731,
+            "margin": 0.4258,
+            "timestampSec": 134
+          },
+          {
+            "id": "2517",
+            "score": 0.9662,
+            "margin": 0.4624,
+            "timestampSec": 134
+          },
+          {
+            "id": "3008",
+            "score": 0.9839,
+            "margin": 0.3777,
+            "timestampSec": 134,
+            "note": "貪婪護脛，另計boots"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "singed-rylai-mercury-hud-1226",
+      "championId": "Singed",
+      "category": "坦克",
+      "title": "瑞萊冰晶水星之靴・辛吉德一件加鞋（部分Verified 2/6）",
+      "archetype": "瑞萊冰晶水星之靴・辛吉德一件加鞋（部分Verified 2/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "辛吉德",
+        "瑞萊的冰晶節杖",
+        "水星之靴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3116",
+          "3111"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：瑞萊冰晶技能緩速30%，水星之靴韌性。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：瑞萊冰晶技能緩速30%，水星之靴韌性。",
+        "sourceNote": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：瑞萊冰晶技能緩速30%，水星之靴韌性。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/NI0y9h2McTQ/hqdefault.jpg",
+        "videoId": "NI0y9h2McTQ",
+        "videoTitle": "利用兵线对石头人，炼金疯狂折磨",
+        "videoUrl": "https://www.youtube.com/watch?v=NI0y9h2McTQ",
+        "segment": {
+          "start": 104,
+          "end": 144,
+          "label": "主段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3116",
+        "3111"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 137,
+        "note": "2026-12-26 AI認裝（YouTube自動）：底欄HUD主段，部分Verified 2/6（core1+鞋），其餘格未達留空，唔跨段拼。點玩：瑞萊冰晶技能緩速30%，水星之靴韌性。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.8672,
+            "margin": 0.2635,
+            "timestampSec": 143,
+            "note": "1056起始裝認到，唔計core"
+          },
+          {
+            "id": "3116",
+            "score": 0.8094,
+            "margin": 0.1902,
+            "timestampSec": 137
+          },
+          {
+            "id": "3111",
+            "score": 0.7468,
+            "margin": 0.2445,
+            "timestampSec": 130,
+            "note": "水星之靴，另計boots"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 137,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 137,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 137,
+            "note": "未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-26"
     }
   ],
   "channelFeed": [

@@ -578,17 +578,20 @@
       // single champion (demo heroes differ per segment), so they live
       // under a pseudo-champion in the 輔助 category instead of being
       // falsely attributed to e.g. Soraka/Lulu.
-      if ((data.builds || []).some((b) => b.championId === "GenericSupport") &&
-          !state.champions.some((c) => c.id === "GenericSupport")) {
-        state.champions = [...state.champions, {
-          id: "GenericSupport", key: "generic-support",
-          name: "通用輔助", nameEn: "Generic Support",
-          title: "通用輔助套路（唔綁單一英雄）", titleEn: "Generic support builds",
-          tags: ["Support"], primaryCategory: "輔助", baseCategories: ["輔助"],
-          avatar: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6621.png",
-          splash: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6621.png",
-          aliases: ["通用輔助", "輔助套路"]
-        }];
+      const genericChamps = [
+        { id: "GenericSupport", key: "generic-support", name: "通用輔助", nameEn: "Generic Support", title: "通用輔助套路（唔綁單一英雄）", titleEn: "Generic support builds", tags: ["Support"], primaryCategory: "輔助", baseCategories: ["輔助"], iconItem: "6621", aliases: ["通用輔助", "輔助套路"] },
+        { id: "GenericAD", key: "generic-ad", name: "通用AD", nameEn: "Generic AD", title: "通用AD套路（唔綁單一英雄）", titleEn: "Generic AD builds", tags: ["Fighter"], primaryCategory: "AD", baseCategories: ["AD"], iconItem: "6699", aliases: ["通用AD", "AD套路"] },
+        { id: "GenericMage", key: "generic-mage", name: "通用法師", nameEn: "Generic Mage", title: "通用法師套路（唔綁單一英雄）", titleEn: "Generic mage builds", tags: ["Mage"], primaryCategory: "AP", baseCategories: ["AP"], iconItem: "3089", aliases: ["通用法師", "法師套路"] },
+        { id: "GenericMarksman", key: "generic-marksman", name: "通用射手", nameEn: "Generic Marksman", title: "通用射手套路（唔綁單一英雄）", titleEn: "Generic marksman builds", tags: ["Marksman"], primaryCategory: "AD", baseCategories: ["AD"], iconItem: "6676", aliases: ["通用射手", "射手套路"] }
+      ];
+      for (const g of genericChamps) {
+        if ((data.builds || []).some((b) => b.championId === g.id) &&
+            !state.champions.some((c) => c.id === g.id)) {
+          const { iconItem, ...rest } = g;
+          state.champions = [...state.champions, { ...rest,
+            avatar: `https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/${iconItem}.png`,
+            splash: `https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/${iconItem}.png` }];
+        }
       }
       state.champMap = new Map(state.champions.map((c) => [c.id, c]));
       state.champKeyMap = new Map(state.champions.map((c) => [String(c.key), c]));
@@ -1873,7 +1876,7 @@
   // 條件：呢套build嘅海克斯喺Hexdata有通用出裝(>=3件)；適配英雄包唔包呢個英雄都顯示，
   // 該英雄海克斯強化（真實數據 Hexdata）：直接在英雄出裝頁按稀有度切換（預設稜彩），唔使轉去第二頁
   function championAugmentsPanelHtml(champ) {
-    if (!champ || champ.id === "GenericSupport") return "";
+    if (!champ || champ.id.startsWith("Generic")) return "";
     if (!state.hexdata) {
       return `<div class="opgg-card champ-aug-panel"><div class="opgg-card-header"><h3><span>海克斯強化配對</span><span class="en-sub">Prismatic / Gold / Silver</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
     }
@@ -2001,7 +2004,7 @@
   // 每英雄真實數據 2-3 套：Hexdata 適配海克斯 (HexScore) + 該英雄自己實戰最常出裝備。
   function realDataSetsFor(champId){ return (state.hexdata?.championSets||{})[String(champId).toLowerCase()]||[]; }
   function realDataAugmentsHtml(champ){
-    if(champ.id==="GenericSupport") return `<span>通用輔助套路，唔綁單一英雄，未有符文證據唔估</span>`;
+    if(champ.id.startsWith("Generic")) return `<span>通用套路，唔綁單一英雄，未有符文證據唔估</span>`;
     if(!state.hexdata) return `<span>真實數據載入中…</span>`;
     const sets=realDataSetsFor(champ.id);
     if(!sets.length) return `<span>暫無實戰符文統計</span>`;
@@ -2010,7 +2013,7 @@
     return `<div class="aug-best-note">${escapeHtml(champ.name)} 實戰高契合海克斯（Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}）：</div>${rows}`;
   }
   function championRealDataHtml(champ){
-    if(champ.id==="GenericSupport") return "";
+    if(champ.id.startsWith("Generic")) return "";
     if(!state.hexdata) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-best-note">載入外部數據中…</div></div></div>`;
     const sets=(state.hexdata.championSets||{})[champ.id.toLowerCase()]||[];
     if(!sets.length) return `<div class="opgg-card mainstream-below-ai"><div class="opgg-card-header"><h3><span>真實數據出裝</span><span class="en-sub">Real Data Builds</span></h3><span class="mainstream-not-ai">真實數據</span></div><div class="opgg-card-body"><div class="aug-no-build">暫無足夠樣本的實戰出裝統計。</div></div></div>`;
