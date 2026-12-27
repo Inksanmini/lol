@@ -5122,3 +5122,90 @@ body.is-static-mode #btn-feed-add-channel {
   padding: 0.35rem 0.1rem 0.1rem;
   border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.08));
 }
+
+/* Description at top of build detail, larger + prominent headings (2026-12-27).
+   Text must fit inside the card at every width: no overflow/clipping. */
+.description-top-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-color: hsla(41, 82%, 62%, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px hsla(41, 82%, 62%, 0.12), var(--shadow-card);
+}
+.description-top-card .opgg-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.8rem;
+  min-width: 0;
+  padding: 0.75rem 1.15rem;
+}
+.description-top-card .opgg-card-header h3 {
+  font-size: 1.12rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.description-top-card .opgg-card-body {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 1.15rem 1.1rem;
+}
+.description-updated { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.description-top-card .mechanics-copy {
+  max-width: 76ch;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin: 0 0 0.7rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+.description-top-card .patch-pill {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+.mechanics-heading {
+  display: block;
+  max-width: 100%;
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--gold-accent);
+  margin: 1rem 0 0.2rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-wrap: balance;
+}
+.mechanics-heading:first-child { margin-top: 0; }
+.source-only-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 720px) {
+  .description-top-card { border-radius: 12px; }
+  .description-top-card .opgg-card-header { padding: 0.65rem 0.9rem; }
+  .description-top-card .opgg-card-body { padding: 0.85rem 0.9rem 0.95rem; }
+  .description-top-card .mechanics-copy { font-size: 1rem; line-height: 1.78; }
+  .mechanics-heading { font-size: 1.06rem; margin-top: 0.85rem; }
+}
+@media (max-width: 380px) {
+  .description-top-card .opgg-card-header,
+  .description-top-card .opgg-card-body { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .description-top-card .mechanics-copy { font-size: 0.97rem; line-height: 1.72; }
+}
+
+/* Evidence at bottom, small + muted (2026-12-27) */
+.evidence-bottom-card { opacity: 0.82; }
+.evidence-bottom-card .opgg-card-header { padding: 0.4rem 0.85rem; }
+.evidence-bottom-card .opgg-card-header h3 { font-size: 0.8rem; color: var(--text-muted); }
+.evidence-bottom-card .opgg-card-body { padding: 0.5rem 0.85rem; font-size: 0.78rem; line-height: 1.55; color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; word-break: break-word; }

@@ -1092,7 +1092,7 @@
 
       const relatedVideosHtml = renderUncertainVideoRefsHtml(relatedVideos);
 
-      els.buildStage.innerHTML = `
+    els.buildStage.innerHTML = `
         <div class="opgg-header-card">
           <div class="opgg-header-splash" style="background-image: url('${escapeHtml(resolvedSplash)}'), url('${escapeHtml(rawSplash)}');"></div>
           <div class="opgg-header-overlay"></div>
@@ -1395,11 +1395,65 @@
       ["來源備註", ev.sourceNote]
     ].filter(([, v]) => v);
     const evidenceHtml = evRows.length
-      ? `<div class="opgg-card"><div class="opgg-card-header"><h3><span>影片證據欄</span><span class="en-sub">Evidenced Info Only</span></h3></div><div class="opgg-card-body">${evRows.map(([k, v]) => `<p style="margin:0.35rem 0;"><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</p>`).join("")}</div></div>`
+      ? `<div class="opgg-card evidence-bottom-card"><div class="opgg-card-header"><h3><span>影片證據欄</span><span class="en-sub">Evidenced Info Only</span></h3></div><div class="opgg-card-body">${evRows.map(([k, v]) => `<p style="margin:0.35rem 0;"><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</p>`).join("")}</div></div>`
       : "";
     const augmentOnlyNote = ev.class === "B"
       ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">呢套冇裝備證據，只有推薦符文證據；下面符文欄係主要參考，裝備表只作未核實參考。</p>`
       : "";
+
+      // Description first (user 2026-12-27): 流派/機制說明 at top of detail,
+    // right after champion header, before augments/items. Larger, prominent headings.
+    const mechanicsText = (() => {
+      let txt = String(activeBuild.mechanics || "").trim();
+      const idx = txt.indexOf("點玩：");
+      if (idx !== -1) {
+        txt = txt.slice(idx + 3).trim();
+      } else {
+        txt = txt
+          .replace(/^\d{4}-\d{2}-\d{2}\s*AI認裝[^：]*：/u, "")
+          .replace(/[^。；\n]*(?:未達門檻|留空唔估|唔map|bootstrap|唔估|唔好當完整六神裝抄)[^。；\n]*[。；]?/gu, "")
+          .trim();
+      }
+      txt = txt.replace(/[；。]?\s*slot\d+未辨認[^。]*[。]?/gu, "").trim();
+      return txt || "點擊下方影片查看實戰玩法與連招示範。";
+    })();
+    const mechanicsHtml = escapeHtml(mechanicsText).replace(
+      /【([^】]{1,12})】/g,
+      '<span class="mechanics-heading">【$1】</span>'
+    );
+    const descriptionCardHtml = `
+      <div class="opgg-card description-top-card">
+        <div class="opgg-card-header">
+          <h3>
+            <span>流派機制 · 點玩</span>
+            <span class="en-sub">Playstyle &amp; Mechanics</span>
+          </h3>
+          ${activeBuild.updatedAt ? `<span class="description-updated">更新：${escapeHtml(activeBuild.updatedAt)}</span>` : ""}
+        </div>
+        <div class="opgg-card-body">
+          <p class="mechanics-copy">${mechanicsHtml}</p>
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            ${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </div>
+      </div>`;
+
+    const augmentsCardHtml = `
+        <div class="opgg-card">
+          <div class="opgg-card-header">
+            <h3>
+              <span>推薦符文</span>
+              <span class="en-sub">Recommended Augments（海克斯強化）</span>
+            </h3>
+            <span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)} 流派核心</span>
+          </div>
+          <div class="opgg-card-body">
+            ${augmentOnlyNote}
+            <div class="aug-table-list">
+              ${augmentsRowsHtml || realDataAugmentsHtml(champ)}
+            </div>
+          </div>
+        </div>`;
 
     els.buildStage.innerHTML = `
       <!-- Champion header -->
@@ -1444,24 +1498,10 @@
 
       ${buildRemarkHtml(activeBuild)}
 
-      <!-- Row 1: Hextech Augments Table (+ Summoner Spells & Skill Matrix only when data exists) -->
-      <div class="${sumIconsHtml || prio.length === 3 ? "opgg-grid-2col" : "opgg-grid-1col"}">
-        <div class="opgg-card">
-          <div class="opgg-card-header">
-            <h3>
-              <span>推薦符文</span>
-              <span class="en-sub">Recommended Augments（海克斯強化）</span>
-            </h3>
-            <span class="cat-pill cat-${escapeHtml(cat)}">${escapeHtml(cat)} 流派核心</span>
-          </div>
-          <div class="opgg-card-body">
-            ${augmentOnlyNote}
-            <div class="aug-table-list">
-              ${augmentsRowsHtml || realDataAugmentsHtml(champ)}
-            </div>
-          </div>
-        </div>
+      ${descriptionCardHtml}
 
+      <!-- Summoner Spells & Skill Matrix only when data exists (augments moved lower, 2026-12-27) -->
+      <div class="opgg-grid-1col">
         ${
           sumIconsHtml || prio.length === 3
             ? `<div class="opgg-card">
@@ -1500,8 +1540,6 @@
             : ""
         }
       </div>
-
-      ${evidenceHtml}
 
       <!-- Row 2: Structured Item Build Progression Table -->
       <div class="opgg-card">
@@ -1563,39 +1601,18 @@
         ${renderItemInspector(activeBuild)}
       </div>
 
+      ${augmentsCardHtml}
+
       <!-- Row 3: Mechanics & Creator Source Video -->
       <div class="opgg-card">
         <div class="opgg-card-header">
           <h3>
-            <span>邪道套路機制解析 &amp; 實戰影片來源</span>
+            <span>實戰影片來源</span>
             <span class="en-sub">Mechanics &amp; Creator Reel</span>
           </h3>
         </div>
         <div class="opgg-card-body">
-          <div class="mechanics-video-grid">
-            <div>
-              <p class="mechanics-copy">${escapeHtml((() => {
-                let txt = String(activeBuild.mechanics || "").trim();
-                // Strip internal AI recognition log prefix when a player-facing "點玩：" section exists
-                const idx = txt.indexOf("點玩：");
-                if (idx !== -1) {
-                  txt = txt.slice(idx + 3).trim();
-                } else {
-                  txt = txt
-                    .replace(/^\d{4}-\d{2}-\d{2}\s*AI認裝[^：]*：/u, "")
-                    .replace(/[^。；\n]*(?:未達門檻|留空唔估|唔map|bootstrap|唔估|唔好當完整六神裝抄)[^。；\n]*[。；]?/gu, "")
-                    .trim();
-                }
-                // Clean trailing internal slot-warning jargon if present
-                txt = txt.replace(/[；。]?\s*slot\d+未辨認[^。]*[。]?/gu, "").trim();
-                return txt || "點擊右側影片查看實戰玩法與連招示範。";
-              })())}</p>
-              ${activeBuild.updatedAt ? `<div style="font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.4rem;">更新：${escapeHtml(activeBuild.updatedAt)}</div>` : ""}
-              <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                ${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}
-              </div>
-            </div>
-
+          <div class="mechanics-video-grid source-only-grid">
             <div class="source-video-card">
               ${mediaBoxHtml}
               <div class="source-video-meta">
@@ -1636,6 +1653,7 @@
           new Set(effBuilds.map((b) => b.source?.videoId).filter(Boolean))
         )
       )}
+      ${evidenceHtml}
     `;
   }
 
