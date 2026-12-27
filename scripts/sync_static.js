@@ -81,6 +81,7 @@ async function main() {
     champions: gamedata.champions,
     items: gamedata.items,
     augments: gamedata.augments,
+    augmentAliases: gamedata.augmentAliases || {},
     builds: db.builds,
     channels: db.channels,
     // Rejected after HUD review (weird / blurry / ambiguous / <70% match):
