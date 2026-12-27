@@ -88,3 +88,13 @@ node scripts/sync_static.js
 6. **文案**：`mechanics` 屬性必須對應 `items[id].description`，唔准腦補。
 7. **來源**：`source.videoTitle` 保留原始 YouTube 標題；`Generic*` 必須有細分 `archetype` + `required_augments`，唔綁單一英雄。
 8. 交 PR 前跑 `node scripts/verify_builds.js --strict` 貼結果；只開 PR，唔直推 main，唔 auto-merge（除已批准自動流程）。
+
+## 2026-12-27 出裝說明 Template（所有範本共同規則）
+
+入庫／重寫任何出裝說明，`mechanics` 點玩段跟 `BUILD_RULES.md` 第 11 節五段格式：
+【流派】【核心機制】【點打】【強弱】【注意】，250–450 字，**冇可靠資料嘅段落直接唔寫**，唔湊字。
+數字／屬性只准引用 `items[id].description` 同已確認 augment 效果；寫完跑
+`node scripts/check_description_numbers.js <build-id...>` 核對，唔合格嗰句刪走。
+範例：【流派】攻速特效流：唔靠暴擊爆發，靠高攻速普攻特效快速疊 W 三環打持續傷害，專剋坦克。
+【核心機制】三相＋殞落拉高普攻頻率同黏人，鬼索滿層每三下附加兩次命中效果，疊環再快一截。
+【點打】團戰等對面交咗控制先喺側邊普攻疊環。【強弱】打坦最強；全套冇保命裝，驚被集火。

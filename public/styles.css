@@ -5108,3 +5108,17 @@ body.is-static-mode #btn-feed-add-channel {
 .aug-dir-card:hover {
   border-color: rgba(83, 131, 232, 0.35);
 }
+
+/* Description template sections render on separate lines (2026-12-27) */
+.mechanics-copy { white-space: pre-line; }
+
+/* Generic builds pinned above champions in the category column */
+.champ-section-head {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-accent, #d8b45a);
+  padding: 0.35rem 0.1rem 0.1rem;
+  border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.08));
+}
