@@ -339,9 +339,9 @@
       "tags": [
         "Fighter"
       ],
-      "primaryCategory": "AP",
+      "primaryCategory": "AD",
       "baseCategories": [
-        "AP"
+        "AD"
       ],
       "avatar": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Belveth.png",
       "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Belveth_0.jpg",
@@ -3239,7 +3239,7 @@
       "splash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Urgot_0.jpg",
       "aliases": [
         "螃蟹",
-        "厄薩斯",
+        "厄加特",
         "烏爾加特"
       ]
     },
@@ -5011,7 +5011,7 @@
     "3008": {
       "id": "3008",
       "name": "貪婪護脛",
-      "plaintext": "根據最大魔力增加物理攻擊",
+      "plaintext": "",
       "description": "45 跑速 4% 全能吸血 擊殺 參與擊殺英雄時獲得0.6%全能吸血，最多可累加10次",
       "gold": 1100,
       "tags": [
@@ -5463,7 +5463,7 @@
     "3073": {
       "id": "3073",
       "name": "實驗型海克斯板甲",
-      "plaintext": "消耗魔力時提高最大魔力",
+      "plaintext": "",
       "description": "40 物理攻擊 20% 攻擊速度 450 生命 海克斯充能 增加30大絕技能加速。 能量過載 施放大絕後，增加0%攻速和0%跑速，持續8秒。",
       "gold": 3000,
       "tags": [
@@ -5987,7 +5987,7 @@
     "3118": {
       "id": "3118",
       "name": "惡意",
-      "plaintext": "指定一名友方英雄作為戰友並互相保護",
+      "plaintext": "",
       "description": "90 魔法攻擊 600 魔力 15 技能加速 輕藐 增加20大絕技能加速。 仇恨酸霧 大絕對英雄造成傷害時可燃燒地面3秒，每秒造成魔法傷害，並降低其魔法防禦。",
       "gold": 2700,
       "tags": [
@@ -6133,7 +6133,7 @@
     "3137": {
       "id": "3137",
       "name": "死墓之花",
-      "plaintext": "啟動來移除所有減益效果並大幅提高跑速",
+      "plaintext": "",
       "description": "75 魔法攻擊 30% 魔法穿透 20 技能加速 一命換一命 遭受你傷害的英雄在3秒內死亡時，治療新星會從其屍體擴散出來。",
       "gold": 3000,
       "tags": [
@@ -6830,7 +6830,7 @@
     "4005": {
       "id": "4005",
       "name": "帝王命令",
-      "plaintext": "延遲所受傷害。",
+      "plaintext": "",
       "description": "60 魔法攻擊 15 技能加速 150% 基礎魔力回復 控制 你的硬控場效果技能會獲得20技能加速。 指令 當你硬控場敵方英雄時，將他們標記為7%易傷，持續4秒。",
       "gold": 2400,
       "tags": [
@@ -7877,7 +7877,10 @@
       "name": "寶石手套",
       "rarity": "prismatic",
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/jeweledgauntlet_small.png",
-      "description": "技能可以暴擊。 增加%i:scaleCrit% 暴擊率。"
+      "description": "技能可以暴擊。 增加%i:scaleCrit% 暴擊率。",
+      "aliases": [
+        "珠光護手"
+      ]
     },
     {
       "id": "KingMe",
@@ -8597,7 +8600,10 @@
       "name": "靈光一閃",
       "rarity": "prismatic",
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/eureka_small.png",
-      "description": "增加相當於20%魔攻的技能加速。"
+      "description": "增加相當於20%魔攻的技能加速。",
+      "aliases": [
+        "尤里卡"
+      ]
     },
     {
       "id": "ARAM_SpiritBomb",
@@ -8677,7 +8683,10 @@
       "name": "一片歌手",
       "rarity": "gold",
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/kiwi/augments/icons/genericabilityaugmenticon_gold.png",
-      "description": "海克斯大亂鬥強化裝置（一片歌手）"
+      "description": "海克斯大亂鬥強化裝置（一片歌手）",
+      "aliases": [
+        "單曲紅人"
+      ]
     },
     {
       "id": "ARAM_Impassable",
@@ -9189,7 +9198,10 @@
       "name": "幻影武器",
       "rarity": "gold",
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/etherealweapon_small.png",
-      "description": "技能會施加命中特效。"
+      "description": "技能會施加命中特效。",
+      "aliases": [
+        "虛幻武器"
+      ]
     },
     {
       "id": "PinballSnowball",
@@ -9917,7 +9929,10 @@
       "name": "見縫插針",
       "rarity": "gold",
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/vulnerability_small.png",
-      "description": "道具與持續傷害效果可以暴擊。 增加%i:scaleCrit% 25%暴擊率。"
+      "description": "道具與持續傷害效果可以暴擊。 增加%i:scaleCrit% 25%暴擊率。",
+      "aliases": [
+        "易損"
+      ]
     },
     {
       "id": "GoHSwindlersOrb",
@@ -11381,7 +11396,10 @@
       "name": "颱風",
       "rarity": "silver",
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/typhoon_small.png",
-      "description": "普攻會朝額外一名目標射出箭矢，造成較低傷害，並附加命中特效。"
+      "description": "普攻會朝額外一名目標射出箭矢，造成較低傷害，並附加命中特效。",
+      "aliases": [
+        "颶風"
+      ]
     },
     {
       "id": "ARAM_ShadowRunner",
@@ -11415,5 +11433,13 @@
       "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/cherry/augments/icons/mountainsoul_small.png",
       "description": "獲得裂地龍魂，脫離戰鬥一段時間後可獲得一道護盾。"
     }
-  ]
+  ],
+  "augmentAliases": {
+    "虛幻武器": "ARAM_EtherealWeapon",
+    "珠光護手": "ARAM_JeweledGauntlet",
+    "易損": "ARAM_Vulnerability",
+    "尤里卡": "ARAM_Eureka",
+    "單曲紅人": "OneHitWonder",
+    "颶風": "ARAM_Typhoon"
+  }
 }

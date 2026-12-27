@@ -87,7 +87,7 @@ CHAMPION_ALIASES = {
     "Diana": ["皎月", "黛安娜"],
     "Gragas": ["酒桶", "古拉格斯"],
     "Singed": ["煉金", "辛吉德"],
-    "Urgot": ["螃蟹", "厄薩斯", "烏爾加特"],
+    "Urgot": ["螃蟹", "厄加特", "烏爾加特"],
     "Kayle": ["天使", "凱爾"],
     "Tryndamere": ["蠻王", "泰達米爾"],
     "Rammus": ["龍龜", "拉姆斯"],
@@ -224,6 +224,22 @@ ITEM_ALIASES = {
     "3009": ["三速鞋"],
 }
 
+# 簡中／國服譯名 -> 台服強化 ID（2026-12-27 用戶規則）。
+# 認裝／驗證遇到左邊譯名時 map 去右邊 ID，唔好因譯名唔同漏填已確認海克斯。
+# 注意：裸 ID "Typhoon" 仍然係無效 ID，必須寫 ARAM_Typhoon。
+AUGMENT_ALIASES_CN_TO_TW = {
+    "虛幻武器": "ARAM_EtherealWeapon",   # 幻影武器
+    "珠光護手": "ARAM_JeweledGauntlet",  # 寶石手套
+    "易損": "ARAM_Vulnerability",        # 見縫插針
+    "尤里卡": "ARAM_Eureka",             # 靈光一閃
+    "單曲紅人": "OneHitWonder",          # 一片歌手
+    "颶風": "ARAM_Typhoon",              # 颱風
+}
+
+# DDragon zh_TW plaintext 錯配（混入其他裝備舊簡介）嘅裝備：
+# plaintext 留空，顯示／文案改用 description，唔好引用錯配簡介。
+PLAINTEXT_MISMATCH_IDS = {"3008", "3073", "3118", "3137", "4005"}
+
 KIWI_CUSTOM_DESCRIPTIONS = {
     "命定武器": "選取後，你的第一件傳說裝備成為「命定武器」，隨戰鬥參與、擊殺與助攻持續成長並大幅放大該裝備的核心屬性與穿透／特效收益（法師首選黯影之炎，物理刺客／射手常選巨蛇鋒牙或海妖殺手）。",
     "蜜蜂來襲！！！": "戰鬥中週期性在身邊召喚毒蜂群自動追蹤並叮咬附近敵人，造成持續魔法傷害與減速；近身纏鬥坦克（如貪啃奇）與高攻速拉扯射手（如克黎思妲）觸發頻率極度誇張。",
@@ -290,6 +306,9 @@ AP_EXTRA_CHAMPS = {
 }
 
 def compute_champ_categories(cid, tags, info):
+    # 貝爾薇斯係 AD 鬥士；DDragon info 會令佢誤判 AP（2026-12-27 修正）。
+    if cid == "Belveth":
+        return "AD", ["AD"]
     cats = []
     attack = (info or {}).get("attack", 5)
     magic = (info or {}).get("magic", 5)
@@ -363,7 +382,7 @@ def main():
         items[iid] = {
             "id": iid,
             "name": it["name"],
-            "plaintext": it.get("plaintext", ""),
+            "plaintext": "" if iid in PLAINTEXT_MISMATCH_IDS else it.get("plaintext", ""),
             "description": strip_html(it.get("description", ""))[:260],
             "gold": gold.get("total", 0),
             "tags": it.get("tags", []),
@@ -412,8 +431,13 @@ def main():
             }
 
     augments = sorted(aug_by_name.values(), key=lambda x: ({"prismatic": 0, "gold": 1, "silver": 2}.get(x["rarity"], 3), x["name"]))
+    cn_alias_by_id = {}
+    for cn_name, aug_id in AUGMENT_ALIASES_CN_TO_TW.items():
+        cn_alias_by_id.setdefault(aug_id, []).append(cn_name)
     for a in augments:
         a.pop("isAram", None)
+        if a["id"] in cn_alias_by_id:
+            a["aliases"] = cn_alias_by_id[a["id"]]
     print(f"Loaded {len(augments)} deduplicated Hextech augments.")
 
     payload = {
@@ -421,7 +445,8 @@ def main():
         "seasonPatch": "26." + ver.split(".")[1],
         "champions": champions,
         "items": items,
-        "augments": augments
+        "augments": augments,
+        "augmentAliases": AUGMENT_ALIASES_CN_TO_TW
     }
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
