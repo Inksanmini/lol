@@ -783,8 +783,11 @@
       return;
     }
 
-    els.championGrid.innerHTML = filtered
-      .map((c) => {
+    // Generic builds （通用輔助/AD/法師/射手） sit at the top of the
+    // category column, separated from champions (user 2026-12-27).
+    const genericTiles = filtered.filter((c) => c.id.startsWith("Generic"));
+    const championTiles = filtered.filter((c) => !c.id.startsWith("Generic"));
+    const tileHtml = (c) => {
         const vCount = buildsCountByChamp.get(c.id) || 0;
         const uCount = uncertainCountByChamp.get(c.id) || 0;
         const bestTier = getChampionBestTier(c.id);
@@ -811,8 +814,17 @@
             <span class="champ-en">${escapeHtml(c.nameEn || c.id)}</span>
           </button>
         `;
-      })
-      .join("");
+    };
+    const sectionHead = (label) =>
+      `<div class="champ-section-head" role="heading" aria-level="3">${label}</div>`;
+    els.championGrid.innerHTML =
+      (genericTiles.length
+        ? sectionHead("通用套路（唔綁單一英雄）") + genericTiles.map(tileHtml).join("")
+        : "") +
+      (championTiles.length
+        ? (genericTiles.length ? sectionHead("英雄") : "") + championTiles.map(tileHtml).join("")
+        : "");
+
   }
 
   /* ==========================================================================
