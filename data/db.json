@@ -21953,6 +21953,919 @@
         ]
       },
       "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "vayne-trinity-bork-hud-1227",
+      "championId": "Vayne",
+      "category": "AD",
+      "title": "三相殞落鬼索多明尼克黯影・汎五核加鞋（已Verified 6/6）",
+      "archetype": "三相殞落鬼索多明尼克黯影・汎五核加鞋（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "汎",
+        "三相之力",
+        "殞落王者之劍",
+        "鬼索的狂暴之刃",
+        "多明尼克的問候",
+        "黯影之炎",
+        "貪婪護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3078",
+          "3153",
+          "3124",
+          "3036",
+          "4645",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD主段尾段，已Verified 6/6（core5+鞋）。點玩：三相、殞落、鬼索攻速特效快速疊W三環，多明尼克穿甲打坦，黯影之炎補殘血爆發，貪婪護脛吸血續航。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD主段尾段，已Verified 6/6（core5+鞋）。點玩：三相、殞落、鬼索攻速特效快速疊W三環，多明尼克穿甲打坦，黯影之炎補殘血爆發，貪婪護脛吸血續航。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD主段尾段，已Verified 6/6（core5+鞋）。點玩：三相、殞落、鬼索攻速特效快速疊W三環，多明尼克穿甲打坦，黯影之炎補殘血爆發，貪婪護脛吸血續航。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/iv-SbSYpqUU/hqdefault.jpg",
+        "videoId": "iv-SbSYpqUU",
+        "videoTitle": "海斗4.0薇恩最强答案，嗡嗡怪兽兼顾高额穿甲暴击，原理与出装一次性讲清！",
+        "videoUrl": "https://www.youtube.com/watch?v=iv-SbSYpqUU",
+        "segment": {
+          "start": 300,
+          "end": 352,
+          "label": "主段尾段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3078",
+        "3153",
+        "3124",
+        "3036",
+        "4645",
+        "3008"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 300,
+        "anchorTimestampSec": 300,
+        "identityVerification": "底欄HUD 300s汎頭像(lvl18)與Q/W/E/R及裝備格同一面板，HP2949/2980；裁切無KDA",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD主段尾段，已Verified 6/6（core5+鞋）。點玩：三相、殞落、鬼索攻速特效快速疊W三環，多明尼克穿甲打坦，黯影之炎補殘血爆發，貪婪護脛吸血續航。",
+        "slots": [
+          {
+            "id": "3078",
+            "score": 0.753,
+            "margin": 0.344,
+            "timestampSec": 301.5
+          },
+          {
+            "id": "3153",
+            "score": 0.798,
+            "margin": 0.172,
+            "timestampSec": 302.5
+          },
+          {
+            "id": "3008",
+            "score": 0.904,
+            "margin": 0.233,
+            "timestampSec": 304,
+            "note": "貪婪護脛，另計boots"
+          },
+          {
+            "id": "3124",
+            "score": 0.864,
+            "margin": 0.296,
+            "timestampSec": 300
+          },
+          {
+            "id": "3036",
+            "score": 0.801,
+            "margin": 0.281,
+            "timestampSec": 302.5
+          },
+          {
+            "id": "4645",
+            "score": 0.758,
+            "margin": 0.231,
+            "timestampSec": 302.5
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "vayne-trinity-collector-hud-1227",
+      "championId": "Vayne",
+      "category": "AD",
+      "title": "三相蒐集者無盡・汎對比段三核加鞋（已Verified 4/6）",
+      "archetype": "三相蒐集者無盡・汎對比段三核加鞋（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "汎",
+        "三相之力",
+        "蒐集者",
+        "無盡之刃",
+        "貪婪護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3078",
+          "6676",
+          "3031",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD對比clip，已Verified 4/6（core3+鞋），slot1未認到、slot6組件唔計，唔跨段拼。點玩：三相加蒐集者、無盡之刃暴擊穿甲，貪婪護脛吸血。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD對比clip，已Verified 4/6（core3+鞋），slot1未認到、slot6組件唔計，唔跨段拼。點玩：三相加蒐集者、無盡之刃暴擊穿甲，貪婪護脛吸血。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD對比clip，已Verified 4/6（core3+鞋），slot1未認到、slot6組件唔計，唔跨段拼。點玩：三相加蒐集者、無盡之刃暴擊穿甲，貪婪護脛吸血。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/iv-SbSYpqUU/hqdefault.jpg",
+        "videoId": "iv-SbSYpqUU",
+        "videoTitle": "海斗4.0薇恩最强答案，嗡嗡怪兽兼顾高额穿甲暴击，原理与出装一次性讲清！",
+        "videoUrl": "https://www.youtube.com/watch?v=iv-SbSYpqUU",
+        "segment": {
+          "start": 58,
+          "end": 82,
+          "label": "對比段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3078",
+        "6676",
+        "3031",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 78,
+        "anchorTimestampSec": 78,
+        "identityVerification": "底欄HUD 78s汎頭像(lvl18)與Q/W/E/R及裝備格同一面板，HP2647/2647；裁切無KDA",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD對比clip，已Verified 4/6（core3+鞋），slot1未認到、slot6組件唔計，唔跨段拼。點玩：三相加蒐集者、無盡之刃暴擊穿甲，貪婪護脛吸血。",
+        "slots": [
+          {
+            "id": null,
+            "score": null,
+            "margin": null,
+            "timestampSec": 78,
+            "note": "暗格身份不一致未達門檻，留空唔估"
+          },
+          {
+            "id": "3008",
+            "score": 0.899,
+            "margin": 0.23,
+            "timestampSec": 82.5,
+            "note": "貪婪護脛，另計boots"
+          },
+          {
+            "id": "3078",
+            "score": 0.764,
+            "margin": 0.355,
+            "timestampSec": 78.5
+          },
+          {
+            "id": "6676",
+            "score": 0.732,
+            "margin": 0.239,
+            "timestampSec": 78.5
+          },
+          {
+            "id": "3031",
+            "score": 0.702,
+            "margin": 0.253,
+            "timestampSec": 79.5
+          },
+          {
+            "id": null,
+            "score": 0.883,
+            "margin": 0.358,
+            "timestampSec": 82.5,
+            "note": "3086狂熱雙刀組件認到，唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "pantheon-rabadon-dominik-hud-1227",
+      "championId": "Pantheon",
+      "category": "AP",
+      "title": "死亡之帽多明尼克・潘森兩核加鞋（部分Verified 3/6）",
+      "archetype": "死亡之帽多明尼克・潘森兩核加鞋（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "潘森",
+        "死亡之帽",
+        "多明尼克的問候",
+        "鞋子",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "1001",
+        "core": [
+          "3089",
+          "3036",
+          "1001"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD多幀平均，部分Verified 3/6（core2+鞋），slot1/3/4 margin未達留空。點玩：死亡之帽拉高法強，多明尼克補護甲穿透，鞋子未升級。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD多幀平均，部分Verified 3/6（core2+鞋），slot1/3/4 margin未達留空。點玩：死亡之帽拉高法強，多明尼克補護甲穿透，鞋子未升級。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD多幀平均，部分Verified 3/6（core2+鞋），slot1/3/4 margin未達留空。點玩：死亡之帽拉高法強，多明尼克補護甲穿透，鞋子未升級。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/afJuhbQkvmw/hqdefault.jpg",
+        "videoId": "afJuhbQkvmw",
+        "videoTitle": "海斗最夸张潘天帝，无限W无限秒杀",
+        "videoUrl": "https://www.youtube.com/watch?v=afJuhbQkvmw"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3089",
+        "3036",
+        "1001"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 3,
+        "anchorTimestampSec": 3,
+        "identityVerification": "HUD潘森頭像+槍盾玩法+聊天名不屈之枪，底欄裝備格同一面板；無計分板",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD多幀平均，部分Verified 3/6（core2+鞋），slot1/3/4 margin未達留空。點玩：死亡之帽拉高法強，多明尼克補護甲穿透，鞋子未升級。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.745,
+            "margin": 0.026,
+            "timestampSec": 51,
+            "note": "候選3108組件margin未達，留空唔估"
+          },
+          {
+            "id": "1001",
+            "score": 0.766,
+            "margin": 0.251,
+            "timestampSec": 3,
+            "note": "鞋子未升級，另計boots"
+          },
+          {
+            "id": null,
+            "score": 0.723,
+            "margin": 0.094,
+            "timestampSec": 51,
+            "note": "候選3057組件margin未達，留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.677,
+            "margin": 0.088,
+            "timestampSec": 54,
+            "note": "候選4633 margin未達，留空唔估"
+          },
+          {
+            "id": "3089",
+            "score": 0.711,
+            "margin": 0.195,
+            "timestampSec": 3
+          },
+          {
+            "id": "3036",
+            "score": 0.754,
+            "margin": 0.232,
+            "timestampSec": 3
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "vladimir-knight-thornmail-overlay-1227",
+      "championId": "Vladimir",
+      "category": "坦克",
+      "title": "騎士誓願荊棘好戰者峽谷血甲死帽・弗拉迪米爾六核（overlay已Verified 6/6）",
+      "archetype": "騎士誓願荊棘好戰者峽谷血甲死帽・弗拉迪米爾六核（overlay已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "弗拉迪米爾",
+        "騎士誓願",
+        "荊棘之甲",
+        "好戰者鎧甲",
+        "峽谷製造者",
+        "狂霸血甲",
+        "死亡之帽"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3109",
+          "3075",
+          "3083",
+          "4633",
+          "2501",
+          "3089"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：overlay出裝推薦大圖示表，已Verified 6/6，六件全core無鞋位，唔加HUD場次嘅鞋。點玩：騎士誓願混助攻，荊棘反傷，好戰者撐生命回復，峽谷製造者、狂霸血甲、死亡之帽生命法強互轉。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：overlay出裝推薦大圖示表，已Verified 6/6，六件全core無鞋位，唔加HUD場次嘅鞋。點玩：騎士誓願混助攻，荊棘反傷，好戰者撐生命回復，峽谷製造者、狂霸血甲、死亡之帽生命法強互轉。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：overlay出裝推薦大圖示表，已Verified 6/6，六件全core無鞋位，唔加HUD場次嘅鞋。點玩：騎士誓願混助攻，荊棘反傷，好戰者撐生命回復，峽谷製造者、狂霸血甲、死亡之帽生命法強互轉。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/i85KxWfKv48/hqdefault.jpg",
+        "videoId": "i85KxWfKv48",
+        "videoTitle": "海斗瑞天帝灵根被斩，血天帝接过帝道传承",
+        "videoUrl": "https://www.youtube.com/watch?v=i85KxWfKv48",
+        "segment": {
+          "start": 50,
+          "end": 53,
+          "label": "overlay出裝推薦"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3109",
+        "3075",
+        "3083",
+        "4633",
+        "2501",
+        "3089"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 52,
+        "anchorTimestampSec": 52,
+        "identityVerification": "底欄HUD頭像與裝備格同一面板cross-check",
+        "note": "2026-12-27 AI認裝（YouTube自動）：overlay出裝推薦大圖示表，已Verified 6/6，六件全core無鞋位，唔加HUD場次嘅鞋。點玩：騎士誓願混助攻，荊棘反傷，好戰者撐生命回復，峽谷製造者、狂霸血甲、死亡之帽生命法強互轉。",
+        "slots": [
+          {
+            "id": "3109",
+            "score": 0.881,
+            "margin": 0.431,
+            "timestampSec": 52
+          },
+          {
+            "id": "3075",
+            "score": 0.896,
+            "margin": 0.448,
+            "timestampSec": 52
+          },
+          {
+            "id": "3083",
+            "score": 0.866,
+            "margin": 0.357,
+            "timestampSec": 52
+          },
+          {
+            "id": "4633",
+            "score": 0.892,
+            "margin": 0.389,
+            "timestampSec": 52
+          },
+          {
+            "id": "2501",
+            "score": 0.911,
+            "margin": 0.394,
+            "timestampSec": 52
+          },
+          {
+            "id": "3089",
+            "score": 0.888,
+            "margin": 0.484,
+            "timestampSec": 52
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "volibear-navori-thornmail-hud-1227",
+      "championId": "Volibear",
+      "category": "坦克",
+      "title": "那歐閃刃荊棘振奮納什・弗力貝爾四核加鞋（已Verified 5/6）",
+      "archetype": "那歐閃刃荊棘振奮納什・弗力貝爾四核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "弗力貝爾",
+        "那歐閃刃",
+        "荊棘之甲",
+        "振奮盔甲",
+        "納什之牙",
+        "貪婪護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6675",
+          "3075",
+          "3065",
+          "3115",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 5/6（core4+鞋），slot3 margin未達留空。點玩：那歐閃刃加納什之牙普攻輸出，荊棘、振奮撐雙抗回復，貪婪護脛補攻速。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 5/6（core4+鞋），slot3 margin未達留空。點玩：那歐閃刃加納什之牙普攻輸出，荊棘、振奮撐雙抗回復，貪婪護脛補攻速。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 5/6（core4+鞋），slot3 margin未達留空。點玩：那歐閃刃加納什之牙普攻輸出，荊棘、振奮撐雙抗回復，貪婪護脛補攻速。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/fnX1J7eFDX0/hqdefault.jpg",
+        "videoId": "fnX1J7eFDX0",
+        "videoTitle": "硬抗双buff剑魔三段Q，熊哥极限丝血反杀",
+        "videoUrl": "https://www.youtube.com/watch?v=fnX1J7eFDX0",
+        "segment": {
+          "start": 46,
+          "end": 105,
+          "label": "第二場"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6675",
+        "3075",
+        "3065",
+        "3115",
+        "3008"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 94,
+        "anchorTimestampSec": 94,
+        "identityVerification": "計分板弗力貝爾本人行(lvl5 0/0/0)與底欄HUD頭像/等級cross-check",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 5/6（core4+鞋），slot3 margin未達留空。點玩：那歐閃刃加納什之牙普攻輸出，荊棘、振奮撐雙抗回復，貪婪護脛補攻速。",
+        "slots": [
+          {
+            "id": "6675",
+            "score": 0.773,
+            "margin": 0.164,
+            "timestampSec": 94
+          },
+          {
+            "id": "3075",
+            "score": 0.747,
+            "margin": 0.183,
+            "timestampSec": 94
+          },
+          {
+            "id": null,
+            "score": 0.709,
+            "margin": 0.103,
+            "timestampSec": 94,
+            "note": "候選4633 margin未達，留空唔估"
+          },
+          {
+            "id": "3008",
+            "score": 0.884,
+            "margin": 0.162,
+            "timestampSec": 89,
+            "note": "貪婪護脛，另計boots"
+          },
+          {
+            "id": "3065",
+            "score": 0.735,
+            "margin": 0.182,
+            "timestampSec": 94
+          },
+          {
+            "id": "3115",
+            "score": 0.835,
+            "margin": 0.189,
+            "timestampSec": 94
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "jayce-shojin-blackcleaver-hud-1227",
+      "championId": "Jayce",
+      "category": "AD",
+      "title": "精進之矛黑色切割者・杰西兩核加鞋（部分Verified 3/6）",
+      "archetype": "精進之矛黑色切割者・杰西兩核加鞋（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "杰西",
+        "精進之矛",
+        "黑色切割者",
+        "愛歐尼亞之靴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3158",
+        "core": [
+          "3161",
+          "3071",
+          "3158"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD單一時間窗255-260s多幀共識，部分Verified 3/6（core2+鞋），slot1/2特殊裝不在圖示庫、slot5窗內未達門檻留空唔估。點玩：精進之矛基礎技能加速加技能增傷，黑色切割者疊破甲，愛歐尼亞之靴補技能加速，圍住技能加速打炮。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD單一時間窗255-260s多幀共識，部分Verified 3/6（core2+鞋），slot1/2特殊裝不在圖示庫、slot5窗內未達門檻留空唔估。點玩：精進之矛基礎技能加速加技能增傷，黑色切割者疊破甲，愛歐尼亞之靴補技能加速，圍住技能加速打炮。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD單一時間窗255-260s多幀共識，部分Verified 3/6（core2+鞋），slot1/2特殊裝不在圖示庫、slot5窗內未達門檻留空唔估。點玩：精進之矛基礎技能加速加技能增傷，黑色切割者疊破甲，愛歐尼亞之靴補技能加速，圍住技能加速打炮。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/Lze74qMl30A/hqdefault.jpg",
+        "videoId": "Lze74qMl30A",
+        "videoTitle": "究极九头蛇搭配单曲红人，杰斯后期叠满穿透，每炮都能打出真伤",
+        "videoUrl": "https://www.youtube.com/watch?v=Lze74qMl30A",
+        "segment": {
+          "start": 255,
+          "end": 275,
+          "label": "最終段"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3161",
+        "3071",
+        "3158"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 258,
+        "anchorTimestampSec": 258,
+        "identityVerification": "底欄HUD 258s杰西頭像(lvl18)與裝備格同一面板，HP2844/2844；裁切無KDA",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD單一時間窗255-260s多幀共識，部分Verified 3/6（core2+鞋），slot1/2特殊裝不在圖示庫、slot5窗內未達門檻留空唔估。點玩：精進之矛基礎技能加速加技能增傷，黑色切割者疊破甲，愛歐尼亞之靴補技能加速，圍住技能加速打炮。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.665,
+            "margin": 0.005,
+            "timestampSec": 258,
+            "note": "特殊進化裝不在圖示庫，未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.548,
+            "margin": 0.035,
+            "timestampSec": 258,
+            "note": "特殊任務裝不在圖示庫，未達門檻留空唔估"
+          },
+          {
+            "id": "3158",
+            "score": 0.774,
+            "margin": 0.18,
+            "timestampSec": 258,
+            "note": "愛歐尼亞之靴，另計boots"
+          },
+          {
+            "id": "3161",
+            "score": 0.779,
+            "margin": 0.204,
+            "timestampSec": 258
+          },
+          {
+            "id": null,
+            "score": 0.549,
+            "margin": 0.028,
+            "timestampSec": 258,
+            "note": "候選2517窗內未達門檻，留空唔估"
+          },
+          {
+            "id": "3071",
+            "score": 0.834,
+            "margin": 0.196,
+            "timestampSec": 258
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "thresh-hubris-shieldbow-hud-1227",
+      "championId": "Thresh",
+      "category": "AD",
+      "title": "傲慢不朽盾弓蒐集者死亡之舞・瑟雷西四核加鞋（已Verified 5/6）",
+      "archetype": "傲慢不朽盾弓蒐集者死亡之舞・瑟雷西四核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "瑟雷西",
+        "傲慢",
+        "不朽盾弓",
+        "蒐集者",
+        "死亡之舞",
+        "鞋子",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "1001",
+        "core": [
+          "126697",
+          "6673",
+          "6676",
+          "6333",
+          "1001"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD雪地AD場，已Verified 5/6（core4+鞋），slot6組件唔計，唔跨場拼。點玩：傲慢疊攻，盾弓保命，蒐集者收割，死亡之舞減傷，鞋子未升級。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD雪地AD場，已Verified 5/6（core4+鞋），slot6組件唔計，唔跨場拼。點玩：傲慢疊攻，盾弓保命，蒐集者收割，死亡之舞減傷，鞋子未升級。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD雪地AD場，已Verified 5/6（core4+鞋），slot6組件唔計，唔跨場拼。點玩：傲慢疊攻，盾弓保命，蒐集者收割，死亡之舞減傷，鞋子未升級。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/pwXUDYSnLgc/hqdefault.jpg",
+        "videoId": "pwXUDYSnLgc",
+        "videoTitle": "辅助锤石迎来质变，海斗化身输出大核，自带半层叠角龙",
+        "videoUrl": "https://www.youtube.com/watch?v=pwXUDYSnLgc",
+        "segment": {
+          "start": 0,
+          "end": 82,
+          "label": "雪地AD場"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6673",
+        "6676",
+        "6333",
+        "1001"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 72,
+        "anchorTimestampSec": 72,
+        "identityVerification": "HUD瑟雷西頭像+Q鈎+名牌魂鎖典獄長，底欄裝備格同一面板",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD雪地AD場，已Verified 5/6（core4+鞋），slot6組件唔計，唔跨場拼。點玩：傲慢疊攻，盾弓保命，蒐集者收割，死亡之舞減傷，鞋子未升級。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.829,
+            "margin": 0.191,
+            "timestampSec": 72
+          },
+          {
+            "id": "1001",
+            "score": 0.915,
+            "margin": 0.367,
+            "timestampSec": 72,
+            "note": "鞋子未升級，另計boots"
+          },
+          {
+            "id": "6673",
+            "score": 0.781,
+            "margin": 0.217,
+            "timestampSec": 72
+          },
+          {
+            "id": "6676",
+            "score": 0.759,
+            "margin": 0.249,
+            "timestampSec": 72
+          },
+          {
+            "id": "6333",
+            "score": 0.85,
+            "margin": 0.285,
+            "timestampSec": 72
+          },
+          {
+            "id": null,
+            "score": 0.807,
+            "margin": 0.278,
+            "timestampSec": 72,
+            "note": "6670正午箭筒組件認到，唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "thresh-voidstaff-jaksho-hud-1227",
+      "championId": "Thresh",
+      "category": "AP",
+      "title": "虛空之杖賈克修多明尼克・瑟雷西三核加鞋（已Verified 4/6）",
+      "archetype": "虛空之杖賈克修多明尼克・瑟雷西三核加鞋（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "瑟雷西",
+        "虛空之杖",
+        "千變萬化之賈克修",
+        "多明尼克的問候",
+        "水星之靴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3135",
+          "6665",
+          "3036",
+          "3111"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 4/6（core3+鞋），slot2 margin未達留空，slot6組件唔計。點玩：虛空之杖補法穿，賈克修坦度，多明尼克補護甲穿透，水星之靴解控。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 4/6（core3+鞋），slot2 margin未達留空，slot6組件唔計。點玩：虛空之杖補法穿，賈克修坦度，多明尼克補護甲穿透，水星之靴解控。",
+        "sourceNote": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 4/6（core3+鞋），slot2 margin未達留空，slot6組件唔計。點玩：虛空之杖補法穿，賈克修坦度，多明尼克補護甲穿透，水星之靴解控。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/pwXUDYSnLgc/hqdefault.jpg",
+        "videoId": "pwXUDYSnLgc",
+        "videoTitle": "辅助锤石迎来质变，海斗化身输出大核，自带半层叠角龙",
+        "videoUrl": "https://www.youtube.com/watch?v=pwXUDYSnLgc",
+        "segment": {
+          "start": 84,
+          "end": 320,
+          "label": "第二場"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3135",
+        "6665",
+        "3036",
+        "3111"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 304,
+        "anchorTimestampSec": 304,
+        "identityVerification": "HUD瑟雷西頭像+Q鈎+名牌魂鎖典獄長，底欄裝備格同一面板",
+        "note": "2026-12-27 AI認裝（YouTube自動）：底欄HUD第二場，已Verified 4/6（core3+鞋），slot2 margin未達留空，slot6組件唔計。點玩：虛空之杖補法穿，賈克修坦度，多明尼克補護甲穿透，水星之靴解控。",
+        "slots": [
+          {
+            "id": "3135",
+            "score": 0.838,
+            "margin": 0.293,
+            "timestampSec": 304
+          },
+          {
+            "id": null,
+            "score": 0.745,
+            "margin": 0.101,
+            "timestampSec": 288,
+            "note": "候選3084 margin未達，留空唔估"
+          },
+          {
+            "id": "6665",
+            "score": 0.817,
+            "margin": 0.182,
+            "timestampSec": 304
+          },
+          {
+            "id": "3036",
+            "score": 0.849,
+            "margin": 0.292,
+            "timestampSec": 304
+          },
+          {
+            "id": "3111",
+            "score": 0.804,
+            "margin": 0.349,
+            "timestampSec": 304,
+            "note": "水星之靴，另計boots"
+          },
+          {
+            "id": null,
+            "score": 0.879,
+            "margin": 0.327,
+            "timestampSec": 304,
+            "note": "3082守望者鎧甲組件認到，唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-27"
     }
   ],
   "channelFeed": [
