@@ -5209,3 +5209,189 @@ body.is-static-mode #btn-feed-add-channel {
 .evidence-bottom-card .opgg-card-header { padding: 0.4rem 0.85rem; }
 .evidence-bottom-card .opgg-card-header h3 { font-size: 0.8rem; color: var(--text-muted); }
 .evidence-bottom-card .opgg-card-body { padding: 0.5rem 0.85rem; font-size: 0.78rem; line-height: 1.55; color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+
+/* ==========================================================================
+   Detail polish (2026-12-27, user: 美觀一點)
+   Warm charcoal + hextech gold + teal. Description stays on top, large;
+   augments lower; evidence bottom, small + muted. Fit-in-box everywhere.
+   ========================================================================== */
+.opgg-card {
+  border-radius: 14px;
+  background: linear-gradient(180deg, hsl(222, 19%, 13.5%), hsl(222, 20%, 11.5%));
+  border-color: hsla(215, 30%, 86%, 0.1);
+  box-shadow: 0 10px 28px -12px hsla(222, 55%, 2%, 0.8), inset 0 1px 0 hsla(210, 40%, 96%, 0.045);
+}
+.opgg-card-header {
+  background: linear-gradient(90deg, hsla(41, 82%, 62%, 0.07), hsla(188, 72%, 52%, 0.05) 55%, transparent);
+  padding: 0.78rem 1.1rem;
+}
+.opgg-card-header h3 { letter-spacing: 0.02em; }
+
+/* Description card: gold-teal gradient frame + soft glow + sheen sweep */
+.description-top-card {
+  position: relative;
+  border: 1px solid hsla(41, 82%, 62%, 0.5);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, hsla(41, 85%, 60%, 0.13), transparent 52%),
+    radial-gradient(110% 90% at 100% 0%, hsla(188, 78%, 52%, 0.11), transparent 55%),
+    linear-gradient(180deg, hsl(226, 20%, 14.5%), hsl(224, 21%, 11.5%));
+  box-shadow: 0 14px 36px -14px hsla(41, 80%, 40%, 0.35),
+              0 10px 28px -12px hsla(222, 55%, 2%, 0.85),
+              inset 0 1px 0 hsla(45, 90%, 85%, 0.12);
+}
+.description-top-card::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-accent) 30%, hsl(188, 78%, 60%) 72%, transparent);
+  opacity: 0.9; pointer-events: none;
+}
+.description-top-card .opgg-card-header {
+  background: linear-gradient(90deg, hsla(41, 82%, 62%, 0.14), hsla(188, 72%, 52%, 0.07) 60%, transparent);
+  border-bottom-color: hsla(41, 82%, 62%, 0.22);
+  padding: 0.85rem 1.25rem;
+}
+.description-top-card .opgg-card-header h3 {
+  font-size: 1.18rem; border-left: none; padding-left: 0; color: hsl(43, 88%, 78%);
+}
+.description-top-card .opgg-card-header h3::before {
+  content: "◆"; color: var(--gold-accent); font-size: 0.85em; margin-right: 0.45rem;
+  text-shadow: 0 0 12px hsla(41, 90%, 60%, 0.8);
+}
+.description-updated {
+  border: 1px solid hsla(215, 30%, 86%, 0.14); border-radius: 999px;
+  padding: 0.12rem 0.6rem; background: hsla(222, 25%, 8%, 0.45);
+}
+.description-top-card .opgg-card-body { padding: 1.1rem 1.25rem 1.2rem; }
+.description-top-card .mechanics-copy { color: hsl(214, 26%, 93%); }
+
+/* Section headings as chips with diamond marker */
+.mechanics-heading {
+  display: flex; align-items: center; gap: 0.5rem;
+  width: fit-content; max-width: 100%;
+  margin: 1.15rem 0 0.35rem; padding: 0.22rem 0.85rem 0.22rem 0.65rem;
+  border: 1px solid hsla(41, 82%, 62%, 0.38); border-radius: 999px;
+  background: linear-gradient(90deg, hsla(41, 82%, 62%, 0.18), hsla(188, 72%, 52%, 0.08));
+  box-shadow: inset 0 1px 0 hsla(45, 90%, 85%, 0.1), 0 4px 14px -8px hsla(41, 80%, 40%, 0.6);
+  color: hsl(43, 90%, 76%);
+}
+.mechanics-heading::before {
+  content: ""; flex: 0 0 auto; width: 7px; height: 7px;
+  background: var(--gold-accent); transform: rotate(45deg);
+  box-shadow: 0 0 10px hsla(41, 90%, 60%, 0.85);
+}
+.mechanics-heading:first-child { margin-top: 0.1rem; }
+
+/* Equipment + augment alignment */
+.item-slot {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 0.18rem; min-width: 0; border-radius: 10px;
+  background: linear-gradient(180deg, hsl(222, 22%, 11%), hsl(222, 24%, 9%));
+}
+.item-slot img { box-shadow: 0 4px 12px -4px hsla(222, 60%, 2%, 0.9); }
+.item-slot:hover, .item-slot.inspected {
+  border-color: hsla(41, 82%, 62%, 0.65);
+  box-shadow: 0 8px 20px -8px hsla(41, 80%, 45%, 0.5);
+}
+.aug-row, .champ-aug-card { border-radius: 11px; min-width: 0; overflow-wrap: anywhere; }
+.aug-row:hover, .champ-aug-card:hover { border-color: hsla(188, 72%, 58%, 0.45); }
+
+/* Evidence: quieter, dashed separation */
+.evidence-bottom-card {
+  opacity: 0.78; border-style: dashed; border-radius: 12px;
+  background: hsl(222, 18%, 10%); box-shadow: none;
+}
+.evidence-bottom-card .opgg-card-header { background: transparent; }
+.evidence-bottom-card .opgg-card-header h3 { border-left-color: hsla(215, 20%, 70%, 0.35); }
+
+@media (max-width: 720px) {
+  .opgg-card { border-radius: 12px; }
+  .description-top-card { border-radius: 14px; }
+  .description-top-card .opgg-card-header { padding: 0.75rem 0.95rem; }
+  .description-top-card .opgg-card-body { padding: 0.95rem 0.95rem 1.05rem; }
+  .mechanics-heading { padding: 0.18rem 0.7rem 0.18rem 0.55rem; margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-slot { transition: none; }
+}
+
+/* Fit-in-box hardening (2026-12-27, user: Fit位)
+   Every card/chip/row stays inside its column at desktop + 360/380px. */
+html, body { max-width: 100%; overflow-x: clip; }
+.opgg-card, .opgg-header-card, .description-top-card, .evidence-bottom-card,
+.opgg-card-header, .opgg-card-body, .opgg-grid-2col, .mechanics-video-grid,
+.aug-table-list, .aug-row, .aug-row-main, .champ-aug-card,
+.opgg-item-table, .opgg-inline-items, .item-inspector {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+.opgg-grid-2col { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.opgg-card-header { flex-wrap: wrap; }
+.opgg-card-header h3 {
+  min-width: 0; max-width: 100%; flex: 1 1 auto;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.description-updated {
+  max-width: 100%; white-space: normal; text-align: center;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.description-top-card .mechanics-copy { max-width: min(76ch, 100%); }
+.mechanics-heading {
+  box-sizing: border-box; max-width: 100%;
+  overflow-wrap: anywhere; word-break: break-word; white-space: normal;
+}
+.mechanics-heading::before { flex: 0 0 auto; }
+.patch-pill, .aug-rarity-pill, .dc-recommend-badge {
+  max-width: 100%; box-sizing: border-box;
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+}
+.opgg-item-table { table-layout: fixed; }
+.opgg-item-table th, .opgg-item-table td {
+  min-width: 0; overflow-wrap: anywhere; word-break: break-word;
+}
+.opgg-item-table th { width: 124px; }
+.opgg-inline-items { min-width: 0; }
+.item-slot {
+  flex: 0 1 78px; width: min(78px, 100%); min-width: 0; box-sizing: border-box;
+}
+.item-icon { max-width: 100%; height: auto; aspect-ratio: 1; }
+.item-name, .item-gold {
+  max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+}
+.aug-row { grid-template-columns: 42px minmax(0, 1fr) minmax(0, 88px); }
+.aug-row-title, .aug-row-title strong, .aug-row-desc, .aug-row-rate {
+  min-width: 0; max-width: 100%;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.item-inspector { flex-wrap: wrap; overflow-wrap: anywhere; }
+img, video, iframe { max-width: 100%; }
+
+@media (max-width: 1180px) {
+  .opgg-grid-2col, .mechanics-video-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .opgg-card-header, .description-top-card .opgg-card-header { padding-inline: 0.85rem; }
+  .opgg-card-body, .description-top-card .opgg-card-body { padding-inline: 0.85rem; }
+  .opgg-item-table th { width: 86px; padding: 0.6rem 0.55rem; }
+  .opgg-item-table td { padding: 0.6rem 0.55rem; }
+  .item-slot { flex-basis: 64px; width: min(64px, 100%); padding-inline: 0.25rem; }
+  .item-icon { width: 38px; }
+  .aug-row { grid-template-columns: 38px minmax(0, 1fr) minmax(0, 68px); gap: 0.55rem; padding-inline: 0.55rem; }
+  .aug-row-icon { width: 38px; height: 38px; }
+  .aug-row-icon img { width: 32px; height: 32px; }
+}
+@media (max-width: 400px) {
+  .opgg-card-header, .description-top-card .opgg-card-header,
+  .opgg-card-body, .description-top-card .opgg-card-body { padding-inline: 0.7rem; }
+  .description-top-card .opgg-card-header h3 { font-size: 1.05rem; }
+  .mechanics-heading { font-size: 1rem; padding-inline: 0.55rem; }
+  .opgg-item-table th { width: 68px; padding-inline: 0.45rem; font-size: 0.72rem; }
+  .opgg-item-table td { padding-inline: 0.45rem; }
+  .opgg-inline-items { gap: 0.28rem; }
+  .item-slot { flex-basis: 56px; width: min(56px, 100%); }
+  .item-icon { width: 34px; }
+  .item-name { font-size: 0.66rem; }
+  .aug-row { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 56px); gap: 0.45rem; }
+  .aug-row-icon { width: 34px; height: 34px; }
+  .aug-row-icon img { width: 28px; height: 28px; }
+  .rate-num { font-size: 0.72rem; }
+}
