@@ -5314,3 +5314,84 @@ body.is-static-mode #btn-feed-add-channel {
 @media (prefers-reduced-motion: reduce) {
   .item-slot { transition: none; }
 }
+
+/* Fit-in-box hardening (2026-12-27, user: Fit位)
+   Every card/chip/row stays inside its column at desktop + 360/380px. */
+html, body { max-width: 100%; overflow-x: clip; }
+.opgg-card, .opgg-header-card, .description-top-card, .evidence-bottom-card,
+.opgg-card-header, .opgg-card-body, .opgg-grid-2col, .mechanics-video-grid,
+.aug-table-list, .aug-row, .aug-row-main, .champ-aug-card,
+.opgg-item-table, .opgg-inline-items, .item-inspector {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+.opgg-grid-2col { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.opgg-card-header { flex-wrap: wrap; }
+.opgg-card-header h3 {
+  min-width: 0; max-width: 100%; flex: 1 1 auto;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.description-updated {
+  max-width: 100%; white-space: normal; text-align: center;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.description-top-card .mechanics-copy { max-width: min(76ch, 100%); }
+.mechanics-heading {
+  box-sizing: border-box; max-width: 100%;
+  overflow-wrap: anywhere; word-break: break-word; white-space: normal;
+}
+.mechanics-heading::before { flex: 0 0 auto; }
+.patch-pill, .aug-rarity-pill, .dc-recommend-badge {
+  max-width: 100%; box-sizing: border-box;
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+}
+.opgg-item-table { table-layout: fixed; }
+.opgg-item-table th, .opgg-item-table td {
+  min-width: 0; overflow-wrap: anywhere; word-break: break-word;
+}
+.opgg-item-table th { width: 124px; }
+.opgg-inline-items { min-width: 0; }
+.item-slot {
+  flex: 0 1 78px; width: min(78px, 100%); min-width: 0; box-sizing: border-box;
+}
+.item-icon { max-width: 100%; height: auto; aspect-ratio: 1; }
+.item-name, .item-gold {
+  max-width: 100%; overflow-wrap: anywhere; word-break: break-word;
+}
+.aug-row { grid-template-columns: 42px minmax(0, 1fr) minmax(0, 88px); }
+.aug-row-title, .aug-row-title strong, .aug-row-desc, .aug-row-rate {
+  min-width: 0; max-width: 100%;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.item-inspector { flex-wrap: wrap; overflow-wrap: anywhere; }
+img, video, iframe { max-width: 100%; }
+
+@media (max-width: 1180px) {
+  .opgg-grid-2col, .mechanics-video-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .opgg-card-header, .description-top-card .opgg-card-header { padding-inline: 0.85rem; }
+  .opgg-card-body, .description-top-card .opgg-card-body { padding-inline: 0.85rem; }
+  .opgg-item-table th { width: 86px; padding: 0.6rem 0.55rem; }
+  .opgg-item-table td { padding: 0.6rem 0.55rem; }
+  .item-slot { flex-basis: 64px; width: min(64px, 100%); padding-inline: 0.25rem; }
+  .item-icon { width: 38px; }
+  .aug-row { grid-template-columns: 38px minmax(0, 1fr) minmax(0, 68px); gap: 0.55rem; padding-inline: 0.55rem; }
+  .aug-row-icon { width: 38px; height: 38px; }
+  .aug-row-icon img { width: 32px; height: 32px; }
+}
+@media (max-width: 400px) {
+  .opgg-card-header, .description-top-card .opgg-card-header,
+  .opgg-card-body, .description-top-card .opgg-card-body { padding-inline: 0.7rem; }
+  .description-top-card .opgg-card-header h3 { font-size: 1.05rem; }
+  .mechanics-heading { font-size: 1rem; padding-inline: 0.55rem; }
+  .opgg-item-table th { width: 68px; padding-inline: 0.45rem; font-size: 0.72rem; }
+  .opgg-item-table td { padding-inline: 0.45rem; }
+  .opgg-inline-items { gap: 0.28rem; }
+  .item-slot { flex-basis: 56px; width: min(56px, 100%); }
+  .item-icon { width: 34px; }
+  .item-name { font-size: 0.66rem; }
+  .aug-row { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 56px); gap: 0.45rem; }
+  .aug-row-icon { width: 34px; height: 34px; }
+  .aug-row-icon img { width: 28px; height: 28px; }
+  .rate-num { font-size: 0.72rem; }
+}
