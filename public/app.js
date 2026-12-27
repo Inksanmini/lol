@@ -1241,7 +1241,7 @@
                 <strong>${escapeHtml(aug.name)}</strong>
                 <span class="aug-rarity-pill rarity-${escapeHtml(aug.rarity || "unknown")}">${escapeHtml(TIER_LABELS[aug.rarity] || "未收錄")}</span>
                 <span class="patch-pill">${escapeHtml(augRef.priority || "S 核心")}</span>
-                ${augRef.evidence ? `<span class="patch-pill">證據：${escapeHtml(augRef.evidence)}</span>` : ""}
+
               </div>
               <div class="aug-row-desc">${escapeHtml(effectDesc)}</div>
             </div>
@@ -1394,9 +1394,7 @@
       ["玩法重點", ev.gameplay],
       ["來源備註", ev.sourceNote]
     ].filter(([, v]) => v);
-    const evidenceHtml = evRows.length
-      ? `<div class="opgg-card evidence-bottom-card"><div class="opgg-card-header"><h3><span>影片證據欄</span><span class="en-sub">Evidenced Info Only</span></h3></div><div class="opgg-card-body">${evRows.map(([k, v]) => `<p style="margin:0.35rem 0;"><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</p>`).join("")}</div></div>`
-      : "";
+    const evidenceHtml = ""; // 證據唔顯示 (user 2026-12-27); data kept in db for audit
     const augmentOnlyNote = ev.class === "B"
       ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">呢套冇裝備證據，只有推薦符文證據；下面符文欄係主要參考，裝備表只作未核實參考。</p>`
       : "";
