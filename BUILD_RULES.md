@@ -152,3 +152,40 @@
 - 出裝加玩法 description 寫入 `mechanics`（證據句 + 點玩，字幕優先，冇字幕用標題/裝備/海克斯，唔估機制）；每次更新出裝內容要 set `updatedAt`（YYYY-MM-DD），UI 喺機制解析欄顯示「更新：日期」。
 
 - **主流區 vs 本站 build 界線（2026-12-16 用戶規則）**：真實數據／唔洗認圖只適用主流區（外部數據，標來源）；本站本身 build 一定跟本手冊 rule 做（HUD/overlay 認圖、score/margin、唔估、未認到留空）。
+
+## 10. 認圖邏輯收緊（2026-12-27 用戶正式規則，永久）
+
+本節優先於上文任何較寬鬆嘅舊寫法；舊出裝唔符合本節嘅，喺審查報告標記，唔准為咗過檢查改寫既有 `item_id`／`score`／`margin`。
+
+### 10.1 單一時間窗鎖定
+- 每套 Live HUD 出裝 6 格必須來自同一個 Anchor Timestamp 嘅 ≤15 秒穩定視窗（`hudEvidence.anchorTimestampSec` + 每格 `timestampSec`，跨度 ≤15s）。
+- 禁止跨階段、跨場、跨數分鐘拼湊 6 格（例：t=60s 拼 t=1330s）。唔同時間點見到嘅裝備只可以分開記錄／留空，唔可以砌成一套。
+- 單格必須多幀共識（同一視窗內 ≥2 幀一致）先算有效；例外格（見 10.4）尤其禁止單幀放行。
+- HUD 出裝必須記錄身份驗證方式（`hudEvidence.identityVerification`：頭像＋KDA＋底欄 cross-check 結果）同時間窗欄位，缺一唔入庫。
+
+### 10.2 零文字污染
+- OCR、字幕、標題、章節喺「逐格裝備識別」階段權重為 **0%**，禁止傳入裝備識別判斷。
+- 文字只准用於前置篩選：排除召喚峽谷片、搵候選英雄、拆合輯段落。海克斯名稱對照可用簡中→台服別名表（`augmentAliases`），但裝備格必須由圖示匹配決定。
+
+### 10.3 禁止 AI 人手轉錄分數
+- 所有 `item_id`、`score`、`margin`、`timestampSec` 必須由 Python 認裝腳本輸出結構化 JSON 直接寫入，禁止人手抄寫、微調、四捨五入迎合門檻。
+- note／mechanics 入面引用嘅分數必須同 slot 數值一致；唔一致即審查異常。
+
+### 10.4 統一門檻同 Badge 定義
+- Live HUD：`score >= 0.70` 且 `margin >= 0.15`。
+- Overlay 出裝表：收緊至 `score >= 0.80` 且 `margin >= 0.15`。
+- 例外格：`0.65 <= score < 0.70` 且 `margin >= 0.25`，每套最多 1 格，且必須多幀共識。Overlay 唔適用例外格放寬（overlay 一律 >=0.80）。
+- 綠色「已Verified」：認到 >=4 格，**且至少含 3 件非鞋類完整大裝**（起始裝、組件、鞋唔計入呢個分子）。
+- 禁止 `1/6` 公開入庫；青色「部分Verified」至少含 **>=2 件非鞋類完整大裝**。單片同合輯標準統一。
+- 完整大裝定義（verify 腳本口徑）：非鞋類、非起始／消耗品、`gold >= 2000`。
+
+### 10.5 文案屬性嚴格對照
+- 寫 `mechanics`（「點玩」）時，所有裝備效果與屬性描述必須嚴格對應 `bootstrap.json` 內 `items[id].description`，禁止腦補屬性（嚴禁「凱尼克欺瞞者堆法強」「公理弧刃+惡意堆暴擊」類幻覺）。`plaintext` 錯配嘅裝備（3008/3073/3118/3137/4005）plaintext 已留空，只准引用 `description`。
+
+### 10.6 原始片名與通用區邊界
+- `source.videoTitle` 必須保留原始 YouTube 標題，禁止覆寫成站內標題（站內標題放 `title`／`archetype`）。
+- `Generic*` 通用套路必須強制填寫細分 `archetype` 同 `required_augments`，且不得綁定單一英雄 ID（`championId` 只准 `GenericSupport`／`GenericAD`／`GenericMage`／`GenericMarksman` 等通用區）。
+
+### 10.7 驗證
+- 交 PR 前必須跑 `node scripts/verify_builds.js --strict` 並貼出結果；查舊庫用 `--report-legacy` 出清單唔中斷審查。
+- 新檢查包括：合法 ID 白名單（裝備＋海克斯，攔截 `"Typhoon"` 類無效 ID；簡中「颶風」要 map 做 `ARAM_Typhoon`）、裝備衝突（重複唯一大裝／兩對鞋／兩件女神淚系列／互斥被動）、分數時間窗合理性、反偷懶造數（同套分數全等或全 0.05 整倍數）、badge/core 數自動重算、強制欄位。

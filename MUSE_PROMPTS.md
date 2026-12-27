@@ -73,3 +73,18 @@ node scripts/sync_static.js
 1. **每次限 1–2 套裝**：唔好一次叫 Muse 掃 20 套，佢 context 一長就會開始偷懶寫 `score: null` 或漏空格。
 2. **用腳本捉蟲代替口頭叮囑**：永遠喺 Prompt 尾加一句「必須跑 `node scripts/verify_builds.js --strict` 並貼出結果」。
 3. **只准開 PR，唔准直推 `main`**：PR 介面一眼就睇到 `git diff` 有冇 `score: null` 或亂加 6 格。
+
+---
+
+## 2026-12-27 認圖邏輯收緊（所有範本共同前置規則）
+
+入庫任何出裝前，先跟 `BUILD_RULES.md` 第 10 節，重點：
+
+1. **單一時間窗**：6 格來自同一 Anchor Timestamp ≤15 秒視窗，禁止跨階段／跨場拼湊；單格要多幀共識。HUD 必須寫 `hudEvidence.anchorTimestampSec` + `identityVerification`（頭像＋KDA＋底欄）。
+2. **零文字污染**：OCR／字幕／標題／章節喺逐格裝備識別權重 0%，只准前置篩選（排除峽谷片、搵候選英雄、拆合輯）。
+3. **禁止人手轉錄**：`item_id`／`score`／`margin` 由 Python 結構化 JSON 直接寫入，唔准手抄或微調。
+4. **門檻**：HUD >=0.70／margin>=0.15；overlay >=0.80／margin>=0.15；例外格 0.65–0.70＋margin>=0.25 每套最多 1 格＋多幀共識。
+5. **Badge**：已Verified 要 >=4 格且 >=3 件非鞋完整大裝；部分Verified 要 >=2 件非鞋完整大裝；禁止 1/6 公開入庫。
+6. **文案**：`mechanics` 屬性必須對應 `items[id].description`，唔准腦補。
+7. **來源**：`source.videoTitle` 保留原始 YouTube 標題；`Generic*` 必須有細分 `archetype` + `required_augments`，唔綁單一英雄。
+8. 交 PR 前跑 `node scripts/verify_builds.js --strict` 貼結果；只開 PR，唔直推 main，唔 auto-merge（除已批准自動流程）。
