@@ -3,20 +3,29 @@
  * Build the Cloudflare public edition of HEXTEC.
  *
  * Owner decision (2026-12-23): the GitHub repo / GitHub Pages edition keeps
- * full provenance (YouTube creators, video links, Hexdata attribution) for
- * verification and automation. The Cloudflare public edition
+ * full provenance (video creators, video links, external stats attribution)
+ * for verification and automation. The Cloudflare public edition
  * (hextec.pages.dev) must not show any of those sources: no creator names,
- * no video/channel links or thumbnails, no Hexdata name/links, and the
- * served data files must not carry those fields either.
- * Owner decision (2026-12-23 17:12): also no GitHub submission button or
- * any github/Inksanmini reference, and no overlay info at all (labels,
- * evidence wording, or the overlay builds' X/6 count). Overlay builds and
- * their items stay; their badge shows 已Verified/部分Verified with no count.
- * The GitHub/main edition keeps everything.
+ * no video/channel links or thumbnails, no external-stats name/links, no
+ * GitHub submission button or reference, and no "overlay" term or X/6 count
+ * for recommendation-table builds. The GitHub/main edition keeps everything.
+ *
+ * Evidence is labelled neutrally instead of hidden: builds recognised from
+ * gameplay screenshots are 「實戰截圖」, builds recognised from a
+ * recommendation table are 「攻略推薦表」 (no X/6 count), and builds with
+ * no recognition evidence are 「未核實參考」.
+ *
+ * Data files are transformed by schema allowlist: each object type lists
+ * the fields that may be served, everything else (source, channels,
+ * creator, urls, and any future unknown field) is dropped by default, so
+ * new upstream fields/copy cannot break the deploy. Allowed text passes
+ * through except a small safety net (forbidden-domain URLs, creator names,
+ * and the bare youtube/github/hexdata/overlay tokens). index.html / app.js /
+ * styles.css keep their targeted transforms; a transform that no longer
+ * matches is a no-op, and final verification fails only on true source
+ * leaks, not on generic words （來源/原片/頻道/創作者/影片…) in neutral copy.
  *
  * Usage: node scripts/build_cloudflare_public.js [srcDir=public] [outDir=dist-cloudflare]
- * The transform is deterministic and fails loudly if a forbidden source
- * string survives, so a future data change cannot silently leak sources.
  */
 "use strict";
 const fs = require("fs");
@@ -35,7 +44,9 @@ fs.cpSync(srcDir, outDir, { recursive: true });
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const writeJson = (p, v) => fs.writeFileSync(p, JSON.stringify(v));
 
-// ---- collect source names that must not survive (from the unstripped data)
+// ---- collect creator names that must not survive (from the unstripped data)
+// Only used by the text safety net + verification; the allowlist below drops
+// the fields that carry them, so this is defence in depth for allowed text.
 const bootstrapPath = path.join(outDir, "data", "bootstrap.json");
 const bootstrap = readJson(bootstrapPath);
 const creatorNames = new Set();
@@ -46,153 +57,321 @@ for (const c of bootstrap.channels || []) {
   if (c.name) creatorNames.add(c.name);
   if (c.handle) creatorNames.add(c.handle.replace(/^@/, ""));
 }
+for (const v of bootstrap.channelFeed || []) {
+  if (v.channelName) creatorNames.add(v.channelName);
+}
 creatorNames.delete("用戶提供");
+const creatorNamesSorted = [...creatorNames]
+  .filter((n) => typeof n === "string" && n.length >= 2)
+  .sort((a, b) => b.length - a.length);
 
-// ---- generic text scrubbing for data strings
-function scrubText(s) {
-  if (typeof s !== "string") return s;
-  let out = s;
-  for (const name of creatorNames) out = out.split(name).join("玩家");
+// ---- small text safety net for allowed text fields.
+// Unknown copy passes through untouched; only true source identifiers are
+// neutralised: forbidden-domain URLs, creator names, and the bare
+// youtube/github/hexdata/overlay tokens (overlay -> 攻略推薦表).
+const FORBIDDEN_URL =
+  /https?:\/\/[^\s"'<>`]*(?:youtube\.com|youtu\.be|ytimg\.com|hexdata|github\.com|githubusercontent\.com|insanmini)[^\s"'<>`]*/gi;
+function scrubText(value) {
+  if (typeof value !== "string") return undefined;
+  let out = value.replace(FORBIDDEN_URL, "");
+  for (const name of creatorNamesSorted) out = out.split(name).join("玩家");
   out = out
-    .replace(/https?:\/\/[^\s"'<>]*(?:youtube\.com|youtu\.be|ytimg\.com|hexdata\.com\.cn|github\.com|githubusercontent\.com)[^\s"'<>]*/gi, "")
-    .replace(/（[^）]*overlay[^）]*）/gi, "")
-    .replace(/\([^)]*overlay[^)]*\)/gi, "")
-    .replace(/[^。；\n]*overlay[^。；\n]*[。；]?/gi, "")
-    .replace(/github[^，。；\s]*/gi, "")
-    .replace(/YouTuber\s*實戰/g, "實戰")
-    .replace(/YouTuber\s*邪道/g, "邪道")
-    .replace(/YouTube\s*自動/g, "自動")
-    .replace(/YouTube|YouTuber|youtu\.be|ytimg/gi, "")
-    .replace(/Hexdata\s*hero-augment-items[^)]*\)/gi, "實戰逐件統計")
-    .replace(/Hexdata/gi, "真實數據")
-    .replace(/HexScore/g, "綜合評分")
-    .replace(/外部實戰數據/g, "實戰數據")
-    .replace(/外部主流/g, "主流")
-    .replace(/外部數據/g, "真實數據")
-    .replace(/來源片/g, "實戰畫面")
-    .replace(/來源備註/g, "證據備註")
-    .replace(/來源：/g, "")
-    .replace(/來源/g, "依據")
-    .replace(/原片/g, "實戰畫面")
-    .replace(/頻道片/g, "實戰")
-    .replace(/頻道/g, "本站")
-    .replace(/創作者/g, "本站收錄")
-    .replace(/影片證據欄/g, "證據欄")
-    .replace(/影片套路/g, "套路")
-    .replace(/影片明確提及/g, "明確提及")
-    .replace(/影片內嵌出裝表/g, "內嵌出裝表")
-    .replace(/影片冇提/g, "未有記錄")
-    .replace(/影片/g, "實戰畫面")
-    .replace(/\s{2,}/g, " ")
+    .replace(/overlay\s*出裝表/gi, "攻略推薦表")
+    .replace(/overlay/gi, "攻略推薦表")
+    .replace(/hexscore/gi, "綜合評分")
+    .replace(/hexdata/gi, "真實數據")
+    .replace(/youtuber/gi, "")
+    .replace(/youtube/gi, "")
+    .replace(/youtu\.be|ytimg/gi, "")
+    .replace(/github/gi, "")
+    .replace(/insanmini/gi, "")
+    .replace(/（\s*）|\(\s*\)/g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\s+([，。；：、）])/g, "$1")
+    .replace(/（\s+/g, "（")
+    .replace(/\s+）/g, "）")
     .trim();
   return out;
 }
-function scrubDeep(v) {
-  if (typeof v === "string") return scrubText(v);
-  if (Array.isArray(v)) return v.map(scrubDeep);
-  if (v && typeof v === "object") {
-    const o = {};
-    for (const [k, val] of Object.entries(v)) o[k] = scrubDeep(val);
-    return o;
+// Recommendation-table builds show no X/6 count anywhere in served text.
+function stripTableCounts(value) {
+  if (typeof value === "string") {
+    return value
+      .replace(/\d+\/6/g, "")
+      .replace(/（\s*）|\(\s*\)/g, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\s+([，。；：、）])/g, "$1")
+      .replace(/（\s+/g, "（")
+      .replace(/\s+）/g, "）")
+      .trim();
   }
-  return v;
-}
-
-// ---- bootstrap.json: drop channels/feed and every build's source object
-bootstrap.channels = [];
-bootstrap.channelFeed = [];
-for (const b of bootstrap.builds || []) {
-  if (b.source?.publishedAt) b.publishedAt = b.source.publishedAt;
-  delete b.source;
-  if (typeof b.id === "string") b.id = b.id.replace(/-overlay(?=-|$)/g, "-table");
-  if (b.hudEvidence?.method) {
-    b.hudEvidence.method = String(b.hudEvidence.method).replace(/overlay/gi, "table");
-  }
-  if (String(b.hudEvidence?.method || "").includes("table")) {
-    // overlay builds: no X/6 count anywhere in their served text either
-    const stripCount = (v) => {
-      if (typeof v === "string") {
-        return v
-          .replace(/（[^）]*\d\/6[^）]*）/g, "")
-          .replace(/\([^)]*\d\/6[^)]*\)/g, "")
-          .replace(/\d\/6/g, "");
-      }
-      if (Array.isArray(v)) return v.map(stripCount);
-      if (v && typeof v === "object") {
-        const o = {};
-        for (const [k, val] of Object.entries(v)) o[k] = stripCount(val);
-        return o;
-      }
-      return v;
-    };
-    for (const k of ["title", "archetype", "mechanics", "evidence", "tags"]) {
-      if (b[k] !== undefined) b[k] = stripCount(b[k]);
+  if (Array.isArray(value)) return value.map(stripTableCounts);
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] =
+        k === "id" || k === "evidenceKind" || k === "evidenceLabel" || k === "method"
+          ? v
+          : stripTableCounts(v);
     }
-    if (b.hudEvidence?.note) b.hudEvidence.note = stripCount(b.hudEvidence.note);
+    return out;
   }
-  if (Array.isArray(b.tags)) {
-    b.tags = b.tags.filter(
-      (t) => t && !creatorNames.has(t) && !/youtube|overlay|github/i.test(t)
-    );
-  }
-  if (b.evidence?.sourceNote) {
-    b.evidence.note = b.evidence.sourceNote;
-    delete b.evidence.sourceNote;
-  }
+  return value;
 }
-bootstrap.builds = scrubDeep(bootstrap.builds);
-bootstrap.augments = scrubDeep(bootstrap.augments);
-writeJson(bootstrapPath, bootstrap);
 
-// ---- hexdata-augments.json -> realdata-augments.json, attribution removed
+// ---- allowlist helpers: pick(obj, [[outKey, srcKey, transform], ...])
+// Fields not listed are dropped; a transform returning undefined omits the
+// field. This is the whole data policy: add a field here to serve it.
+const isObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+function pick(obj, entries) {
+  if (!isObj(obj)) return undefined;
+  const out = {};
+  for (const [outKey, srcKey, fn] of entries) {
+    if (!(srcKey in obj)) continue;
+    const v = fn ? fn(obj[srcKey], obj) : obj[srcKey];
+    if (v !== undefined) out[outKey] = v;
+  }
+  return out;
+}
+const F = (key, fn) => [key, key, fn];
+const R = (outKey, srcKey, fn) => [outKey, srcKey, fn];
+const text = (v) => scrubText(v);
+const rawString = (v) => (typeof v === "string" ? v : undefined);
+const num = (v) =>
+  v === null || (typeof v === "number" && Number.isFinite(v)) ? v : undefined;
+const bool = (v) => (typeof v === "boolean" ? v : undefined);
+const scalar = (v) =>
+  v === null || ["string", "number", "boolean"].includes(typeof v) ? v : undefined;
+const textList = (v) =>
+  Array.isArray(v) ? v.map(text).filter((t) => t !== undefined && t !== "") : undefined;
+const stringList = (v) =>
+  Array.isArray(v) ? v.filter((t) => typeof t === "string") : undefined;
+const listOf = (fn) => (v) =>
+  Array.isArray(v) ? v.map(fn).filter((t) => t !== undefined) : undefined;
+const mapOf = (fn) => (v) => {
+  if (!isObj(v)) return undefined;
+  const out = {};
+  for (const [k, val] of Object.entries(v)) {
+    const t = fn(val, k);
+    if (t !== undefined) out[k] = t;
+  }
+  return out;
+};
+
+// ---- bootstrap.json allowlist
+const transformChampion = (c) =>
+  pick(c, [
+    F("id", rawString), F("key", scalar), F("name", text), F("nameEn", text),
+    F("title", text), F("titleEn", text), F("tags", stringList),
+    F("primaryCategory", text), F("baseCategories", stringList),
+    F("avatar", text), F("splash", text), F("aliases", textList),
+  ]);
+const transformItem = (it) =>
+  pick(it, [
+    F("id", scalar), F("name", text), F("plaintext", text),
+    F("description", text), F("gold", num), F("tags", stringList),
+    F("into", stringList), F("icon", text), F("aliases", textList),
+  ]);
+const transformAugment = (a) =>
+  pick(a, [
+    F("id", rawString), F("numId", num), F("name", text), F("rarity", rawString),
+    F("icon", text), F("description", text), F("aliases", textList),
+  ]);
+const transformBuildAugment = (a) =>
+  pick(a, [
+    F("id", rawString), F("priority", text), F("rate", scalar),
+    F("synergy", text), F("evidence", text), F("name", text),
+  ]);
+const transformSituational = (entry) =>
+  typeof entry === "string"
+    ? entry
+    : pick(entry, [F("id", scalar), F("note", text)]);
+const transformSlot = (slot) =>
+  pick(slot, [
+    F("id", scalar), F("score", scalar), F("margin", scalar),
+    F("timestampSec", num), F("note", text),
+  ]);
+
+// Evidence kind is derived from the upstream recognition method, then the
+// method itself is replaced by the neutral code the public app keys on.
+function deriveEvidenceKind(build) {
+  const method = String(build?.hudEvidence?.method || "").toLowerCase();
+  if (/overlay|build-table/.test(method)) return "table";
+  if (/hud|scoreboard|bottom|screenshot|postgame/.test(method)) return "hud";
+  return "unverified";
+}
+const EVIDENCE_LABELS = {
+  table: "攻略推薦表",
+  hud: "實戰截圖",
+  unverified: "未核實參考",
+};
+
+function transformBuild(b) {
+  if (!isObj(b)) return undefined;
+  const evidenceKind = deriveEvidenceKind(b);
+  const out = pick(b, [
+    F("id", (v) =>
+      typeof v === "string"
+        ? scrubText(v.replace(/-overlay(?=-|$)/g, "-table"))
+        : undefined),
+    F("championId", rawString), F("category", text), F("tier", scalar),
+    F("title", text), F("archetype", text), F("patch", text),
+    F("featured", bool),
+    F("tags", (v) => {
+      const tags = textList(v);
+      return tags
+        ? [...new Set(tags.filter((t) => t !== "玩家"))]
+        : undefined;
+    }),
+    F("summoners", stringList), F("skillPriority", stringList),
+    F("items", (items) =>
+      pick(items, [
+        F("starter", stringList),
+        F("boots", (v) => (v === null ? null : rawString(v))),
+        F("core", stringList),
+        F("situational", listOf(transformSituational)),
+      ])),
+    F("augments", listOf(transformBuildAugment)),
+    F("mechanics", text), F("skillOrder", text),
+    F("evidence", (ev) =>
+      pick(ev, [
+        F("class", text), F("stats", text), F("gameplay", text),
+        F("items", text), F("augments", text),
+        R("note", "sourceNote", text), F("note", text),
+      ])),
+    F("autoSynced", bool), F("verifiedExplicitItems", bool),
+    F("explicitItemIds", stringList), F("completeness", text),
+    F("hudEvidence", (ev) =>
+      pick(ev, [
+        F("method", () => evidenceKind),
+        F("timestampSec", num), F("note", text),
+        F("slots", listOf(transformSlot)),
+      ])),
+    F("updatedAt", rawString), F("generic", bool),
+  ]);
+  // The one source-derived field kept: publish date (no creator/url/title).
+  if (typeof b.source?.publishedAt === "string" && b.source.publishedAt) {
+    out.publishedAt = b.source.publishedAt;
+  }
+  out.evidenceKind = evidenceKind;
+  out.evidenceLabel = EVIDENCE_LABELS[evidenceKind];
+  return evidenceKind === "table" ? stripTableCounts(out) : out;
+}
+
+const publicBootstrap =
+  pick(bootstrap, [
+    F("version", text), F("seasonPatch", text),
+    F("champions", listOf(transformChampion)),
+    F("items", mapOf(transformItem)),
+    F("augments", listOf(transformAugment)),
+    F("builds", listOf(transformBuild)),
+    // channels / channelFeed are never served in this edition.
+    F("lastGlobalSyncAt", rawString),
+    F("autoSyncIntervalMinutes", num),
+    F("augmentAliases", (v) => {
+      if (!isObj(v)) return undefined;
+      const out = {};
+      for (const [k, val] of Object.entries(v)) {
+        if (typeof val === "string") out[scrubText(k)] = val;
+      }
+      return out;
+    }),
+  ]) || {};
+publicBootstrap.champions = publicBootstrap.champions || [];
+publicBootstrap.items = publicBootstrap.items || {};
+publicBootstrap.augments = publicBootstrap.augments || [];
+publicBootstrap.builds = publicBootstrap.builds || [];
+publicBootstrap.channels = [];
+publicBootstrap.channelFeed = [];
+writeJson(bootstrapPath, publicBootstrap);
+
+// ---- hexdata-augments.json -> realdata-augments.json allowlist
+// Attribution (source/sourceUrl/fetchedAt/url/augmentUrl) is dropped by
+// omission; hexdataId/hexScore are renamed to dataId/rating.
+const transformRealItemStat = (x) =>
+  pick(x, [
+    F("itemId", scalar), F("name", text), F("games", num),
+    F("pickRate", num), F("winrate", num),
+  ]);
+const transformCommonBuild = (cb) =>
+  pick(cb, [
+    F("heroKey", rawString), F("heroName", text),
+    R("rating", "hexScore", num), F("samples", num), F("games", num),
+    F("winrate", num), F("items", listOf(transformRealItemStat)),
+    F("boots", transformRealItemStat),
+  ]);
+const transformRealAugment = (a) =>
+  pick(a, [
+    R("dataId", "hexdataId", scalar), F("slug", text), F("nameZh", text),
+    F("score", num), F("winrate", num), F("pickrate", num),
+    F("samples", num), F("heroCount", num),
+    F("topHeroes", listOf((h) =>
+      pick(h, [
+        F("heroKey", rawString), F("nameZh", text),
+        R("rating", "hexScore", num), F("winrate", num),
+        F("samples", num), F("itemHints", textList),
+      ]))),
+    F("commonBuilds", listOf(transformCommonBuild)),
+    F("commonBuild", transformCommonBuild),
+  ]);
+const transformChampionSet = (set) =>
+  pick(set, [
+    R("augmentDataId", "augmentHexdataId", scalar),
+    F("augmentNameZh", text), R("rating", "hexScore", num),
+    F("samples", num), F("games", num), F("winrate", num),
+    F("items", listOf(transformRealItemStat)),
+    F("boots", transformRealItemStat),
+  ]);
+
 const hexPath = path.join(outDir, "data", "hexdata-augments.json");
 if (fs.existsSync(hexPath)) {
-  const real = readJson(hexPath);
-  delete real.source;
-  delete real.sourceUrl;
-  delete real.fetchedAt;
-  const renameRating = (v) => {
-    if (Array.isArray(v)) return v.map(renameRating);
-    if (v && typeof v === "object") {
-      const o = {};
-      for (const [k, val] of Object.entries(v)) {
-        if (k === "url" || k === "augmentUrl" || k === "source") continue;
-        const nk =
-          k === "hexdataId" ? "dataId"
-          : k === "augmentHexdataId" ? "augmentDataId"
-          : k === "hexScore" ? "rating"
-          : k;
-        o[nk] = renameRating(val);
-      }
-      return o;
-    }
-    return v;
-  };
-  const cleaned = scrubDeep(renameRating(real));
-  writeJson(path.join(outDir, "data", "realdata-augments.json"), cleaned);
+  const real =
+    pick(readJson(hexPath), [
+      F("patch", text), F("dataDate", rawString),
+      F("augments", listOf(transformRealAugment)),
+      F("championSets", mapOf(listOf(transformChampionSet))),
+    ]) || {};
+  real.augments = real.augments || [];
+  real.championSets = real.championSets || {};
+  writeJson(path.join(outDir, "data", "realdata-augments.json"), real);
   fs.rmSync(hexPath);
 }
 
-// ---- small data files carrying video identifiers / source labels
+// ---- small data files: allowlist to empty/neutral shapes
 const hudPath = path.join(outDir, "data", "hud-checked.json");
 if (fs.existsSync(hudPath)) {
   const hud = readJson(hudPath);
-  writeJson(hudPath, { updatedAt: hud.updatedAt || "", checkedIds: [] });
+  writeJson(hudPath, {
+    updatedAt: typeof hud.updatedAt === "string" ? hud.updatedAt : "",
+    checkedIds: [],
+  });
 }
 const segPath = path.join(outDir, "data", "video-segments.json");
 if (fs.existsSync(segPath)) writeJson(segPath, { videos: {}, gaps: {} });
 const patchPath = path.join(outDir, "data", "patch-changes.json");
 if (fs.existsSync(patchPath)) {
-  const patch = readJson(patchPath);
-  delete patch.source;
-  writeJson(patchPath, scrubDeep(patch));
+  const transformPatchEntry = (e) =>
+    pick(e, [
+      F("detail", text), F("id", rawString), F("kind", rawString),
+      F("name", text), F("nameEn", text),
+    ]);
+  const patch =
+    pick(readJson(patchPath), [
+      F("augmentsAdded", listOf(transformPatchEntry)),
+      F("augmentsChanged", listOf(transformPatchEntry)),
+      F("augmentsRemoved", listOf(transformPatchEntry)),
+      F("championsBuffed", stringList), F("championsNerfed", stringList),
+      F("note", text), F("patch", text), F("previousPatch", text),
+      F("updatedAt", rawString),
+    ]) || {};
+  writeJson(patchPath, patch);
 }
 
 // ---- index.html / app.js / styles.css text transforms
 function replaceAll(text, pairs) {
   let out = text;
   for (const [from, to] of pairs) {
-    out = typeof from === "string" ? out.split(from).join(to) : out.replace(from, to);
+    out = typeof from === "string" ? out.split(from).join(to) : out.replace(from, () => to);
   }
   return out;
 }
@@ -218,7 +397,9 @@ index = replaceAll(index, [
   ["<span>追蹤頻道 (<span id=\"channels-count\">10</span>)</span>",
    "<span>更新 (<span id=\"channels-count\">0</span>)</span>"],
   ["<span>YouTuber 頻道動態</span>", "<span>最新動態</span>"],
-  [/[ \t]*<li><span class="overlay-badge">[\s\S]*?<\/li>\n/, ""],
+  // legend: recommendation-table evidence is labelled, not hidden
+  [/[ \t]*<li><span class="overlay-badge">[\s\S]*?<\/li>\n/,
+   '          <li><span class="table-badge">攻略推薦表</span> 裝備由攻略推薦表辨識，唔顯示格數，未認到嘅格留空唔估</li>\n'],
   ["未經 AI 認裝，只作參考，排最後，要撳原片自己確認", "未經 AI 認裝，只作參考，排最後"],
   ["完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係影片冇提，唔好估；合輯片有分段時間，撳連結跳去嗰段。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為外部 Hexdata 實戰真實數據。",
    "完整 6 格 ≠ 已核實，睇徽章先；符文欄冇寫即係未有記錄，唔好估。英雄頁嘅「稜彩 / 黃金 / 白銀海克斯」欄為實戰真實數據。"],
@@ -247,7 +428,7 @@ index = replaceAll(index, [
   ["新增追蹤 YouTube 頻道（輸入頻道網址或 @Handle）", "新增"],
   ['placeholder="例如：https://www.youtube.com/@寧靜的小貓咪 或 @頻道名稱"', 'placeholder=""'],
   // no GitHub submission / repo links; Copy-to-Discord stays
-  [/[ \t]*<button id="submit-github"[\s\S]*?<\/button>\n/, ""],
+  [/[ \t]*<button[^>]*id="submit-github"[^>]*>[\s\S]*?<\/button>\n?/, ""],
   ["冇 GitHub 帳號可以用 copy 去 Discord 投稿。", "用 Copy 去 Discord 投稿就得。"],
   [/[ \t]*<div><b>步驟 1：<\/b>[\s\S]*?<\/div>\n/, ""],
   // submission modal: generic link wording
@@ -262,7 +443,7 @@ index = replaceAll(index, [
 // 2026-12-25 copy refresh: legend/augments/submit wording changed upstream,
 // so the exact-match pairs above no longer hit; cover the new wording.
 index = replaceAll(index, [
-  ["已從原片遊戲畫面辨識出 n 件裝備（≥4 件），數字越大越完整", "已從實戰遊戲畫面辨識出 n 件裝備（≥4 件），數字越大越完整"],
+  ["已從原片遊戲畫面辨識出 n 件裝備（≥4 件），數字越大越完整", "已從實戰截圖（遊戲畫面）辨識出 n 件裝備（≥4 件），數字越大越完整"],
   ["已辨識出 1–3 件核心裝備，其餘欄位請參考原片", "已辨識出 1–3 件核心裝備"],
   ["尚未經畫面裝備核實，建議點擊原片確認細節", "尚未經畫面裝備核實"],
   ["原片畫面過於模糊或遮擋，暫無法自動讀取裝備", "畫面過於模糊或遮擋，暫無法自動讀取裝備"],
@@ -271,6 +452,45 @@ index = replaceAll(index, [
   ["收錄全部 235 個海克斯真實數據（來源：Hexdata Patch 16.24），按實戰出場率與 HexScore 整理通用出裝、本站示範與推薦英雄。",
    "收錄全部 235 個海克斯真實數據（Patch 16.24），按實戰出場率與綜合評分整理通用出裝、本站示範與推薦英雄。"],
   ["沒有 GitHub 帳號也可直接複製格式到 Discord 投稿。", "也可直接複製格式到 Discord 投稿。"],
+]);
+
+// Legend must explain both neutral evidence labels. Inject whichever is
+// missing at the legend-list anchor; no anchor (or already explained) is a
+// no-op, never a failure.
+{
+  const legendItems = [];
+  if (!index.includes("實戰截圖")) {
+    legendItems.push(
+      '<li><span class="verified-badge">實戰截圖</span> 已Verified／部分Verified n/6：裝備由實戰遊戲畫面（HUD／計分板）辨識，數字為認到嘅格數</li>'
+    );
+  }
+  if (!index.includes("攻略推薦表")) {
+    legendItems.push(
+      '<li><span class="table-badge">攻略推薦表</span> 裝備由攻略推薦表辨識，唔顯示格數，未認到嘅格留空唔估</li>'
+    );
+  }
+  if (legendItems.length && /<ul class="legend-list">/.test(index)) {
+    index = index.replace(
+      /(<ul class="legend-list">)/,
+      (m) => `${m}\n          ${legendItems.join("\n          ")}`
+    );
+  }
+}
+// Small safety net for changed copy: true source identifiers only, generic
+// words （來源/原片/頻道/創作者…) pass through.
+index = index.replace(FORBIDDEN_URL, "");
+for (const name of creatorNamesSorted) index = index.split(name).join("玩家");
+index = replaceAll(index, [
+  ["overlay出裝表", "攻略推薦表"],
+  ["overlay-badge", "table-badge"],
+  [/overlay/gi, "攻略推薦表"],
+  [/hexscore/gi, "綜合評分"],
+  [/hexdata/gi, "真實數據"],
+  [/youtuber/gi, ""],
+  [/youtube/gi, ""],
+  [/youtu\.be|ytimg/gi, ""],
+  [/github/gi, ""],
+  [/insanmini/gi, ""],
 ]);
 fs.writeFileSync(indexPath, index);
 
@@ -525,6 +745,97 @@ app = replaceAll(app, [
   ['const creatorStr = b.creator ? `創作者：@${b.source.creator}` : "HEXTEC 出裝圖鑑";',
    'const creatorStr = "HEXTEC 出裝圖鑑";'],
 ]);
+
+// Neutral evidence labels in badges/remark/canvas. Whole-function
+// replacement so upstream copy wording changes inside them cannot break
+// the transform; a missing/renamed function is a no-op and the token
+// safety net below still neutralises overlay/counts.
+function replaceFunction(text, name, replacement) {
+  const re = new RegExp("  function " + name + "\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}\\n");
+  return text.replace(re, () => replacement);
+}
+app = replaceFunction(app, "evidenceKind", [
+  '  function evidenceKind(build) {',
+  '    if (build?.evidenceKind === "table" || build?.evidenceKind === "hud") return build.evidenceKind;',
+  '    const method = String(build?.hudEvidence?.method || "").toLowerCase();',
+  '    if (method.includes("table")) return "table";',
+  '    return "hud";',
+  '  }',
+  '',
+].join("\n"));
+app = replaceFunction(app, "partialBadgeHtml", [
+  '  function partialBadgeHtml(build, extraClass = "") {',
+  '    const n = recognizedSlotCount(build);',
+  '    if (evidenceKind(build) === "table") {',
+  '      return `<span class="table-badge ${extraClass}" title="攻略推薦表證據：部分Verified，未齊，未認到嘅格留空唔估">攻略推薦表 · 部分Verified</span>`;',
+  '    }',
+  '    return `<span class="partial-badge ${extraClass}" title="實戰截圖證據：已辨識 ${n}/6 件裝備，未齊，未認到嘅格留空唔估">實戰截圖 · 部分Verified ${n}/6</span>`;',
+  '  }',
+  '',
+].join("\n"));
+app = replaceFunction(app, "verifiedBadgeHtml", [
+  '  function verifiedBadgeHtml(extraClass = "", build = null) {',
+  '    const n = build ? recognizedSlotCount(build) : 6;',
+  '    const kind = build ? evidenceKind(build) : "hud";',
+  '    if (kind === "table") {',
+  '      return `<span class="table-badge ${extraClass}" title="攻略推薦表證據：已Verified，推薦配置，未認到嘅格留空唔估">✓ 攻略推薦表 · 已Verified</span>`;',
+  '    }',
+  '    const label = n >= 6 ? "✓ 實戰截圖 · 已Verified 6/6" : `實戰截圖 · 已Verified ${n}/6`;',
+  '    const title = n >= 6',
+  '      ? "實戰截圖證據：已Verified，確認完整 6/6 件裝備"',
+  '      : `實戰截圖證據：已Verified，確認 ${n}/6 件裝備，未認到嘅格留空唔估`;',
+  '    return `<span class="verified-badge ${extraClass}" title="${title}">${label}</span>`;',
+  '  }',
+  '',
+].join("\n"));
+app = replaceFunction(app, "buildRemarkHtml", [
+  '  function buildRemarkHtml(build) {',
+  '    const wrong = (typeof WRONG_REF_BUILDS !== "undefined" ? WRONG_REF_BUILDS : {})[build.id];',
+  '    if (wrong) {',
+  '      return `<div class="estimate-box wrong-ref-box"><div class="estimate-head"><span class="estimate-badge">${escapeHtml(wrong.split("：")[0])}</span><span>${escapeHtml(wrong)}，下方配置僅供參考。</span></div></div>`;',
+  '    }',
+  '    if (!isHudVerified(build) && !isPartialHud(build)) {',
+  '      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">未核實參考</span><span>此套路尚未經實戰截圖核實，下方配置僅供參考。</span></div></div>`;',
+  '    }',
+  '    const n = recognizedSlotCount(build);',
+  '    if (evidenceKind(build) === "table") {',
+  '      if (n < 6) return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">攻略推薦表 · ${n >= 4 ? "已Verified" : "部分Verified"}</span><span>攻略推薦表證據：下面只顯示認到嘅裝備；未認到嘅格留空唔估，唔係完整六神裝。</span></div></div>`;',
+  '      return "";',
+  '    }',
+  '    if (n < 6) {',
+  '      const label = n >= 4 ? `已Verified ${n}/6` : `部分Verified ${n}/6`;',
+  '      return `<div class="estimate-box"><div class="estimate-head"><span class="estimate-badge">實戰截圖 · ${label}</span><span>實戰截圖證據：此套路目前顯示已確認的 ${n}/6 件核心裝備，未認到嘅格留空唔估。</span></div></div>`;',
+  '    }',
+  '    return "";',
+  '  }',
+  '',
+].join("\n"));
+// Copy-to-Discord canvas badge: table branch first (either upstream or
+// already-transformed wording), then the remaining HUD branch.
+app = app.replace(
+  /if \(kind === "(?:overlay|table)"\) \{\s*badgeText = [^;]+;/,
+  () => 'if (kind === "table") {\n                badgeText = isVer ? "✓ 攻略推薦表 · 已Verified" : "攻略推薦表 · 部分Verified";'
+);
+app = app.replace(
+  /badgeText = nSlots >= 6 \? [^;]+;/,
+  () => 'badgeText = nSlots >= 6 ? "✓ 實戰截圖 · 已Verified 6/6" : isVer ? `實戰截圖 · 已Verified ${nSlots}/6` : `實戰截圖 · 部分Verified ${nSlots}/6`;'
+);
+// Small safety net for changed copy/code: creator names, forbidden-domain
+// URLs, and overlay tokens/counts. Bare youtube/github/hexdata in code is
+// left to the targeted transforms + verification (a true leak fails loud).
+app = app.replace(FORBIDDEN_URL, "");
+for (const name of creatorNamesSorted) app = app.split(name).join("玩家");
+app = replaceAll(app, [
+  ["overlay出裝表", "攻略推薦表"],
+  [/攻略推薦表\s*部分\s*\$\{[^}]+\}\/6/g, "攻略推薦表 · 部分Verified"],
+  [/攻略推薦表\s*\$\{[^}]+\}\/6/g, "攻略推薦表"],
+  [/✓ 攻略推薦表 6\/6/g, "✓ 攻略推薦表 · 已Verified"],
+  ["overlay-badge", "table-badge"],
+  ["-overlay", "-table"],
+  ['"overlay"', '"table"'],
+  ["'overlay'", "'table'"],
+  [/overlay/gi, "攻略推薦表"],
+]);
 fs.writeFileSync(appPath, app);
 
 const stylesPath = path.join(outDir, "styles.css");
@@ -541,16 +852,22 @@ if (fs.existsSync(stylesPath)) {
     ["source-video-meta", "build-media-meta"],
     [/\/\*[^*]*(?:YouTube|Hexdata)[\s\S]*?\*\//g, ""],
   ]);
+  styles = replaceAll(styles, [
+    ["-overlay", "-table"],
+    [/overlay/gi, "table"],
+  ]);
   fs.writeFileSync(stylesPath, styles);
 }
 
-// ---- verification: nothing source-identifying may survive
+// ---- verification: fail only on true source leaks.
+// Generic words （來源/原片/頻道/創作者/影片…) in neutral copy are allowed;
+// youtube/github/hexdata/creator names/external source URLs, the overlay
+// term, the GitHub submission button/handler, and X/6 counts on
+// recommendation-table builds are not.
 const forbidden = [
   /youtube/i, /youtu\.be/i, /ytimg/i, /hexdata/i,
-  /github/i, /insanmini/i, /overlay/i,
-  /來源/, /原片/, /頻道/, /創作者/,
-  /aramgg/i, /lazyelo/i, /weaponofdestinygame/i,
-  ...[...creatorNames].map(
+  /github/i, /insanmini/i, /overlay/i, /submit-github/,
+  ...creatorNamesSorted.map(
     (n) => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
   ),
 ];
@@ -565,16 +882,30 @@ const failures = [];
         const m = text.match(re);
         if (m) failures.push(`${path.relative(outDir, p)}: ${re} -> ${m[0]}`);
       }
+      // A 攻略推薦表 badge/label must never carry an X/6 count. Code/copy
+      // only: in data, a HUD build may legitimately mention 攻略推薦表
+      // alongside its own count; table builds are checked per-build below.
+      if (/\.(html|js)$/.test(entry.name) &&
+          /攻略推薦表[^"'\n`]*?(?:\d+\/6|\$\{[^}]+\}\/6)/.test(text)) {
+        failures.push(`${path.relative(outDir, p)}: 攻略推薦表 label still shows X/6`);
+      }
     }
   }
 })(outDir);
+const labelCounts = { 攻略推薦表: 0, 實戰截圖: 0, 未核實參考: 0 };
 {
   const distBootstrap = readJson(bootstrapPath);
+  if ((distBootstrap.channels || []).length || (distBootstrap.channelFeed || []).length) {
+    failures.push("bootstrap.json: channels/channelFeed not empty");
+  }
   for (const b of distBootstrap.builds || []) {
-    if (!String(b.hudEvidence?.method || "").includes("table")) continue;
-    const text = [b.title, b.archetype, b.mechanics, b.hudEvidence?.note]
-      .filter(Boolean).join(" ");
-    if (/\d\/6/.test(text)) failures.push(`bootstrap.json: table build ${b.id} still shows X/6`);
+    if (b.evidenceLabel in labelCounts) labelCounts[b.evidenceLabel]++;
+    else failures.push(`bootstrap.json: build ${b.id} has no neutral evidenceLabel`);
+    if (b.evidenceKind !== "table") continue;
+    const text = JSON.stringify(b);
+    if (/\d+\/6/.test(text)) {
+      failures.push(`bootstrap.json: table build ${b.id} still shows X/6`);
+    }
   }
 }
 if (failures.length) {
@@ -584,5 +915,7 @@ if (failures.length) {
 }
 console.log(
   `Cloudflare public build OK -> ${outDir} ` +
-  `(${(bootstrap.builds || []).length} builds, sources/github/overlay stripped)`
+  `(${publicBootstrap.builds.length} builds: 攻略推薦表 ${labelCounts["攻略推薦表"]}, ` +
+  `實戰截圖 ${labelCounts["實戰截圖"]}, 未核實參考 ${labelCounts["未核實參考"]}; ` +
+  `sources/github/overlay stripped)`
 );
