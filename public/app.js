@@ -1326,16 +1326,23 @@
 
     const core3Html = core3Ids
       .map((iid, idx) => {
-        const slot = renderItemSlot(iid, idx + 1, activeBuild);
-        return idx < core3Ids.length - 1 ? `${slot}<span class="opgg-chevron">▶</span>` : slot;
+        const slot = renderItemSlot(iid, idx + 1, activeBuild).replace('class="item-slot', `style="--i:${idx}" class="item-slot`);
+        return idx < core3Ids.length - 1 ? `${slot}<span class="opgg-chevron core3-link" aria-hidden="true"></span>` : slot;
       })
       .join("");
 
-    const full6Html = coreIds
-      .map((iid, idx) => {
-        const slot = renderItemSlot(iid, idx + 1, activeBuild);
-        return idx < coreIds.length - 1 ? `${slot}<span class="opgg-chevron">→</span>` : slot;
-      })
+    // v9: full 6 — core-3 items are tagged so users can map them at a glance;
+    // unconfirmed slots stay visibly empty (never filled with a guessed item).
+    const core3Set = new Set(core3Ids);
+    const full6Slots = coreIds.map((iid, idx) => {
+      const slot = renderItemSlot(iid, idx + 1, activeBuild);
+      return slot.replace('class="item-slot', `style="--i:${idx}" class="item-slot${core3Set.has(iid) ? " is-core3" : ""}`);
+    });
+    for (let k = coreIds.length; k < 6; k++) {
+      full6Slots.push(`<span class="item-slot is-empty" style="--i:${k}" aria-label="第 ${k + 1} 格未確認"><span class="item-step-num">#${k + 1}</span><span class="empty-slot-box" aria-hidden="true"></span><span class="item-name">未確認</span></span>`);
+    }
+    const full6Html = full6Slots
+      .map((slot, idx) => (idx < full6Slots.length - 1 ? `${slot}<span class="opgg-chevron" aria-hidden="true">→</span>` : slot))
       .join("");
 
     const sitItems = activeBuild.items?.situational || [];
@@ -1469,11 +1476,14 @@
           <div class="opgg-card-body">
             ${augmentOnlyNote}
             <div class="aug-table-list">
-              ${augmentsRowsHtml || realDataAugmentsHtml(champ)}
+              ${augmentsRowsHtml || `<div class="aug-empty-note">呢套出裝暫未有推薦符文</div>`}
             </div>
           </div>
         </div>`;
 
+    const v9Key = `${champ.id}|${activeBuild.id}`;
+    els.buildStage.classList.toggle("v9-enter", els.buildStage.dataset.v9k !== v9Key);
+    els.buildStage.dataset.v9k = v9Key;
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
@@ -1495,6 +1505,10 @@
                 <div class="opgg-subtitle-row">
                   <span class="opgg-epithet">${escapeHtml(champ.title)} · ${escapeHtml(champ.titleEn || "")}</span>
                   ${champCats.map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`).join("")}
+                </div>
+                <div class="v9-build-line">
+                  ${activeBuild.archetype ? `<span class="v9-arch">${escapeHtml(activeBuild.archetype)}</span>` : ""}
+                  <span class="v9-build-title">${escapeHtml(activeBuild.title || "")}</span>
                 </div>
               </div>
             </div>
@@ -1558,7 +1572,7 @@
             <tr>
               <th>完整六神裝順序<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Full Build 1-6</span></th>
               <td>
-                <div class="opgg-inline-items">${full6Html}</div>
+                <div class="opgg-inline-items full6-items">${full6Html}</div>
               </td>
             </tr>
             ${
@@ -1661,11 +1675,6 @@
         </div>
       </div>
 
-      ${championAugmentsPanelHtml(champ)}
-
-      ${mainstreamBelowAiHtml(champ, activeBuild)}
-
-      ${championRealDataHtml(champ)}
 
       ${renderUncertainVideoRefsHtml(
         getUncertainVideoRefs(
@@ -3455,7 +3464,12 @@
             }
           } finally {
             copyBtn.disabled = false;
-            copyBtn.innerHTML = origHtml;
+            copyBtn.classList.add("is-done");
+            copyBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>已完成</span>`;
+            setTimeout(() => {
+              copyBtn.classList.remove("is-done");
+              copyBtn.innerHTML = origHtml;
+            }, 1600);
           }
         }
         return;
@@ -3917,6 +3931,9 @@
       try {
         await navigator.clipboard.writeText(text);
         msgEl.textContent = "已 copy，貼去 Discord 就得。";
+        const btn = document.getElementById("submit-copy");
+        btn.classList.add("is-done");
+        setTimeout(() => btn.classList.remove("is-done"), 1600);
       } catch (_) {
         msgEl.textContent = text;
       }
