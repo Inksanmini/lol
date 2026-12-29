@@ -23720,6 +23720,777 @@
         ]
       },
       "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "varus-hurricane-bloodmail-hud-1229",
+      "championId": "Varus",
+      "category": "AD",
+      "title": "颶風箭狂霸血甲雲陶狂箭・法洛士三核（部分Verified 3/6）",
+      "archetype": "颶風箭狂霸血甲雲陶狂箭・法洛士三核（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "法洛士",
+        "芮蘭颶風箭",
+        "狂霸血甲",
+        "雲陶狂箭",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3085",
+          "2501",
+          "3032"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗321-323s多幀共識，部分Verified 3/6（core3，六格全認到但其餘三格為起始裝/組件唔計core，無鞋，未成型）。點玩：【流派】暴擊分裂箭流，普攻同時打多個目標，兼用生命換物攻。【核心機制】芮蘭颶風箭普攻發射分裂箭攻擊附近敵軍並附加命中效果；狂霸血甲按額外生命增加物理攻擊，自身生命越低再額外提升物攻；雲陶狂箭普攻逐步永久獲得暴擊率，對英雄普攻仲會短暫提升攻速。【打法】企喺可以持續普攻嘅位置打最近目標，分裂箭自然散射；血量跌嗰陣輸出更高，但唔好為咗食加成刻意企喺危險位置。【強弱】強在團戰範圍輸出同殘血反打；弱在完成品只有三件、無鞋，追擊同走位都受限。【注意】部分Verified，只核實3/6 core，未成型，有起始裝同組件格唔計core，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗321-323s多幀共識，部分Verified 3/6（core3，六格全認到但其餘三格為起始裝/組件唔計core，無鞋，未成型）。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗321-323s多幀共識，部分Verified 3/6（core3，六格全認到但其餘三格為起始裝/組件唔計core，無鞋，未成型）。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/2ICPv27m3XE/hqdefault.jpg",
+        "videoId": "2ICPv27m3XE",
+        "videoTitle": "韦鲁斯新版本最强答案，霸王血铠暴击流兼顾坦度与输出，原理与出装一次性讲清！",
+        "videoUrl": "https://www.youtube.com/watch?v=2ICPv27m3XE"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3085",
+        "2501",
+        "3032"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 321,
+        "anchorTimestampSec": 321,
+        "identityVerification": "底部 HUD 頭像為法洛士，lv14，角色頭上名牌「懲戒之箭」；HUD 暴擊率 50% 與 slot1 芮蘭颶風箭 25% + slot6 雲陶狂箭最高 25% 吻合。無計分板交叉核對（片尾 t=344 計分板為另一段 lv16 畫面，未採用）。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗321-323s多幀共識，部分Verified 3/6（core3，六格全認到但其餘三格為起始裝/組件唔計core，無鞋，未成型）。",
+        "slots": [
+          {
+            "id": "3085",
+            "score": 0.8868,
+            "margin": 0.3118,
+            "timestampSec": 321
+          },
+          {
+            "id": null,
+            "score": 0.9275,
+            "margin": 0.3158,
+            "timestampSec": 321,
+            "note": "1037十字鎬組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.748,
+            "margin": 0.2038,
+            "timestampSec": 321,
+            "note": "2021鑽掘機組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.8302,
+            "margin": 0.4208,
+            "timestampSec": 321,
+            "note": "1086多蘭之弓起始裝認到，唔計core"
+          },
+          {
+            "id": "2501",
+            "score": 0.8475,
+            "margin": 0.324,
+            "timestampSec": 321
+          },
+          {
+            "id": "3032",
+            "score": 0.7849,
+            "margin": 0.3019,
+            "timestampSec": 321
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "olaf-hydra-hubris-hud-1229",
+      "championId": "Olaf",
+      "category": "AD",
+      "title": "狂怒九頭蛇傲慢精進之矛死亡之舞公理弧刃・歐拉夫五核加鞋（已Verified 6/6）",
+      "archetype": "狂怒九頭蛇傲慢精進之矛死亡之舞公理弧刃・歐拉夫五核加鞋（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "歐拉夫",
+        "狂怒九頭蛇",
+        "傲慢",
+        "精進之矛",
+        "死亡之舞",
+        "公理弧刃",
+        "貪婪護脛",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3074",
+          "126697",
+          "3161",
+          "6333",
+          "6696",
+          "3008"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-129.5s多幀共識，已Verified 6/6（core5+鞋）。點玩：【流派】近身收割流，技能頻繁出手，擊殺後滾雪球兼返還大絕冷卻。【核心機制】狂怒九頭蛇普攻對鄰近敵軍造成物理傷害並有普攻吸血；傲慢擊殺時根據擊殺英雄數暫時獲得物攻；精進之矛增加基礎技能加速，技能造成傷害後提升英雄技能同被動傷害；死亡之舞將部分傷害改為持續流血，敵方英雄短期內死亡就淨化剩餘流血並回復生命；公理弧刃令受傷英雄短期內死亡時返還部分大絕冷卻；貪婪護脛參與擊殺疊全能吸血。【打法】貼身後技能同普攻一齊打，優先完成擊殺疊傲慢、觸發死亡之舞淨化同公理弧刃返還，唔好無擊殺都硬頂到底。【強弱】強在收割收益大、技能轉得快、續航足；弱在要貼身先有輸出，怕拉扯同控制拖到加成斷檔。【注意】六格已核實，照抄前留意呢套靠擊殺滾雪球，逆風收益會細好多。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-129.5s多幀共識，已Verified 6/6（core5+鞋）。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-129.5s多幀共識，已Verified 6/6（core5+鞋）。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/hAaM_mwqxKU/hqdefault.jpg",
+        "videoId": "hAaM_mwqxKU",
+        "videoTitle": "海斗奥拉夫E打出三千五真伤，人马女枪EZ全都扛不住",
+        "videoUrl": "https://www.youtube.com/watch?v=hAaM_mwqxKU"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3074",
+        "126697",
+        "3161",
+        "6333",
+        "6696",
+        "3008"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 115,
+        "anchorTimestampSec": 115,
+        "identityVerification": "底部 HUD 頭像為歐拉夫，lv21；t=100 角色頭上名牌 Yichiban、lv21 一致，畫面為 Howling Abyss 海斗。無計分板可交叉核對。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-129.5s多幀共識，已Verified 6/6（core5+鞋）。",
+        "slots": [
+          {
+            "id": "3074",
+            "score": 0.7069,
+            "margin": 0.3547,
+            "timestampSec": 122.5
+          },
+          {
+            "id": "126697",
+            "score": 0.8555,
+            "margin": 0.268,
+            "timestampSec": 117.5
+          },
+          {
+            "id": "3161",
+            "score": 0.8215,
+            "margin": 0.3145,
+            "timestampSec": 124
+          },
+          {
+            "id": "6333",
+            "score": 0.8586,
+            "margin": 0.2738,
+            "timestampSec": 122.5
+          },
+          {
+            "id": "3008",
+            "score": 0.8792,
+            "margin": 0.2595,
+            "timestampSec": 117,
+            "note": "貪婪護脛，另計boots"
+          },
+          {
+            "id": "6696",
+            "score": 0.817,
+            "margin": 0.218,
+            "timestampSec": 122.5
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "tryndamere-nashor-shadowflame-hud-1229",
+      "championId": "Tryndamere",
+      "category": "AP",
+      "title": "納什之牙黯影之炎死亡之帽振奮盔甲・泰達米爾四核（已Verified 4/6）",
+      "archetype": "納什之牙黯影之炎死亡之帽振奮盔甲・泰達米爾四核（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "泰達米爾",
+        "納什之牙",
+        "黯影之炎",
+        "死亡之帽",
+        "振奮盔甲",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3115",
+          "4645",
+          "3089",
+          "3065"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-128s多幀共識，已Verified 4/6（core4，slot5組件唔計core、slot6空格，無鞋）。點玩：【流派】法強普攻流，靠高法強令普攻附帶魔法傷害，兼有回復增幅。【核心機制】納什之牙令普攻附帶額外魔法傷害並補攻速同技能加速；黯影之炎令魔法同真實傷害對低生命敵軍暴擊造成額外傷害；死亡之帽提升總魔法攻擊；振奮盔甲增加自身受到嘅治療與護盾效果。【打法】貼身後持續普攻食納什之牙命中效果，優先打低血目標食黯影之炎斬殺加成，唔好淨係交技能唔補普攻。【強弱】強在法強越高普攻越痛、殘血收割快、回復收益高；弱在無鞋無保命完成品，被拉扯就打唔到人。【注意】未認齊，只核實4/6，有組件格唔計core，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-128s多幀共識，已Verified 4/6（core4，slot5組件唔計core、slot6空格，無鞋）。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-128s多幀共識，已Verified 4/6（core4，slot5組件唔計core、slot6空格，無鞋）。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/T0qHEQmVBNA/hqdefault.jpg",
+        "videoId": "T0qHEQmVBNA",
+        "videoTitle": "海斗三件套蛮王，法强直接破千",
+        "videoUrl": "https://www.youtube.com/watch?v=T0qHEQmVBNA"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3115",
+        "4645",
+        "3089",
+        "3065"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 115,
+        "anchorTimestampSec": 115,
+        "identityVerification": "底部 HUD 頭像為泰達米爾，lv18，HUD 法強 1202（t=120）；畫面為海斗地圖。無計分板可交叉核對。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗115-128s多幀共識，已Verified 4/6（core4，slot5組件唔計core、slot6空格，無鞋）。",
+        "slots": [
+          {
+            "id": "3115",
+            "score": 0.8902,
+            "margin": 0.3079,
+            "timestampSec": 125
+          },
+          {
+            "id": "4645",
+            "score": 0.8324,
+            "margin": 0.2913,
+            "timestampSec": 123
+          },
+          {
+            "id": "3089",
+            "score": 0.822,
+            "margin": 0.3178,
+            "timestampSec": 120
+          },
+          {
+            "id": "3065",
+            "score": 0.7857,
+            "margin": 0.2751,
+            "timestampSec": 115
+          },
+          {
+            "id": null,
+            "score": 0.9195,
+            "margin": 0.2864,
+            "timestampSec": 115,
+            "note": "1052增幅典籍組件認到，唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.6011,
+            "margin": 0.0602,
+            "timestampSec": 125,
+            "note": "空格，候選蒼翠屏障未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "shaco-hubris-collector-hud-1229",
+      "championId": "Shaco",
+      "category": "AD",
+      "title": "傲慢無盡飢渴蒐集者無盡之刃多明尼克奪魄之鐮・薩科六核（已Verified 6/6）",
+      "archetype": "傲慢無盡飢渴蒐集者無盡之刃多明尼克奪魄之鐮・薩科六核（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "薩科",
+        "傲慢",
+        "無盡飢渴",
+        "蒐集者",
+        "無盡之刃",
+        "多明尼克的問候",
+        "奪魄之鐮",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "2517",
+          "6676",
+          "3031",
+          "3036",
+          "3508"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗142-146s多幀共識，已Verified 6/6（core6，無鞋）。點玩：【流派】全暴擊穿透收割流，一套爆發秒脆皮，擊殺再疊攻。【核心機制】傲慢擊殺時根據擊殺英雄數暫時獲得物攻；無盡飢渴將額外物攻轉化為技能加速，參與擊殺後獲得全能吸血；蒐集者令傷害處決低生命英雄；無盡之刃補暴擊率同暴擊傷害；多明尼克的問候補物理穿透，對額外生命高嘅敵人有額外傷害；奪魄之鐮用技能後下一次普攻造成額外物理傷害。【打法】技能後補普攻觸發奪魄之鐮，優先收殘血觸發蒐集者處決同傲慢疊攻，唔好先手打滿血坦克浪費爆發。【強弱】強在暴擊爆發同收割滾雪球；弱在無鞋無保命裝，被控制集火好易被秒。【注意】六格已核實，照抄前留意呢套全輸出，容錯好低。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗142-146s多幀共識，已Verified 6/6（core6，無鞋）。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗142-146s多幀共識，已Verified 6/6（core6，無鞋）。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/K__GUZ6ot9U/hqdefault.jpg",
+        "videoId": "K__GUZ6ot9U",
+        "videoTitle": "海斗两件套小丑，一刀秒杀脆皮",
+        "videoUrl": "https://www.youtube.com/watch?v=K__GUZ6ot9U"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "2517",
+        "6676",
+        "3031",
+        "3036",
+        "3508"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 142,
+        "anchorTimestampSec": 142,
+        "identityVerification": "底部 HUD 頭像為薩科，lv18，HUD 物攻 686、暴擊率 100%（t=144，與 6 件暴擊完成裝吻合）；畫面為海斗地圖。無計分板可交叉核對。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗142-146s多幀共識，已Verified 6/6（core6，無鞋）。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.8507,
+            "margin": 0.313,
+            "timestampSec": 142
+          },
+          {
+            "id": "2517",
+            "score": 0.8025,
+            "margin": 0.2725,
+            "timestampSec": 142
+          },
+          {
+            "id": "6676",
+            "score": 0.8063,
+            "margin": 0.2733,
+            "timestampSec": 146
+          },
+          {
+            "id": "3031",
+            "score": 0.7551,
+            "margin": 0.3805,
+            "timestampSec": 142
+          },
+          {
+            "id": "3036",
+            "score": 0.8046,
+            "margin": 0.312,
+            "timestampSec": 142
+          },
+          {
+            "id": "3508",
+            "score": 0.8628,
+            "margin": 0.2507,
+            "timestampSec": 142
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "urgot-hubris-collector-hud-1229",
+      "championId": "Urgot",
+      "category": "AD",
+      "title": "傲慢無盡之刃蒐集者電流旋風劍多明尼克死亡之舞・烏爾加特六核（已Verified 6/6）",
+      "archetype": "傲慢無盡之刃蒐集者電流旋風劍多明尼克死亡之舞・烏爾加特六核（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "烏爾加特",
+        "傲慢",
+        "無盡之刃",
+        "蒐集者",
+        "電流旋風劍",
+        "多明尼克的問候",
+        "死亡之舞",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "126697",
+          "3031",
+          "6676",
+          "6699",
+          "3036",
+          "6333"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗67-72s多幀共識，已Verified 6/6（core6，無鞋）。點玩：【流派】暴擊穿透收割流，充能普攻加處決，擊殺疊攻兼淨化流血。【核心機制】傲慢擊殺時根據擊殺英雄數暫時獲得物攻；無盡之刃補暴擊率同暴擊傷害；蒐集者令傷害處決低生命英雄；電流旋風劍充能普攻造成按目標當前生命計算嘅額外物理傷害並短暫提升物理致命；多明尼克的問候補物理穿透，對額外生命高嘅敵人有額外傷害；死亡之舞將部分傷害改為持續流血，敵方英雄短期內死亡就淨化剩餘流血並回復生命。【打法】充能好先出手普攻食電流旋風劍，優先收殘血觸發蒐集者、傲慢同死亡之舞淨化，唔好無擊殺都企喺人堆硬食。【強弱】強在爆發、穿透同收割續航兼備；弱在無鞋，追擊同撤退都慢，怕控制拖斷節奏。【注意】六格已核實，照抄前留意呢套靠擊殺滾雪球。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗67-72s多幀共識，已Verified 6/6（core6，無鞋）。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗67-72s多幀共識，已Verified 6/6（core6，無鞋）。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/QqwaoI9I0yk/hqdefault.jpg",
+        "videoId": "QqwaoI9I0yk",
+        "videoTitle": "海斗4.0厄加特搭弹跳蜜蜂，WWA才是关键连招无限弹跳",
+        "videoUrl": "https://www.youtube.com/watch?v=QqwaoI9I0yk"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3031",
+        "6676",
+        "6699",
+        "3036",
+        "6333"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 67,
+        "anchorTimestampSec": 67,
+        "identityVerification": "底部 HUD 頭像為烏爾加特，lv18，HUD 物攻 814、暴擊率 99%、攻速 1.02（t=68，與傲慢疊層 46 及暴擊完成裝吻合）；畫面為海斗地圖。無計分板可交叉核對。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗67-72s多幀共識，已Verified 6/6（core6，無鞋）。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.821,
+            "margin": 0.2801,
+            "timestampSec": 67.5
+          },
+          {
+            "id": "3031",
+            "score": 0.7542,
+            "margin": 0.4178,
+            "timestampSec": 70
+          },
+          {
+            "id": "6676",
+            "score": 0.7697,
+            "margin": 0.243,
+            "timestampSec": 68
+          },
+          {
+            "id": "6699",
+            "score": 0.8874,
+            "margin": 0.3137,
+            "timestampSec": 71
+          },
+          {
+            "id": "3036",
+            "score": 0.7561,
+            "margin": 0.3409,
+            "timestampSec": 70
+          },
+          {
+            "id": "6333",
+            "score": 0.8295,
+            "margin": 0.3064,
+            "timestampSec": 71.5
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "blitzcrank-statikk-malignance-overlay-1229",
+      "championId": "Blitzcrank",
+      "category": "AP",
+      "title": "史提克惡意黎安卓黯影之炎死亡之帽死墓之花・布里茨六核（overlay已Verified 6/6）",
+      "archetype": "史提克惡意黎安卓黯影之炎死亡之帽死墓之花・布里茨六核（overlay已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "overlay出裝表",
+        "布里茨",
+        "史提克彈簧刀",
+        "惡意",
+        "黎安卓的折磨",
+        "黯影之炎",
+        "死亡之帽",
+        "死墓之花"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "",
+        "core": [
+          "3087",
+          "3118",
+          "6653",
+          "4645",
+          "3089",
+          "3137"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：overlay固定出裝順序表單一時間窗65-67s多幀共識，已Verified 6/6（core6，無鞋）；HUD底行被字幕遮擋，故以labelled overlay表為準，實戰段落進度與表不完全相同。點玩：【流派】法強大絕流，靠大絕燃燒地面同持續燃燒打範圍傷害。【核心機制】史提克彈簧刀充能普攻觸發連鎖閃電附加命中效果；惡意增加大絕技能加速，大絕對英雄造成傷害時燃燒地面並降低魔法防禦；黎安卓的折磨令傷害性技能燃燒敵軍，戰鬥越耐傷害越高；黯影之炎令魔法同真實傷害對低生命敵軍暴擊造成額外傷害；死亡之帽提升總魔法攻擊；死墓之花補魔法穿透，受傷英雄短期內死亡時治療新星會從屍體擴散。【打法】大絕盡量打中多人食惡意燃燒地面同黎安卓的折磨持續燃燒，普攻充能好就打出去觸發連鎖閃電，唔好淨係等勾人先出手。【強弱】強在範圍持續傷害同法穿打坦都痛；弱在無鞋無保命裝，大絕打空收益跌好多。【注意】六格已核實（overlay表），實戰進度未必跟足表入面順序。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：overlay固定出裝順序表單一時間窗65-67s多幀共識，已Verified 6/6（core6，無鞋）；HUD底行被字幕遮擋，故以labelled overlay表為準，實戰段落進度與表不完全相同。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：overlay固定出裝順序表單一時間窗65-67s多幀共識，已Verified 6/6（core6，無鞋）；HUD底行被字幕遮擋，故以labelled overlay表為準，實戰段落進度與表不完全相同。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/XLkEcVOUKO4/hqdefault.jpg",
+        "videoId": "XLkEcVOUKO4",
+        "videoTitle": "海斗小蜜蜂机器人，一勾中敌方直接被秒",
+        "videoUrl": "https://www.youtube.com/watch?v=XLkEcVOUKO4"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3087",
+        "3118",
+        "6653",
+        "4645",
+        "3089",
+        "3137"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "overlay-build-table-template-match",
+        "timestampSec": 65,
+        "anchorTimestampSec": 65,
+        "identityVerification": "overlay 表標題「布里茨·固定出裝順序」；底部 HUD 頭像為布里茨 lv18（t=66，物攻 315、攻速 1.93），HUD 頂行亦見惡意+史提克彈簧刀（t=28/48/54，0.766–0.892）與表內兩件吻合；HUD 底行多被字幕遮擋，故以 labelled overlay 表為準。無計分板可交叉核對。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：overlay固定出裝順序表單一時間窗65-67s多幀共識，已Verified 6/6（core6，無鞋）；HUD底行被字幕遮擋，故以labelled overlay表為準，實戰段落進度與表不完全相同。",
+        "slots": [
+          {
+            "id": "3087",
+            "score": 0.9308,
+            "margin": 0.487,
+            "timestampSec": 65
+          },
+          {
+            "id": "3118",
+            "score": 0.8994,
+            "margin": 0.4702,
+            "timestampSec": 67
+          },
+          {
+            "id": "6653",
+            "score": 0.8957,
+            "margin": 0.5557,
+            "timestampSec": 65
+          },
+          {
+            "id": "4645",
+            "score": 0.895,
+            "margin": 0.4727,
+            "timestampSec": 67
+          },
+          {
+            "id": "3089",
+            "score": 0.8912,
+            "margin": 0.5605,
+            "timestampSec": 66.5
+          },
+          {
+            "id": "3137",
+            "score": 0.9095,
+            "margin": 0.4475,
+            "timestampSec": 67
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "nautilus-heartsteel-spirit-hud-1229",
+      "championId": "Nautilus",
+      "category": "坦克",
+      "title": "振奮盔甲雄心之鋼暮夜與黎明・納帝魯斯三核加鞋（已Verified 4/6）",
+      "archetype": "振奮盔甲雄心之鋼暮夜與黎明・納帝魯斯三核加鞋（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "納帝魯斯",
+        "振奮盔甲",
+        "雄心之鋼",
+        "暮夜與黎明",
+        "輕靈之靴",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3009",
+        "core": [
+          "3065",
+          "3084",
+          "2510",
+          "3009"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗16-24s多幀共識（多英雄機制片中納帝魯斯段落，未混段），已Verified 4/6（core3+鞋，slot2組件唔計core、slot5空格）。點玩：【流派】堆生命坦克流，靠疊最大生命越打越肉，技能接普攻補傷害同治療。【核心機制】振奮盔甲增加自身受到嘅治療與護盾效果；雄心之鋼喺敵方英雄附近停留後，下一次普攻造成額外物理傷害並增加最大生命；暮夜與黎明用技能後普攻附帶額外命中效果並治療自身；輕靈之靴降低緩速效果。【打法】企前排貼住敵方英雄等雄心之鋼觸發先普攻，技能之間補普攻觸發暮夜與黎明，唔好一開波就交晒技能走人。【強弱】強在生命越疊越坦、回復收益高、唔怕緩速拉扯；弱在完成品只有三件，輸出有限，怕百分比生命傷害。【注意】未認齊，只核實4/6，有組件格唔計core，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗16-24s多幀共識（多英雄機制片中納帝魯斯段落，未混段），已Verified 4/6（core3+鞋，slot2組件唔計core、slot5空格）。",
+        "sourceNote": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗16-24s多幀共識（多英雄機制片中納帝魯斯段落，未混段），已Verified 4/6（core3+鞋，slot2組件唔計core、slot5空格）。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/WoJY6gGf534/hqdefault.jpg",
+        "videoId": "WoJY6gGf534",
+        "videoTitle": "海斗泰坦走坚决路线，坦度与叠层兼顾 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=WoJY6gGf534"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3065",
+        "3084",
+        "2510",
+        "3009"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 16,
+        "anchorTimestampSec": 16,
+        "identityVerification": "底部 HUD 頭像為納帝魯斯，lv18，HUD 法強 1018、生命 7884/9486（t=20）；技能圖示與納帝魯斯吻合。無計分板可交叉核對。",
+        "note": "2026-12-29 AI認裝（YouTube自動）：底欄HUD單一時間窗16-24s多幀共識（多英雄機制片中納帝魯斯段落，未混段），已Verified 4/6（core3+鞋，slot2組件唔計core、slot5空格）。",
+        "slots": [
+          {
+            "id": "3009",
+            "score": 0.8948,
+            "margin": 0.317,
+            "timestampSec": 21.5,
+            "note": "輕靈之靴，另計boots"
+          },
+          {
+            "id": null,
+            "score": 0.9295,
+            "margin": 0.3004,
+            "timestampSec": 17.5,
+            "note": "1011巨人腰帶組件認到，唔計core"
+          },
+          {
+            "id": "3065",
+            "score": 0.798,
+            "margin": 0.3067,
+            "timestampSec": 18.5
+          },
+          {
+            "id": "3084",
+            "score": 0.7319,
+            "margin": 0.1688,
+            "timestampSec": 17
+          },
+          {
+            "id": null,
+            "score": 0.6543,
+            "margin": 0.0258,
+            "timestampSec": 17.5,
+            "note": "空格，候選破曉之核未達門檻留空唔估"
+          },
+          {
+            "id": "2510",
+            "score": 0.8619,
+            "margin": 0.3385,
+            "timestampSec": 19.5
+          }
+        ]
+      },
+      "updatedAt": "2026-12-29"
     }
   ],
   "channelFeed": [
