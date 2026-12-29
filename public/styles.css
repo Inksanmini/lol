@@ -5395,3 +5395,130 @@ img, video, iframe { max-width: 100%; }
   .aug-row-icon img { width: 28px; height: 28px; }
   .rate-num { font-size: 0.72rem; }
 }
+
+/* ==========================================================================
+   Visual Fixes v8 — Single-row Core3, Compact 2-Col Playstyle Card,
+   Clean SVG Copy Icon, Tighter Above-the-Fold Flow
+   ========================================================================== */
+
+/* 1. Copy Build Image button SVG alignment */
+[data-copy-build] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+/* 2. Fix 核心三件套 wrapping onto 2 lines on desktop */
+.core3-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: nowrap;
+}
+
+.core3-items {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.core3-meta {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .core3-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .core3-items {
+    flex-wrap: wrap;
+  }
+  .core3-meta {
+    text-align: left;
+  }
+}
+
+/* 3. Compact, scannable 2-column Playstyle & Mechanics card */
+.description-top-card {
+  border: 1px solid rgba(148, 174, 224, 0.14);
+  background: linear-gradient(180deg, rgba(20, 26, 40, 0.96), rgba(16, 21, 33, 0.98));
+}
+
+.description-top-card .opgg-card-header {
+  padding: 0.6rem 1rem;
+  background: rgba(25, 32, 48, 0.55);
+}
+
+.description-top-card .opgg-card-body {
+  padding: 0.85rem 1rem;
+}
+
+.desc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.desc-block {
+  background: rgba(11, 14, 22, 0.52);
+  border: 1px solid rgba(148, 174, 224, 0.09);
+  border-radius: 8px;
+  padding: 0.65rem 0.78rem;
+  min-width: 0;
+}
+
+.desc-block.is-wide {
+  grid-column: 1 / -1;
+}
+
+.desc-block.is-warn {
+  border-color: rgba(224, 179, 84, 0.28);
+  background: rgba(224, 179, 84, 0.06);
+}
+
+.desc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gold-accent);
+  background: rgba(224, 179, 84, 0.12);
+  border: 1px solid rgba(224, 179, 84, 0.28);
+  border-radius: 5px;
+  padding: 0.1rem 0.48rem;
+  margin-bottom: 0.42rem;
+}
+
+.desc-block.is-wide .desc-chip {
+  color: #93b8ff;
+  background: rgba(83, 131, 232, 0.14);
+  border-color: rgba(83, 131, 232, 0.32);
+}
+
+.desc-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.desc-tags {
+  display: flex;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 760px) {
+  .desc-grid {
+    grid-template-columns: 1fr;
+  }
+}
