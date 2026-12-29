@@ -983,7 +983,7 @@
       <div class="estimate-box">
         <div class="estimate-head">
           <span class="estimate-badge">未AI核實</span>
-          <span>裝備未經 AI 圖像核實，唔顯示估算裝備，請 refer 原片</span>
+          <span>未有完整裝備清單，請觀看原片確認</span>
         </div>
         ${augHtml}
       </div>`;
@@ -996,7 +996,7 @@
         <div class="opgg-card-header">
           <h3>
             <span>未肯定出裝影片（${videos.length} 部）</span>
-            <span class="en-sub">裝備未經 AI 核實，唔顯示估算裝備，只顯示認到嘅資訊，請 refer YouTube 原片</span>
+            <span class="en-sub">只列已確認資訊，完整裝備請觀看 YouTube 原片</span>
           </h3>
         </div>
         <div class="opgg-card-body">
@@ -1020,7 +1020,7 @@
                       ${v.detectionNote ? `<p class="segment-label">⚠ ${escapeHtml(v.detectionNote)}</p>` : ""}
                       ${estimateItemsHtml(v)}
                       <div class="feed-actions">
-                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">Refer YouTube 原片${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
+                        <a class="btn btn-sm btn-primary" href="${escapeHtml(safeExternalUrl(v.videoUrl))}${v.segment ? `&t=${v.segment.start}s` : ""}" target="_blank" rel="noopener noreferrer">前往 YouTube 原片${v.segment ? `（${segmentTimeLabel(v.segment.start)}）` : ""} ↗</a>
                       </div>
                     </div>
                   </article>
