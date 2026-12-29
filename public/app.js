@@ -75,6 +75,8 @@
     videoOnly: false,
     searchQuery: "",
     tierListRoleFilter: "ALL",
+    tierListQuery: "",
+    tierListAugOnly: false,
     feedChannelFilter: "ALL", // 'ALL' | 'BUILDS_ONLY' | channelId
     augSearchQuery: "",
     augRarityFilter: "ALL",
@@ -827,7 +829,7 @@
       `<div class="champ-section-head" role="heading" aria-level="3">${label}</div>`;
     els.championGrid.innerHTML =
       (genericTiles.length
-        ? sectionHead("通用套路（唔綁單一英雄）") + genericTiles.map(tileHtml).join("")
+        ? sectionHead("通用套路（唔綁單一英雄）") + `<div class="generic-tile-strip">${genericTiles.map(tileHtml).join("")}</div>`
         : "") +
       (championTiles.length
         ? (genericTiles.length ? sectionHead("英雄") : "") + championTiles.map(tileHtml).join("")
@@ -1527,9 +1529,13 @@
             </div>
           </div>
 
-          <div class="opgg-build-tabs" role="tablist">
+          ${
+            effBuilds.length > 1
+              ? `<div class="opgg-build-tabs" role="tablist">
             ${buildTabsHtml}
-          </div>
+          </div>`
+              : ""
+          }
         </div>
       </div>
 
@@ -1699,26 +1705,35 @@
      ========================================================================== */
 
   function renderTierListStage() {
+    const tlQ = String(state.tierListQuery || "").trim().toLowerCase();
     const filteredBuilds = state.builds.filter((b) => {
       if (state.tierListRoleFilter !== "ALL" && !getBuildCategories(b).includes(state.tierListRoleFilter)) {
         return false;
       }
+      if (state.tierListAugOnly && !(b.augments || []).length) return false;
       const champ = state.champMap.get(b.championId);
       if (!champ) return false;
-      return matchesBilingualSearch(champ, state.searchQuery);
+      if (!matchesBilingualSearch(champ, state.searchQuery)) return false;
+      if (tlQ) {
+        const itemStr = (b.items?.core || []).map((id) => state.items[id]?.name || "").join(" ");
+        const augStr = (b.augments || []).map((a) => state.augMap.get(a.id)?.name || a.id || "").join(" ");
+        const hay = `${champ.name} ${champ.nameEn || ""} ${b.title || ""} ${b.archetype || ""} ${(b.tags || []).join(" ")} ${itemStr} ${augStr}`.toLowerCase();
+        if (!hay.includes(tlQ)) return false;
+      }
+      return true;
     });
 
     const rank = hudRank;
     filteredBuilds.sort((a, b) => rank(a) - rank(b) || recognizedSlotCount(b) - recognizedSlotCount(a) || String(b.source?.publishedAt || "").localeCompare(String(a.source?.publishedAt || "")));
 
+    const isNoiseTag = (t, champName) => !t || t === champName || /邪道$|實戰$|核實|出裝表|實戰截圖|攻略推薦表/.test(t);
     const rowsHtml = filteredBuilds
       .map((b, idx) => {
         const champ = state.champMap.get(b.championId);
         if (!champ) return "";
         const cat = getChampionPrimaryCategory(champ);
-        const tier = null;
         const miniItems = (b.items?.core || [])
-          .slice(0, 4)
+          .slice(0, 6)
           .map((iid) => {
             const it = state.items[iid];
             return it ? renderImg(it.icon, it.name, `title="${escapeHtml(it.name)}" loading="lazy" width="28" height="28"`) : "";
@@ -1734,6 +1749,19 @@
               : "";
           })
           .join("");
+
+        let rightColHtml = "";
+        if (miniAugs) {
+          rightColHtml = `<div class="tl-mini-icons">${miniAugs}</div>`;
+        } else {
+          const cleanTags = (b.tags || []).filter((t) => !isNoiseTag(t, champ.name)).slice(0, 2);
+          if (cleanTags.length) {
+            rightColHtml = `<div class="tl-tag-chips">${cleanTags.map((t) => `<span class="tl-tag-chip">${escapeHtml(t)}</span>`).join("")}</div>`;
+          } else if (b.archetype) {
+            const shortArch = b.archetype.split(/[・／/（(]/)[0].slice(0, 12);
+            rightColHtml = `<div class="tl-tag-chips"><span class="tl-tag-chip">${escapeHtml(shortArch)}</span></div>`;
+          }
+        }
 
         return `
           <tr data-jump-champ="${escapeHtml(champ.id)}" data-jump-build="${escapeHtml(b.id)}">
@@ -1753,12 +1781,26 @@
               <div style="font-weight: 700; color: var(--text-primary);">${escapeHtml(b.title)}</div>
               <div style="font-size: 0.72rem; color: var(--text-muted);">@${escapeHtml(b.source?.creator || "YouTuber")} · ${escapeHtml(b.source?.platform || "YouTube")}</div>
             </td>
-            <td><div class="tl-mini-icons">${miniItems}</div></td>
-            <td><div class="tl-mini-icons">${miniAugs}</div></td>
+            <td><div class="tl-mini-icons tl-items-6">${miniItems}</div></td>
+            <td>${rightColHtml}</td>
           </tr>
         `;
       })
       .join("");
+
+    const emptyRow = `<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">無符合篩選條件的套路</td></tr>`;
+    const existingTbody = els.tierlistStage.querySelector("#tl-tbody");
+    if (existingTbody) {
+      existingTbody.innerHTML = rowsHtml || emptyRow;
+      const cntEl = els.tierlistStage.querySelector("#tl-count");
+      if (cntEl) cntEl.textContent = `HEXTEC Build Tier List (${filteredBuilds.length})`;
+      els.tierlistStage.querySelectorAll("[data-tl-role]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tl-role") === state.tierListRoleFilter);
+      });
+      const augBtn = els.tierlistStage.querySelector("[data-tl-aug-only]");
+      if (augBtn) augBtn.classList.toggle("active", Boolean(state.tierListAugOnly));
+      return;
+    }
 
     els.tierlistStage.innerHTML = `
       <div class="opgg-card">
@@ -1766,22 +1808,28 @@
           <div class="tierlist-toolbar" style="width: 100%;">
             <h3>
               <span>海克斯大亂鬥非主流出裝排行總覽</span>
-              <span class="en-sub">HEXTEC Build Tier List (${filteredBuilds.length})</span>
+              <span id="tl-count" class="en-sub">HEXTEC Build Tier List (${filteredBuilds.length})</span>
             </h3>
-            <div class="tier-filter-pills">
-              ${["ALL", ...CATEGORIES]
-                .map(
-                  (r) => `
-                    <button
-                      type="button"
-                      class="tier-pill-btn ${state.tierListRoleFilter === r ? "active" : ""}"
-                      data-tl-role="${escapeHtml(r)}"
-                    >
-                      ${r === "ALL" ? "全部" : escapeHtml(r)}
-                    </button>
-                  `
-                )
-                .join("")}
+            <div class="tl-controls-row">
+              <div class="tl-search-wrap">
+                <input id="tl-search" type="search" class="tl-search-input" value="${escapeHtml(state.tierListQuery)}" placeholder="搜尋英雄 / 裝備 / 流派 / 海克斯…" aria-label="搜尋排行表套路" />
+              </div>
+              <button type="button" class="tier-pill-btn tl-aug-toggle ${state.tierListAugOnly ? "active" : ""}" data-tl-aug-only="1">只睇有海克斯</button>
+              <div class="tier-filter-pills">
+                ${["ALL", ...CATEGORIES]
+                  .map(
+                    (r) => `
+                      <button
+                        type="button"
+                        class="tier-pill-btn ${state.tierListRoleFilter === r ? "active" : ""}"
+                        data-tl-role="${escapeHtml(r)}"
+                      >
+                        ${r === "ALL" ? "全部" : escapeHtml(r)}
+                      </button>
+                    `
+                  )
+                  .join("")}
+              </div>
             </div>
           </div>
         </div>
@@ -1795,11 +1843,11 @@
                 <th>驗證狀態</th>
                 <th>YouTuber / Reels 邪道流派</th>
                 <th>核心出裝</th>
-                <th>核心海克斯</th>
+                <th>海克斯 / 特色</th>
               </tr>
             </thead>
-            <tbody>
-              ${rowsHtml || `<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">無符合篩選條件的套路</td></tr>`}
+            <tbody id="tl-tbody">
+              ${rowsHtml || emptyRow}
             </tbody>
           </table>
         </div>
@@ -2102,9 +2150,11 @@
     if(!builds.length)
       return `<div class="aug-common"><div class="aug-best-label">通用出裝（實戰主流）</div><div class="aug-no-build">目前樣本不足，暫無主流通用出裝統計。</div></div>`;
     const chip=x=>{const it=state.items[x.itemId];return `<span class="aug-build-item" title="${escapeHtml(x.name)} · ${x.games.toLocaleString()}場 · 出場率${x.pickRate}% · 勝率${x.winrate}%">${it?renderImg(it.icon,x.name,'loading="lazy" width="40" height="40"'):""}<small>${escapeHtml(x.name)}<br>${x.pickRate}%出場</small></span>`;};
-    const rows=builds.map((cb,i)=>`<div class="aug-common-build"><div class="aug-best-note"><strong>通用出 ${i+1} · 範本：${escapeHtml(cb.heroName)}</strong> · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div></div>`).join("");
+    const renderRow=(cb,i)=>`<div class="aug-common-build"><div class="aug-best-note"><strong>通用出 ${i+1} · 範本：${escapeHtml(cb.heroName)}</strong> · ${cb.games.toLocaleString()} 場 · 勝率 ${cb.winrate}%${cb.hexScore?` · HexScore ${cb.hexScore}`:""}</div><div class="aug-build-items">${cb.items.map(chip).join("")}${cb.boots?chip(cb.boots):""}</div></div>`;
+    const firstRow=renderRow(builds[0],0);
+    const moreHtml=builds.length>1?`<details class="aug-more-builds"><summary>展開另外 ${builds.length-1} 套主流出裝 ▾</summary><div class="aug-more-body">${builds.slice(1).map((cb,i)=>renderRow(cb,i+1)).join("")}</div></details>`:"";
     const only=builds.length<3?`<div class="aug-best-note">目前共收錄 ${builds.length} 套足夠樣本的通用主流配置。</div>`:"";
-    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（實戰主流）</div>${rows}${only}<div class="aug-best-note">依實戰出場率與平均出裝次序整理 · 來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
+    return `<div class="aug-common"><div class="aug-best-label">通用出裝 ×${builds.length}（實戰主流）</div>${firstRow}${moreHtml}${only}<div class="aug-best-note">依實戰出場率與平均出裝次序整理 · 來源：Hexdata Patch ${escapeHtml(state.hexdata.patch||"")} · ${escapeHtml(state.hexdata.dataDate||"")}。</div></div>`;
   }
   function hexHeroesHtml(bucket){
     const heroes=bucket.hex?.topHeroes||[]; if(!heroes.length) return "";
@@ -3018,6 +3068,18 @@
       if (pill) {
         setRoleFilter(pill.getAttribute("data-tl-role"));
         return;
+      }
+      const augToggle = e.target.closest("[data-tl-aug-only]");
+      if (augToggle) {
+        state.tierListAugOnly = !state.tierListAugOnly;
+        renderTierListStage();
+        return;
+      }
+    });
+    els.tierlistStage.addEventListener("input", (e) => {
+      if (e.target && e.target.id === "tl-search") {
+        state.tierListQuery = e.target.value;
+        renderTierListStage();
       }
     });
 

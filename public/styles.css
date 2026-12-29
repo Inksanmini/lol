@@ -5744,3 +5744,178 @@ img, video, iframe { max-width: 100%; }
   .build-stage .opgg-header-body { padding-bottom: 10px; }
   .build-stage .build-remark, .build-stage .opgg-card-header > span[style] { font-size: 0.7rem; }
 }
+
+/* ==========================================================================
+   Layout Polish v10 —
+   #2: 5-col aligned 通用套路 strip
+   #3: Hide single-build tab & compact remark strip above the fold
+   #4: Collapsible secondary builds in Augments (主流區)
+   #5: Tier List quick search, augment toggle, 6 item icons & style tags
+   ========================================================================== */
+
+/* #2: Generic 5-card aligned row in left sidebar */
+.generic-tile-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 4px;
+}
+.generic-tile-strip .champ-tile {
+  padding: 5px 2px 6px !important;
+  min-width: 0;
+}
+.generic-tile-strip .champ-avatar-wrap {
+  width: 38px !important;
+  height: 38px !important;
+  margin-bottom: 3px;
+}
+.generic-tile-strip .champ-avatar-wrap img {
+  width: 38px !important;
+  height: 38px !important;
+}
+.generic-tile-strip .champ-cn {
+  font-size: 0.64rem !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.generic-tile-strip .champ-en { display: none !important; }
+.generic-tile-strip .champ-video-dot {
+  font-size: 0.56rem !important;
+  padding: 0 3px !important;
+}
+
+/* #3: Tighten detail above-the-fold (~110px saved) */
+.build-stage .opgg-build-tabs:has(> :only-child) {
+  display: none !important;
+}
+#build-stage .opgg-header-card:not(:has(.opgg-build-tabs)) .opgg-header-body {
+  padding-bottom: 14px !important;
+}
+#build-stage > .estimate-box {
+  margin-top: 8px !important;
+  padding: 6px 12px !important;
+  border-style: solid !important;
+  border-color: rgba(224, 179, 84, 0.24) !important;
+  border-left: 3px solid var(--v9-gold) !important;
+  border-radius: 7px !important;
+  background: rgba(224, 179, 84, 0.05) !important;
+}
+#build-stage > .estimate-box .estimate-head {
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+/* #4: Augments (主流區) collapsible extra builds */
+.aug-more-builds {
+  margin-top: 8px;
+  border-top: 1px dashed rgba(140, 170, 210, 0.16);
+  padding-top: 7px;
+}
+.aug-more-builds > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--v9-cyan);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(63, 208, 220, 0.3);
+  background: rgba(63, 208, 220, 0.08);
+  transition: background-color 0.18s, border-color 0.18s;
+  user-select: none;
+}
+.aug-more-builds > summary::-webkit-details-marker { display: none; }
+.aug-more-builds > summary:hover {
+  background: rgba(63, 208, 220, 0.16);
+  border-color: rgba(63, 208, 220, 0.55);
+}
+.aug-more-builds[open] > summary {
+  margin-bottom: 8px;
+  color: var(--v9-gold-hi);
+  border-color: rgba(224, 179, 84, 0.4);
+  background: rgba(224, 179, 84, 0.1);
+}
+.aug-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* #5: Tier List toolbar search + toggle + 6 items + style tags */
+.tierlist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tl-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tl-search-wrap {
+  position: relative;
+}
+.tl-search-input {
+  height: 32px;
+  width: 220px;
+  max-width: 100%;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--v9-line);
+  background: rgba(8, 12, 20, 0.85);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.tl-search-input:focus {
+  outline: none;
+  border-color: var(--v9-cyan);
+  box-shadow: 0 0 0 3px rgba(63, 208, 220, 0.16);
+}
+.tl-aug-toggle.active {
+  background: linear-gradient(135deg, rgba(63, 208, 220, 0.24), rgba(63, 208, 220, 0.08)) !important;
+  border-color: var(--v9-cyan) !important;
+  color: #b7f5fb !important;
+}
+.tl-items-6 {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.tl-items-6 img {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 5px;
+}
+.tl-tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tl-tag-chip {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: #b9cae3;
+  background: rgba(140, 170, 210, 0.1);
+  border: 1px solid rgba(140, 170, 210, 0.18);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .tl-search-input { width: 100%; min-width: 180px; }
+  .tl-controls-row { width: 100%; }
+  .tl-search-wrap { flex: 1 1 180px; }
+  .generic-tile-strip { gap: 4px; }
+}
