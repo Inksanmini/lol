@@ -772,7 +772,14 @@
       (a.nameEn || a.id).localeCompare(b.nameEn || b.id)
     );
 
-    els.champCountText.textContent = `${filtered.length} / ${state.champions.length} 英雄`;
+    const isGen = (c) => String(c.id || "").startsWith("Generic");
+    const genericCount = filtered.filter(isGen).length;
+    const realChampCount = filtered.length - genericCount;
+    const totalGeneric = state.champions.filter(isGen).length;
+    const totalReal = state.champions.length - totalGeneric;
+    els.champCountText.textContent = genericCount > 0
+      ? `${realChampCount} 英雄 + ${genericCount} 通用`
+      : `${realChampCount} / ${totalReal} 英雄`;
 
     if (filtered.length === 0) {
       els.championGrid.innerHTML = `
@@ -1319,16 +1326,23 @@
 
     const core3Html = core3Ids
       .map((iid, idx) => {
-        const slot = renderItemSlot(iid, idx + 1, activeBuild);
-        return idx < core3Ids.length - 1 ? `${slot}<span class="opgg-chevron">▶</span>` : slot;
+        const slot = renderItemSlot(iid, idx + 1, activeBuild).replace('class="item-slot', `style="--i:${idx}" class="item-slot`);
+        return idx < core3Ids.length - 1 ? `${slot}<span class="opgg-chevron core3-link" aria-hidden="true"></span>` : slot;
       })
       .join("");
 
-    const full6Html = coreIds
-      .map((iid, idx) => {
-        const slot = renderItemSlot(iid, idx + 1, activeBuild);
-        return idx < coreIds.length - 1 ? `${slot}<span class="opgg-chevron">→</span>` : slot;
-      })
+    // v9: full 6 — core-3 items are tagged so users can map them at a glance;
+    // unconfirmed slots stay visibly empty (never filled with a guessed item).
+    const core3Set = new Set(core3Ids);
+    const full6Slots = coreIds.map((iid, idx) => {
+      const slot = renderItemSlot(iid, idx + 1, activeBuild);
+      return slot.replace('class="item-slot', `style="--i:${idx}" class="item-slot${core3Set.has(iid) ? " is-core3" : ""}`);
+    });
+    for (let k = coreIds.length; k < 6; k++) {
+      full6Slots.push(`<span class="item-slot is-empty" style="--i:${k}" aria-label="第 ${k + 1} 格未確認"><span class="item-step-num">#${k + 1}</span><span class="empty-slot-box" aria-hidden="true"></span><span class="item-name">未確認</span></span>`);
+    }
+    const full6Html = full6Slots
+      .map((slot, idx) => (idx < full6Slots.length - 1 ? `${slot}<span class="opgg-chevron" aria-hidden="true">→</span>` : slot))
       .join("");
 
     const sitItems = activeBuild.items?.situational || [];
@@ -1419,6 +1433,22 @@
       /【([^】]{1,12})】/g,
       '<span class="mechanics-heading">【$1】</span>'
     );
+    const descSections = [];
+    const secRe = /【([^】]+)】\s*([^【]*)/g;
+    let sm;
+    while ((sm = secRe.exec(mechanicsText)) !== null) {
+      const k = sm[1].trim();
+      const v = sm[2].trim();
+      if (k && v) descSections.push({ key: k, val: v });
+    }
+    const descriptionBodyHtml = descSections.length >= 2
+      ? `<div class="desc-grid">${descSections
+          .map(
+            (s) =>
+              `<div class="desc-block ${s.key === "流派" || s.key === "核心機制" || s.key === "注意" ? "is-wide" : ""} ${s.key === "注意" ? "is-warn" : ""}"><span class="desc-chip">${escapeHtml(s.key)}</span><p class="desc-text">${escapeHtml(s.val)}</p></div>`
+          )
+          .join("")}</div>`
+      : `<p class="mechanics-copy">${mechanicsHtml}</p>`;
     const descriptionCardHtml = `
       <div class="opgg-card description-top-card">
         <div class="opgg-card-header">
@@ -1429,10 +1459,8 @@
           ${activeBuild.updatedAt ? `<span class="description-updated">更新：${escapeHtml(activeBuild.updatedAt)}</span>` : ""}
         </div>
         <div class="opgg-card-body">
-          <p class="mechanics-copy">${mechanicsHtml}</p>
-          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-            ${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}
-          </div>
+          ${descriptionBodyHtml}
+          ${(activeBuild.tags || []).length ? `<div class="desc-tags">${(activeBuild.tags || []).map((t) => `<span class="patch-pill">#${escapeHtml(t)}</span>`).join("")}</div>` : ""}
         </div>
       </div>`;
 
@@ -1448,11 +1476,14 @@
           <div class="opgg-card-body">
             ${augmentOnlyNote}
             <div class="aug-table-list">
-              ${augmentsRowsHtml || realDataAugmentsHtml(champ)}
+              ${augmentsRowsHtml || `<div class="aug-empty-note">呢套出裝暫未有推薦符文</div>`}
             </div>
           </div>
         </div>`;
 
+    const v9Key = `${champ.id}|${activeBuild.id}`;
+    els.buildStage.classList.toggle("v9-enter", els.buildStage.dataset.v9k !== v9Key);
+    els.buildStage.dataset.v9k = v9Key;
     els.buildStage.innerHTML = `
       <!-- Champion header -->
       <div class="opgg-header-card">
@@ -1475,12 +1506,16 @@
                   <span class="opgg-epithet">${escapeHtml(champ.title)} · ${escapeHtml(champ.titleEn || "")}</span>
                   ${champCats.map((c) => `<span class="cat-pill cat-${escapeHtml(c)}">${escapeHtml(c)}</span>`).join("")}
                 </div>
+                <div class="v9-build-line">
+                  ${activeBuild.archetype ? `<span class="v9-arch">${escapeHtml(activeBuild.archetype)}</span>` : ""}
+                  <span class="v9-build-title">${escapeHtml(activeBuild.title || "")}</span>
+                </div>
               </div>
             </div>
 
             <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
               <button type="button" class="btn btn-sm btn-subtle" data-go-tierlist="1">查看全部排行表</button>
-              <button type="button" class="btn btn-sm" data-copy-build="${escapeHtml(activeBuild.id)}" title="自動產生精美出裝圖並複製到剪貼簿，可直接貼去 Discord / WhatsApp">🖼 複製出裝圖</button>
+              <button type="button" class="btn btn-sm" data-copy-build="${escapeHtml(activeBuild.id)}" title="自動產生精美出裝圖並複製到剪貼簿，可直接貼去 Discord / WhatsApp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>複製出裝圖</span></button>
               <button type="button" class="btn btn-sm btn-primary" data-add-for-champ="${escapeHtml(champ.id)}">
                 + 投稿 ${escapeHtml(champ.name)} 新套路
               </button>
@@ -1496,10 +1531,70 @@
 
       ${buildRemarkHtml(activeBuild)}
 
-      ${descriptionCardHtml}
+      <!-- Row 1 (Above the fold): Structured Item Build Progression Table -->
+      <div class="opgg-card">
+        <div class="opgg-card-header">
+          <h3>
+            <span>出裝順序與配置表</span>
+            <span class="en-sub">Item Builds (${escapeHtml(activeBuild.archetype || "")})</span>
+          </h3>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">${itemsWereReordered ? "已按常規出裝邏輯排序（原片裝備格次序可能不同）· " : ""}點擊任意裝備圖示可於下方檢視完整數值</span>
+        </div>
 
-      <!-- Summoner Spells & Skill Matrix only when data exists (augments moved lower, 2026-12-27) -->
-      <div class="opgg-grid-1col">
+        <table class="opgg-item-table">
+          <tbody>
+            ${
+              starterHtml || detectedBootsId
+                ? `<tr>
+              <th>起手與鞋類<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Starter &amp; Boots</span></th>
+              <td>
+                <div style="display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;">
+                  ${starterHtml ? `<div class="opgg-inline-items">${starterHtml}</div>` : ""}
+                  ${starterHtml && detectedBootsId ? `<span style="color: var(--border-strong);">|</span>` : ""}
+                  ${detectedBootsId ? `<div class="opgg-inline-items">${renderItemSlot(detectedBootsId)}</div>` : ""}
+                </div>
+              </td>
+            </tr>`
+                : ""
+            }
+            <tr>
+              <th>核心三件套<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Core Build</span></th>
+              <td>
+                <div class="core3-row">
+                  <div class="opgg-inline-items core3-items">${core3Html}</div>
+                  <div class="core3-meta">
+                    <span class="rate-num">核心成型組合</span>
+                    <span class="rate-label">${escapeHtml((activeBuild.tags || []).slice(0, 2).join(" · "))}</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>完整六神裝順序<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Full Build 1-6</span></th>
+              <td>
+                <div class="opgg-inline-items full6-items">${full6Html}</div>
+              </td>
+            </tr>
+            ${
+              sitHtml
+                ? `
+                  <tr>
+                    <th>局勢替換可選裝<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Optional Items</span></th>
+                    <td><div class="situational-chips">${sitHtml}</div></td>
+                  </tr>
+                `
+                : ""
+            }
+          </tbody>
+        </table>
+
+        ${renderItemInspector(activeBuild)}
+      </div>
+
+      <!-- Row 2: Recommended Augments (+ Spells & Skill Matrix when data exists) -->
+      <div class="${sumIconsHtml || prio.length === 3 ? "opgg-grid-2col" : "opgg-grid-1col"}">
+        ${augmentsCardHtml}
+
         ${
           sumIconsHtml || prio.length === 3
             ? `<div class="opgg-card">
@@ -1539,67 +1634,8 @@
         }
       </div>
 
-      <!-- Row 2: Structured Item Build Progression Table -->
-      <div class="opgg-card">
-        <div class="opgg-card-header">
-          <h3>
-            <span>出裝順序與配置表</span>
-            <span class="en-sub">Item Builds (${escapeHtml(activeBuild.archetype || "")})</span>
-          </h3>
-          <span style="font-size: 0.75rem; color: var(--text-muted);">${itemsWereReordered ? "已按常規出裝邏輯排序（原片裝備格次序可能不同）· " : ""}點擊任意裝備圖示可於下方檢視完整數值</span>
-        </div>
-
-        <table class="opgg-item-table">
-          <tbody>
-            ${
-              starterHtml || detectedBootsId
-                ? `<tr>
-              <th>起手與鞋類<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Starter &amp; Boots</span></th>
-              <td>
-                <div style="display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;">
-                  ${starterHtml ? `<div class="opgg-inline-items">${starterHtml}</div>` : ""}
-                  ${starterHtml && detectedBootsId ? `<span style="color: var(--border-strong);">|</span>` : ""}
-                  ${detectedBootsId ? `<div class="opgg-inline-items">${renderItemSlot(detectedBootsId)}</div>` : ""}
-                </div>
-              </td>
-            </tr>`
-                : ""
-            }
-            <tr>
-              <th>核心三件套<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Core Build</span></th>
-              <td>
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
-                  <div class="opgg-inline-items">${core3Html}</div>
-                  <div style="text-align: right; min-width: 110px;">
-                    <span class="rate-num">核心成型組合</span>
-                    <span class="rate-label">${escapeHtml((activeBuild.tags || []).slice(0, 2).join(" · "))}</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th>完整六神裝順序<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Full Build 1-6</span></th>
-              <td>
-                <div class="opgg-inline-items">${full6Html}</div>
-              </td>
-            </tr>
-            ${
-              sitHtml
-                ? `
-                  <tr>
-                    <th>局勢替換可選裝<br /><span style="font-weight: 500; font-size: 0.7rem; color: var(--text-muted);">Optional Items</span></th>
-                    <td><div class="situational-chips">${sitHtml}</div></td>
-                  </tr>
-                `
-                : ""
-            }
-          </tbody>
-        </table>
-
-        ${renderItemInspector(activeBuild)}
-      </div>
-
-      ${augmentsCardHtml}
+      <!-- Row 3: Compact 2-column Playstyle & Mechanics -->
+      ${descriptionCardHtml}
 
       <!-- Row 3: Mechanics & Creator Source Video -->
       <div class="opgg-card">
@@ -1639,11 +1675,6 @@
         </div>
       </div>
 
-      ${championAugmentsPanelHtml(champ)}
-
-      ${mainstreamBelowAiHtml(champ, activeBuild)}
-
-      ${championRealDataHtml(champ)}
 
       ${renderUncertainVideoRefsHtml(
         getUncertainVideoRefs(
@@ -3433,7 +3464,12 @@
             }
           } finally {
             copyBtn.disabled = false;
-            copyBtn.innerHTML = origHtml;
+            copyBtn.classList.add("is-done");
+            copyBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>已完成</span>`;
+            setTimeout(() => {
+              copyBtn.classList.remove("is-done");
+              copyBtn.innerHTML = origHtml;
+            }, 1600);
           }
         }
         return;
@@ -3895,6 +3931,9 @@
       try {
         await navigator.clipboard.writeText(text);
         msgEl.textContent = "已 copy，貼去 Discord 就得。";
+        const btn = document.getElementById("submit-copy");
+        btn.classList.add("is-done");
+        setTimeout(() => btn.classList.remove("is-done"), 1600);
       } catch (_) {
         msgEl.textContent = text;
       }
