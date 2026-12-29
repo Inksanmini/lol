@@ -582,7 +582,8 @@
         { id: "GenericSupport", key: "generic-support", name: "通用輔助", nameEn: "Generic Support", title: "通用輔助套路（唔綁單一英雄）", titleEn: "Generic support builds", tags: ["Support"], primaryCategory: "輔助", baseCategories: ["輔助"], iconItem: "6621", aliases: ["通用輔助", "輔助套路"] },
         { id: "GenericAD", key: "generic-ad", name: "通用AD", nameEn: "Generic AD", title: "通用AD套路（唔綁單一英雄）", titleEn: "Generic AD builds", tags: ["Fighter"], primaryCategory: "AD", baseCategories: ["AD"], iconItem: "6699", aliases: ["通用AD", "AD套路"] },
         { id: "GenericMage", key: "generic-mage", name: "通用法師", nameEn: "Generic Mage", title: "通用法師套路（唔綁單一英雄）", titleEn: "Generic mage builds", tags: ["Mage"], primaryCategory: "AP", baseCategories: ["AP"], iconItem: "3089", aliases: ["通用法師", "法師套路"] },
-        { id: "GenericMarksman", key: "generic-marksman", name: "通用射手", nameEn: "Generic Marksman", title: "通用射手套路（唔綁單一英雄）", titleEn: "Generic marksman builds", tags: ["Marksman"], primaryCategory: "AD", baseCategories: ["AD"], iconItem: "6676", aliases: ["通用射手", "射手套路"] }
+        { id: "GenericMarksman", key: "generic-marksman", name: "通用射手", nameEn: "Generic Marksman", title: "通用射手套路（唔綁單一英雄）", titleEn: "Generic marksman builds", tags: ["Marksman"], primaryCategory: "AD", baseCategories: ["AD"], iconItem: "6676", aliases: ["通用射手", "射手套路"] },
+        { id: "GenericAugment", key: "generic-augment", name: "通用海克斯", nameEn: "Generic Augment", title: "純海克斯強化推薦（唔綁單一英雄與裝備）", titleEn: "Pure augment recommendations", tags: ["Mage", "Fighter", "Support", "Marksman", "Assassin", "Tank"], primaryCategory: "海克斯", baseCategories: ["戰士", "法師", "刺客", "射手", "坦克", "輔助"], iconItem: "3152", aliases: ["通用海克斯", "海克斯通用", "符文推薦", "純符文", "海克斯強化", "麵包三明治", "終極革新", "沉重皇冠", "基本功"] }
       ];
       for (const g of genericChamps) {
         if ((data.builds || []).some((b) => b.championId === g.id) &&
@@ -1409,9 +1410,12 @@
       ["來源備註", ev.sourceNote]
     ].filter(([, v]) => v);
     const evidenceHtml = ""; // 證據唔顯示 (user 2026-12-27); data kept in db for audit
-    const augmentOnlyNote = ev.class === "B"
-      ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">呢套冇裝備證據，只有推薦符文證據；下面符文欄係主要參考，裝備表只作未核實參考。</p>`
-      : "";
+    const augmentOnlyNote =
+      coreIds.length === 0 && (activeBuild.augments || []).length > 0
+        ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">純海克斯強化推薦，唔綁定固定裝備，按所選英雄常規出裝配搭即可。</p>`
+        : ev.class === "B"
+          ? `<p style="margin:0 0 0.6rem;color:var(--gold-accent);font-weight:700;">呢套以推薦符文為主，出裝請按對局彈性調整。</p>`
+          : "";
 
       // Description first (user 2026-12-27): 流派/機制說明 at top of detail,
     // right after champion header, before augments/items. Larger, prominent headings.
@@ -1531,7 +1535,10 @@
 
       ${buildRemarkHtml(activeBuild)}
 
-      <!-- Row 1 (Above the fold): Structured Item Build Progression Table -->
+      ${
+        coreIds.length === 0 && (activeBuild.augments || []).length > 0
+          ? ""
+          : `<!-- Row 1 (Above the fold): Structured Item Build Progression Table -->
       <div class="opgg-card">
         <div class="opgg-card-header">
           <h3>
@@ -1589,7 +1596,8 @@
         </table>
 
         ${renderItemInspector(activeBuild)}
-      </div>
+      </div>`
+      }
 
       <!-- Row 2: Recommended Augments (+ Spells & Skill Matrix when data exists) -->
       <div class="${sumIconsHtml || prio.length === 3 ? "opgg-grid-2col" : "opgg-grid-1col"}">
