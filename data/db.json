@@ -9,8 +9,8 @@
       "avatar": "https://yt3.googleusercontent.com/sQ-m-Hou2U_DUSnWJJb1Qk0cuXXVW1EGH4Er25Kn3R3oAK1QrcxVA-yol5nDFms4_fCZB6vg=s176-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥套路實測・隱藏機制・版本暗改",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.064Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:03.734Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -22,8 +22,8 @@
       "avatar": "https://yt3.googleusercontent.com/wET546_6G31KncVUR9k4l47cXr5UetHupESSOW9xqdupEl5GmwnnPiKz6VxTth91N78WUi9nBXk=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM 海克斯大亂鬥邪道流派・AP貪啃奇實戰",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.221Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:04.279Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -35,8 +35,8 @@
       "avatar": "https://yt3.googleusercontent.com/Vv_acorqOOsJk9kdKolU3oEukOLzuZdn9bcixsOK6U6OJV7bqn9hEbhNeQFiVX4q_I4BwNw8_w=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 極限攻速與黑科技套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.360Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:04.393Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -48,8 +48,8 @@
       "avatar": "https://yt3.googleusercontent.com/u6D89fTvfcgshf0vXCguRIl2TtKZ8zRJUD-26GrspB96juy091ZqTQqTVwr3G96JysDTvKXFJbM=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥 4.0 究極聯動與千層心鋼邪道流",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.638Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:04.546Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -61,8 +61,8 @@
       "avatar": "https://yt3.googleusercontent.com/pK15WUVrVu3MoXnt17NsDFayyOmNZIN3HQV8Xn2ygyGivH2k_E9Gxjly4K1S8OUiwYoPhTDV=s900-c-k-c0x00ffffff-no-rj",
       "focus": "海克斯大亂鬥穿甲暴擊與無限連招解壓套路",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.725Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:04.668Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -74,8 +74,8 @@
       "avatar": "https://yt3.googleusercontent.com/HoQawrPB-J_gY6Xe_arztjp6zM2twypKz-txzS-rMEljlIh4Xot7ra3AF3OCTXVGBnlsa8TGXg=s900-c-k-c0x00ffffff-no-rj",
       "focus": "ARAM: Mayhem Augment Synergies & Hidden Mechanics",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.838Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:04.822Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -87,8 +87,8 @@
       "avatar": "https://yt3.googleusercontent.com/PwNMfFYklMosn07T8gOy9ZGopjRgx1yOSaG2C3UFh1KvkM2uxptELAaVvv-J58T1p1zkXSpwCw=s900-c-k-c0x00ffffff-no-rj",
       "focus": "數據流教學・overlay 出裝表・裝備數據分析",
       "autoImportBuilds": false,
-      "lastSyncedAt": "2027-01-01T00:24:50.963Z",
-      "lastStatus": "ok",
+      "lastSyncedAt": "2027-01-01T07:25:04.937Z",
+      "lastStatus": "error: HTTP 503",
       "videoCount": 15
     },
     {
@@ -101,8 +101,8 @@
       "focus": "海克斯大亂鬥黑科技套路・Shorts（主分析頻道）",
       "autoImportBuilds": false,
       "videoCount": 15,
-      "lastSyncedAt": "2027-01-01T00:24:51.038Z",
-      "lastStatus": "ok"
+      "lastSyncedAt": "2027-01-01T07:25:05.095Z",
+      "lastStatus": "error: HTTP 503"
     }
   ],
   "builds": [
@@ -22661,6 +22661,1960 @@
         ]
       },
       "updatedAt": "2026-12-31"
+    },
+    {
+      "id": "twistedfate-blackfire-shadowflame-hud-0101",
+      "championId": "TwistedFate",
+      "category": "AP",
+      "title": "黑焰火炬黯影之炎死亡之帽・逆命法強爆發五核（已Verified 5/6）",
+      "archetype": "黑焰火炬黯影之炎死亡之帽・逆命法強爆發五核（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "逆命",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": null,
+        "core": [
+          "2503",
+          "4645",
+          "3089",
+          "3135",
+          "3116"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗90-96s多幀共識，已Verified 5/6。點玩：【流派】法強爆發流，靠高法強技能傷害同低生命增傷收割。【核心機制】黑焰火炬令傷害性技能附加燃燒魔法傷害，多名敵軍燃燒時再提升魔攻；黯影之炎令魔法傷害對低生命敵軍暴擊增傷；死亡之帽提升總魔法攻擊；虛空之杖提供魔法穿透；瑞萊的冰晶節杖令傷害性技能緩速敵軍。【打法】企後排用技能消耗，敵軍低生命時集中火力食黯影之炎增傷，唔好企太前俾人突進。【強弱】強在法強、穿透同緩速齊全，消耗同收割都穩定；弱在無鞋格核實、無保命完成品，怕突進集火。【注意】只核實5/6，slot1未達門檻留空，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗90-96s多幀共識，已Verified 5/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗90-96s多幀共識，已Verified 5/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/KFQ6_gZ-n_c/hqdefault.jpg",
+        "videoId": "KFQ6_gZ-n_c",
+        "videoTitle": "海斗回响配老练狙神，卡牌无限Q千码外直接丢死 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=KFQ6_gZ-n_c"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "2503",
+        "4645",
+        "3089",
+        "3135",
+        "3116"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 90,
+        "anchorTimestampSec": 90,
+        "identityVerification": "底部 HUD 頭像為逆命（卡牌）lv18（t=90–96），技能圖示為逆命 Q/W/E/R，雪地 ARAM 圖 + 技能上方海克斯圖示，係海克斯大亂鬥唔係召喚峽谷。無清晰計分板畫面可作 player-row 交叉核對；HUD 法強 870（t=90）與全法強裝一致、暴擊率 0%。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗90-96s多幀共識，已Verified 5/6。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.4835,
+            "margin": 0.0209,
+            "timestampSec": 92,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "2503",
+            "score": 0.7536,
+            "margin": 0.3827,
+            "timestampSec": 92
+          },
+          {
+            "id": "4645",
+            "score": 0.7845,
+            "margin": 0.282,
+            "timestampSec": 92
+          },
+          {
+            "id": "3089",
+            "score": 0.7704,
+            "margin": 0.3586,
+            "timestampSec": 92
+          },
+          {
+            "id": "3135",
+            "score": 0.8371,
+            "margin": 0.3478,
+            "timestampSec": 92
+          },
+          {
+            "id": "3116",
+            "score": 0.8256,
+            "margin": 0.2718,
+            "timestampSec": 92
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "vladimir-warmog-bloodmail-hud-0101",
+      "championId": "Vladimir",
+      "category": "AP",
+      "title": "好戰者鎧甲狂霸血甲死亡之帽・弗拉迪米爾血量轉攻五核加鞋（已Verified 5/6）",
+      "archetype": "好戰者鎧甲狂霸血甲死亡之帽・弗拉迪米爾血量轉攻五核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "弗拉迪米爾",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3083",
+          "3006",
+          "4633",
+          "3089",
+          "2501"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗88-92s多幀共識，已Verified 5/6。點玩：【流派】血量法強流，靠高生命撐坦度再轉化輸出。【核心機制】好戰者鎧甲提供大量生命並按道具生命增加額外生命；狂霸血甲按額外生命增加物理攻擊，損失生命時再增攻；峽谷製造者戰鬥時逐漸增傷並按額外生命增加魔法攻擊；死亡之帽提升總魔法攻擊。【打法】企前排持續戰鬥疊峽谷製造者增傷，血量低時狂霸血甲增攻更明顯，唔好一開始就交晒保命手段。【強弱】強在生命、法強同增傷互相放大，越打越痛；弱在slot1未核實，唔知嗰格係咩，唔好自行補估。【注意】合輯逐段分開認，只核實5/6。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗88-92s多幀共識，已Verified 5/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗88-92s多幀共識，已Verified 5/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/UuSJ0yCn_HI/hqdefault.jpg",
+        "videoId": "UuSJ0yCn_HI",
+        "videoTitle": "海斗4.0三大天帝齐聚，王冠之重全员冲上21亿 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=UuSJ0yCn_HI"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3083",
+        "3006",
+        "4633",
+        "3089",
+        "2501"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 88,
+        "anchorTimestampSec": 88,
+        "identityVerification": "底部 HUD 頭像為弗拉迪米爾 lv18（t=88–92），技能圖示為弗拉迪米爾 Q/W/E/R，法強 5681–7121、生命上限逾 20000（王冠之重疊加段，約 t=62–112），係海克斯大亂鬥。無清晰計分板可作 player-row 交叉核對。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗88-92s多幀共識，已Verified 5/6。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.6577,
+            "margin": 0.0888,
+            "timestampSec": 90,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3083",
+            "score": 0.8108,
+            "margin": 0.2558,
+            "timestampSec": 90
+          },
+          {
+            "id": "3006",
+            "score": 0.8426,
+            "margin": 0.3507,
+            "timestampSec": 90
+          },
+          {
+            "id": "4633",
+            "score": 0.8352,
+            "margin": 0.2844,
+            "timestampSec": 90
+          },
+          {
+            "id": "3089",
+            "score": 0.8202,
+            "margin": 0.2718,
+            "timestampSec": 90
+          },
+          {
+            "id": "2501",
+            "score": 0.8487,
+            "margin": 0.2498,
+            "timestampSec": 90
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "belveth-hurricane-crit-hud-0101",
+      "championId": "Belveth",
+      "category": "AD",
+      "title": "芮蘭颶風箭臨界點無盡之刃・貝爾薇斯暴擊攻速六核（已Verified 6/6）",
+      "archetype": "芮蘭颶風箭臨界點無盡之刃・貝爾薇斯暴擊攻速六核（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "貝爾薇斯",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "3008",
+          "3085",
+          "3302",
+          "3031",
+          "4645",
+          "3087"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-140s多幀共識，已Verified 6/6。點玩：【流派】暴擊攻速流，靠高攻速普攻同分裂箭打持續輸出。【核心機制】芮蘭颶風箭令普攻發射分裂箭攻擊附近敵軍並附加命中效果；臨界點普攻在光明與黑暗模式之間切換，黑暗模式增加物理與魔法穿透；無盡之刃提高暴擊率同暴擊傷害；黯影之炎令魔法傷害對低生命敵軍暴擊增傷；史提克彈簧刀充能普攻觸發連鎖閃電並附加命中效果。【打法】貼身後持續普攻食分裂箭同連鎖閃電，優先打低生命目標，唔好停手走位浪費攻速。【強弱】強在攻速、暴擊同命中效果齊全，清場快；弱在全輸出無保命裝，被控制集火好易被秒。【注意】合輯逐段分開認，六格已核實。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-140s多幀共識，已Verified 6/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-140s多幀共識，已Verified 6/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/UuSJ0yCn_HI/hqdefault.jpg",
+        "videoId": "UuSJ0yCn_HI",
+        "videoTitle": "海斗4.0三大天帝齐聚，王冠之重全员冲上21亿 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=UuSJ0yCn_HI"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3008",
+        "3085",
+        "3302",
+        "3031",
+        "4645",
+        "3087"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 138,
+        "anchorTimestampSec": 138,
+        "identityVerification": "底部 HUD 頭像為貝爾薇斯 lv18（t=138–140），技能圖示為貝爾薇斯 Q/W/E/R，暴擊率 100%、攻速 1.92 與暴擊裝一致，係海克斯大亂鬥（段落約 t=132–148；片頭 t≈8–16 同一套裝剪輯重現，唔混用）。無清晰計分板可作 player-row 交叉核對。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-140s多幀共識，已Verified 6/6。",
+        "slots": [
+          {
+            "id": "3008",
+            "score": 0.8753,
+            "margin": 0.2654,
+            "timestampSec": 140
+          },
+          {
+            "id": "3085",
+            "score": 0.8196,
+            "margin": 0.2423,
+            "timestampSec": 140
+          },
+          {
+            "id": "3302",
+            "score": 0.834,
+            "margin": 0.1889,
+            "timestampSec": 140
+          },
+          {
+            "id": "3031",
+            "score": 0.8161,
+            "margin": 0.3537,
+            "timestampSec": 140
+          },
+          {
+            "id": "4645",
+            "score": 0.8193,
+            "margin": 0.2711,
+            "timestampSec": 140
+          },
+          {
+            "id": "3087",
+            "score": 0.8859,
+            "margin": 0.2933,
+            "timestampSec": 140
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "rengar-hubris-collector-hud-0101",
+      "championId": "Rengar",
+      "category": "AD",
+      "title": "傲慢蒐集者・雷葛爾擊殺收割兩核（部分Verified 2/6）",
+      "archetype": "傲慢蒐集者・雷葛爾擊殺收割兩核（部分Verified 2/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "雷葛爾",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": null,
+        "core": [
+          "126697",
+          "6676"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗149-151s多幀共識，部分Verified 2/6。點玩：【流派】擊殺收割流，靠擊殺疊攻同處決低生命目標。【核心機制】傲慢擊殺時根據擊殺英雄數暫時獲得物攻；蒐集者令傷害處決低生命英雄。【打法】等敵軍殘血先入場收割觸發傲慢疊攻，唔好先手打滿血坦克。【強弱】強在收割爆發同滾雪球；弱在只核實兩件完成裝，其餘格係起手裝同組件，唔係完整出裝。【注意】合輯逐段分開認，組件格唔計core，只核實2/6，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗149-151s多幀共識，部分Verified 2/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗149-151s多幀共識，部分Verified 2/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/UuSJ0yCn_HI/hqdefault.jpg",
+        "videoId": "UuSJ0yCn_HI",
+        "videoTitle": "海斗4.0三大天帝齐聚，王冠之重全员冲上21亿 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=UuSJ0yCn_HI"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6676"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 149,
+        "anchorTimestampSec": 149,
+        "identityVerification": "底部 HUD 頭像為雷葛爾 lv12（t=149–151），技能圖示為雷葛爾 Q/W/E/R，暴擊率 50%、攻擊力 640（王冠之重疊加），係海克斯大亂鬥（段落約 t=148–154；較早 t≈112–132 細 HUD 剪輯唔混用）。無清晰計分板可作 player-row 交叉核對。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗149-151s多幀共識，部分Verified 2/6。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.8633,
+            "margin": 0.1726,
+            "timestampSec": 150,
+            "note": "保衛者之刃認到，組件/起始裝唔計core"
+          },
+          {
+            "id": "126697",
+            "score": 0.8312,
+            "margin": 0.1916,
+            "timestampSec": 150
+          },
+          {
+            "id": "6676",
+            "score": 0.7946,
+            "margin": 0.1837,
+            "timestampSec": 150
+          },
+          {
+            "id": null,
+            "score": 0.844,
+            "margin": 0.2398,
+            "timestampSec": 150,
+            "note": "考菲爾德的戰槌認到，組件/起始裝唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.921,
+            "margin": 0.3262,
+            "timestampSec": 150,
+            "note": "十字鎬認到，組件/起始裝唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.9382,
+            "margin": 0.2908,
+            "timestampSec": 150,
+            "note": "長劍認到，組件/起始裝唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "mordekaiser-zhonya-riftmaker-hud-0101",
+      "championId": "Mordekaiser",
+      "category": "AP",
+      "title": "中婭沙漏峽谷製造者・魔鬥凱薩法坦兩核加鞋（部分Verified 3/6）",
+      "archetype": "中婭沙漏峽谷製造者・魔鬥凱薩法坦兩核加鞋（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "魔鬥凱薩",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "3157",
+          "3047",
+          "4633"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗45-48s多幀共識，部分Verified 3/6。點玩：【流派】法坦持續戰鬥流，靠法強、坦度同凝滯保命打拉鋸。【核心機制】中婭沙漏提供魔法攻擊同物理防禦，主動進入凝滯狀態；峽谷製造者戰鬥時逐漸增傷並按額外生命增加魔法攻擊，達到最大效果時獲得全能吸血。【打法】貼身持續戰鬥疊峽谷製造者增傷，被集火時用中婭沙漏凝滯拖時間等隊友。【強弱】強在持續輸出同保命兼備；弱在只核實兩件完成裝加鞋，兩格未達門檻留空。【注意】組件格唔計core，只核實3/6，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗45-48s多幀共識，部分Verified 3/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗45-48s多幀共識，部分Verified 3/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/VZMHYVmbZz4/hqdefault.jpg",
+        "videoId": "VZMHYVmbZz4",
+        "videoTitle": "对面女枪7-2，遇见这大铁男怎么办 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=VZMHYVmbZz4"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3157",
+        "3047",
+        "4633"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 45,
+        "anchorTimestampSec": 45,
+        "identityVerification": "底部 HUD 頭像為魔鬥凱薩 lv17（t=45），技能圖示為魔鬥凱薩 Q/W/E/R，雪地 ARAM 圖 + 技能上方海克斯圖示，係海克斯大亂鬥唔係召喚峽谷（對面好運姐為敵方，唔係玩家行）。無清晰計分板畫面可作 player-row 交叉核對，身份以頭像+等級+底欄確認。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗45-48s多幀共識，部分Verified 3/6。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.5272,
+            "margin": 0.0297,
+            "timestampSec": 45,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.89,
+            "margin": 0.3196,
+            "timestampSec": 45,
+            "note": "燃燒寶石認到，組件/起始裝唔計core"
+          },
+          {
+            "id": "3157",
+            "score": 0.7091,
+            "margin": 0.2481,
+            "timestampSec": 45
+          },
+          {
+            "id": "3047",
+            "score": 0.8584,
+            "margin": 0.4687,
+            "timestampSec": 45
+          },
+          {
+            "id": null,
+            "score": 0.6356,
+            "margin": 0.2524,
+            "timestampSec": 45,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "4633",
+            "score": 0.7663,
+            "margin": 0.2429,
+            "timestampSec": 45
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "illaoi-unending-spiritvisage-hud-0101",
+      "championId": "Illaoi",
+      "category": "AD",
+      "title": "虛偽光彩振奮盔甲・伊羅旖坦克續戰兩核加鞋（部分Verified 3/6）",
+      "archetype": "虛偽光彩振奮盔甲・伊羅旖坦克續戰兩核加鞋（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "伊羅旖",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3111",
+          "6664",
+          "3065"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗86-94s多幀共識，部分Verified 3/6。點玩：【流派】坦克續戰流，靠生命、魔防同治療護盾增幅企前排。【核心機制】虛偽光彩承受或造成傷害後對鄰近敵軍造成魔法傷害，擊殺敵軍時對其周圍造成魔法傷害；振奮盔甲增加自身受到嘅治療與護盾效果。【打法】企前排貼身戰鬥食虛偽光彩持續傷害，靠振奮盔甲放大回復同護盾，唔好單人深入無隊友支援嘅位置。【強弱】強在坦度同續戰能力；弱在只核實兩件完成裝加鞋，輸出格未核實。【注意】合輯逐段分開認，起手裝格唔計core，只核實3/6。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗86-94s多幀共識，部分Verified 3/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗86-94s多幀共識，部分Verified 3/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/UY7btZdHnHc/hqdefault.jpg",
+        "videoId": "UY7btZdHnHc",
+        "videoTitle": "赌一把草里没视野，很明显运气不在我这边 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=UY7btZdHnHc"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3111",
+        "6664",
+        "3065"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 86,
+        "anchorTimestampSec": 86,
+        "identityVerification": "底部 HUD 頭像為伊羅旖 lv12→17（t=20–94 段），技能圖示為伊羅旖 Q/W/E/R，雪地 ARAM 圖 + 技能上方海克斯圖示，係海克斯大亂鬥唔係召喚峽谷。無清晰計分板畫面可作 player-row 交叉核對；身份以頭像+等級+底欄確認。t≈96 後切換至另一段（魔鬥凱薩 lv20），分段處理唔跨段拼湊。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗86-94s多幀共識，部分Verified 3/6。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.9293,
+            "margin": 0.2548,
+            "timestampSec": 94,
+            "note": "多蘭之盾認到，組件/起始裝唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.675,
+            "margin": 0.183,
+            "timestampSec": 86,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3111",
+            "score": 0.8069,
+            "margin": 0.3991,
+            "timestampSec": 94
+          },
+          {
+            "id": "6664",
+            "score": 0.7578,
+            "margin": 0.3657,
+            "timestampSec": 94
+          },
+          {
+            "id": "3065",
+            "score": 0.7632,
+            "margin": 0.3254,
+            "timestampSec": 94
+          },
+          {
+            "id": null,
+            "score": 0.5678,
+            "margin": 0.0379,
+            "timestampSec": 94,
+            "note": "未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "mordekaiser-jaksho-liandry-hud-0101",
+      "championId": "Mordekaiser",
+      "category": "AP",
+      "title": "千變萬化之賈克修黎安卓的折磨峽谷製造者・魔鬥凱薩法坦五核加鞋（已Verified 5/6）",
+      "archetype": "千變萬化之賈克修黎安卓的折磨峽谷製造者・魔鬥凱薩法坦五核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "魔鬥凱薩",
+        "YouTuber實戰"
+      ],
+      "augments": [],
+      "items": {
+        "starter": [],
+        "boots": "3047",
+        "core": [
+          "6665",
+          "3047",
+          "6653",
+          "4633",
+          "3075"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗102-106s多幀共識，已Verified 5/6。點玩：【流派】法坦持續戰鬥流，靠雙防、燃燒同增傷打拉鋸。【核心機制】千變萬化之賈克修與英雄戰鬥一段時間後增加額外物理防禦與魔法防禦；黎安卓的折磨令傷害性技能燃燒敵軍並逐漸增傷；峽谷製造者戰鬥時逐漸增傷並按額外生命增加魔法攻擊；荊棘之甲受到普攻時對攻擊者造成魔法傷害並附加重創。【打法】貼身持續戰鬥疊雙防同增傷，優先纏住普攻型敵軍食荊棘之甲反傷。【強弱】強在坦度、燃燒同持續增傷齊全；弱在無爆發收割手段，怕被拉扯風箏。【注意】合輯逐段分開認，只核實5/6，slot2未達門檻留空。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗102-106s多幀共識，已Verified 5/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗102-106s多幀共識，已Verified 5/6。"
+      },
+      "source": {
+        "creator": "防御塔质检员",
+        "creatorUrl": "https://www.youtube.com/@FYTZJY",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/UY7btZdHnHc/hqdefault.jpg",
+        "videoId": "UY7btZdHnHc",
+        "videoTitle": "赌一把草里没视野，很明显运气不在我这边 #英雄联盟 #lol #游戏 #海克斯大乱斗",
+        "videoUrl": "https://www.youtube.com/watch?v=UY7btZdHnHc"
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6665",
+        "3047",
+        "6653",
+        "4633",
+        "3075"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 102,
+        "anchorTimestampSec": 102,
+        "identityVerification": "t≈96 後第二段：底部 HUD 頭像為魔鬥凱薩 lv20，技能圖示為魔鬥凱薩 W 護盾/E 綠爪/R 有角身影，灰色護盾資源條，雪地 ARAM 圖 + 海克斯圖示，係海克斯大亂鬥。無清晰計分板畫面可作 player-row 交叉核對；身份以頭像+技能圖示+底欄確認，與段1 伊羅旖分開記錄。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗102-106s多幀共識，已Verified 5/6。",
+        "slots": [
+          {
+            "id": "6665",
+            "score": 0.802,
+            "margin": 0.2497,
+            "timestampSec": 104
+          },
+          {
+            "id": null,
+            "score": 0.6987,
+            "margin": 0.2189,
+            "timestampSec": 104,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3047",
+            "score": 0.8454,
+            "margin": 0.423,
+            "timestampSec": 104
+          },
+          {
+            "id": "6653",
+            "score": 0.716,
+            "margin": 0.311,
+            "timestampSec": 104
+          },
+          {
+            "id": "4633",
+            "score": 0.823,
+            "margin": 0.2364,
+            "timestampSec": 104
+          },
+          {
+            "id": "3075",
+            "score": 0.7715,
+            "margin": 0.2753,
+            "timestampSec": 104
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "yone-bork-ruined-hud-0101",
+      "championId": "Yone",
+      "category": "AD",
+      "title": "殞落王者之劍殞落之祭死亡之舞・犽凝暴擊吸血六核（已Verified 6/6）",
+      "archetype": "殞落王者之劍殞落之祭死亡之舞・犽凝暴擊吸血六核（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "犽凝",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "ARAM_CourageoftheColossus",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_Deft",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_ShadowRunner",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_SlapAround",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": "3006",
+        "core": [
+          "3006",
+          "3153",
+          "123430",
+          "3033",
+          "6333",
+          "6665"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗74-78s多幀共識，已Verified 6/6。點玩：【流派】暴擊吸血持續輸出流，靠攻速、吸血同暴擊打拉鋸。【核心機制】殞落王者之劍普攻造成按敵軍當前生命計算嘅額外物理傷害，連續普攻可緩速；殞落之祭施放技能時增加暴擊率，技能有機率賦予護盾；致死宣告提供物理穿透同重創；死亡之舞將部分傷害改為流血，參與擊殺後淨化並回復；千變萬化之賈克修戰鬥後增加額外雙防。【打法】貼身持續普攻食命中效果同吸血，戰鬥越耐雙防越高，唔好一入場就被集火秒殺。【強弱】強在攻速、暴擊、吸血同坦度齊全；弱在怕長時間控制斷輸出。【注意】合輯逐段分開認，六格已核實。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗74-78s多幀共識，已Verified 6/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗74-78s多幀共識，已Verified 6/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/rsa-h2jgqf0/hqdefault.jpg",
+        "videoId": "rsa-h2jgqf0",
+        "videoTitle": "拔(火)箭史矛德一發入魂！五場AD合輯一次看！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=rsa-h2jgqf0&t=74s",
+        "segment": {
+          "start": 50,
+          "end": 84,
+          "label": "犽凝｜巨像之勇氣、手腳麻利"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3006",
+        "3153",
+        "123430",
+        "3033",
+        "6333",
+        "6665"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 74,
+        "anchorTimestampSec": 74,
+        "identityVerification": "底部 HUD 頭像為犽凝 lv18（t=74–78），技能圖示為犽凝 Q/W/E/R，攻擊力 305、暴擊率 100% 與暴擊裝一致。無用計分板作 slot 識別。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗74-78s多幀共識，已Verified 6/6。",
+        "slots": [
+          {
+            "id": "3006",
+            "score": 0.8704,
+            "margin": 0.3489,
+            "timestampSec": 76
+          },
+          {
+            "id": "3153",
+            "score": 0.8069,
+            "margin": 0.2743,
+            "timestampSec": 76
+          },
+          {
+            "id": "123430",
+            "score": 0.7636,
+            "margin": 0.3,
+            "timestampSec": 76
+          },
+          {
+            "id": "3033",
+            "score": 0.9148,
+            "margin": 0.551,
+            "timestampSec": 76
+          },
+          {
+            "id": "6333",
+            "score": 0.9305,
+            "margin": 0.3765,
+            "timestampSec": 76
+          },
+          {
+            "id": "6665",
+            "score": 0.8367,
+            "margin": 0.2885,
+            "timestampSec": 76
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "xayah-yuntal-navori-hud-0101",
+      "championId": "Xayah",
+      "category": "AD",
+      "title": "雲陶狂箭那歐閃刃無盡之刃・剎雅暴擊攻速五核加鞋（已Verified 5/6）",
+      "archetype": "雲陶狂箭那歐閃刃無盡之刃・剎雅暴擊攻速五核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "剎雅",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "LittleExtraHelp",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_ClownCollege",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_DrawYourSword",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": "3111",
+        "core": [
+          "3032",
+          "6675",
+          "3031",
+          "3033",
+          "3111"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗94-98s多幀共識，已Verified 5/6。點玩：【流派】暴擊攻速流，靠普攻疊暴擊率同技能冷卻返還打持續輸出。【核心機制】雲陶狂箭普攻永久獲得暴擊率，攻擊英雄時獲得攻擊速度；那歐閃刃普攻減少基礎技能剩餘冷卻時間；無盡之刃提高暴擊傷害；致死宣告提供物理穿透同重創。【打法】持續普攻疊雲陶狂箭暴擊率同那歐閃刃冷卻返還，企後排輸出，唔好停手。【強弱】強在攻速、暴擊同技能循環；弱在無保命完成品，怕突進集火。【注意】合輯剎雅第二場逐段分開認，組件格唔計core，只核實5/6。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗94-98s多幀共識，已Verified 5/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗94-98s多幀共識，已Verified 5/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/rsa-h2jgqf0/hqdefault.jpg",
+        "videoId": "rsa-h2jgqf0",
+        "videoTitle": "拔(火)箭史矛德一發入魂！五場AD合輯一次看！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=rsa-h2jgqf0&t=94s",
+        "segment": {
+          "start": 84,
+          "end": 123,
+          "label": "剎雅第二場｜質變：瘋狂科學家"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3032",
+        "6675",
+        "3031",
+        "3033",
+        "3111"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 94,
+        "anchorTimestampSec": 94,
+        "identityVerification": "底部 HUD 頭像為剎雅 lv18（t=94–98），技能圖示為剎雅 Q/W/E/R，攻擊力 377、暴擊率 100% 與暴擊裝一致。無用計分板作 slot 識別（t≈120 結算畫面唔用嚟認格）。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗94-98s多幀共識，已Verified 5/6。",
+        "slots": [
+          {
+            "id": "3032",
+            "score": 0.8213,
+            "margin": 0.3296,
+            "timestampSec": 96
+          },
+          {
+            "id": "6675",
+            "score": 0.852,
+            "margin": 0.4069,
+            "timestampSec": 96
+          },
+          {
+            "id": "3031",
+            "score": 0.7094,
+            "margin": 0.3349,
+            "timestampSec": 96
+          },
+          {
+            "id": "3033",
+            "score": 0.9149,
+            "margin": 0.5494,
+            "timestampSec": 96
+          },
+          {
+            "id": "3111",
+            "score": 0.8866,
+            "margin": 0.4873,
+            "timestampSec": 96
+          },
+          {
+            "id": null,
+            "score": 0.9038,
+            "margin": 0.2496,
+            "timestampSec": 96,
+            "note": "鋼鐵紋章認到，組件/起始裝唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "smolder-hubris-essencereaver-hud-0101",
+      "championId": "Smolder",
+      "category": "AD",
+      "title": "傲慢奪魄之鐮無盡之刃・史矛德暴擊收割四核加鞋（已Verified 5/6）",
+      "archetype": "傲慢奪魄之鐮無盡之刃・史矛德暴擊收割四核加鞋（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "史矛德",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "ARAM_DrawYourSword",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_SoulSiphon",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "GetJinxed",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "Nightstalking",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": "1001",
+        "core": [
+          "126697",
+          "3508",
+          "3031",
+          "3033",
+          "1001"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，已Verified 5/6。點玩：【流派】暴擊收割流，靠擊殺疊攻同技能後普攻打爆發。【核心機制】傲慢擊殺時暫時獲得物攻；奪魄之鐮使用技能後下一次普攻造成額外物理傷害；無盡之刃提高暴擊傷害；致死宣告提供物理穿透同重創。【打法】技能同普攻交替觸發奪魄之鐮，優先收殘血疊傲慢物攻，企後排輸出。【強弱】強在暴擊、穿透同收割滾雪球；弱在鞋格只係基本鞋，組件格唔計core，無保命裝。【注意】合輯逐段分開認，只核實5/6。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，已Verified 5/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，已Verified 5/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/rsa-h2jgqf0/hqdefault.jpg",
+        "videoId": "rsa-h2jgqf0",
+        "videoTitle": "拔(火)箭史矛德一發入魂！五場AD合輯一次看！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=rsa-h2jgqf0&t=168s",
+        "segment": {
+          "start": 123,
+          "end": 184,
+          "label": "史矛德｜拔劍吧、質變：寶石手套與火箭"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3508",
+        "3031",
+        "3033",
+        "1001"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 168,
+        "anchorTimestampSec": 168,
+        "identityVerification": "底部 HUD 頭像為史矛德 lv17（t=168–172），技能圖示為史矛德 Q/W/E/R，攻擊力 511、暴擊率 100%；聊天訊息顯示「蟲蟲小祥（史矛德）」擊殺，確認係玩家本人。無用計分板作 slot 識別。片頭 t=0–8 史矛德預告係同一場同一套裝（致死宣告/鞋子/布甲）重播，唔另計一套。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，已Verified 5/6。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.8298,
+            "margin": 0.2963,
+            "timestampSec": 168
+          },
+          {
+            "id": "3508",
+            "score": 0.9136,
+            "margin": 0.3141,
+            "timestampSec": 168
+          },
+          {
+            "id": "3031",
+            "score": 0.7067,
+            "margin": 0.3202,
+            "timestampSec": 168
+          },
+          {
+            "id": "3033",
+            "score": 0.9078,
+            "margin": 0.5325,
+            "timestampSec": 168
+          },
+          {
+            "id": "1001",
+            "score": 0.9477,
+            "margin": 0.4347,
+            "timestampSec": 168
+          },
+          {
+            "id": null,
+            "score": 0.9291,
+            "margin": 0.3346,
+            "timestampSec": 168,
+            "note": "布甲認到，組件/起始裝唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "lucian-axiom-infinity-hud-0101",
+      "championId": "Lucian",
+      "category": "AD",
+      "title": "公理弧刃無盡之刃致死宣告・路西恩暴擊穿透三核加鞋（已Verified 4/6）",
+      "archetype": "公理弧刃無盡之刃致死宣告・路西恩暴擊穿透三核加鞋（已Verified 4/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "路西恩",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "ARAM_Upgrade_Collector",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_Vulnerability",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_Recursion",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_MysticPunch",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "6696",
+          "3031",
+          "3008",
+          "3033"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗258-262s多幀共識，已Verified 4/6。點玩：【流派】暴擊穿透流，靠暴擊、穿透同大絕返還打收割。【核心機制】公理弧刃在受傷英雄死亡時返還大絕總冷卻時間一部分；無盡之刃提高暴擊傷害；致死宣告提供物理穿透同重創。【打法】優先打殘血觸發公理弧刃返還，企後排持續輸出，唔好企太前。【強弱】強在暴擊、穿透同大絕循環；弱在只核實三件完成裝加鞋，一格升級圖示未達門檻留空。【注意】合輯逐段分開認，只核實4/6，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗258-262s多幀共識，已Verified 4/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗258-262s多幀共識，已Verified 4/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/rsa-h2jgqf0/hqdefault.jpg",
+        "videoId": "rsa-h2jgqf0",
+        "videoTitle": "拔(火)箭史矛德一發入魂！五場AD合輯一次看！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=rsa-h2jgqf0&t=258s",
+        "segment": {
+          "start": 184,
+          "end": 279,
+          "label": "路西恩｜質變：暗夜潛行、祕術拳擊"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6696",
+        "3031",
+        "3008",
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 258,
+        "anchorTimestampSec": 258,
+        "identityVerification": "底部 HUD 頭像為路西恩 lv18（t=258–262），技能圖示為路西恩 Q/W/E/R，攻擊力 384、暴擊率 100% 與暴擊裝一致。無用計分板作 slot 識別。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗258-262s多幀共識，已Verified 4/6。",
+        "slots": [
+          {
+            "id": null,
+            "score": 0.6834,
+            "margin": 0.196,
+            "timestampSec": 258,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "6696",
+            "score": 0.8222,
+            "margin": 0.2935,
+            "timestampSec": 258
+          },
+          {
+            "id": "3031",
+            "score": 0.7093,
+            "margin": 0.3311,
+            "timestampSec": 258
+          },
+          {
+            "id": "3008",
+            "score": 0.9186,
+            "margin": 0.3432,
+            "timestampSec": 258
+          },
+          {
+            "id": "3033",
+            "score": 0.9153,
+            "margin": 0.544,
+            "timestampSec": 258
+          },
+          {
+            "id": null,
+            "score": 0.4912,
+            "margin": 0.0928,
+            "timestampSec": 258,
+            "note": "未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "samira-collector-infinity-hud-0101a",
+      "championId": "Samira",
+      "category": "AD",
+      "title": "蒐集者無盡之刃致死宣告・煞蜜拉暴擊穿透三核（部分Verified 3/6）",
+      "archetype": "蒐集者無盡之刃致死宣告・煞蜜拉暴擊穿透三核（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "煞蜜拉",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "ARAM_BluntForce",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "StillHere",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": null,
+        "core": [
+          "6676",
+          "3031",
+          "3033"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗44-48s多幀共識，部分Verified 3/6。點玩：【流派】暴擊穿透收割流，靠暴擊傷害同物理穿透打殘局。【核心機制】蒐集者令傷害處決低生命英雄；無盡之刃提高暴擊率同暴擊傷害；致死宣告提供物理穿透同重創。【打法】等敵軍殘血先入場收割，唔好無擊殺機會時硬衝。【強弱】強在暴擊、穿透同處決齊全；弱在只核實三件完成裝，無鞋無保命裝，怕控制集火。【注意】合輯第1場逐段分開認，只核實3/6，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗44-48s多幀共識，部分Verified 3/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗44-48s多幀共識，部分Verified 3/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/wzcETXW4xd0/hqdefault.jpg",
+        "videoId": "wzcETXW4xd0",
+        "videoTitle": "五場五連殺一次看！煞蜜拉三場殺瘋、劫與EZ輪流收割！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=wzcETXW4xd0&t=44s",
+        "segment": {
+          "start": 0,
+          "end": 55,
+          "label": "第1場 煞蜜拉"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6676",
+        "3031",
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 44,
+        "anchorTimestampSec": 44,
+        "identityVerification": "底部 HUD 頭像為煞蜜拉 lv12（t=44–48），技能圖示為煞蜜拉 Q/W/E/R，攻擊力 296、暴擊率 75% 與三件暴擊裝一致；聊天擊殺訊息顯示「蟲蟲小祥（煞蜜拉）」五連殺，確認係玩家本人唔係隊友/敵人。無用計分板作 slot 識別。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗44-48s多幀共識，部分Verified 3/6。",
+        "slots": [
+          {
+            "id": "6676",
+            "score": 0.7891,
+            "margin": 0.3393,
+            "timestampSec": 46
+          },
+          {
+            "id": "3031",
+            "score": 0.775,
+            "margin": 0.4104,
+            "timestampSec": 46
+          },
+          {
+            "id": "3033",
+            "score": 0.7763,
+            "margin": 0.3951,
+            "timestampSec": 46
+          },
+          {
+            "id": null,
+            "score": 0.6085,
+            "margin": 0.0123,
+            "timestampSec": 46,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.5692,
+            "margin": 0.0119,
+            "timestampSec": 46,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": null,
+            "score": 0.5989,
+            "margin": 0.0179,
+            "timestampSec": 46,
+            "note": "未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "samira-collector-bloodthirster-hud-0101b",
+      "championId": "Samira",
+      "category": "AD",
+      "title": "蒐集者嗜血者死亡之舞・煞蜜拉暴擊吸血五核（已Verified 5/6）",
+      "archetype": "蒐集者嗜血者死亡之舞・煞蜜拉暴擊吸血五核（已Verified 5/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "煞蜜拉",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "Twinfire",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_FeyMagic",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_UltimateUnstoppable",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_DrawYourSword",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": null,
+        "core": [
+          "6676",
+          "3031",
+          "3072",
+          "3033",
+          "6333"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗96-100s多幀共識，已Verified 5/6。點玩：【流派】暴擊吸血收割流，靠暴擊、吸血同減傷續戰收割。【核心機制】蒐集者處決低生命英雄；無盡之刃提高暴擊傷害；嗜血者普攻吸血，超額治療轉化成護盾；致死宣告提供物理穿透同重創；死亡之舞將部分所受傷害改為流血，參與擊殺後淨化剩餘流血並回復生命。【打法】入場後持續普攻吸血維持護盾，優先收殘血觸發死亡之舞回復。【強弱】強在暴擊、吸血同保命兼備；弱在無鞋格核實，怕長時間控制斷吸血。【注意】合輯第2場逐段分開認，組件格唔計core，只核實5/6。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗96-100s多幀共識，已Verified 5/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗96-100s多幀共識，已Verified 5/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/wzcETXW4xd0/hqdefault.jpg",
+        "videoId": "wzcETXW4xd0",
+        "videoTitle": "五場五連殺一次看！煞蜜拉三場殺瘋、劫與EZ輪流收割！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=wzcETXW4xd0&t=96s",
+        "segment": {
+          "start": 55,
+          "end": 104,
+          "label": "第2場 煞蜜拉｜拔劍吧"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "6676",
+        "3031",
+        "3072",
+        "3033",
+        "6333"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 96,
+        "anchorTimestampSec": 96,
+        "identityVerification": "底部 HUD 頭像為煞蜜拉 lv18（t=96–100），技能圖示為煞蜜拉 Q/W/E/R，攻擊力 516、暴擊率 100% 與暴擊裝一致。無用計分板作 slot 識別。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗96-100s多幀共識，已Verified 5/6。",
+        "slots": [
+          {
+            "id": "6676",
+            "score": 0.7862,
+            "margin": 0.3273,
+            "timestampSec": 98
+          },
+          {
+            "id": "3031",
+            "score": 0.7753,
+            "margin": 0.4146,
+            "timestampSec": 98
+          },
+          {
+            "id": null,
+            "score": 0.6922,
+            "margin": 0.2922,
+            "timestampSec": 98,
+            "note": "水銀飾帶認到，組件/起始裝唔計core"
+          },
+          {
+            "id": "3072",
+            "score": 0.9027,
+            "margin": 0.3712,
+            "timestampSec": 98
+          },
+          {
+            "id": "3033",
+            "score": 0.9167,
+            "margin": 0.5346,
+            "timestampSec": 98
+          },
+          {
+            "id": "6333",
+            "score": 0.8423,
+            "margin": 0.2923,
+            "timestampSec": 98
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "zed-hubris-axiom-hud-0101",
+      "championId": "Zed",
+      "category": "AD",
+      "title": "傲慢公理弧刃無盡飢渴・劫穿甲收割六核（已Verified 6/6）",
+      "archetype": "傲慢公理弧刃無盡飢渴・劫穿甲收割六核（已Verified 6/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "劫",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "TheBoomAndTheBass",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_InfernalSoul",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "CrimsonCobalt",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": "3008",
+        "core": [
+          "126697",
+          "3008",
+          "6696",
+          "3033",
+          "6333",
+          "2517"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-142s多幀共識，已Verified 6/6。點玩：【流派】穿甲收割流，靠擊殺疊攻、技能加速同大絕返還連續收割。【核心機制】傲慢擊殺時暫時獲得物攻；公理弧刃在受傷英雄死亡時返還大絕總冷卻時間一部分；致死宣告提供物理穿透同重創；死亡之舞將部分傷害改為流血，參與擊殺後淨化並回復；無盡飢渴將額外物攻轉化為技能加速，參與擊殺後獲得全能吸血。【打法】優先秒殘血觸發傲慢疊攻同公理弧刃返還，連續收割，唔好先手打滿血坦克。【強弱】強在收割滾雪球同技能循環；弱在全輸出怕控制集火。【注意】合輯第3場逐段分開認，六格已核實。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-142s多幀共識，已Verified 6/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-142s多幀共識，已Verified 6/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/wzcETXW4xd0/hqdefault.jpg",
+        "videoId": "wzcETXW4xd0",
+        "videoTitle": "五場五連殺一次看！煞蜜拉三場殺瘋、劫與EZ輪流收割！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=wzcETXW4xd0&t=138s",
+        "segment": {
+          "start": 104,
+          "end": 149,
+          "label": "第3場 劫｜轟鳴低音"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "3008",
+        "6696",
+        "3033",
+        "6333",
+        "2517"
+      ],
+      "completeness": "full",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 138,
+        "anchorTimestampSec": 138,
+        "identityVerification": "底部 HUD 頭像為劫 lv16（t=138–142），技能圖示為劫 Q/W/E/R，能量條 55/200，攻擊力 463、暴擊率 25%；聊天擊殺訊息顯示「蟲蟲小祥（劫）」五連殺，確認係玩家本人。無用計分板作 slot 識別。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗138-142s多幀共識，已Verified 6/6。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.839,
+            "margin": 0.2932,
+            "timestampSec": 140
+          },
+          {
+            "id": "3008",
+            "score": 0.8682,
+            "margin": 0.3014,
+            "timestampSec": 140
+          },
+          {
+            "id": "6696",
+            "score": 0.8209,
+            "margin": 0.2738,
+            "timestampSec": 140
+          },
+          {
+            "id": "3033",
+            "score": 0.9171,
+            "margin": 0.5434,
+            "timestampSec": 140
+          },
+          {
+            "id": "6333",
+            "score": 0.8039,
+            "margin": 0.2781,
+            "timestampSec": 140
+          },
+          {
+            "id": "2517",
+            "score": 0.8521,
+            "margin": 0.3005,
+            "timestampSec": 140
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "samira-hubris-collector-hud-0101c",
+      "championId": "Samira",
+      "category": "AD",
+      "title": "傲慢蒐集者致死宣告・煞蜜拉擊殺滾雪球三核（部分Verified 3/6）",
+      "archetype": "傲慢蒐集者致死宣告・煞蜜拉擊殺滾雪球三核（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "煞蜜拉",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "ARAM_DrawYourSword",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_FeyMagic",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_Upgrade_IE",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "Salvation",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": null,
+        "core": [
+          "126697",
+          "6676",
+          "3033"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，部分Verified 3/6。點玩：【流派】擊殺滾雪球流，靠擊殺疊攻同處決收殘局。【核心機制】傲慢擊殺時暫時獲得物攻；蒐集者處決低生命英雄；致死宣告提供物理穿透同重創。【打法】等敵軍殘血先入場連續收割疊傲慢物攻，唔好無擊殺機會時硬衝。【強弱】強在收割爆發同滾雪球；弱在只核實三件完成裝，一格升級圖示未達門檻留空，無保命裝。【注意】合輯第4場逐段分開認，組件格唔計core，只核實3/6。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，部分Verified 3/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，部分Verified 3/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/wzcETXW4xd0/hqdefault.jpg",
+        "videoId": "wzcETXW4xd0",
+        "videoTitle": "五場五連殺一次看！煞蜜拉三場殺瘋、劫與EZ輪流收割！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=wzcETXW4xd0&t=168s",
+        "segment": {
+          "start": 149,
+          "end": 183,
+          "label": "第4場 煞蜜拉｜升級無盡之刃"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "126697",
+        "6676",
+        "3033"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 168,
+        "anchorTimestampSec": 168,
+        "identityVerification": "底部 HUD 頭像為煞蜜拉 lv16（t=168–172），技能圖示為煞蜜拉 Q/W/E/R，攻擊力 483、暴擊率 90%；聊天擊殺訊息顯示「蟲蟲小祥（煞蜜拉）」五連殺，確認係玩家本人。無用計分板作 slot 識別（t≈180 計分板唔用嚟認格）。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗168-172s多幀共識，部分Verified 3/6。",
+        "slots": [
+          {
+            "id": "126697",
+            "score": 0.8207,
+            "margin": 0.2837,
+            "timestampSec": 170
+          },
+          {
+            "id": "6676",
+            "score": 0.7867,
+            "margin": 0.3311,
+            "timestampSec": 170
+          },
+          {
+            "id": null,
+            "score": 0.6039,
+            "margin": 0.2228,
+            "timestampSec": 170,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3033",
+            "score": 0.9167,
+            "margin": 0.5543,
+            "timestampSec": 170
+          },
+          {
+            "id": null,
+            "score": 0.9488,
+            "margin": 0.4037,
+            "timestampSec": 170,
+            "note": "靈巧披風認到，組件/起始裝唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.5411,
+            "margin": 0.0001,
+            "timestampSec": 170,
+            "note": "未達門檻留空唔估"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "ezreal-essencereaver-infinity-hud-0101",
+      "championId": "Ezreal",
+      "category": "AD",
+      "title": "致死宣告奪魄之鐮無盡之刃・伊澤瑞爾暴擊穿透三核（部分Verified 3/6）",
+      "archetype": "致死宣告奪魄之鐮無盡之刃・伊澤瑞爾暴擊穿透三核（部分Verified 3/6）",
+      "patch": "26.24",
+      "tier": null,
+      "featured": false,
+      "tags": [
+        "HUD核實",
+        "伊澤瑞爾",
+        "YouTuber實戰"
+      ],
+      "augments": [
+        {
+          "id": "HeavyIsTheCrown",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "GoH_PentakillAug_Q",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_MindtoMatter",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "ARAM_Goredrink",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        },
+        {
+          "id": "HandOfBaron",
+          "priority": "影片證據",
+          "rate": null,
+          "synergy": "",
+          "evidence": "影片畫面"
+        }
+      ],
+      "items": {
+        "starter": [],
+        "boots": null,
+        "core": [
+          "3033",
+          "3508",
+          "3031"
+        ],
+        "situational": []
+      },
+      "summoners": [],
+      "skillOrder": "",
+      "skillPriority": [],
+      "mechanics": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗312-316s多幀共識，部分Verified 3/6。點玩：【流派】暴擊穿透流，靠技能後普攻同暴擊打持續輸出。【核心機制】致死宣告提供物理穿透同重創；奪魄之鐮使用技能後下一次普攻造成額外物理傷害；無盡之刃提高暴擊率同暴擊傷害。【打法】技能同普攻交替觸發奪魄之鐮，企後排輸出，唔好企太前。【強弱】強在穿透、暴擊同技能普攻循環；弱在只核實三件完成裝，其餘格係組件同一格未達門檻留空。【注意】合輯第5場逐段分開認，組件格唔計core，只核實3/6，唔好當全套照抄。",
+      "evidence": {
+        "class": "A",
+        "stats": "",
+        "gameplay": "",
+        "items": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗312-316s多幀共識，部分Verified 3/6。",
+        "sourceNote": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗312-316s多幀共識，部分Verified 3/6。"
+      },
+      "source": {
+        "creator": "蟲蟲小祥",
+        "creatorUrl": "https://www.youtube.com/@%E8%9F%B2%E8%9F%B2%E5%B0%8F%E7%A5%A5",
+        "platform": "YouTube",
+        "publishedAt": "",
+        "thumbnail": "https://i.ytimg.com/vi/wzcETXW4xd0/hqdefault.jpg",
+        "videoId": "wzcETXW4xd0",
+        "videoTitle": "五場五連殺一次看！煞蜜拉三場殺瘋、劫與EZ輪流收割！【ARAM海克斯大亂鬥4.0】",
+        "videoUrl": "https://www.youtube.com/watch?v=wzcETXW4xd0&t=312s",
+        "segment": {
+          "start": 183,
+          "end": 334,
+          "label": "第5場 伊澤瑞爾｜沉重王冠"
+        }
+      },
+      "verifiedExplicitItems": true,
+      "explicitItemIds": [
+        "3033",
+        "3508",
+        "3031"
+      ],
+      "completeness": "partial",
+      "hudEvidence": {
+        "method": "bottom-hud-template-match",
+        "timestampSec": 312,
+        "anchorTimestampSec": 312,
+        "identityVerification": "底部 HUD 頭像為伊澤瑞爾 lv18（t=312–316），技能圖示為伊澤瑞爾 Q/W/E/R，攻擊力 802、暴擊率 75% 與暴擊裝一致。無用計分板作 slot 識別。",
+        "note": "2027-01-01 AI認裝（YouTube自動）：底欄HUD單一時間窗312-316s多幀共識，部分Verified 3/6。",
+        "slots": [
+          {
+            "id": "3033",
+            "score": 0.8204,
+            "margin": 0.4379,
+            "timestampSec": 312
+          },
+          {
+            "id": null,
+            "score": 0.4878,
+            "margin": 0.0038,
+            "timestampSec": 312,
+            "note": "未達門檻留空唔估"
+          },
+          {
+            "id": "3508",
+            "score": 0.876,
+            "margin": 0.2912,
+            "timestampSec": 312
+          },
+          {
+            "id": "3031",
+            "score": 0.8875,
+            "margin": 0.5291,
+            "timestampSec": 312
+          },
+          {
+            "id": null,
+            "score": 0.7438,
+            "margin": 0.2132,
+            "timestampSec": 312,
+            "note": "女神之淚認到，組件/起始裝唔計core"
+          },
+          {
+            "id": null,
+            "score": 0.8843,
+            "margin": 0.3368,
+            "timestampSec": 312,
+            "note": "吸血鬼權杖認到，組件/起始裝唔計core"
+          }
+        ]
+      },
+      "updatedAt": "2027-01-01"
     }
   ],
   "channelFeed": [
@@ -24950,7 +26904,7 @@
       "championInTitle": false
     }
   ],
-  "lastGlobalSyncAt": "2027-01-01T00:24:51.083Z",
+  "lastGlobalSyncAt": "2027-01-01T07:25:05.109Z",
   "rejectedVideoIds": [
     "-Y6ZNnBlkrk",
     "12hRNY587BI",
@@ -25012,8 +26966,8 @@
   "tombstones": {
     "channelNames": [
       "Body Those Fools",
-      "亂鬥博士",
       "不專業褪色者-阿青",
+      "亂鬥博士",
       "大乱斗录像厅",
       "大亂鬥錄像廳"
     ],
