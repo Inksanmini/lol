@@ -82,7 +82,7 @@
 - 徽章規則（2026-12-14）：**認到 >=4 格 = 已Verified n/6（綠），1–3 格 = 部分Verified n/6（青），6/6 = ✓ 已Verified 6/6**。n 永遠係真認到格數；4/6、5/6 唔等於完整六神裝，數據 `completeness=partial`、`explicitItemIds` 只放認到嘅裝備，未認到 slot 喺 `hudEvidence.slots` 記 `id=null`（連分數／原因）。組件／起手裝認到但唔計入 core 時，要喺 slot note 講明。
 - 列表排序：**已Verified（>=4/6）> 部分Verified（1–3/6）> 未AI核實**，同級再按認到格數／影片日期（新到舊）。英雄格、build tabs、header、tier list、featured、影片徽章全部跟同一規則。
 - 冇計分板或者出裝唔齊，唔等於要刪片；可以留喺 feed 做參考，唔入出裝庫。
-- 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、所有直播 VOD。刪除記錄入 `db.tombstones{channelNames,channelIds,buildIds,videoIds}`，seed re-add 同 RSS sync 都唔可以復活已刪頻道／出裝／影片。
+- 已刪除來源，永遠唔再抓：Body Those Fools、亂鬥博士、不專業褪色者-阿青、大亂鬥錄像廳（2027-01-01 用戶指定抽走，連同其來源出裝一併刪除）、所有直播 VOD。刪除記錄入 `db.tombstones{channelNames,channelIds,buildIds,videoIds}`，seed re-add 同 RSS sync 都唔可以復活已刪頻道／出裝／影片。
 - 未AI核實 出裝頁必須有「未AI核實／參考」remark；估算／模板裝備（類型估算等未經 AI 認圖嘅裝備）一律唔顯示（hide），只顯示 AI 由該影片認到嘅資訊；錯來源出裝（李星／嘉文輔助／墨菲特／雷茲）標「機制 reference／來源待核實」，貪啃奇召喚峽谷攻略標「召喚峽谷參考」保留唔刪。
 - `rejectedVideoIds` 唔可以包含 verified 出裝嘅來源片（2026-12-14 移除 `zgtaeLIIqNE`：佢係 verified 路西恩來源，之前同時喺 blocklist 係矛盾）。
 - 符文未收錄入數據庫（例：吉茵珂絲「颶風」`Typhoon`，唔係「颱風」`ARAM_Typhoon`，唔可以亂 map）要顯示「未收錄／效果資料未有」，唔可以作稀有度。
@@ -124,7 +124,7 @@
 - 門檻：0.70（差距 0.15）；一格例外 0.65（差距 0.25）
 - 計分板幀：平均 >= 0.72；OCR 信心 >= 0.7
 - 下載：1080p，每 2 秒一幀；長片照分析（用戶 2026-12-13「包括長片」，冇 >600 秒 deferred 限制）
-- Channel（9 個）：防御塔质检员 @FYTZJY（main 分析頻道，優先）、寧靜的小貓咪、蟲蟲小祥、好狠的綠光、大亂鬥錄像廳、海鬥爽局錄像、不死斬劍聖、Hextech Lab、泡泡老兔
+- Channel（8 個）：防御塔质检员 @FYTZJY（main 分析頻道，優先）、寧靜的小貓咪、蟲蟲小祥、好狠的綠光、海鬥爽局錄像、不死斬劍聖、Hextech Lab、泡泡老兔
 - 工具：`scripts/hud_extract.py`（計分板＋底欄）、`scripts/hud_ocr.py`、`scripts/video_segments.py`、`scripts/hud_checked.py`、`scripts/subtitle_check.py`
 
 ## 7. Sync 安全 (Sync safety)
