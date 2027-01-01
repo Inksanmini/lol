@@ -30,16 +30,6 @@ const INITIAL_CHANNELS = [
     autoImportBuilds: false
   },
   {
-    id: "UCs4v6BiEyrMjZzVxn_O2b4A",
-    name: "大亂鬥錄像廳",
-    handle: "@大乱斗录像厅",
-    platform: "youtube",
-    url: "https://www.youtube.com/channel/UCs4v6BiEyrMjZzVxn_O2b4A",
-    avatar: "",
-    focus: "海克斯大亂鬥 4.0 每日高能爽局與符文聯動套路",
-    autoImportBuilds: false
-  },
-  {
     id: "UC1Sg6njW9oAO50nWcltA9FA",
     name: "海鬥爽局錄像",
     handle: "@海斗爽局录像",
@@ -97,7 +87,7 @@ const INITIAL_CHANNELS = [
 // sync_static.js and server.js fail loudly instead of reseeding.
 const INITIAL_BUILDS = [];
 
-const DELETED_CHANNEL_NAMES = ["Body Those Fools", "亂鬥博士", "不專業褪色者-阿青"];
+const DELETED_CHANNEL_NAMES = ["Body Those Fools", "亂鬥博士", "不專業褪色者-阿青", "大亂鬥錄像廳", "大乱斗录像厅"];
 
 module.exports = {
   INITIAL_CHANNELS,
