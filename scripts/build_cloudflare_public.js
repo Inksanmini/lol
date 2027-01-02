@@ -247,7 +247,7 @@ function transformBuild(b) {
         F("timestampSec", num), F("note", text),
         F("slots", listOf(transformSlot)),
       ])),
-    F("updatedAt", rawString), F("generic", bool),
+    F("updatedAt", rawString), F("last_verified", rawString), F("generic", bool),
   ]);
   // The one source-derived field kept: publish date (no creator/url/title).
   if (typeof b.source?.publishedAt === "string" && b.source.publishedAt) {

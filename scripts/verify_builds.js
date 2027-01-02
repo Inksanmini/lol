@@ -259,6 +259,78 @@ for (const b of db.builds || []) {
 
 }
 
+// ---- Build fingerprint dedupe (2027-01-02) ----
+// Video-ID dedupe alone lets the same build in twice from different
+// videos. Fingerprint = champion + normalised archetype +
+// required_augments + complete non-boot core items. Exact fingerprint
+// match = duplicate; same champion with core-item Jaccard >= 0.80 =
+// near-duplicate. Existing pairs are warnings (report only, never
+// auto-delete); a pair involving a build changed vs --base is an
+// error so new imports cannot add a (near-)duplicate.
+{
+  const normText = (s) =>
+    String(s || "").toLowerCase().replace(/[\s/／・·\-—_，。:：()（）[\]]/g, "");
+  const coreSet = (b) =>
+    new Set(((b.items && b.items.core) || []).map(String).filter(isCompleteItem));
+  const fingerprint = (b) =>
+    [
+      b.championId,
+      normText(b.archetype),
+      [...(b.required_augments || [])].sort().join(","),
+      [...coreSet(b)].sort().join(","),
+    ].join("|");
+  const builds = db.builds || [];
+  const byFingerprint = new Map();
+  for (const b of builds) {
+    const fp = fingerprint(b);
+    if (!byFingerprint.has(fp)) byFingerprint.set(fp, []);
+    byFingerprint.get(fp).push(b);
+  }
+  const dupeGate = (ids, msg) => {
+    if (baseRef && ids.some((id) => changedBuildIds.has(id))) errors.push(msg);
+    else warnings.push(msg);
+  };
+  for (const group of byFingerprint.values()) {
+    if (group.length > 1) {
+      const ids = group.map((b) => b.id);
+      dupeGate(ids, `[fingerprint] Exact duplicate build fingerprint: ${ids.join(", ")}`);
+    }
+  }
+  const byChampion = new Map();
+  for (const b of builds) {
+    if (!byChampion.has(b.championId)) byChampion.set(b.championId, []);
+    byChampion.get(b.championId).push(b);
+  }
+  for (const group of byChampion.values()) {
+    for (let i = 0; i < group.length; i++) {
+      for (let j = i + 1; j < group.length; j++) {
+        const a = group[i];
+        const b = group[j];
+        if (fingerprint(a) === fingerprint(b)) continue; // already exact
+        const ca = coreSet(a);
+        const cb = coreSet(b);
+        if (ca.size === 0 || cb.size === 0) continue;
+        const inter = [...ca].filter((x) => cb.has(x)).length;
+        const jaccard = inter / (ca.size + cb.size - inter);
+        if (jaccard >= 0.8) {
+          dupeGate(
+            [a.id, b.id],
+            `[fingerprint] Near-duplicate builds (core Jaccard ${jaccard.toFixed(2)}): ${a.id} ~ ${b.id}`
+          );
+        }
+      }
+    }
+  }
+  // Patch / last_verified hygiene: patch must exist; last_verified
+  // (date the build was last recognition-checked) must be a date.
+  for (const b of builds) {
+    if (!b.patch) warnings.push(`[${b.id}] Missing patch field`);
+    if (b.last_verified != null && !/^\d{4}-\d{2}-\d{2}$/.test(b.last_verified)) {
+      warnings.push(`[${b.id}] last_verified must be YYYY-MM-DD, got ${b.last_verified}`);
+    }
+  }
+}
+
 // Check public/data/bootstrap.json is in sync with data/db.json
 if (fs.existsSync(bootstrapPath)) {
   try {
