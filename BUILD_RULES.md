@@ -208,3 +208,8 @@
 - 說明入面提及嘅裝備名必須係該套真有嘅裝；英雄技能講法只准來自字幕／標題／既有證據，通用套路唔寫英雄專屬技能段。
 - 重寫舊說明只准改 `mechanics` 文字＋`updatedAt`；`item_id`／`score`／`margin`／`source`／badge 一律唔郁。0/6 舊參考裝冇可靠機制資料嘅，唔寫點玩段，只保留誠實標註。
 - overlay 套【注意】必須寫明係攻略推薦表唔係實戰；`Generic*` 必須寫明唔綁單一英雄；未認齊必須寫明唔好當全套照抄。
+
+## 12. Fingerprint 去重 + 版本過期標籤（2027-01-02 用戶批准）
+
+- 入庫去重唔止靠 video ID：build fingerprint = `championId` + 正規化 `archetype` + `required_augments` + 完整非鞋 core 裝備。`verify_builds.js` 自動檢查：fingerprint 完全相同 = 重複；同英雄 core 裝備 Jaccard ≥ 0.80 = 近似重複。舊庫既有配對只出 warning 報告、唔自動刪；新入庫（`--base` 有改動）撞到即 error，唔准入。
+- 每套必須有 `patch`（核實版本）同 `last_verified`（最後辨認核實日期 YYYY-MM-DD，新入庫填入庫日）。`patch` 同現行 `seasonPatch` 唔同嘅套，UI 自動標「待覆核 <patch>」，唔刪、唔降 badge；喺新版本重新核實後先更新 `patch` + `last_verified` 除標。

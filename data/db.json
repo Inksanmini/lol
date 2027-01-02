@@ -256,7 +256,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "volibear-statikk-ap-35as",
@@ -356,7 +357,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "volibear-infinite-shield-ap-bruiser",
@@ -433,7 +435,8 @@
         "gameplay": "無限W標記+冷卻縮減、無限盾/血/咬（描述/章節）；商店見時光之杖，計劃蘭頓之兆+振奮盔甲（OCR）",
         "sourceNote": "2026-12-14 re-verify：734×720低清，底欄HUD 0格達標，冇計分板。文字證據只有商店OCR時光之杖@18s、字幕計劃出蘭頓+振奮@109s（計劃唔係已擁有）、祕術拳擊OCR；listed core全部冇HUD證據，只作參考。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-third-times-the-harm",
@@ -519,7 +522,8 @@
         "gameplay": "合輯分段 0:00–0:19 三度傷害卡特（章節）",
         "sourceNote": "2026-12-14 re-verify：合輯卡特段0:00–0:19玩家其實係納帝魯斯（頭像+聊天確認），卡特蓮娜係另一位玩家；底欄係納帝魯斯坦裝，冇計分板，卡特裝備從未可讀。得三度傷害符文證據，core只作參考；日後capture要用計分板讀卡特嗰行。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "draven-spin-to-win-lethality",
@@ -601,7 +605,8 @@
         "gameplay": "合輯分段 0:31–0:51 一轉就贏達瑞文（章節）",
         "sourceNote": "2026-12-14 re-verify：合輯達瑞文段0:31–0:51只有海克斯卡理論（一轉就贏等），gameplay底欄係齊勒斯唔係達瑞文，冇達瑞文HUD/計分板/商店畫面。無盡之刃只有字幕/overlay文字建議@40–44s，唔係已擁有裝備；其餘listed搵唔到。符文證據only，core只作參考。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "lucian-double-tap-kraken",
@@ -678,7 +683,8 @@
         "stats": "AD447 / AP52 / 攻速1.85 / 暴擊100% / HP2742，KDA 46/13/21（@200s）",
         "sourceNote": "只有符文證據（標題）；裝備 HUD 0 格達門檻，core 只作參考"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jax-ap-lichbane-oneshot",
@@ -782,7 +788,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "lucian-bursting-teeth-hud",
@@ -892,7 +899,8 @@
         "gameplay": "63%輸出佔比，牙仙＋易損手鐲（標題）",
         "sourceNote": "本人行 KDA 45/9/17 已確認，6/6 核實"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ezreal-tapdancer-tank-hud",
@@ -1018,7 +1026,8 @@
         "gameplay": "茂凱W上車、100%韌性、普攻距離拉長（描述/章節）",
         "sourceNote": "結算行（KDA 37/7/50）+描述證據；fresh template 3/6 達門檻，其餘 tooltip/遮擋"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "samira-crit-hud",
@@ -1142,7 +1151,8 @@
         "gameplay": "四場合輯、三次五連殺；右下角顯示當下海克斯（描述）",
         "sourceNote": "本人行已用 KDA 29/13/20 同聊天確認；舊 core 係隊友行"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jinx-crit-hud",
@@ -1267,7 +1277,8 @@
         "gameplay": "對面三個幻物大師，殘血拉打（描述）；章節 @152s 命定殞落＋輕舞、@169s KDA卡牌選颶風",
         "sourceNote": "本人行已用 KDA 14/12/17 同聊天確認；舊 core 係敵隊行"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "fiora-mystic-punch-hud",
@@ -1379,7 +1390,8 @@
         "gameplay": "祕術拳擊菲歐拉無限Q、直接1V4（標題）；開局重骰出祕術拳擊（描述/章節0:12）",
         "sourceNote": "2026-12-14 re-verify：底欄本人行@275s認到6/6（傲慢0.855／死亡之舞0.811／蘭頓0.691weak／無盡飢渴0.778／水星之靴0.797／賈克修0.749），@270/280/340一致。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "fiora-mystic-punch-dualwield-hud",
@@ -1500,7 +1512,8 @@
         "gameplay": "祕術衝拳+雙刀流+虛幻武器劍姬、手動利刃華爾茲（標題）",
         "sourceNote": "2026-12-14 re-verify：底欄@900s認到傲慢0.718／死亡之舞0.837／多明尼克0.864／無盡飢渴0.793（4/6）；pos2未辨認、pos5疑似奪魄之鐮0.649/m0.088唔計入。符文只係標題證據。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sylas-ap-assassin-overlay",
@@ -1601,7 +1614,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sylas-ad-crit-overlay",
@@ -1702,7 +1716,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sylas-ad-fighter-overlay",
@@ -1803,7 +1818,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-ad-onhit-overlay",
@@ -1904,7 +1920,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-27hydra-overlay",
@@ -2003,7 +2020,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-ethereal-overlay",
@@ -2104,7 +2122,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-jeweled-overlay",
@@ -2205,7 +2224,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "tahmkench-bees-overlay",
@@ -2314,7 +2334,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "tahmkench-ethereal-overlay",
@@ -2415,7 +2436,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "tahmkench-tank-overlay",
@@ -2512,7 +2534,8 @@
         "items": "overlay出裝表 4/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ezreal-doubletear-overlay",
@@ -2609,7 +2632,8 @@
         "items": "overlay出裝表 4/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ezreal-doubletear-ap-overlay",
@@ -2706,7 +2730,8 @@
         "items": "overlay出裝表 4/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ezreal-dps-overlay",
@@ -2805,7 +2830,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ezreal-theory-overlay",
@@ -2906,7 +2932,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "行標籤"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "udyr-ap-overlay",
@@ -3005,7 +3032,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "udyr-ad-overlay",
@@ -3106,7 +3134,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "masteryi-burst-overlay",
@@ -3205,7 +3234,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "masteryi-practical-overlay",
@@ -3306,7 +3336,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "masteryi-dps-overlay",
@@ -3407,7 +3438,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "masteryi-general-overlay",
@@ -3506,7 +3538,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kayle-aram-overlay",
@@ -3601,7 +3634,8 @@
         "items": "overlay出裝表 3/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "aurelionsol-theory-overlay",
@@ -3702,7 +3736,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "aurelionsol-practical-overlay",
@@ -3803,7 +3838,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "brand-calc-overlay",
@@ -3902,7 +3938,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "brand-practical-overlay",
@@ -3999,7 +4036,8 @@
         "items": "overlay出裝表 4/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-damage-overlay",
@@ -4100,7 +4138,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-kraken-overlay",
@@ -4199,7 +4238,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-bruiser-overlay",
@@ -4298,7 +4338,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "veigar-normal-overlay",
@@ -4397,7 +4438,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "veigar-jeweled-overlay",
@@ -4496,7 +4538,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "veigar-adap-overlay",
@@ -4595,7 +4638,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jhin-antitank-overlay",
@@ -4692,7 +4736,8 @@
         "items": "overlay出裝表 4/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-burst-overlay",
@@ -4793,7 +4838,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-dps-overlay",
@@ -4894,7 +4940,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-bruiser-overlay",
@@ -4995,7 +5042,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-crit-overlay",
@@ -5090,7 +5138,8 @@
         "items": "overlay出裝表 3/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-lethality-overlay",
@@ -5191,7 +5240,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-triforce-overlay",
@@ -5292,7 +5342,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "chogath-damage-overlay",
@@ -5393,7 +5444,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "chogath-ap-overlay",
@@ -5494,7 +5546,8 @@
         "items": "overlay出裝表 6/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "chogath-tank-overlay",
@@ -5593,7 +5646,8 @@
         "items": "overlay出裝表 5/6",
         "augments": "未有證據"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "urgot-bladewaltz-hud",
@@ -5703,7 +5757,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "monkeyking-pressurecooker-hud",
@@ -5814,7 +5869,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "darius-archmage-circle-hud",
@@ -5925,7 +5981,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "karthus-teeth-glasscannon-hud",
@@ -6035,7 +6092,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "caitlyn-heartsteel-hud",
@@ -6128,7 +6186,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "caitlyn-archmage-hud",
@@ -6231,7 +6290,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-destiny-hud",
@@ -6347,7 +6407,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "karthus-lich-blackfire-hud",
@@ -6450,7 +6511,8 @@
         "gameplay": "AP法穿（符文揀選未確認）",
         "sourceNote": "2026-12-16 AI認裝：底欄HUD認到5/6（巫妖之禍/黯影之炎例外格/虛空之杖/黑焰火炬/死亡之帽），第2格最佳候選黎安卓的折磨0.629未達門檻留空唔估；計分板本人行KDA cross-check。符文選擇卡見巫妖大腦等，揀邊張未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "graves-hubris-tripleult-hud",
@@ -6553,7 +6615,8 @@
         "gameplay": "登峰造极境（tooltip，DB未收錄）",
         "sourceNote": "2026-12-16 AI認裝：底欄HUD認到6/6，計分板本人行+底欄頭像cross-check。符文tooltip見登峰造极境（大招擊殺可重放，標題三連砲），DB未收錄此名，唔map ID。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "teemo-shroom-volley-hud",
@@ -6671,7 +6734,8 @@
         "gameplay": "小小助力+三連射",
         "sourceNote": "2026-12-16 AI認裝：計分板本人行（KDA同右上角對照）認到6/6，底欄HUD同套裝備cross-check。符文小小助力+三連射有選擇卡+字幕證據。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-ap-ult-hud",
@@ -6774,7 +6838,8 @@
         "gameplay": "AP大招流（標題；符文揀選未確認）",
         "sourceNote": "2026-12-16 AI認裝：底欄HUD認到5/6（POV係艾希，AP船長係對手），第2格候選女神之淚0.655/margin0.222未達門檻留空唔估進化裝，帝王命令為一格例外。符文選擇卡見大法師等，揀邊張未確認，唔入庫；無縫大招為標題講法。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "gangplank-jeweled-teeth-hud",
@@ -6892,7 +6957,8 @@
         "gameplay": "珠光護手（卡+tooltip）+牙仙子（標題）",
         "sourceNote": "2026-12-16 AI認裝：計分板本人行（頭像+KDA 66/13/9同右上角對照）認到6/6，底欄HUD cross-check同套。符文珠光護手有選擇卡+tooltip（技能暴擊，DB名寶石手套）；牙仙子為標題證據；術士標題含糊唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "galio-decimation-ap-hud",
@@ -7009,7 +7075,8 @@
         "gameplay": "无尽大杀四方+科学狂人（tooltip）",
         "sourceNote": "2026-12-16 AI認裝：底欄HUD認到4格核心（好戰者鎧甲一格例外/峽谷製造者/水星之靴/無盡絕望），第2格候選雄心之鋼0.616疊層遮擋未達門檻留空唔估；第6格巨型魔棒0.919係組件，認到但唔計入core。符文无尽大杀四方+科学狂人有tooltip+聊天證據（DB名無盡屠滅/瘋狂科學家）；鋼化你心聊天記錄屬隊友奧恩，唔歸加里歐；扇巴掌只係overlay/標題，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-bigshot-vuln-hud",
@@ -7114,7 +7181,8 @@
         "gameplay": "大腕+易損（卡牌選項，pick未確認）",
         "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（奪魄之鐮/貪婪護脛/雲陶狂箭/無盡之刃0.701 borderline/衝擊火炮/精進之矛），計分板t=140s本人行史矛德cross-check。海克斯卡牌見大腕（t=200s）/易損（t=280s）選項，實際pick未捕捉且無DB exact名，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "nasus-qstack-hud",
@@ -7218,7 +7286,8 @@
         "gameplay": "Q疊層",
         "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（公理弧刃/三相之力/貪婪護脛/無盡飢渴/死亡之舞/多明尼克的問候），計分板t=600s本人行納瑟斯KDA 36/5/2同右上cross-check，Q疊層1704@t=640s。保衛者之刃起始裝後期換走唔計。海克斯只見三揀一卡牌，實際pick未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "samira-g6-hubris-hud",
@@ -7346,7 +7415,8 @@
         "gameplay": "拔劍吧+閃光俠+狂暴一擊",
         "sourceNote": "2026-12-16 AI認裝（YouTube自動）：六場合輯第6場（t=264-344s）結算畫面本人行（蟲蟲小祥/煞蜜拉24/7/13 S+）認到3/6核心（傲慢/蒐集者/無盡之刃），正午箭筒/長劍x2係組件唔計core。符文拔劍吧/閃光俠/狂暴一擊有卡牌+overlay證據。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "yone-arcane-blade-hud",
@@ -7450,7 +7520,8 @@
         "gameplay": "祕術衝拳無限吹風",
         "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡飢渴/傲慢/殞落之祭/雲陶狂箭/無盡之刃/死亡之舞），計分板t=940s本人行犽凝KDA 62/8/3同右上cross-check，最終64/9/3。海克斯只見三揀一卡牌（秘术冲拳卡面t=700s），實際pick未確認；鼓聲爆起只有標題證據，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "tahmkench-heartsteel-ap-hud",
@@ -7555,7 +7626,8 @@
         "gameplay": "AP坦克一Q斬殺",
         "sourceNote": "2026-12-16 AI認裝（YouTube自動）：底欄HUD認到6/6（雄心之鋼/好戰者鎧甲/峽谷製造者/死亡之帽/黯影之炎/暮夜與黎明），計分板t=1000s本人行貪啃奇KDA 44/10/7同右上cross-check，最終48/10/7。雄心之鋼分數係t=166s乾淨圖示真分數（同一格連續到結尾，疊層1198@t=1040s遮擋後期圖示）。牙仙子只有標題證據，海克斯卡牌pick未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-statikk-crit-hud",
@@ -7659,7 +7731,8 @@
         "gameplay": "AD暴擊",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：多局合輯主段（t=220-268s）底欄HUD認到5/6（史提克彈簧刀/臨界點/獵魔弩箭/貪婪護脛/無盡之刃例外格），第5格候選3153殞落王者之劍0.760 margin0.147差少少唔過0.15留空唔估；t~256s法爆clip係另一局已剔除。計分板t=170s卡特行只作合輯身份證據。小丑學院只喺早期段tooltip確認，主局未確認，唔綁入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jarvaniv-hubris-divebomb-hud",
@@ -7769,7 +7842,8 @@
         "gameplay": "自爆秒殺",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：兩套合輯皇子段（t=116-304s）底欄HUD認到6/6（傲慢/蒐集者例外格/多明尼克的問候/無盡之刃/無盡飢渴/黯影之炎），後期賣鞋換無盡飢渴；E技能tooltip+底欄頭像確認嘉文四世（無計分板捕捉）。阿木木段裝備碎片化唔入。海克斯卡牌pick未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ambessa-toothfairy-overload-hud",
@@ -7871,7 +7945,8 @@
         "gameplay": "牙仙子+超負荷E",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（傲慢/無盡飢渴/死亡之舞/貪婪護脛），另外兩格鑽掘機+十字鎬係未合成組件唔計core；計分板t=504s本人行安比薩KDA 28/9/18 cross-check，最終36/9/19。牙仙子/罪惡快感/超負荷面板圖示確認揀咗，但無DB exact名，唔入augment id。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "xinzhao-g1-duskdawn-hud",
@@ -7979,7 +8054,8 @@
         "gameplay": "暮夜黎明電刀",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：三場合輯第1場（t=10-210s）底欄HUD認到5/6（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞/振奮盔甲），slot2疊層數字遮擋候選未達門檻留空唔估；底欄頭像+技能+chat確認趙信。海克斯卡牌pick未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "xinzhao-g2-duskdawn-hud",
@@ -8086,7 +8162,8 @@
         "gameplay": "暮夜黎明電刀",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：三場合輯第2場（t=212-392s）底欄HUD認到4/6核心（暮夜與黎明/史提克彈簧刀/水星之靴/死亡之舞），slot5催化魔方係組件唔計core，slot6空位；計分板t=380s本人行趙信KDA 20/10/10 cross-check。海克斯pick未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "xinzhao-g3-tickle-hud",
@@ -8195,7 +8272,8 @@
         "gameplay": "搔癢怪獸攻速",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：三場合輯第3場（t=396-521s）底欄HUD認到5/6（死亡之舞/那歐閃刃/鍍板鋼蓋/史提克彈簧刀/暮夜與黎明），slot3組件升級後候選未達門檻留空唔估；底欄頭像+技能確認趙信，攻速面板4.12@t=500s。搔癢怪獸卡牌+標題證據，pick未確認，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "nasus-bouncingbees-crit-hud",
@@ -8299,7 +8377,8 @@
         "gameplay": "彈跳蜜蜂暴擊敲",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（致死宣告/奪魄之鐮/無盡之刃/水星之靴/死亡之舞/不朽盾弓），底欄頭像+技能+chat確認納瑟斯，最終29/22/32，彈跳蜜蜂任務計數123/123。彈跳蜜蜂只係標題+任務面板證據，card/pick未捕捉，唔入augment id。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "gragas-ap-assassin-hud",
@@ -8404,7 +8483,8 @@
         "gameplay": "AP法刺無限大招",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到6/6（死亡之帽/黯影之炎/巫妖之禍/雷霆風暴/死墓之花/惡意），尾段賣貪婪護脛換雷霆風暴；底欄頭像+技能確認酒桶，KDA 40/6/19@t=1100s（無計分板捕捉）。登峰造極境等卡牌pick未確認且無DB exact名，唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jinx-doublecrit-missile-hud",
@@ -8507,7 +8587,8 @@
         "gameplay": "雙暴擊導彈",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（蒐集者/狂戰士護脛/公理弧刃/無盡之刃），保衛者之刃係起始裝、狂熱雙刀係組件唔計core；計分板t=96s本人行金克斯cross-check，對局13-14級完，唔係完整六神裝。珠光/大腕卡牌+字幕證據，pick未確認，唔入庫；無命定武器證據，唔填唔highlight。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-fate-ethereal-tank-hud",
@@ -8610,7 +8691,8 @@
         "gameplay": "命運虛幻特效坦",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到5/6（步履破壞者/死亡之舞/殞落王者之劍/千變萬化之賈克修/臨界點，全嚴格過門檻），slot5命定邊框紅icon候選無盡飢渴0.560/0.026未達門檻留空唔估（tooltip提及唔取代分數）。計分板本人行卡特琳娜KDA 49/15/16 cross-check。命運之武器/虛幻武器等卡牌無DB exact名，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "taliyah-archmage-150cd-overlay",
@@ -8714,7 +8796,8 @@
         "gameplay": "大法師150CD石陣",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（單大法師套，成型條件150CD；黑焰火炬/視界專注/輕靈之靴/帝王命令嚴格過門檻，死墓之花0.659/0.445係唯一例外格），slot3金翼icon資料庫無對應候選失落之章0.364/0.080留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "taliyah-archmage-warlock-100cd-overlay",
@@ -8817,7 +8900,8 @@
         "gameplay": "大法術士100CD石陣",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表5/6（大法術士套，成型條件100CD；黯影之炎/死亡之帽/輕靈之靴/納什之牙/死墓之花全嚴格過門檻），slot3金翼icon資料庫無對應候選蒼穹神火0.459/0.112留空唔估。證據係overlay出裝表唔係實戰HUD。大法師卡只係推薦面板，pick未確認，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-bork-deathdance-crit-hud",
@@ -8920,7 +9004,8 @@
         "gameplay": "攻速移速成長",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到4/6核心（死亡之舞/臨界點/殞落王者之劍/貪婪護脛，全嚴格過門檻），slot1反曲弓係組件、slot5保衛者之刃係開局裝，認到但唔計core。計分板本人行貝爾薇斯cross-check，單局完場KDA 12/9/30，攻速6.02/移速2010。踢踏舞/秘術衝拳卡牌pick未確認且無DB exact名，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "leesin-hubris-deathdance-hud",
@@ -9023,7 +9108,8 @@
         "gameplay": "傲慢物理致命",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6核心（巨蛇鋒牙/傲慢/死亡之舞/無盡飢渴/貪婪護脛，全嚴格過門檻），slot4保衛者之刃係開局裝認到但唔計core。計分板t=194s本人行李星KDA 9/5/13同底欄吻合cross-check，單局。華爾茲只係標題，大力/過量延伸者無DB exact名，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "poppy-armoredimpact-armor-hud",
@@ -9135,7 +9221,8 @@
         "gameplay": "裝甲衝擊全護甲",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板認到6/6全護甲（寒冰霸拳/日炎聖盾/無盡絕望/蘭頓之兆/冰霜之心/荊棘之甲，全嚴格過門檻，無鞋）。計分板t=110s本人行波比18級KDA 29/9/20 cross-check，單局。裝甲衝擊卡牌確認揀咗（DB exact名）；其餘卡牌無exact名唔入。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "veigar-singlered-q-hud",
@@ -9247,7 +9334,8 @@
         "gameplay": "單曲紅人Q傷",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（時光之杖/貪婪護脛/黎安卓的折磨/死亡之帽/虛空之杖，全嚴格過門檻），slot2候選大天使之杖0.469未達門檻留空唔估（tooltip提及熾天使之擁唔取代分數）。計分板t=150s底行維迦18級，單局。縮小引擎卡牌確認揀咗（DB exact名）；單曲紅人/尤里卡無exact名唔入。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ekko-duskdawn-shadowflame-hud",
@@ -9350,7 +9438,8 @@
         "gameplay": "多重增傷法刺",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：底欄HUD認到5/6（暮夜與黎明/黯影之炎/雷霆風暴/虛空之杖/死亡之帽，全嚴格過門檻），slot4鞋格候選法師之靴0.677/0.222未達門檻（例外margin<0.25）留空唔估。底欄頭像+技能確認艾克，單局18級（無計分板抽樣）。虛幻武器等卡牌無DB exact名，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sona-singlered-flash-overlay",
@@ -9463,7 +9552,8 @@
         "gameplay": "單曲紅人無限Q QA瞬秒",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表6/6（法師之靴/盧登回音/雷霆風暴/巫妖之禍/黯影之炎/死亡之帽，全嚴格過門檻，7幀一致）。證據係overlay出裝表唔係實戰HUD/計分板；無計分板抽樣，身份靠底欄索娜頭像+名牌。縮小引擎tooltip確認（DB exact名）；单曲红人/深红钴蓝闪光/尤里卡無exact名，唔入augment只作提及。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "pyke-archmage-ew-overlay",
@@ -9571,7 +9661,8 @@
         "gameplay": "大法師EW互刷",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：合輯第二名派克段（~30-49s）overlay出裝表「固定出装顺序」core認到4/6（傲慢/魔劍正宗/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝、slot6催化魔方係組件，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄技能。大法師係影片主題，pick未逐個確認，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "garen-archmage-silence-overlay",
@@ -9680,7 +9771,8 @@
         "gameplay": "大法師無限沉默護盾",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：合輯第一名蓋倫段（~50-78s）overlay出裝表「固定出装顺序」core認到5/6（雄心之鋼/狂霸血甲/精進之矛/無盡飢渴/黑色切割者，全嚴格過門檻）；slot1保衛者之刃係起始裝，認到但唔計core（跟13:50先例）。證據係overlay出裝表唔係實戰HUD；無計分板，身份靠overlay頭像卡+底欄頭像。大法師係影片主題，pick未逐個確認，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-archmage-er-overlay",
@@ -9799,7 +9891,8 @@
         "gameplay": "大法師E/R互刷無縫射箭",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「只拿大法師出裝推薦」6/6（惡意/帝王命令/視界專注/公理弧刃/大天使之杖/死墓之花，全嚴格過門檻，無鞋）。證據係overlay出裝表唔係實戰HUD；無計分板抽樣，身份靠底欄艾希頭像+技能+R tooltip。大法師卡牌+tooltip確認揀咗（DB exact名）。底欄後期換裝狀態（虛空之杖/死亡之帽/黯影之炎/黃金鍋鏟）係另一狀態，唔同overlay合併。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-archmage-purist-variant-overlay",
@@ -9907,7 +10000,8 @@
         "gameplay": "大法師純粹主義者變體",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：overlay出裝表「大法師+純粹主義者出裝推薦」變體core認到4/6（納什之牙/巫妖之禍/惡意/帝王命令，全嚴格過門檻）；slot5女神之淚係組件認到但唔計core（跟13:50先例），表內只有5件、slot6留空唔補。證據係overlay出裝表唔係實戰HUD。純粹主義者·術士係變體條件、pick未確認（DB名純粹-法師唔係exact呈現），唔入augment；大法師已喺主套確認，呢套係 separately-labelled variant，唔同主套合併。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "yunara-transmute-tapdancer-hud",
@@ -10052,7 +10146,8 @@
         "gameplay": "質變輕舞飛揚疊層",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD+計分板/結算計分板core認到3/6（雲陶狂箭/芮蘭颶風箭/振奮盔甲，全嚴格過門檻，兩張計分板一致）；slot4-6完場只係布甲/十字鎬/吸血鬼權杖組件，認到但唔計core留空（跟先例），無鞋。計分板本人行尤娜拉21級KDA 21/6/22 cross-check，單局。屹立不退/質變：大混亂（變出輕舞飛揚+大絕循環）/手腳麻利/雙刀流卡牌+結算圖示確認（DB exact名）。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "zed-onehitwonder-q-hud",
@@ -10164,7 +10259,8 @@
         "gameplay": "一片歌手Q增傷",
         "sourceNote": "2026-12-17 AI認裝（YouTube自動）：實戰HUD認到4/6（傲慢/公理弧刃/致死宣告/貪婪護脛，全嚴格過門檻，9幀一致）；slot5-6真空（12-13級中段快照）留空唔補。無計分板抽樣，身份靠底欄劫頭像+技能+augment卡。 一片歌手卡牌確認揀咗（DB exact名）。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "volibear-bee-statikk-overlay",
@@ -10269,7 +10365,8 @@
         "gameplay": "小蜜蜂+電刀影焰暴力AP",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：overlay出裝表認到5/6（史提克彈簧刀/黯影之炎/虛空之杖/死亡之帽/中婭沙漏，全嚴格過門檻）；slot6 overlay冇列（無鞋）留空唔估。證據係作者推薦配置overlay，唔係實戰底欄；無計分板/底欄（觀戰replay裁切），身份靠擊殺橫額頭像+數據卡。海克斯「小蜜蜂」無DB exact名，唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "karthus-fated-voidstaff-hud",
@@ -10393,7 +10490,8 @@
         "gameplay": "無限成長居家流",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（虛空之杖例外格0.653/0.254，白框=命定武器；多明尼克的問候/惡意/視界專注/黯影之炎/死亡之帽嚴格過門檻）。計分板t~94s玩家行「一直都邪」KDA 43/22/6同右上對上，行裝備同底欄一致。slot2大部份時間係黑焰火炬（0.714/0.352），最尾換多明尼克的問候，入庫用最終快照。命定武器/縮小引擎卡牌確認（DB exact名）；王冠之重/杀戮时间到了無exact名唔入augment。無鞋。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "missfortune-fullcrit-ult-hud",
@@ -10501,7 +10599,8 @@
         "gameplay": "滿暴擊大絕掃射",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（海克斯光學C44/蒐集者例外格0.693/0.265/無盡之刃/多明尼克的問候/公理弧刃/無盡飢渴，多幀t=850-1270s一致，HUD暴擊100%吻合）。計分板左隊第3行女槍頭像+藍名「阿怪把把胡」KDA同右上對上。海克斯卡名多數無DB exact名、exact嗰啲未確認揀選，唔入augment（唔好將片名「三重射擊」當已核實）。無鞋。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "karthus-ap-requiem-hud",
@@ -10609,7 +10708,8 @@
         "gameplay": "無限法強安魂曲",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（黑焰火炬/黎安卓的折磨例外格0.661/0.359/惡意/虛空之杖/黯影之炎/死亡之帽，t=1900同幀，t=1800/2000一致）。計分板t=1200玩家行「死亡頌唱者」KDA 29/11/15同右上對上，行裝備同底欄一致。無海克斯卡抽樣，符文名未確認唔入augment。無鞋，HUD法強3591→4646。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "shen-hp-dualattack-hud",
@@ -10715,7 +10815,8 @@
         "gameplay": "血量轉雙攻一刀流",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（峽谷製造者/死亡之帽/無盡飢渴/好戰者鎧甲/狂霸血甲嚴格過門檻，多幀一致；計分板t2280s玩家行「暮光之眼」KDA 73/13/14同右上對上，獨立確認5件）。slot4疑似雄心之鋼但64635層數遮圖示，最高0.569未達門檻留空唔估。無鞋；海克斯卡名無exact+揀選證據唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "swain-heartsteel-giant-hud",
@@ -10821,7 +10922,8 @@
         "gameplay": "心鋼血量轉AP巨型烏鴉",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（雄心之鋼/好戰者鎧甲/峽谷製造者/千變萬化之賈克修/無盡絕望嚴格過門檻）。計分板t60s右隊第4行KDA 1/1/0同右上對上。slot2片尾由死亡之帽換走做一件未達門檻嘅裝（疑似時光之杖0.613/0.164）留空唔估，唔用死亡之帽版入庫。無鞋；海克斯無exact名唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "veigar-deathcap-mr-tank-hud",
@@ -10925,7 +11027,8 @@
         "gameplay": "死帽法穿+雙魔防坦克",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到4/6（死亡之帽/虛空之杖/振奮盔甲/凱尼克欺瞞者嚴格過門檻，t1450同t1650一致）。無計分板幀，身份靠底欄頭像+W tooltip+被動層數。slot2/4完成裝圖示全程未達門檻（早期組件女神之淚/催化魔方認到但唔計core）留空唔估。中段盧登回音+貪婪護脛片尾已換走唔入庫。無鞋；海克斯無exact名唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-crit-tank-hud",
@@ -11032,7 +11135,8 @@
         "gameplay": "零CD機關槍暴擊坦克",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到6/6（千變萬化之賈克修/無盡飢渴/好戰者鎧甲/奪魄之鐮/無盡之刃/致死宣告全嚴格過門檻，t1600同t1580一致）。計分板t100s右隊第1行KDA 3/1/0同右上對上，t1600同行72/12/1。slot6片尾由海克斯光學C44換致死宣告，入庫用最終快照。無鞋；海克斯「秘术冲拳」無exact名唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "rengar-hubris-crit-hud",
@@ -11139,7 +11243,8 @@
         "gameplay": "傲慢暴擊一刀流",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：實戰HUD認到5/6（死亡之舞/幻影之舞/多明尼克的問候/傲慢/無盡飢渴嚴格過門檻）。計分板t960s右隊第1行KDA 64/9/3同右上對上。傲慢用t780s最終格位證據（尾段135層遮圖示），無盡飢渴用t300s達標幀+同件連續性。slot6疑似無盡之刃長期~0.59未達門檻留空唔估。無鞋；海克斯暗影疾奔/閃現向前/大腕無exact名唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kayn-red-hubris-haste-hud",
@@ -11254,7 +11359,8 @@
         "gameplay": "紅凱技能急速一Q爆發",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（死亡之舞/多明尼克的問候/無盡飢渴/傲慢/公理弧刃嚴格過門檻）。計分板KDA t640s 34/9/2、t790s 47/9/2同右上對上。傲慢用t640s證據（尾段107層遮圖示）。slot6圖示同bootstrap 2512獵魔弩箭唔同版、匹配0.487未達門檻，tooltip只作備註留空唔估。無鞋；augment只入exact名升級死亡之舞，其餘無exact名唔入。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "graves-fullcrit-c44-hud",
@@ -11376,7 +11482,8 @@
         "gameplay": "百暴大穿C44遠射",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到6/6（無盡之刃/多明尼克的問候/蒐集者/海克斯光學C44/公理弧刃/貪婪護脛全嚴格過門檻，t780s主證據，底欄多幀一致無尾段換裝）。計分板左隊最底行KDA 31/15/5同右上對上。augment縮小引擎/神聖雪球exact名+卡牌證據；其餘卡名無exact唔入。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "rengar-ap-tank-heal-hud",
@@ -11483,7 +11590,8 @@
         "gameplay": "無限回血坦克獅子狗",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到6/6（星河馳騁/死亡之舞/荊棘之甲/暮夜與黎明/振奮盔甲嚴格過門檻，蘭頓之兆0.667/0.261唯一例外格；1080x1920 Shorts無計分板，底欄頭像+技能確認雷葛爾18級）。早期視界專注/黑焰火炬/死墓之花後期換成坦裝版，最終t144s同一套無尾段換裝。無靴；字幕大法師/死亡之环無揀選畫面核實，augment留空唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "leblanc-luden-blackfire-hud",
@@ -11590,7 +11698,8 @@
         "gameplay": "三重射擊Q擴散",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到4/6（盧登回音/死亡之帽/虛空之杖嚴格過門檻，黑焰火炬0.670/0.369例外格；576x1024 Shorts無計分板，身份靠底欄頭像+名牌）。slot1淚線完成品同slot5疊層書id唔喺bootstrap，留空唔用誤配填格。無靴；海克斯卡名全部無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "trundle-randuin-despair-deathcap-hud",
@@ -11702,7 +11811,8 @@
         "gameplay": "雙抗吸血轉法帽",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：認到core 3/6（蘭頓之兆/無盡絕望計分板本人行，死亡之帽尾段底欄t475s換入，換走無盡飢渴；計分板t274.8s左隊最底行KDA 39/9/5同右上對上）。巴米灰燼組件認到唔計core；賈克修候選margin0.143、雄心之鋼疊層遮圖示0.635未達門檻留空。無靴；augment只入exact名虹吸。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "yasuo-crit-bork-deathdance-hud",
@@ -11808,7 +11918,8 @@
         "gameplay": "攻速暴擊破敗死舞",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到5/6 core（狂戰士護脛/殞落之祭/殞落王者之劍/雲陶狂箭/死亡之舞全嚴格過門檻，t905s最終快照，t800/885s同一套；t40s計分板本人行cross-check）。最後耳語組件認到0.771但完場未合成唔計core。海克斯卡名無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "smolder-c44-hubris-crit-hud",
@@ -11915,7 +12026,8 @@
         "gameplay": "C44遠射小火龍",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到6/6（無盡之刃/多明尼克的問候/死亡之舞/無盡飢渴/傲慢/海克斯光學C44全嚴格過門檻，t1120s主證據，右隊第4行KDA 42/11/9同右上對上）。尾段蒐集者賣掉換C44，最終無靴。海克斯卡名全部無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sett-fullcrit-armorpen-hud",
@@ -12021,7 +12133,8 @@
         "gameplay": "百暴穿甲賽特",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（無盡之刃/死亡之舞/多明尼克的問候/公理弧刃/貪婪護脛全嚴格過門檻，t1290s主證據，左隊第二行KDA 54/17/11同右上對上，多幀一致無尾段換裝）。slot5命定邊框圖示最高0.514未達門檻留空。海克斯卡名無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jhin-fullcrit-c44-hud",
@@ -12128,7 +12241,8 @@
         "gameplay": "百暴一槍C44遠射",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：計分板本人行認到5/6（無盡飢渴/雲陶狂箭/蒐集者/海克斯光學C44嚴格過門檻，無盡之刃0.673/0.350例外格；t1335s主證據，右隊首行KDA 63/14/18同右上對上，底欄多幀同一套）。slot2最佳0.521未達門檻留空。無靴；海克斯卡名無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "wukong-hybrid-crit-hud",
@@ -12231,7 +12345,8 @@
         "gameplay": "雙修混傷暴擊",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD最終版（t92-118s）認到3/6（暮夜與黎明/無盡之刃/黯影之炎嚴格過門檻；計分板t30s本人行KDA 9/6/11同底欄對上）。S1/S2/S3圖示對198件icon全部未達門檻（疑icon集外進化裝）留空唔估；無靴證據。海克斯卡名簡體無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-ap-er-hud",
@@ -12337,7 +12452,8 @@
         "gameplay": "ER無限互刷AP",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：底欄HUD認到5/6完成品（公理弧刃/惡意/帝王命令/視界專注/星河馳騁全部嚴格過門檻，多幀同一套，無計分板、無overlay）。slot6認到女神之淚組件（0.907）唔計core留空，唔估最終合成；無靴。海克斯卡名簡體無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vi-hubris-compilation-hud",
@@ -12447,7 +12563,8 @@
         "gameplay": "傲慢疊層連斬",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段3（148-182s）底欄HUD認到5/6（保衛者之刃/傲慢/愛歐尼亞之靴/公理弧刃/致死宣告）。slot5全程冷卻遮罩圖示不可見留空唔估。海克斯揀選利刃华尔兹簡體無exact唔入augment。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "samira-crit-compilation-hud",
@@ -12556,7 +12673,8 @@
         "gameplay": "暴擊收頭",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段4（183-204s）底欄HUD認到4/6（蒐集者/無盡之刃/奪魄之鐮/致死宣告）。slot2認到鞋子組件唔計core，slot6空格留空唔估。本段無海克斯揀選畫面。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "rammus-atspeed-compilation-hud",
@@ -12666,7 +12784,8 @@
         "gameplay": "攻速站擼對A",
         "sourceNote": "2026-12-18 AI認裝（YouTube自動）：合輯段5（205-231s）底欄HUD認到5/6（破曉綻放之劍/鍍板鋼蓋/原質馭帶/千變萬化之賈克修/荊棘之甲）。slot2最佳候選蘭頓之兆0.586未達門檻留空唔估。本段無海克斯揀選畫面。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "katarina-onhit-deathdance-overlay",
@@ -12770,7 +12889,8 @@
         "gameplay": "特效流游龍",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：overlay出裝表認到5/6（海妖殺手/死亡之舞/泰坦九頭蛇/臨界點/殞落王者之劍），證據係作者推薦配置overlay，唔係實戰HUD；無計分板，身份靠底欄頭像/技能欄。起始保衛者之刃3177、組件海神之斧3077後升級泰坦九頭蛇，唔計core；尾三件係作者按對局補位，入庫標明。海克斯推薦卡簡體名未完全對應bootstrap，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "aatrox-deathdance-sterak-hud",
@@ -12876,7 +12996,8 @@
         "gameplay": "吸血護盾站場收割",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到6/6（死亡之舞/蘭頓之兆/傲慢/無盡飢渴/黑色切割者/史特拉克手套）；最終版無鞋（中段貪婪護脛已賣走換蘭頓之兆）。海克斯畫面簡體名無一同bootstrap完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ezreal-essencereaver-crit-hud",
@@ -12979,7 +13100,8 @@
         "gameplay": "奪魄暴擊Q輸出",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到3/6（多明尼克的問候/奪魄之鐮/殞落王者之劍）；其餘3格圖示未達門檻留空唔估，boots未認到。海克斯畫面簡體名未完全對應bootstrap，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "brand-blackfire-liandry-hud",
@@ -13092,7 +13214,8 @@
         "gameplay": "持續燃燒風箏",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check）認到5/6（黑焰火炬例外格0.6507/margin0.3281、黎安卓的折磨、貪婪護脛、虛空之杖、黯影之炎）；1格未達門檻留空唔估。海克斯「術士果汁盒」同bootstrap完全一致，有揀選畫面證據，入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "gangplank-qq-crit-hud",
@@ -13198,7 +13321,8 @@
         "gameplay": "一秒一槍Q回血",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行（英雄名/KDA/底欄cross-check）認到6/6（無盡飢渴/蒐集者/奪魄之鐮/多明尼克的問候/無盡之刃/精進之矛）；最終版賣鞋換第六件成裝，boots留空。海克斯畫面名同bootstrap無一完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "rammus-protein-tank-hud",
@@ -13303,7 +13427,8 @@
         "gameplay": "一抗五坦克站場",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/等級/底欄cross-check）認到5/6（荊棘之甲/保衛者冰玉/鍍板鋼蓋/千變萬化之賈克修/原質馭帶）；餘下一格認到布甲1029組件，唔計core留空。海克斯畫面簡體「蛋白粉奶昔/激光治疗/祖母的辣椒油」未完全對應bootstrap，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "maokai-rod-jaksho-tank-hud",
@@ -13406,7 +13531,8 @@
         "gameplay": "坦克站場回復拖團戰",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板玩家行（頭像/KDA/底欄cross-check，20/11/45）認到4/6（時光之杖/千變萬化之賈克修/振奮盔甲/荊棘之甲），另鞋水星之靴3111（0.8590/margin0.3997）已核實；其餘2格未達門檻留空唔估。海克斯只有圖示無卡名，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "urgot-heartsteel-tank-hurricane-hud",
@@ -13511,7 +13637,8 @@
         "gameplay": "心鋼雙抗坦克貼身輸出",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD+計分板本人行cross-check（雄心之鋼241層吻合）認到6/6（荊棘之甲/蘭頓之兆/千變萬化之賈克修/芮蘭颶風箭/雄心之鋼/水星之靴）。海克斯卡名簡體無一同bootstrap完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-third-times-as-hud",
@@ -13630,7 +13757,8 @@
         "gameplay": "攻速命中特效近戰狂砍",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0:30-2:26）底欄HUD認到6/6（海妖殺手/狂戰士護脛/不朽盾弓/鬼索的狂暴之刃/殞落王者之劍/三相之力），格3以同段清晰幀判定。海克斯tooltip：三度傷害、雙重命中。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jinx-third-times-crit-hud",
@@ -13748,7 +13876,8 @@
         "gameplay": "攻速暴擊穿甲團戰輸出",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段2（2:26-3:52）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯tooltip：三度傷害、雙刀流。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "tahmkench-riftmaker-tankap-hud",
@@ -13865,7 +13994,8 @@
         "gameplay": "坦克站場AP持續傷害",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段3（3:54-5:40）底欄HUD認到4/6（峽谷製造者/水星之靴/千變萬化之賈克修/死亡之帽），格1/2未辨認留空。海克斯tooltip/標題：命定武器、心鋼起來。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "lucian-jeweled-crit-synergy-hud",
@@ -13984,7 +14114,8 @@
         "gameplay": "技能暴擊收割",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段4b（6:18-6:26）底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴/嗜血者）。海克斯tooltip：寶石手鍊、寶石手套。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "twitch-ultra-hydra-crit-hud",
@@ -14095,7 +14226,8 @@
         "gameplay": "攻速暴擊穿甲團戰輸出",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段5（6:28-7:28）底欄HUD認到5/6（雲陶狂箭/芮蘭颶風箭/狂戰士護脛/無盡之刃/多明尼克的問候），格2空格留空。海克斯標題：究極九頭蛇。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "lucian-jeweled-bracelet-hud",
@@ -14221,7 +14353,8 @@
         "gameplay": "技能暴擊收割",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到6/6（無盡之刃/狂戰士護脛/蒐集者/席利妲咒怨/無盡飢渴例外格/嗜血者）。海克斯畫面文字：寶石手鍊、見縫插針、寶石手套。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kogmaw-tickle-onhit-hud",
@@ -14332,7 +14465,8 @@
         "gameplay": "攻速On-Hit企定狂噴",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段1（0-75秒）底欄HUD認到5/6（殞落王者之劍/狂戰士護脛/鬼索的狂暴之刃/芮蘭颶風箭/海妖殺手），格6組件留空。海克斯tooltip：搔癢怪獸。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-trinity-onhit-hud",
@@ -14435,7 +14569,8 @@
         "gameplay": "攻速命中疊層近戰狂砍",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：合輯段2（76-121秒）底欄HUD認到5/6（海妖殺手/鍍板鋼蓋/三相之力/殞落王者之劍/鬼索的狂暴之刃），格6空格留空。海克斯無卡名證據唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "missfortune-blackfire-deathcap-hud",
@@ -14537,7 +14672,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到3/6（黑焰火炬/死亡之帽/虛空之杖），slot1組件催化魔方唔計core，slot4/6未達門檻留空，無鞋。計分板左隊被裁切無法cross-check本人行，只用底欄HUD。海克斯卡面簡體（踏踏舞/大法师等）同bootstrap繁體名無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kayn-hubris-crit-hud",
@@ -14642,7 +14778,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到5/6（傲慢/無盡飢渴/公理弧刃/死亡之舞/無盡之刃），第4格未達門檻留空，無鞋。全片無計分板，片頭後期預覽主幀＋主時間線後期多幀一致。海克斯卡面簡體（牙仙子/大力/珠光护手/男爵之手）同bootstrap名無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-ap-axiom-malignance-hud",
@@ -14747,7 +14884,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到4/6（死亡之帽/公理弧刃/惡意/視界專注），slot4未達門檻、slot6最終空格留空，無鞋。海克斯卡面簡體同bootstrap名無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "gragas-chain-ascension-overlay",
@@ -14853,7 +14991,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：雙英雄合輯段A（約0-61s）overlay出裝表「連鎖+登封套」認到6/6，證據係作者推薦配置overlay，唔係實戰HUD。海克斯卡面簡體同bootstrap名無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "gragas-chain-variant-overlay",
@@ -14959,7 +15098,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：雙英雄合輯段A（約0-61s）overlay出裝表「單連鎖反應套」變體認到6/6，證據係作者推薦配置overlay，唔係實戰HUD。海克斯卡面簡體同bootstrap名無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "nocturne-hubris-collector-overlay",
@@ -15065,7 +15205,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：雙英雄合輯段B（約62-89s）overlay出裝表認到6/6，證據係作者推薦配置overlay，唔係實戰HUD。海克斯卡面簡體同bootstrap名無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "varus-ap-nashor-bees-hud",
@@ -15169,7 +15310,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-19 AI認裝（YouTube自動）：底欄HUD認到4/6（納什之牙/法師之靴/死亡之帽/黯影之炎），slot5/6組件唔計core留空。海克斯只有創作者overlay文字「BEES!!!」，同bootstrap名唔係完全一致卡面證據，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-bloodmail-riftmaker-hud",
@@ -15274,7 +15416,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-20 AI認裝（YouTube自動）：底欄HUD認到5/6（好戰者鎧甲/死亡之帽/狂霸血甲/峽谷製造者/基本鞋），slot1疑似雄心之鋼未達門檻留空。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "illaoi-riftmaker-bloodmail-hud",
@@ -15380,7 +15523,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-20 AI認裝（YouTube自動）：底欄HUD認到5/6（峽谷製造者/好戰者鎧甲/狂霸血甲/無盡飢渴/黃金鍋鏟），計分板cross-check玩家係伊羅旖，標題女槍係敵隊；slot1候選雄心之鋼margin未達門檻留空。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kayn-hubris-axiom-compilation-hud",
@@ -15520,7 +15664,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-20 AI認裝（YouTube自動）：六場合輯段1（約12-134s）底欄HUD認到6/6。海克斯overlay卡名同bootstrap完全一致：大鬧一場/吃過路兵/土司和果醬/循環利用。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "masteryi-yuntal-infinity-compilation-hud",
@@ -15659,7 +15804,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-20 AI認裝（YouTube自動）：六場合輯段2（約140-156s）底欄HUD認到4/6，slot5/6空格；slot1中心遮罩複核達門檻。海克斯overlay卡名完全一致：痛恨一擊/命定武器/該出手了/別眨眼。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kassadin-rod-deathcap-compilation-hud",
@@ -15798,7 +15944,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-20 AI認裝（YouTube自動）：六場合輯段6（約242-314s）底欄HUD認到4/6，slot1中心遮罩複核達門檻，slot2未達門檻、組件唔計core。海克斯overlay卡名完全一致：伸縮手掌黏黏樂/觸發地獄火狂襲/巴龍之爪/陰魂不散。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "kayn-eclipse-hubris-red-hud",
@@ -15905,7 +16052,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-21 AI認裝（YouTube自動）：底欄HUD認到6/6（多明尼克的問候/星蝕/電流旋風劍/死亡之舞/無盡飢渴/傲慢），無鞋格，計分板本人行已cross-check。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "tahmkench-spirit-despair-tank-hud",
@@ -16009,7 +16157,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-21 AI認裝（YouTube自動）：底欄HUD認到4/6（振奮盔甲/暮夜與黎明/無盡絕望/鍍板鋼蓋），slot2疑似雄心之鋼未達門檻留空，組件唔計core。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "trundle-yuntal-infinity-crit-hud",
@@ -16116,7 +16265,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-21 AI認裝（YouTube自動）：底欄HUD認到6/6（死亡之舞/雲陶狂箭/鍍板鋼蓋/奪魄之鐮/無盡之刃/多明尼克的問候），slot5 top55遮罩複核達門檻。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "jayce-hubris-serylda-cannon-hud",
@@ -16258,7 +16408,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-21 AI認裝（YouTube自動）：底欄HUD認到5/6（精進之矛/傲慢/貪婪護脛/席利妲咒怨/無盡飢渴），slot2圖示唔喺icon集未達門檻留空。海克斯overlay卡名同bootstrap完全一致：一片歌手/老練狙擊手/土司和奶油/循環利用/閃光俠。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "blitzcrank-statikk-deathcap-hud",
@@ -16365,7 +16516,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-21 AI認裝（YouTube自動）：底欄HUD認到6/6（惡意/史提克彈簧刀/死亡之帽/黯影之炎/虛空之杖/無盡之刃），無鞋格，十二幀一致。海克斯卡面同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "teemo-blackfire-deathcap-hud",
@@ -16471,7 +16623,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到5/6（視界專注/黑焰火炬/死墓之花/黯影之炎/死亡之帽），slot5疊層數字遮擋未達門檻留空，無鞋格。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "pantheon-infinity-essence-hud",
@@ -16577,7 +16730,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：尾段實戰底欄HUD認到5/6（虛空之杖/無盡之刃/死亡之舞/殞落之祭/奪魄之鐮），slot1 margin未達門檻留空，無鞋格；前段機制講解唔入庫。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "wukong-nashor-deathcap-hud",
@@ -16682,7 +16836,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：底欄HUD認到4/6（虛空之杖/納什之牙/暮夜與黎明/死亡之帽），slot3/slot4未達門檻留空，最終段無鞋。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-nashor-lich-malignance-overlay",
@@ -16794,7 +16949,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（納什之牙/巫妖之禍/惡意/帝王命令/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第一段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-kraken-bork-nashor-overlay",
@@ -16906,7 +17062,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（海妖殺手/殞落王者之劍/納什之牙/巫妖之禍/實驗型海克斯板甲/獵魔弩箭），作者推薦配置，唔係實戰HUD；四段思路第二段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-hubris-muramana-axiom-overlay",
@@ -17017,7 +17174,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到5/6（傲慢/無盡飢渴/魔劍正宗/公理弧刃/帝王命令），第六件未展示留空，作者推薦配置，唔係實戰HUD；四段思路第三段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ashe-statikk-twilight-malignance-overlay",
@@ -17129,7 +17287,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表認到6/6（史提克彈簧刀/暮夜與黎明/惡意/帝王命令/死墓之花/視界專注），作者推薦配置，唔係實戰HUD；四段思路第四段。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sivir-hunter-infinity-overlay",
@@ -17239,7 +17398,8 @@
         "gameplay": "",
         "sourceNote": "2026-12-22 AI認裝（YouTube自動）：overlay出裝表傷害套認到5/6（獵魔弩箭/多明尼克的問候/無盡之刃/無盡飢渴/殞落之祭），slot3圖示同icon集對唔上留空，作者推薦配置，唔係實戰HUD。海克斯卡面簡體同bootstrap無完全一致，唔map。"
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-ap-archmage-hud",
@@ -17350,7 +17510,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "belveth-ap-deathcap-swap-hud",
@@ -17459,7 +17620,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "lucian-crit-hud-1223",
@@ -17563,7 +17725,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "draven-fullcrit-hud-1223",
@@ -17670,7 +17833,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "anivia-normal-overlay-1223",
@@ -17779,7 +17943,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "anivia-mana-overlay-1223",
@@ -17887,7 +18052,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ahri-ap-hud-1223",
@@ -17991,7 +18157,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "draven-crit-partial-1223",
@@ -18095,7 +18262,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "hecarim-ad-hud-1223",
@@ -18200,7 +18368,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-support-butterfly-a1-overlay",
@@ -18310,7 +18479,8 @@
         ]
       },
       "updatedAt": "2026-12-27",
-      "generic": true
+      "generic": true,
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-support-butterfly-a2-overlay",
@@ -18422,7 +18592,8 @@
         ]
       },
       "updatedAt": "2026-12-27",
-      "generic": true
+      "generic": true,
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-support-faith-b1-overlay",
@@ -18533,7 +18704,8 @@
         ]
       },
       "updatedAt": "2026-12-27",
-      "generic": true
+      "generic": true,
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-support-faith-b2-overlay",
@@ -18645,7 +18817,8 @@
         ]
       },
       "updatedAt": "2026-12-27",
-      "generic": true
+      "generic": true,
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-support-soulbomb-c-overlay",
@@ -18757,7 +18930,8 @@
         ]
       },
       "updatedAt": "2026-12-27",
-      "generic": true
+      "generic": true,
+      "last_verified": "2026-12-27"
     },
     {
       "id": "samira-malmortius-deathdance-hud-1224",
@@ -18861,7 +19035,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "volibear-spiritvisage-navori-riftmaker-hud-1224",
@@ -18972,7 +19147,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sona-jaksho-tank-hud-1224",
@@ -19083,7 +19259,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "sona-jaksho-shadowflame-hud-1224",
@@ -19193,7 +19370,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "corki-mortal-hunger-hud-1224",
@@ -19298,7 +19476,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "zyra-heal-overlay-1224",
@@ -19405,7 +19584,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "aatrox-hubris-crit-hud-1224",
@@ -19512,7 +19692,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "aatrox-hubris-swap-hud-1224",
@@ -19623,7 +19804,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "mel-horizon-shadowflame-hud-1225",
@@ -19729,7 +19911,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "alistar-despair-spiritvisage-hud-1225",
@@ -19836,7 +20019,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "yone-yuntal-fallen-overlay-1225",
@@ -19942,7 +20126,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "yone-yuntal-infinity-hud-1225",
@@ -20054,7 +20239,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "heimerdinger-malice-nashor-overlay-1225",
@@ -20165,7 +20351,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "heimerdinger-rod-blackfire-overlay-1225",
@@ -20276,7 +20463,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-rabadon-bloodmail-hud-1226",
@@ -20387,7 +20575,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-protobelt-shadowflame-hud-1226",
@@ -20501,7 +20690,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "qiyana-cosmic-nashor-hud-1226",
@@ -20616,7 +20806,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "pyke-hunger-imperial-hud-1226",
@@ -20722,7 +20913,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "renekton-hubris-fallen-hud-1226",
@@ -20835,7 +21027,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-ad-toothfairy-overlay-1226",
@@ -20950,7 +21143,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-mage-toothfairy-overlay-1226",
@@ -21063,7 +21257,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "generic-marksman-toothfairy-overlay-1226",
@@ -21178,7 +21373,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vayne-trinity-bork-hud-1227",
@@ -21296,7 +21492,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vayne-trinity-collector-hud-1227",
@@ -21410,7 +21607,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "vladimir-knight-thornmail-overlay-1227",
@@ -21526,7 +21724,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "volibear-navori-thornmail-hud-1227",
@@ -21642,7 +21841,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "thresh-hubris-shieldbow-hud-1227",
@@ -21758,7 +21958,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "thresh-voidstaff-jaksho-hud-1227",
@@ -21872,7 +22073,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-27"
+      "updatedAt": "2026-12-27",
+      "last_verified": "2026-12-27"
     },
     {
       "id": "ornn-jaksho-thornmail-hud-1228",
@@ -21995,7 +22197,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "last_verified": "2026-12-28"
     },
     {
       "id": "velkoz-shadowflame-muramana-hud-1228",
@@ -22108,7 +22311,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "last_verified": "2026-12-28"
     },
     {
       "id": "gwen-shadowflame-nashor-hud-1228",
@@ -22221,7 +22425,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "last_verified": "2026-12-28"
     },
     {
       "id": "yunara-statikk-hurricane-hud-1228",
@@ -22338,7 +22543,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "last_verified": "2026-12-28"
     },
     {
       "id": "ezreal-archangel-shadowflame-hud-1228",
@@ -22451,7 +22657,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "last_verified": "2026-12-28"
     },
     {
       "id": "jarvaniv-hubris-hunger-hud-1228",
@@ -22564,7 +22771,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-28",
+      "last_verified": "2026-12-28"
     },
     {
       "id": "varus-hurricane-bloodmail-hud-1229",
@@ -22670,7 +22878,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "olaf-hydra-hubris-hud-1229",
@@ -22783,7 +22992,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "tryndamere-nashor-shadowflame-hud-1229",
@@ -22891,7 +23101,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "shaco-hubris-collector-hud-1229",
@@ -23003,7 +23214,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "urgot-hubris-collector-hud-1229",
@@ -23115,7 +23327,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "blitzcrank-statikk-malignance-overlay-1229",
@@ -23226,7 +23439,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "nautilus-heartsteel-spirit-hud-1229",
@@ -23335,7 +23549,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "generic-augment-bread-sandwich",
@@ -23388,7 +23603,8 @@
         "note": "純海克斯強化機制推薦（唔綁單一英雄與固定出裝）"
       },
       "verifiedExplicitItems": false,
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "generic-augment-ultimate-revolution",
@@ -23441,7 +23657,8 @@
         "note": "純海克斯強化機制推薦（唔綁單一英雄與固定出裝）"
       },
       "verifiedExplicitItems": false,
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "generic-augment-heavy-crown",
@@ -23494,7 +23711,8 @@
         "note": "純海克斯強化機制推薦（唔綁單一英雄與固定出裝）"
       },
       "verifiedExplicitItems": false,
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "generic-augment-back-to-basics",
@@ -23547,7 +23765,8 @@
         "note": "純海克斯強化機制推薦（唔綁單一英雄與固定出裝）"
       },
       "verifiedExplicitItems": false,
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "last_verified": "2026-12-29"
     },
     {
       "id": "ryze-deathcap-hurricane-hud-1230",
@@ -23652,7 +23871,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "neeko-ad-collector-hurricane-hud-1230",
@@ -23757,7 +23977,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "mordekaiser-rocketbelt-riftmaker-hud-1230",
@@ -23862,7 +24083,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "vayne-witsend-guinsoo-hud-1230",
@@ -23967,7 +24189,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "wukong-hubris-crit-hud-1230",
@@ -24073,7 +24296,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-30"
+      "updatedAt": "2026-12-30",
+      "last_verified": "2026-12-30"
     },
     {
       "id": "fiora-hydra-eclipse-hud-1231",
@@ -24177,7 +24401,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "kayn-hubris-deathdance-hud-1231",
@@ -24282,7 +24507,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "sett-heartsteel-bloodmail-overlay-1231",
@@ -24387,7 +24613,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "sivir-nopurist-ad-overlay-1231",
@@ -24492,7 +24719,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "rengar-knight-thornmail-overlay-1231",
@@ -24599,7 +24827,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "samira-collector-infinity-hud-1231a",
@@ -24705,7 +24934,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "samira-collector-bloodthirster-hud-1231b",
@@ -24811,7 +25041,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "samira-infinity-maw-hud-1231c",
@@ -24917,7 +25148,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "samira-hubris-collector-hud-1231d",
@@ -25021,7 +25253,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "kayle-antitank-overlay-1231",
@@ -25126,7 +25359,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "kayle-antisquishy-overlay-1231",
@@ -25231,7 +25465,8 @@
           }
         ]
       },
-      "updatedAt": "2026-12-31"
+      "updatedAt": "2026-12-31",
+      "last_verified": "2026-12-31"
     },
     {
       "id": "twistedfate-blackfire-shadowflame-hud-0101",
@@ -25336,7 +25571,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "vladimir-warmog-bloodmail-hud-0101",
@@ -25441,7 +25677,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "belveth-hurricane-crit-hud-0101",
@@ -25547,7 +25784,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "rengar-hubris-collector-hud-0101",
@@ -25649,7 +25887,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "mordekaiser-zhonya-riftmaker-hud-0101",
@@ -25752,7 +25991,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "illaoi-unending-spiritvisage-hud-0101",
@@ -25855,7 +26095,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "mordekaiser-jaksho-liandry-hud-0101",
@@ -25960,7 +26201,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "yone-bork-ruined-hud-0101",
@@ -26100,7 +26342,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "xayah-yuntal-navori-hud-0101",
@@ -26232,7 +26475,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "smolder-hubris-essencereaver-hud-0101",
@@ -26371,7 +26615,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "lucian-axiom-infinity-hud-0101",
@@ -26509,7 +26754,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "samira-collector-infinity-hud-0101a",
@@ -26632,7 +26878,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "samira-collector-bloodthirster-hud-0101b",
@@ -26771,7 +27018,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "zed-hubris-axiom-hud-0101",
@@ -26904,7 +27152,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "samira-hubris-collector-hud-0101c",
@@ -27041,7 +27290,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "ezreal-essencereaver-infinity-hud-0101",
@@ -27185,7 +27435,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "generic-support-enchanting-butterflies-overlay-0101",
@@ -27307,7 +27558,8 @@
         ]
       },
       "updatedAt": "2027-01-01",
-      "generic": true
+      "generic": true,
+      "last_verified": "2027-01-01"
     },
     {
       "id": "aatrox-xianyanbao-0101-qfyn1",
@@ -27425,7 +27677,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "rumble-xianyanbao-0101-qfyn2",
@@ -27543,7 +27796,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "belveth-xianyanbao-0101-qfyn3",
@@ -27661,7 +27915,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "kayle-xianyanbao-0101-gn7o0",
@@ -27773,7 +28028,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "teemo-xianyanbao-0101-gn7o1",
@@ -27885,7 +28141,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "tahmkench-xianyanbao-0101-gn7o2",
@@ -27997,7 +28254,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "diana-xianyanbao-0101-gn7o3",
@@ -28113,7 +28371,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "xinzhao-xianyanbao-0101-gn7o4",
@@ -28229,7 +28488,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "jax-xianyanbao-0101-8fhk0",
@@ -28340,7 +28600,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "jax-xianyanbao-0101-8fhk1",
@@ -28449,7 +28710,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "jax-xianyanbao-0101-8fhk2",
@@ -28556,7 +28818,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "jax-xianyanbao-0101-8fhk3",
@@ -28663,7 +28926,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "genericmage-xianyanbao-0101-kxxs1",
@@ -28783,7 +29047,8 @@
         ]
       },
       "updatedAt": "2027-01-01",
-      "generic": true
+      "generic": true,
+      "last_verified": "2027-01-01"
     },
     {
       "id": "blitzcrank-xianyanbao-0101-s0m80",
@@ -28901,7 +29166,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-01"
+      "updatedAt": "2027-01-01",
+      "last_verified": "2027-01-01"
     },
     {
       "id": "ashe-yt0102-yhq80",
@@ -29030,7 +29296,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "fizz-yt0102-dfi70",
@@ -29141,7 +29408,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "yasuo-yt0102-ohzc0",
@@ -29246,7 +29514,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "yasuo-yt0102-ohzc1",
@@ -29365,7 +29634,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "yasuo-yt0102-ohzc2",
@@ -29476,7 +29746,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "caitlyn-yt0102-v1at0",
@@ -29594,7 +29865,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "udyr-yt0102-t4xl0",
@@ -29712,7 +29984,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "yunara-yt0102-wcm20",
@@ -29819,7 +30092,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     },
     {
       "id": "graves-yt0102-hci80",
@@ -29942,7 +30216,8 @@
           }
         ]
       },
-      "updatedAt": "2027-01-02"
+      "updatedAt": "2027-01-02",
+      "last_verified": "2027-01-02"
     }
   ],
   "channelFeed": [

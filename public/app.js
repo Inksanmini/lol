@@ -412,12 +412,27 @@
     return `<span class="${cls} ${extraClass}" title="${prefix} 已辨識 ${n}/6 件裝備，其餘欄位請參考原片">${label}</span>`;
   }
 
+  // Stale-version label (2027-01-02): a build recognised on an older
+  // patch than the current seasonPatch stays visible but is marked
+  // 待覆核 until re-checked on the current patch. last_verified is the
+  // date it was last recognition-checked.
+  function isStaleBuild(build) {
+    return Boolean(build?.patch && state.seasonPatch && build.patch !== state.seasonPatch);
+  }
+
+  function staleBadgeHtml(build, extraClass = "") {
+    if (!isStaleBuild(build)) return "";
+    const lv = build.last_verified ? `，最後核實 ${build.last_verified}` : "";
+    return `<span class="stale-badge ${extraClass}" title="此套路喺 ${escapeHtml(build.patch)} 版本核實，現版本 ${escapeHtml(state.seasonPatch)}${lv}，待覆核">待覆核 ${escapeHtml(build.patch)}</span>`;
+  }
+
   function buildBadgeHtml(build, extraClass = "") {
-    if (isHudVerified(build)) return verifiedBadgeHtml(extraClass, build);
-    if (isPartialHud(build)) return partialBadgeHtml(build, extraClass);
+    const stale = staleBadgeHtml(build, extraClass);
+    if (isHudVerified(build)) return verifiedBadgeHtml(extraClass, build) + stale;
+    if (isPartialHud(build)) return partialBadgeHtml(build, extraClass) + stale;
     // Curated/reference builds stay visible but are honestly labelled:
     // no HUD evidence backs their items, augments or tier.
-    return unverifiedBadgeHtml(extraClass);
+    return unverifiedBadgeHtml(extraClass) + stale;
   }
 
   function verifiedBadgeHtml(extraClass = "", build = null) {
@@ -1462,7 +1477,7 @@
             <span>流派機制 · 點玩</span>
             <span class="en-sub">Playstyle &amp; Mechanics</span>
           </h3>
-          ${activeBuild.updatedAt ? `<span class="description-updated">更新：${escapeHtml(activeBuild.updatedAt)}</span>` : ""}
+          <span class="description-updated">${activeBuild.patch ? `版本 ${escapeHtml(activeBuild.patch)}` : ""}${activeBuild.last_verified ? ` · 最後核實 ${escapeHtml(activeBuild.last_verified)}` : activeBuild.updatedAt ? ` · 更新：${escapeHtml(activeBuild.updatedAt)}` : ""}</span>
         </div>
         <div class="opgg-card-body">
           ${descriptionBodyHtml}
